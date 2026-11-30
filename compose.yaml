@@ -1,0 +1,54 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: tools/docker/Dockerfile.dev
+    init: true
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 2567
+      LOG_LEVEL: info
+      VITE_SERVER_URL: http://localhost:2567
+    ports:
+      - '127.0.0.1:5173:5173'
+      - '127.0.0.1:2567:2567'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:2567/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+    develop:
+      watch:
+        - action: sync
+          path: ./apps/client/src
+          target: /workspace/apps/client/src
+        - action: sync
+          path: ./apps/server/src
+          target: /workspace/apps/server/src
+        - action: sync
+          path: ./packages
+          target: /workspace/packages
+          ignore:
+            - '**/node_modules/'
+            - '**/dist/'
+            - '**/*.tsbuildinfo'
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./pnpm-lock.yaml
+        - action: rebuild
+          path: ./pnpm-workspace.yaml
+        - action: rebuild
+          path: ./tsconfig.base.json
+        - action: rebuild
+          path: ./apps/client/package.json
+        - action: rebuild
+          path: ./apps/server/package.json

@@ -1,0 +1,195 @@
+# Kiến trúc mục tiêu
+
+**Trạng thái:** Monorepo nền tảng đã triển khai theo cấu trúc dưới đây. Runtime
+hiện có fixed-step runner, contracts, env/schema validation, logging, UI health
+probe và Colyseus diagnostics; chưa có gameplay, rendering 3D hoặc physics adapter.
+Các hệ thống nhiệm vụ, persistence và co-op bên dưới vẫn là kiến trúc mục tiêu.
+Stack tuân theo yêu cầu sản phẩm.
+Luật gameplay chi tiết theo [GDD v0.1](game-design-document.md) và
+[design contract](design/design-contract.md); baseline tuning theo
+[cấu hình thiết kế](design/config/balance.default.json), chưa được playtest.
+
+## Ranh giới module
+
+| Vùng                 | Trách nhiệm                                                                      | Không phụ thuộc vào                  |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------ |
+| Shared domain        | Kiểu dữ liệu, định nghĩa nội dung, command/event và schema xác thực              | React, DOM, renderer, database       |
+| Simulation           | Luật nhiệm vụ, dị biến, hành vi cổ vật/linh thể, cộng hưởng, extraction, rewards | React, DOM, GPU, transport           |
+| Physics adapter      | Kết nối Rapier với world state; raycast, collider, query, timestep               | UI                                   |
+| Client runtime       | Input, vòng lặp simulation solo, interpolation, lifecycle phiên chơi             | Chi tiết lưu PostgreSQL              |
+| Rendering            | R3F/Three.js/Drei, cảnh, ánh sáng, animation, VFX, audio presentation            | Quyền quyết định rewards/progression |
+| UI                   | Lobby, HUD, preparation, kết quả, căn cứ, settings, i18n                         | Logic simulation theo frame          |
+| Networking           | Colyseus client, WebSocket, command/snapshot, reconnect                          | React components                     |
+| Authoritative server | Colyseus room, simulation, kiểm tra lệnh, trạng thái người chơi, kết thúc trận   | Renderer/browser                     |
+| Persistence          | PostgreSQL cho dữ liệu bền vững; Redis cho dữ liệu tạm và điều phối khi cần      | Game presentation                    |
+
+Simulation nhận cấu hình, clock/timestep, random source và physics queries
+qua interface để kiểm thử được. Không giả định physics giữa client và server
+luôn deterministic. Trong co-op, trạng thái server là nguồn sự thật.
+
+## Workspace và chiều phụ thuộc
+
+| Package     | Trách nhiệm hiện tại                                  | Workspace dependency cho phép                      |
+| ----------- | ----------------------------------------------------- | -------------------------------------------------- |
+| `shared`    | Types, constants, errors, logger qua injected sink    | Không                                              |
+| `game-core` | Fixed timestep, input intent và physics port          | `shared`                                           |
+| `protocol`  | Versioned health/ping/pong/error schemas              | `shared`                                           |
+| `content`   | JSON technical defaults và validation                 | `shared`                                           |
+| `ui`        | Stateless presentation; app truyền chuỗi đã dịch      | Không; React peer                                  |
+| `client`    | Bootstrap, health transport, vi/en, Zustand UI events | `shared`, `game-core`, `protocol`, `content`, `ui` |
+| `server`    | Colyseus host, health, diagnostic room trong dev/test | `shared`, `game-core`, `protocol`, `content`       |
+
+Dependency thực tế chỉ khai báo khi có code dùng. Đồ thị này là allowlist,
+được kiểm tra bởi `tools/check-boundaries.mjs` trong lint/CI; import chéo tương
+đối và import sâu qua public exports đều bị chặn. Bốn package thuần domain chỉ
+cho phép Zod ngoài workspace; `game-core` không có dependency Zod hoặc transport.
+TypeScript base không nạp DOM/Node ambient types. App browser/UI hoặc server
+chủ động bật lib/types cần thiết; project references giữ build theo thứ tự.
+
+```text
+apps/client/src/
+  app/                 # composition root, UI orchestration, error boundary
+  config/              # public environment validation
+  networking/          # health transport; Colyseus gameplay adapter chưa có
+  i18n/                # vi/en keys
+  ui/                  # design tokens, Zustand discrete UI state
+apps/server/src/
+  config/              # private runtime environment validation
+  rooms/               # DiagnosticsRoom, không chứa gameplay
+  server.ts            # host factory, HTTP health, explicit lifecycle
+  index.ts             # bootstrap, logging, signals và fatal errors
+packages/
+  game-core/src/       # FixedStepRunner, PhysicsPort, InputIntent
+  shared/src/          # types/constants/errors/logger
+  protocol/src/        # versioned schemas và DTO
+  content/src/         # validated runtime.default.json (chỉ timestep)
+  ui/src/              # StatusPanel, không gọi networking/simulation
+assets/licenses.json
+docs/
+tests/e2e/
+tools/                 # architecture checks, clean, Docker dev, asset policy
+```
+
+Các layer tiếp theo chỉ tạo khi triển khai tính năng tương ứng:
+
+- `input/`: keyboard/mouse/touch → intentions, dispose listeners; không gọi physics,
+  rendering, transport hoặc UI. Runtime chọn đích local/server cho intentions.
+- `physics/`: Rapier adapter thực thi `PhysicsPort`, quản lý/free world; không
+  gọi rendering/input/networking/UI. Chưa cài Rapier khi chưa có adapter dùng.
+- `rendering/`: R3F/Three.js/Drei đọc snapshot/ref do runtime truyền, sở hữu GPU
+  lifecycle; không import physics/input/networking/UI hoặc quyết định gameplay.
+- `runtime/`: composition của input, simulation, physics và session; sở hữu clock,
+  fixed-step loop và cleanup. Truyền read-only snapshot cho rendering và sự kiện
+  có chọn lọc cho UI. Chưa tạo loop không có gameplay chỉ để chạy rỗng.
+- `networking/`: encode/validate DTO, kết nối/reconnect và dispose socket; không
+  import UI/rendering/physics/input. Composition root chuyển kết quả vào UI/runtime.
+- `ui/`: presentation/settings/view state; không import các layer vận hành hoặc
+  game-core. Shared components trong `packages/ui` không đọc Zustand của app.
+- `persistence/` trên server: repository/transactions được thêm cùng tính năng;
+  simulation không biết PostgreSQL/Redis, React hoặc Colyseus room.
+
+Layer imports nói trên được kiểm tra tự động khi file xuất hiện. Composition
+root `app/`/`runtime/` là nơi nối các adapter. `PhysicsPort` và `InputIntent` hiện
+là contracts mở rộng, chưa là movement/authority implementation. Thay đổi domain
+vẫn cần đồng bộ design contract, tuning và acceptance khi bắt đầu có gameplay.
+
+Technical defaults 30 Hz / 5 catch-up steps tại `packages/content` lấy từ đề
+xuất GDD. Chưa có loader cho toàn bộ `docs/design/config`; không sao chép toàn
+bộ catalog thiết kế thành content production chưa được kiểm chứng.
+
+## Tooling, environment và lifecycle
+
+- Workspace dùng pnpm 10.33.0, ESM và TypeScript strict cùng
+  `noUncheckedIndexedAccess`/`exactOptionalPropertyTypes`; aliases trong app dùng
+  `@/`, packages dùng exports `@da-hanh/*` để Node chạy được output không rewrite.
+- `pnpm dev` build runtime rồi watch bằng TypeScript, Vite và Node. UI nhận
+  event trạng thái health, không có React state theo frame.
+- Zod kiểm tra cấu hình trước bootstrap. Vite chỉ nhận biến công khai `VITE_*`;
+  dotenv server không tham gia bundle browser. Xem `.env.example` ở từng app.
+- Shared logger nhận sink; client console và server stdout xuất JSON. Không log
+  raw payload hoặc stack/cause/secrets. AppError có code ổn định và cause nội bộ.
+- Client có bootstrap fallback, error boundary, fetch abort/timeout/unmount cleanup.
+  Server đóng rooms/transport/presence khi SIGINT/SIGTERM hoặc lỗi fatal; có
+  deadline 10 giây. Diagnostic handler chỉ echo DTO đã validate, giới hạn 10
+  messages/giây/client và 4 KiB payload; không đăng ký ở production.
+- CI thực hiện format/lint/boundaries/typecheck/unit + HTTP/WS integration/build,
+  Chromium E2E và Docker dev smoke. Hooks hỗ trợ local nhưng CI là gate chính.
+- Docker dev chỉ có một process group client/server, không giả lập database.
+  Chưa có deployment Nginx/TLS hoặc multiplayer gameplay được nghiệm thu.
+
+## Luồng dữ liệu và frame loop
+
+1. Input adapter biến phím/chuột/cảm ứng thành command có cấu trúc.
+2. Solo session chuyển command cho local simulation. Co-op session gửi
+   command đến server để xác thực và thực thi.
+3. Simulation tiến theo fixed timestep; giới hạn thời gian catch-up để tránh
+   treo sau khi tab bị background. Không gắn luật game vào render framerate.
+4. Renderer đọc runtime state hoặc interpolated snapshot qua refs/runtime
+   objects. Không gọi React state setter để cập nhật vị trí mỗi frame.
+5. UI nhận các trường trạng thái cần thiết qua Zustand selectors và sự kiện
+   gameplay; không subscribe toàn bộ world mỗi frame.
+6. Audio/VFX phản ứng với event; event trình diễn không tự thay đổi luật game.
+
+Cấu hình GDD có target simulation/snapshot ban đầu; chưa chốt bằng benchmark.
+Đo trên thiết bị mục tiêu trước khi xác nhận; lưu giá trị trong cấu hình có
+tên và giữ physics/network target nhất quán.
+
+## Thiết kế data-driven
+
+- Content definitions có ID ổn định: mission, artifact, spirit, equipment,
+  research, upgrade, environment event.
+- Dữ liệu balance tách khỏi React và thuật toán: tốc độ, khoảng tương tác,
+  ngưỡng dị biến, thông số cộng hưởng, reward table, upgrade costs.
+- Xác thực dữ liệu khi load; phát hiện ID trùng, tham chiếu thiếu, số không
+  hợp lệ và đường đi progression bị khóa.
+- Randomness được truyền vào simulation; dùng seed cho test và tái hiện lỗi.
+- Save data và protocol cần version khi bắt đầu có persistence/networking.
+
+## Multiplayer và dữ liệu bền vững
+
+Chỉ bắt đầu co-op sau khi vòng chơi solo đã được kiểm chứng.
+
+- Colyseus room sở hữu world state và lifecycle của nhiệm vụ, giới hạn 1–4 người.
+- Client gửi ý định; server kiểm tra schema, tần suất, quyền sở hữu, trạng thái,
+  khoảng cách, cooldown và điều kiện tương tác.
+- Server kiểm tra di chuyển và va chạm; không tin tọa độ do client tự khai báo.
+- Capture, cổ vật, sát thương, extraction, phần thưởng và research do server quyết định.
+- Reconnect và rời phòng phải xử lý vật đang mang, người đã rút lui và nhiệm vụ
+  đang kết thúc; xác định rõ chính sách trước khi triển khai.
+- PostgreSQL lưu hồ sơ, inventory, research, upgrades, spirit collection và
+  kết quả nhiệm vụ. Schema/migration xuất hiện cùng tính năng dùng chúng.
+- Settlement cần transaction và khóa idempotency theo mission/player để không
+  nhân đôi rewards khi retry, reconnect hoặc server lỗi.
+- Redis dùng cho presence, session tạm hoặc room coordination khi thực sự cần;
+  không dùng làm nguồn duy nhất cho tiến trình bền vững.
+- Không đưa thông tin kết nối dịch vụ hoặc secrets vào bundle client.
+
+## Thiết bị, accessibility và lifecycle
+
+- Input actions dùng chung cho keyboard/mouse và touch; UI responsive, vùng
+  chạm phù hợp và không phụ thuộc hover.
+- Chuỗi hiển thị qua i18n key; dùng chung ID nội dung giữa vi/en.
+- Settings lưu riêng với dữ liệu nhiệm vụ: âm lượng theo nhóm, độ nhạy,
+  chất lượng hình ảnh, giảm chuyển động, giảm chớp sáng và tín hiệu thay thế âm thanh.
+- Cấu hình chất lượng điều khiển pixel ratio, bóng, hậu kỳ và số hiệu ứng;
+  chỉ tuyên bố hiệu năng sau khi đo trên thiết bị/browser xác định.
+- Session dispose phải dừng loop, giải phóng world Rapier, socket, audio nodes,
+  subscriptions, listeners và timers.
+- Có ownership rõ cho geometry, material, texture và asset cache dùng chung;
+  tránh vừa leak vừa dispose nhầm tài nguyên còn được sử dụng.
+
+## Kiểm chứng
+
+- Vitest: state transitions, balance/content validation, capture, extraction,
+  reward/research rules, persistence và authority khi các module đó tồn tại.
+- Playwright: luồng người dùng từ preparation đến kết quả; i18n/settings,
+  input, viewport; multiplayer nhiều browser context khi đã triển khai.
+- Browser QA thực tế cho rendering, audio, WebGL, touch và hiệu năng.
+- Lint, TypeScript strict và production build là kiểm tra bắt buộc cho thay đổi
+  mã liên quan khi pipeline đã được thiết lập.
+- Docker/Nginx triển khai client, route WebSocket và healthchecks; cấu hình
+  PostgreSQL/Redis cùng hướng dẫn backup/migration khi có backend.
+
+Phiên bản dependency đã khóa tại `pnpm-lock.yaml`; asset pipeline xử lý media, thiết bị tối thiểu và hosting chưa chốt.
+GDD/roadmap có target FPS và content budget đề xuất, chưa phải số đã đo hoặc
+asset đã có. Chốt production decisions bằng kiểm tra và ADR tại gate tương ứng.

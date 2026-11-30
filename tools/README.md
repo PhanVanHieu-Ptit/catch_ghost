@@ -1,0 +1,13 @@
+# Tools và asset pipeline
+
+- `check-boundaries.mjs`: kiểm tra manifest/import graph và layer imports qua AST
+  TypeScript, chạy cùng ESLint. Cập nhật allowlist khi có ADR thay đổi ranh giới.
+- `clean.mjs`: chỉ xóa dist và tsbuildinfo của bảy project có output.
+- `docker/Dockerfile.dev`: môi trường pnpm/Node Linux cho Compose dev/watch.
+
+Chưa có media asset, model optimizer, texture/audio conversion hoặc manifest
+loader. Không tạo pipeline rỗng hoặc đưa asset bên ngoài vào source để minh họa.
+Khi bắt đầu nhập asset, làm theo `docs/ORIGINALITY.md`, ghi nguồn/tác giả/giấy
+phép/attribution/chỉnh sửa vào `assets/licenses.json`, giữ bản gốc và output có
+version; thêm converter có input/output rõ ràng và kiểm tra license trước build.
+Dependency phần mềm được khóa bằng pnpm lockfile, không đưa vào manifest media.

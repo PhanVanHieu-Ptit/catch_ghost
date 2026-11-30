@@ -1,0 +1,84 @@
+# Thiết kế nguyên bản và nguồn gốc tài sản
+
+## Nguyên tắc
+
+DA HANH chỉ tham khảo ở cấp độ thể loại. Không sao chép tên, logo, thương
+hiệu, nhân vật, sinh vật, model, texture, animation, bản đồ/bố cục đặc trưng,
+UI, icon, hiệu ứng nhận diện, âm thanh, nhạc, cốt truyện, lời thoại hoặc mã
+nguồn của IP khác.
+
+Không nhập tài sản khi chưa xác định được nguồn gốc và quyền sử dụng.
+Không suy ra rằng tài sản được đăng công khai thì có thể dùng trong game.
+Giấy phép dependency phần mềm được theo dõi cùng dependency/lockfile khi
+được cài đặt; manifest ở đây dành cho nội dung và tài sản của game.
+
+## Hồ sơ thiết kế hiện có
+
+Các ý tưởng dưới đây do người dùng cung cấp trong brief ngày 29/11/2026;
+chưa có asset đồ họa/âm thanh hoặc nội dung game được sản xuất.
+
+| Mục | Nguồn | Trạng thái |
+| --- | --- | --- |
+| DA HANH – NIGHTSHIFT ANOMALY / Dạ Hành – Hồ sơ dị giới | Brief người dùng | Tên tạm thời |
+| Năm 2042, Đêm Lệch Pha, Trạm Điều Tra Số 13 | Brief người dùng | Bối cảnh nền |
+| Anomaly System, Living Artifacts, Resonance Capture | Brief người dùng | Định hướng hệ thống, chưa có chi tiết thiết kế |
+| Dynamic Environment, Cooperative Interaction, Research Progression | Brief người dùng | Định hướng hệ thống, chưa có implementation |
+
+## Thiết kế đề xuất bổ sung — GDD v0.1
+
+Ngày soạn: 29/11/2026. Người soạn: Codex theo yêu cầu GDD của chủ dự án.
+Nguồn: brief người dùng và thiết kế nội bộ trong phiên làm việc; không sử
+dụng tài sản/thoại/cốt truyện từ IP khác. Trạng thái: đề xuất chưa phê duyệt
+canon, chưa có model/texture/audio/animation hoặc implementation.
+
+| Design record | Nội dung | Hồ sơ |
+| --- | --- | --- |
+| DH-DES-WORLD-001 | Vân Triều, Miền Vọng, Bến Sương, Kênh Vắng, timeline và các hồ sơ hs13 | [World & narrative](design/world-and-narrative.md) |
+| DH-DES-CHAR-001 | Lâm An, Đỗ Nghi, Vũ Mộc và bốn nghề nghiệp | [Characters](design/characters-and-skills.md) |
+| DH-DES-SPIRIT-001 | Bóng Khâu Giờ, Người Gấp Lối, Kẻ Hứng Mưa, Khách Trễ Đèn; evidence/recipe riêng | [Ghost AI](design/ghost-ai.md), [catalog](design/config/content.catalog.json) |
+| DH-DES-ARTIFACT-001 | Sáu cổ vật, hành vi vận chuyển và counterplay | [Physics/artifacts](design/physics-and-artifacts.md), [catalog](design/config/content.catalog.json) |
+| DH-DES-CAPTURE-001 | Neo tự triển khai solo, recipe/tuning/coherence và helpers có cap | [Resonance](design/resonance-capture.md) |
+| DH-DES-PRESENTATION-001 | Palette đêm, thiết bị sửa chữa, silhouette giấy/chỉ, motif âm ca trực | [Art/sound](design/art-and-sound-direction.md) |
+
+Khác biệt chủ đích: nghề điều tra ca đêm tại hạ tầng hư cấu, cổ vật lưu hành
+vi công việc, thu phục bằng ổn định nhịp có thông tin tiếp cận đa kênh, chăm
+sóc liên kết loài không phạt offline. Đây là hồ sơ sáng tạo, không là kết quả
+tra cứu nhãn hiệu hoặc bảo đảm pháp lý về tính độc quyền tên/ý tưởng.
+Manifest asset vẫn rỗng vì bước này chỉ tạo tài liệu và cấu hình thiết kế.
+
+Đây là ghi nhận provenance thiết kế, không phải kết luận pháp lý về đăng ký
+thương hiệu hoặc quyền sở hữu. Những kiểm tra đó chưa được thực hiện.
+
+## Khi thêm thiết kế mới
+
+Ghi lại ID, ngày, người tạo, mô tả, tài liệu/phác thảo liên quan, nguồn cảm
+hứng ở mức khái niệm và các quyết định tạo bản sắc riêng. Phân biệt đề xuất
+chưa duyệt với nội dung đã chốt. Liên kết asset thực tế qua ID trong manifest.
+
+## Asset license manifest
+
+`assets/licenses.json` hiện có danh sách rỗng vì chưa có asset được nhập.
+Mỗi asset hoặc bộ asset cùng nguồn/giấy phép cần một entry:
+
+| Trường | Nội dung |
+| --- | --- |
+| `id` | ID ổn định, duy nhất |
+| `paths` | Các file cụ thể trong repository; không trỏ tới file chưa tồn tại |
+| `kind` | model, texture, animation, audio, font, icon, image hoặc loại phù hợp |
+| `title` | Tên tài sản |
+| `creator` | Tác giả/đơn vị cung cấp thực tế |
+| `source` | URL nguồn hoặc tham chiếu hồ sơ nội bộ |
+| `license` | SPDX identifier nếu có; nếu không, tên điều khoản cụ thể |
+| `licenseEvidence` | URL hoặc file chứa văn bản/điều khoản cho phép sử dụng |
+| `attribution` | Nội dung attribution bắt buộc; chuỗi rỗng nếu không yêu cầu |
+| `modifications` | Những chỉnh sửa đã thực hiện |
+| `createdOrAcquiredOn` | Ngày tạo hoặc lấy tài sản, dạng YYYY-MM-DD |
+| `provenanceNotes` | Ghi chú quyền sử dụng, công cụ tạo và giới hạn liên quan |
+
+Asset tự tạo cũng phải ghi provenance, không tự gán CC0 cho tài sản nếu chủ
+sở hữu chưa quyết định giấy phép. Asset được tạo bằng công cụ AI cần ghi
+công cụ, thời điểm, tham chiếu yêu cầu tạo và điều khoản sử dụng liên quan;
+không giả định đầu ra tự động có một giấy phép nguồn mở.
+
+Khi có nghĩa vụ attribution hoặc phân phối văn bản giấy phép, bổ sung file
+credits/license tương ứng vào bản phân phối thực tế, không chỉ giữ manifest.

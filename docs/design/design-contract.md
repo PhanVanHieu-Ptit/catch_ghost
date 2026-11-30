@@ -1,0 +1,124 @@
+# Design contract — luật dùng chung
+
+**Ưu tiên:** P0; các nhánh authority/reconnect thuộc P1. **Trạng thái:** đề xuất v0.1.
+Tham số lấy từ [balance](config/balance.default.json), tiền tố `cfg`;
+content từ [catalog](config/content.catalog.json), tiền tố `content`.
+
+## Invariants
+
+- Một session có một `missionInstanceId`, seed, `contentVersion`, `balanceVersion`
+  và roster đã chốt khi Deploy. Cấu hình không đổi giữa trận.
+- Solo có một người; co-op tối đa `cfg.session.maxPlayers`. Không có luật mục
+  tiêu bắt buộc cần nhiều người. Nghề nghiệp không phải chìa khóa cứng.
+- Đơn vị: mét, giây simulation, kg quy ước, credits nguyên; tỉ lệ được ghi rõ.
+- Mỗi world item có một instance ID và đúng một custody state. Chuyển custody
+  là atomic. Không có item vừa nằm trong tay vừa nằm trong cargo escrow.
+- Chỉ hành động hợp lệ của người đang `Active` được tạo tiến độ tương tác;
+  `Downed` chỉ crawl, ping và dùng self-revive theo điều kiện.
+- Quota, độ khó và party profile được snapshot theo roster lúc Deploy.
+  Disconnect, gục hoặc rút lui không giảm quota. Không có late join mới sau Deploy.
+- Không tự sinh lại cổ vật/linh thể chỉ vì rời rồi vào lại phòng. Recovery chỉ
+  dịch chuyển cùng instance, không sinh bản sao hoặc reset integrity.
+- Nội dung bắt buộc có đường đi, evidence và thiết bị baseline miễn phí.
+- Không có friendly-fire, body-block cố ý, PvP, mua sức mạnh bằng tiền thật,
+  âm thanh microphone bắt buộc hoặc mất tài sản bền vững khi thất bại.
+- Kết quả trận được đóng băng đúng một lần; settlement chỉ ghi đúng một lần
+  cho mỗi cặp `(missionInstanceId, playerId)`.
+
+## State machine nhiệm vụ
+
+`Lobby → Preparation → Deploying → Active → Boarding → Resolving → Debrief`.
+
+| Trạng thái | Điều kiện vào/ra và thao tác hợp lệ |
+| --- | --- |
+| Lobby | Chọn solo hoặc phòng; chưa có timer nhiệm vụ. |
+| Preparation | Chọn nghề, kit, độ khó, xem quota; ready của mọi người đang kết nối. Đổi cấu hình xóa ready. |
+| Deploying | Chốt roster/config; sinh và validate map. Timer chưa chạy. Lỗi generation/load chuyển SystemAbort. |
+| Active | Bắt đầu timer khi mọi người đã load hoặc hủy deploy nếu có lỗi không phục hồi được. Khám phá/capture/cargo. |
+| Boarding | Một Active ở bảng rút lui xác nhận launch; timer nhiệm vụ vẫn chạy, countdown có thể bị hủy. |
+| Resolving | Commit một manifest và outcome; mọi command gameplay tiếp theo bị từ chối. |
+| Debrief | Hiển thị cá nhân/đội, settlement status và lý do; retry DB không chơi lại simulation. |
+
+`Boarding → Active` nếu launch bị hủy, không còn người Active trong zone hoặc
+operator disconnect trước khi kết thúc. Countdown không tự đặt lại mission timer.
+Active/Boarding có thể đi thẳng Resolving vì deadline, wipe hoặc abort.
+
+## Trạng thái người chơi
+
+`Active → Downed → Active | Lost`; `Active | Downed → Extracted` khi manifest
+rút lui được commit; Active ngoài vùng khi tàu rời trở thành `LeftBehind`.
+
+- HP xuống đáy là Downed, không chết ngay. Thời gian bleedout dùng
+  `cfg.player.downedBleedoutSec`, tiếp tục chạy trong co-op khi mở menu/disconnect.
+- Mỗi người có `cfg.player.reviveTokensPerMission`, được tiêu thụ **ở người nhận**
+  khi revive hoàn tất, dù tự cứu hay được hỗ trợ. Không hoàn tiền sau revive.
+- Self/assisted revive dùng các duration tương ứng; cùng người nhận chỉ có một
+  channel được giữ lock. Bị hit hoặc mất điều kiện channel thì reset tiến độ,
+  chưa tiêu token. Bleedout về hạn trước khi channel hoàn tất thì Lost.
+- Người Downed hết token vẫn có thể được kéo/crawl vào extraction; không thể
+  hồi sinh tại chỗ. Người Lost chỉ theo dõi, không phát hiện evidence mới.
+- Wipe khi không còn Active và không có Downed còn token, còn thời gian đủ
+  hoàn tất self-revive. Không chờ reconnect để trì hoãn một wipe đã chắc chắn.
+- Solo dùng cùng luật token; không có chế độ bất tử hoặc mất inventory dài hạn.
+
+## Kết quả trận và cá nhân
+
+Đặt `V` là tổng giá trị integrity-adjusted của cổ vật đã escrow; `Q` là
+`ceil(cfg.missions.baseArtifactQuotaCredits × party.quotaMultiplier)`.
+Đặt `C` là số seal hợp lệ đã escrow và `R` là required capture count của mission.
+
+| Outcome | Predicate tại thời điểm commit | Hệ quả |
+| --- | --- | --- |
+| Success | Launch hoàn tất đúng hạn; số Active boarded ≥ `cfg.extraction.minimumActiveBoarded`; `V ≥ Q` và `C ≥ R` | Credits loot + contract + optional hợp lệ; research; story flags. |
+| Withdrawn | Launch hợp lệ, có Active boarded, thiếu một hay nhiều primary predicates | Credits loot thực có, research thực có; không contract/optional bonus, không story success. |
+| Lost | Không launch thành công trước deadline hoặc wipe | Không credits/capture reward; chỉ evidence research đã xác nhận có cap. |
+| Abandoned | Người chơi chọn rời; hoặc room hết thời gian chờ khi không còn kết nối | Không credits; evidence đã xác nhận có cap; baseline được cấp lại lần sau. |
+| SystemAbort | Generation/load/server infrastructure thất bại có bằng chứng | Không phạt; hoàn lại consumable đã commit khi Deploy; không tạo loot, research hay story progress. |
+
+Outcome đội và kết quả cá nhân tách biệt: đội Success không biến người
+LeftBehind/Lost/Abandoned thành Extracted. Chỉ người Extracted nhận credits,
+capture unlock và story success; người khác áp dụng evidence cap của failure.
+Downed trong zone được rescue nếu còn đủ Active để launch; được coi là Extracted.
+
+## Thứ tự giải quyết trong một simulation tick
+
+1. Nhận command theo sequence; loại lệnh hết hạn, lặp, từ session cũ.
+2. Di chuyển/physics, cập nhật zone, LOS và custody rơi vật.
+3. Cập nhật hazard/AI; áp damage, Downed, bleedout, cancel channel không hợp lệ.
+4. Hoàn tất channel revive còn hợp lệ; sau đó evidence, capture, deposit và launch.
+   Trong cùng pha, giải quyết custody lock bằng server sequence rồi actor ID.
+5. Nếu countdown launch đã đủ, commit manifest **sau** damage/cargo của tick.
+   Chỉ commit khi `simulationTime ≤ deadline` và vẫn có Active boarded.
+6. Nếu chưa commit: tại `simulationTime ≥ deadline` chốt Lost; rồi xét wipe.
+7. Sinh event trình diễn và snapshot. Không xử lý lần hai khi đã Resolving.
+
+Deadline được clamp thành một tick boundary thống nhất. Ví dụ hoàn tất launch
+đúng deadline được chấp nhận, còn capture sau deadline không cứu được trận.
+Nếu hit làm operator Downed cùng tick launch hoàn tất và không còn Active trong
+zone, launch không hợp lệ. Capture/deposit cùng tick có thể được tính nếu channel
+đã hoàn tất đúng thứ tự và không cần một tương tác mới ngoài thời gian cho phép.
+
+## Pause, thoát và lỗi
+
+- P0 solo: menu pause dừng toàn bộ simulation, timer và audio loop gameplay.
+  Không chạy simulation khi tab bị ẩn. Không có offline farming.
+- P1 co-op: menu/tab ẩn không pause server; có cảnh báo và release held input.
+- Không có mid-mission save/resume trong P0/P1. Reload solo là Abandoned;
+  lưu tiến trình chỉ ở debrief/căn cứ, không có rewards cho trận chưa settlement.
+- P1 server lỗi: trận chưa settlement chuyển SystemAbort theo journal, không
+  suy diễn thắng từ snapshot client. Trận đã settlement chỉ phát lại kết quả.
+- Config/content không hợp lệ: chặn Deploy, báo lỗi hữu ích; không tự bỏ qua
+  objective hoặc giảm quota trong một trận đang chạy.
+
+## Acceptance criteria
+
+- **DC-01:** cùng mission ID không thể có hai outcome cuối; gửi launch/deposit/
+  settle lặp không nhân đôi instance hoặc rewards.
+- **DC-02:** chạy roster cùng config rồi disconnect một người: quota và capture
+  không đổi; người reconnect khôi phục đúng entity/custody, không thêm token.
+- **DC-03:** kiểm tra ma trận deadline trước/đúng/sau tick boundary và hit/revive/
+  deposit đồng tick; kết quả tuân đúng thứ tự trên.
+- **DC-04:** solo có thể hoàn thành mọi primary bằng baseline kit, không cần
+  nghề khác hoặc nâng cấp. Một lần gục có cơ hội tự cứu nếu còn đủ thời gian.
+- **DC-05:** SystemAbort không trừ bền vững, không cấp rewards; failure thông
+  thường không làm mất nâng cấp hoặc gây số dư âm.

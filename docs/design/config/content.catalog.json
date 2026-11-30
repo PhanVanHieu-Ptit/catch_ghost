@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "design-0.1.0",
+  "status": "proposed-not-implemented",
+  "artifacts": {
+    "chuong_lech": {
+      "priority": "P0", "nameKey": "artifact.chuong_lech.name",
+      "massKg": 6, "baseValueCredits": 80, "maxIntegrity": 100,
+      "handRequirement": "one", "behavior": "rings_when_sprinting",
+      "behaviorCooldownSec": 10, "noiseRadiusM": 8
+    },
+    "hop_thu_nguoc": {
+      "priority": "P0", "nameKey": "artifact.hop_thu_nguoc.name",
+      "massKg": 10, "baseValueCredits": 120, "maxIntegrity": 100,
+      "handRequirement": "two", "behavior": "pulls_toward_last_room",
+      "behaviorCooldownSec": 12, "pullForceN": 20
+    },
+    "khung_mua": {
+      "priority": "P0", "nameKey": "artifact.khung_mua.name",
+      "massKg": 14, "baseValueCredits": 180, "maxIntegrity": 100,
+      "handRequirement": "two", "behavior": "becomes_visible_in_reflections",
+      "behaviorCooldownSec": 8, "concealDurationSec": 2
+    },
+    "ban_do_tho": {
+      "priority": "P1", "nameKey": "artifact.ban_do_tho.name",
+      "massKg": 8, "baseValueCredits": 100, "maxIntegrity": 100,
+      "handRequirement": "one", "behavior": "sighs_when_carrier_stops",
+      "behaviorCooldownSec": 12, "noiseRadiusM": 6
+    },
+    "guong_ngoai_khung": {
+      "priority": "P1", "nameKey": "artifact.guong_ngoai_khung.name",
+      "massKg": 12, "baseValueCredits": 160, "maxIntegrity": 100,
+      "handRequirement": "two", "behavior": "echoes_nearby_ghost_noise",
+      "behaviorCooldownSec": 14, "noiseRadiusM": 10
+    },
+    "cuon_chi_nguoc": {
+      "priority": "P1", "nameKey": "artifact.cuon_chi_nguoc.name",
+      "massKg": 5, "baseValueCredits": 90, "maxIntegrity": 100,
+      "handRequirement": "one", "behavior": "draws_false_route_trail",
+      "behaviorCooldownSec": 14, "trailDurationSec": 6
+    }
+  },
+  "spirits": {
+    "bong_khau_gio": {
+      "priority": "P0", "nameKey": "spirit.bong_khau_gio.name",
+      "shapeEvidence": "parallel_seams", "cadenceEvidence": "even_knocks",
+      "residueEvidence": "dry_condensation", "frequencyCenter": 0.35,
+      "cadenceRecipe": "even", "behavior": "follows_repeated_actions",
+      "repeatedActionWindowSec": 8, "repeatedActionCount": 3
+    },
+    "nguoi_gap_loi": {
+      "priority": "P0", "nameKey": "spirit.nguoi_gap_loi.name",
+      "shapeEvidence": "folded_outline", "cadenceEvidence": "offset_knocks",
+      "residueEvidence": "paper_fibers", "frequencyCenter": 0.65,
+      "cadenceRecipe": "offset", "behavior": "investigates_moved_artifacts",
+      "artifactAttentionRadiusM": 10
+    },
+    "ke_hung_mua": {
+      "priority": "P1", "nameKey": "spirit.ke_hung_mua.name",
+      "shapeEvidence": "hollow_arc", "cadenceEvidence": "rolling_knocks",
+      "residueEvidence": "inward_droplets", "frequencyCenter": 0.2,
+      "cadenceRecipe": "rolling", "behavior": "investigates_water_covered_routes",
+      "waterAttentionRadiusM": 8
+    },
+    "khach_tre_den": {
+      "priority": "P1", "nameKey": "spirit.khach_tre_den.name",
+      "shapeEvidence": "lagging_shadow", "cadenceEvidence": "held_knocks",
+      "residueEvidence": "cold_filament", "frequencyCenter": 0.8,
+      "cadenceRecipe": "held", "behavior": "investigates_recently_dark_rooms",
+      "lightMemorySec": 8
+    }
+  },
+  "professions": {
+    "dieu_tra_vien": {
+      "priority": "P0", "nameKey": "profession.dieu_tra_vien.name",
+      "passive": "evidence_scan_duration", "passiveMultiplier": 0.9,
+      "active": "mark_trail", "activeDurationSec": 8, "activeCooldownSec": 45
+    },
+    "ky_thuat_vien": {
+      "priority": "P1", "nameKey": "profession.ky_thuat_vien.name",
+      "passive": "emitter_battery_drain", "passiveMultiplier": 0.9,
+      "active": "reserve_cell", "activeBatteryGain": 20, "activeCooldownSec": 60
+    },
+    "van_tai_vien": {
+      "priority": "P1", "nameKey": "profession.van_tai_vien.name",
+      "passive": "carry_speed_penalty", "passiveMultiplier": 0.9,
+      "active": "brace_cargo", "activeDurationSec": 6, "activeCooldownSec": 50
+    },
+    "ho_ly_linh_the": {
+      "priority": "P1", "nameKey": "profession.ho_ly_linh_the.name",
+      "passive": "assisted_revive_duration", "passiveMultiplier": 0.9,
+      "active": "soften_pulse", "activeDurationSec": 5, "activeCooldownSec": 60
+    }
+  },
+  "equipment": {
+    "scanner": { "priority": "P0", "slot": "tool", "massKg": 0.8, "baselineFree": true, "scanDurationSec": 3 },
+    "emitter": { "priority": "P0", "slot": "tool", "massKg": 1.6, "baselineFree": true },
+    "flashlight": { "priority": "P0", "slot": "tool", "massKg": 0.4, "baselineFree": true, "bodyMounted": true },
+    "anchor": { "priority": "P0", "slot": "anchor", "massKg": 2, "baselineFree": true },
+    "capsule": { "priority": "P0", "slot": "capsule", "massKg": 0.6, "baselineFree": true },
+    "signal_flare": { "priority": "P0", "slot": "consumable", "massKg": 0.2, "baselineFree": true, "baselineQuantity": 1 },
+    "spare_cell": { "priority": "P1", "slot": "consumable", "massKg": 0.3, "baselineFree": false, "batteryGain": 30 }
+  },
+  "missions": {
+    "ben_suong_recovery": {
+      "priority": "P0", "locationId": "nha_chuyen_thu_ben_suong",
+      "objectiveType": "recovery_and_capture", "quotaSource": "missions.baseArtifactQuotaCredits",
+      "captureSource": "missions.requiredCapturedSpirits", "difficultyId": "standard",
+      "allowedSpiritIds": ["bong_khau_gio", "nguoi_gap_loi"],
+      "allowedArtifactIds": ["chuong_lech", "hop_thu_nguoc", "khung_mua"],
+      "storyNodeId": "hs13_001", "optionalObjectiveIds": ["record_all_channels", "no_cargo_recovery"]
+    },
+    "guided_orientation": {
+      "priority": "P0", "locationId": "nha_chuyen_thu_ben_suong",
+      "objectiveType": "tutorial", "difficultyId": "guided",
+      "progressionRewardsEnabled": false, "storyAdvancementEnabled": false
+    },
+    "kenh_vang_recovery": {
+      "priority": "P1", "locationId": "khu_luu_tru_kenh_vang",
+      "objectiveType": "recovery_and_capture", "quotaSource": "missions.baseArtifactQuotaCredits",
+      "captureSource": "missions.requiredCapturedSpirits", "difficultyId": "standard",
+      "allowedSpiritIds": ["bong_khau_gio", "nguoi_gap_loi", "ke_hung_mua", "khach_tre_den"],
+      "allowedArtifactIds": ["chuong_lech", "hop_thu_nguoc", "khung_mua", "ban_do_tho", "guong_ngoai_khung", "cuon_chi_nguoc"],
+      "storyNodeId": "hs13_003", "unlockStoryNodeId": "hs13_002",
+      "optionalObjectiveIds": ["record_all_channels", "no_cargo_recovery"]
+    }
+  },
+  "upgrades": {
+    "steady_harness": { "priority": "P0", "effect": "carry_speed_penalty_reduction", "effectPerLevel": 0.05 },
+    "efficient_coil": { "priority": "P1", "effect": "emitter_drain_reduction", "effectPerLevel": 0.05 }
+  },
+  "baseModules": {
+    "research_desk": { "priority": "P1", "slot": "research", "effect": "unlock_species_session" },
+    "habitat": { "priority": "P1", "slot": "care", "effect": "enable_comfort_actions" },
+    "workbench": { "priority": "P1", "slot": "equipment", "effect": "enable_equipment_upgrades" }
+  },
+  "storyNodes": {
+    "hs13_001": { "priority": "P0", "prerequisites": [], "unlockRule": "first_success_ben_suong_recovery", "nextIds": ["hs13_002"] },
+    "hs13_002": { "priority": "P1", "prerequisites": ["hs13_001"], "unlockRule": "first_species_research", "nextIds": ["hs13_003"] },
+    "hs13_003": { "priority": "P1", "prerequisites": ["hs13_002"], "unlockRule": "first_success_kenh_vang_recovery", "nextIds": [] }
+  },
+  "locations": {
+    "nha_chuyen_thu_ben_suong": {
+      "priority": "P0", "kitId": "ben_suong_modular",
+      "roomTypes": ["reception", "sorting", "mail_storage", "covered_corridor", "transfer_yard"],
+      "fallbackId": "ben_suong_validated_fallback"
+    },
+    "khu_luu_tru_kenh_vang": {
+      "priority": "P1", "kitId": "kenh_vang_modular",
+      "roomTypes": ["archive_lobby", "drawer_hall", "pump_records", "dry_walkway", "service_yard"],
+      "fallbackId": "kenh_vang_validated_fallback"
+    }
+  }
+}

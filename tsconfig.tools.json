@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": [
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "apps/client/vite.config.ts",
+    "tests/**/*.ts",
+    "packages/*/src/**/*.test.ts",
+    "apps/*/src/**/*.test.ts"
+  ]
+}

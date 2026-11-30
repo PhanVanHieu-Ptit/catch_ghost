@@ -1,0 +1,39 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createLogger, toError } from '@da-hanh/shared';
+import { App } from '@/app/App';
+import { ErrorBoundary } from '@/app/ErrorBoundary';
+import { parseClientEnv } from '@/config/env';
+import { translate } from '@/i18n';
+import '@/ui/tokens.css';
+
+const rootElement = document.getElementById('root');
+if (!rootElement) throw new Error('Missing application root');
+try {
+  const env = parseClientEnv(import.meta.env);
+  const log = createLogger('client', env.VITE_LOG_LEVEL, (record) => {
+    console[record.level](JSON.stringify({ time: new Date().toISOString(), ...record }));
+  });
+  const onError = () => log('error', 'client.uncaught_error');
+  const onRejection = () => log('error', 'client.unhandled_rejection');
+  window.addEventListener('error', onError);
+  window.addEventListener('unhandledrejection', onRejection);
+  const root = createRoot(rootElement);
+  root.render(
+    <StrictMode>
+      <ErrorBoundary log={log}>
+        <App serverUrl={env.VITE_SERVER_URL} log={log} />
+      </ErrorBoundary>
+    </StrictMode>,
+  );
+  if (import.meta.hot)
+    import.meta.hot.dispose(() => {
+      root.unmount();
+      window.removeEventListener('error', onError);
+      window.removeEventListener('unhandledrejection', onRejection);
+    });
+} catch (error) {
+  console.error(JSON.stringify({ event: 'client.bootstrap_failed', name: toError(error).name }));
+  rootElement.setAttribute('role', 'alert');
+  rootElement.textContent = translate('vi', 'error');
+}
