@@ -1,0 +1,1966 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DA HANH proposed balance configuration v0.1",
+  "description": "Documentation data only. Cross-field/content/world invariants in balance-and-configuration.md are also required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "balanceVersion",
+    "status",
+    "session",
+    "player",
+    "interaction",
+    "physics",
+    "ghost",
+    "capture",
+    "anomaly",
+    "map",
+    "extraction",
+    "inventory",
+    "missions",
+    "economy",
+    "base",
+    "network",
+    "ux"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "default": 1,
+      "description": "schemaVersion: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+      "type": "number",
+      "const": 1
+    },
+    "balanceVersion": {
+      "default": "design-0.1.0",
+      "description": "balanceVersion: proposed design baseline; not playtested.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^design-\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "default": "proposed-not-playtested",
+      "description": "status: proposed design baseline; not playtested.",
+      "type": "string",
+      "minLength": 1,
+      "const": "proposed-not-playtested"
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "missionDurationSec",
+        "briefingReadyCountdownSec",
+        "difficultyProfiles",
+        "partyProfiles"
+      ],
+      "properties": {
+        "minPlayers": {
+          "default": 1,
+          "description": "session.minPlayers: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "integer",
+          "const": 1
+        },
+        "maxPlayers": {
+          "default": 4,
+          "description": "session.maxPlayers: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "integer",
+          "const": 4
+        },
+        "missionDurationSec": {
+          "default": 900,
+          "description": "session.missionDurationSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "briefingReadyCountdownSec": {
+          "default": 5,
+          "description": "session.briefingReadyCountdownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "difficultyProfiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "standard",
+            "guided",
+            "unstable"
+          ],
+          "properties": {
+            "standard": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "damageMultiplier",
+                "anomalyMultiplier",
+                "rewardMultiplier"
+              ],
+              "properties": {
+                "damageMultiplier": {
+                  "default": 1,
+                  "description": "session.difficultyProfiles.standard.damageMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "anomalyMultiplier": {
+                  "default": 1,
+                  "description": "session.difficultyProfiles.standard.anomalyMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "rewardMultiplier": {
+                  "default": 1,
+                  "description": "session.difficultyProfiles.standard.rewardMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            },
+            "guided": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "damageMultiplier",
+                "anomalyMultiplier",
+                "rewardMultiplier"
+              ],
+              "properties": {
+                "damageMultiplier": {
+                  "default": 0.6,
+                  "description": "session.difficultyProfiles.guided.damageMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "anomalyMultiplier": {
+                  "default": 0.75,
+                  "description": "session.difficultyProfiles.guided.anomalyMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "rewardMultiplier": {
+                  "default": 1,
+                  "description": "session.difficultyProfiles.guided.rewardMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            },
+            "unstable": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "damageMultiplier",
+                "anomalyMultiplier",
+                "rewardMultiplier"
+              ],
+              "properties": {
+                "damageMultiplier": {
+                  "default": 1.2,
+                  "description": "session.difficultyProfiles.unstable.damageMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "anomalyMultiplier": {
+                  "default": 1.15,
+                  "description": "session.difficultyProfiles.unstable.anomalyMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "rewardMultiplier": {
+                  "default": 1.2,
+                  "description": "session.difficultyProfiles.unstable.rewardMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            }
+          }
+        },
+        "partyProfiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "properties": {
+            "1": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quotaMultiplier",
+                "captureRateMultiplier",
+                "attackCooldownMultiplier"
+              ],
+              "properties": {
+                "quotaMultiplier": {
+                  "default": 1,
+                  "description": "session.partyProfiles.1.quotaMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "captureRateMultiplier": {
+                  "default": 1,
+                  "description": "session.partyProfiles.1.captureRateMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "attackCooldownMultiplier": {
+                  "default": 1.25,
+                  "description": "session.partyProfiles.1.attackCooldownMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            },
+            "2": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quotaMultiplier",
+                "captureRateMultiplier",
+                "attackCooldownMultiplier"
+              ],
+              "properties": {
+                "quotaMultiplier": {
+                  "default": 1.25,
+                  "description": "session.partyProfiles.2.quotaMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "captureRateMultiplier": {
+                  "default": 0.9,
+                  "description": "session.partyProfiles.2.captureRateMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "attackCooldownMultiplier": {
+                  "default": 1.1,
+                  "description": "session.partyProfiles.2.attackCooldownMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            },
+            "3": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quotaMultiplier",
+                "captureRateMultiplier",
+                "attackCooldownMultiplier"
+              ],
+              "properties": {
+                "quotaMultiplier": {
+                  "default": 1.5,
+                  "description": "session.partyProfiles.3.quotaMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "captureRateMultiplier": {
+                  "default": 0.85,
+                  "description": "session.partyProfiles.3.captureRateMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "attackCooldownMultiplier": {
+                  "default": 1,
+                  "description": "session.partyProfiles.3.attackCooldownMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            },
+            "4": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quotaMultiplier",
+                "captureRateMultiplier",
+                "attackCooldownMultiplier"
+              ],
+              "properties": {
+                "quotaMultiplier": {
+                  "default": 1.75,
+                  "description": "session.partyProfiles.4.quotaMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "captureRateMultiplier": {
+                  "default": 0.8,
+                  "description": "session.partyProfiles.4.captureRateMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                },
+                "attackCooldownMultiplier": {
+                  "default": 1,
+                  "description": "session.partyProfiles.4.attackCooldownMultiplier: proposed design baseline; not playtested.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxHealth",
+        "spawnGraceSec",
+        "walkSpeedMps",
+        "sprintSpeedMps",
+        "crouchSpeedMps",
+        "maxStamina",
+        "sprintDrainPerSec",
+        "staminaRegenPerSec",
+        "regenDelaySec",
+        "softLoadKg",
+        "hardLoadKg",
+        "minLoadSpeedMultiplier",
+        "downedBleedoutSec",
+        "reviveTokensPerMission",
+        "assistedReviveSec",
+        "selfReviveSec",
+        "reviveHealth",
+        "reviveGraceSec",
+        "downedCrawlMps",
+        "sprintNoiseRadiusM",
+        "walkNoiseRadiusM",
+        "crouchNoiseRadiusM"
+      ],
+      "properties": {
+        "maxHealth": {
+          "default": 100,
+          "description": "player.maxHealth: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "spawnGraceSec": {
+          "default": 10,
+          "description": "player.spawnGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "walkSpeedMps": {
+          "default": 3.2,
+          "description": "player.walkSpeedMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sprintSpeedMps": {
+          "default": 5,
+          "description": "player.sprintSpeedMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "crouchSpeedMps": {
+          "default": 1.6,
+          "description": "player.crouchSpeedMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxStamina": {
+          "default": 100,
+          "description": "player.maxStamina: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "sprintDrainPerSec": {
+          "default": 18,
+          "description": "player.sprintDrainPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "staminaRegenPerSec": {
+          "default": 15,
+          "description": "player.staminaRegenPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "regenDelaySec": {
+          "default": 1.5,
+          "description": "player.regenDelaySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "softLoadKg": {
+          "default": 12,
+          "description": "player.softLoadKg: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hardLoadKg": {
+          "default": 28,
+          "description": "player.hardLoadKg: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minLoadSpeedMultiplier": {
+          "default": 0.55,
+          "description": "player.minLoadSpeedMultiplier: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "downedBleedoutSec": {
+          "default": 45,
+          "description": "player.downedBleedoutSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reviveTokensPerMission": {
+          "default": 1,
+          "description": "player.reviveTokensPerMission: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "assistedReviveSec": {
+          "default": 5,
+          "description": "player.assistedReviveSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "selfReviveSec": {
+          "default": 6,
+          "description": "player.selfReviveSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reviveHealth": {
+          "default": 40,
+          "description": "player.reviveHealth: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "reviveGraceSec": {
+          "default": 8,
+          "description": "player.reviveGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "downedCrawlMps": {
+          "default": 0.4,
+          "description": "player.downedCrawlMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sprintNoiseRadiusM": {
+          "default": 10,
+          "description": "player.sprintNoiseRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "walkNoiseRadiusM": {
+          "default": 4,
+          "description": "player.walkNoiseRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "crouchNoiseRadiusM": {
+          "default": 1.5,
+          "description": "player.crouchNoiseRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reachM",
+        "pickupHoldSec",
+        "dropClearanceM",
+        "maxThrowSpeedMps",
+        "pingCooldownSec",
+        "pingLifetimeSec",
+        "unstuckHoldSec",
+        "unstuckCooldownSec",
+        "unstuckSafeRadiusM",
+        "unstuckAnomalyCost"
+      ],
+      "properties": {
+        "reachM": {
+          "default": 2.2,
+          "description": "interaction.reachM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pickupHoldSec": {
+          "default": 0.4,
+          "description": "interaction.pickupHoldSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dropClearanceM": {
+          "default": 0.3,
+          "description": "interaction.dropClearanceM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxThrowSpeedMps": {
+          "default": 2,
+          "description": "interaction.maxThrowSpeedMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pingCooldownSec": {
+          "default": 1,
+          "description": "interaction.pingCooldownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pingLifetimeSec": {
+          "default": 8,
+          "description": "interaction.pingLifetimeSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unstuckHoldSec": {
+          "default": 3,
+          "description": "interaction.unstuckHoldSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unstuckCooldownSec": {
+          "default": 30,
+          "description": "interaction.unstuckCooldownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unstuckSafeRadiusM": {
+          "default": 2,
+          "description": "interaction.unstuckSafeRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unstuckAnomalyCost": {
+          "default": 4,
+          "description": "interaction.unstuckAnomalyCost: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gravityMps2",
+        "fixedStepHzTarget",
+        "maxCatchupSteps",
+        "carrySpringStiffness",
+        "carrySpringDamping",
+        "maxCarryForceN",
+        "pairCarrierShare",
+        "maxCarrierSeparationM",
+        "impactDamageThresholdMps",
+        "impactIntegrityLossPerMps",
+        "artifactValueFloorRatio",
+        "recoveryDelaySec",
+        "recoveryAnomalyCost"
+      ],
+      "properties": {
+        "gravityMps2": {
+          "default": 9.81,
+          "description": "physics.gravityMps2: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fixedStepHzTarget": {
+          "default": 30,
+          "description": "physics.fixedStepHzTarget: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxCatchupSteps": {
+          "default": 5,
+          "description": "physics.maxCatchupSteps: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "carrySpringStiffness": {
+          "default": 900,
+          "description": "physics.carrySpringStiffness: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "carrySpringDamping": {
+          "default": 90,
+          "description": "physics.carrySpringDamping: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxCarryForceN": {
+          "default": 600,
+          "description": "physics.maxCarryForceN: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pairCarrierShare": {
+          "default": 0.5,
+          "description": "physics.pairCarrierShare: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0.5
+        },
+        "maxCarrierSeparationM": {
+          "default": 2.5,
+          "description": "physics.maxCarrierSeparationM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "impactDamageThresholdMps": {
+          "default": 3,
+          "description": "physics.impactDamageThresholdMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "impactIntegrityLossPerMps": {
+          "default": 8,
+          "description": "physics.impactIntegrityLossPerMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "artifactValueFloorRatio": {
+          "default": 0.5,
+          "description": "physics.artifactValueFloorRatio: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "recoveryDelaySec": {
+          "default": 3,
+          "description": "physics.recoveryDelaySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recoveryAnomalyCost": {
+          "default": 5,
+          "description": "physics.recoveryAnomalyCost: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "ghost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activeLimit",
+        "patrolSpeedMps",
+        "pursuitSpeedMps",
+        "sightRangeM",
+        "fieldOfViewDeg",
+        "hearingMemorySec",
+        "noiseTransmissionPerPortal",
+        "targetMemorySec",
+        "investigateSec",
+        "windupSec",
+        "attackRangeM",
+        "attackDamage",
+        "attackCooldownSec",
+        "recoverySec",
+        "evidenceGuaranteeSec",
+        "postCaptureGraceSec",
+        "threatWeights",
+        "retargetMargin",
+        "unreachableTargetTimeoutSec"
+      ],
+      "properties": {
+        "activeLimit": {
+          "default": 1,
+          "description": "ghost.activeLimit: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "integer",
+          "const": 1
+        },
+        "patrolSpeedMps": {
+          "default": 1.3,
+          "description": "ghost.patrolSpeedMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pursuitSpeedMps": {
+          "default": 3.6,
+          "description": "ghost.pursuitSpeedMps: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sightRangeM": {
+          "default": 12,
+          "description": "ghost.sightRangeM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fieldOfViewDeg": {
+          "default": 100,
+          "description": "ghost.fieldOfViewDeg: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 360
+        },
+        "hearingMemorySec": {
+          "default": 6,
+          "description": "ghost.hearingMemorySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "noiseTransmissionPerPortal": {
+          "default": 0.7,
+          "description": "ghost.noiseTransmissionPerPortal: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "targetMemorySec": {
+          "default": 8,
+          "description": "ghost.targetMemorySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "investigateSec": {
+          "default": 5,
+          "description": "ghost.investigateSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "windupSec": {
+          "default": 1.5,
+          "description": "ghost.windupSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "attackRangeM": {
+          "default": 1.5,
+          "description": "ghost.attackRangeM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "attackDamage": {
+          "default": 18,
+          "description": "ghost.attackDamage: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "attackCooldownSec": {
+          "default": 3,
+          "description": "ghost.attackCooldownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recoverySec": {
+          "default": 2,
+          "description": "ghost.recoverySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "evidenceGuaranteeSec": {
+          "default": 35,
+          "description": "ghost.evidenceGuaranteeSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postCaptureGraceSec": {
+          "default": 12,
+          "description": "ghost.postCaptureGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "threatWeights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "distance",
+            "noise",
+            "carriedArtifact",
+            "resonance"
+          ],
+          "properties": {
+            "distance": {
+              "default": 0.4,
+              "description": "ghost.threatWeights.distance: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "noise": {
+              "default": 0.3,
+              "description": "ghost.threatWeights.noise: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "carriedArtifact": {
+              "default": 0.2,
+              "description": "ghost.threatWeights.carriedArtifact: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "resonance": {
+              "default": 0.1,
+              "description": "ghost.threatWeights.resonance: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "retargetMargin": {
+          "default": 0.2,
+          "description": "ghost.retargetMargin: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unreachableTargetTimeoutSec": {
+          "default": 6,
+          "description": "ghost.unreachableTargetTimeoutSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchorDeploySec",
+        "anchorRangeM",
+        "emitterRangeM",
+        "frequencyMin",
+        "frequencyMax",
+        "frequencyTolerance",
+        "lockRequiredSec",
+        "coherenceMax",
+        "gainPerSec",
+        "decayPerSec",
+        "helperGainPerPlayer",
+        "helperGainCap",
+        "cooldownSec",
+        "incorrectRecipeGraceSec",
+        "pulseIntervalSec",
+        "pulseInterruptSec",
+        "interruptionGraceSec",
+        "capsuleCapacity",
+        "minimumEvidenceTypes"
+      ],
+      "properties": {
+        "anchorDeploySec": {
+          "default": 2,
+          "description": "capture.anchorDeploySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "anchorRangeM": {
+          "default": 6,
+          "description": "capture.anchorRangeM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "emitterRangeM": {
+          "default": 5,
+          "description": "capture.emitterRangeM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frequencyMin": {
+          "default": 0,
+          "description": "capture.frequencyMin: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0
+        },
+        "frequencyMax": {
+          "default": 1,
+          "description": "capture.frequencyMax: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 1
+        },
+        "frequencyTolerance": {
+          "default": 0.08,
+          "description": "capture.frequencyTolerance: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lockRequiredSec": {
+          "default": 2,
+          "description": "capture.lockRequiredSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "coherenceMax": {
+          "default": 100,
+          "description": "capture.coherenceMax: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gainPerSec": {
+          "default": 12.5,
+          "description": "capture.gainPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "decayPerSec": {
+          "default": 8,
+          "description": "capture.decayPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "helperGainPerPlayer": {
+          "default": 0.2,
+          "description": "capture.helperGainPerPlayer: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "helperGainCap": {
+          "default": 0.4,
+          "description": "capture.helperGainCap: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cooldownSec": {
+          "default": 8,
+          "description": "capture.cooldownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "incorrectRecipeGraceSec": {
+          "default": 2,
+          "description": "capture.incorrectRecipeGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pulseIntervalSec": {
+          "default": 10,
+          "description": "capture.pulseIntervalSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pulseInterruptSec": {
+          "default": 1,
+          "description": "capture.pulseInterruptSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "interruptionGraceSec": {
+          "default": 0.5,
+          "description": "capture.interruptionGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "capsuleCapacity": {
+          "default": 1,
+          "description": "capture.capsuleCapacity: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "minimumEvidenceTypes": {
+          "default": 2,
+          "description": "capture.minimumEvidenceTypes: proposed design baseline; not playtested.",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 3
+        }
+      }
+    },
+    "anomaly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "initial",
+        "passiveGainPerSec",
+        "quietDecayPerSec",
+        "quietDelaySec",
+        "bandThresholds",
+        "bandHysteresis",
+        "eventCooldownSec",
+        "eventTelegraphSec",
+        "maxConcurrentEvents",
+        "actionCooldownSec",
+        "actions",
+        "eventWeights",
+        "lightDriftDurationSec",
+        "echoDoorDurationSec",
+        "foldedCorridorDurationSec",
+        "calibrationHoldSec",
+        "calibrationUsesPerMission"
+      ],
+      "properties": {
+        "min": {
+          "default": 0,
+          "description": "anomaly.min: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "default": 100,
+          "description": "anomaly.max: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "initial": {
+          "default": 10,
+          "description": "anomaly.initial: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "passiveGainPerSec": {
+          "default": 0.025,
+          "description": "anomaly.passiveGainPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quietDecayPerSec": {
+          "default": 0.04,
+          "description": "anomaly.quietDecayPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "quietDelaySec": {
+          "default": 12,
+          "description": "anomaly.quietDelaySec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bandThresholds": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "default": [
+            25,
+            50,
+            75,
+            100
+          ],
+          "description": "anomaly.bandThresholds: ordered band thresholds; cross-field order and meter bounds are mandatory."
+        },
+        "bandHysteresis": {
+          "default": 5,
+          "description": "anomaly.bandHysteresis: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eventCooldownSec": {
+          "default": 25,
+          "description": "anomaly.eventCooldownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eventTelegraphSec": {
+          "default": 3,
+          "description": "anomaly.eventTelegraphSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxConcurrentEvents": {
+          "default": 1,
+          "description": "anomaly.maxConcurrentEvents: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "actionCooldownSec": {
+          "default": 3,
+          "description": "anomaly.actionCooldownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "actions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "artifactPickup",
+            "artifactPulse",
+            "sprintPerSec",
+            "ghostHit",
+            "wrongRecipe",
+            "captureComplete",
+            "revive",
+            "calibrationComplete"
+          ],
+          "properties": {
+            "artifactPickup": {
+              "default": 3,
+              "description": "anomaly.actions.artifactPickup: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "artifactPulse": {
+              "default": 2,
+              "description": "anomaly.actions.artifactPulse: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sprintPerSec": {
+              "default": 0.06,
+              "description": "anomaly.actions.sprintPerSec: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "ghostHit": {
+              "default": 4,
+              "description": "anomaly.actions.ghostHit: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wrongRecipe": {
+              "default": 6,
+              "description": "anomaly.actions.wrongRecipe: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "captureComplete": {
+              "default": 8,
+              "description": "anomaly.actions.captureComplete: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "revive": {
+              "default": 12,
+              "description": "anomaly.actions.revive: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "calibrationComplete": {
+              "default": -8,
+              "description": "anomaly.actions.calibrationComplete: proposed design baseline; not playtested.",
+              "type": "number",
+              "minimum": -100,
+              "maximum": 0
+            }
+          }
+        },
+        "eventWeights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lightDrift",
+            "echoDoor",
+            "foldedCorridor"
+          ],
+          "properties": {
+            "lightDrift": {
+              "default": 5,
+              "description": "anomaly.eventWeights.lightDrift: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "echoDoor": {
+              "default": 3,
+              "description": "anomaly.eventWeights.echoDoor: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "foldedCorridor": {
+              "default": 2,
+              "description": "anomaly.eventWeights.foldedCorridor: proposed design baseline; not playtested.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "lightDriftDurationSec": {
+          "default": 8,
+          "description": "anomaly.lightDriftDurationSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "echoDoorDurationSec": {
+          "default": 6,
+          "description": "anomaly.echoDoorDurationSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "foldedCorridorDurationSec": {
+          "default": 10,
+          "description": "anomaly.foldedCorridorDurationSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "calibrationHoldSec": {
+          "default": 4,
+          "description": "anomaly.calibrationHoldSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "calibrationUsesPerMission": {
+          "default": 2,
+          "description": "anomaly.calibrationUsesPerMission: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roomCountMin",
+        "roomCountMax",
+        "criticalPathRoomsMin",
+        "loopCountMin",
+        "corridorClearanceM",
+        "doorClearanceM",
+        "spawnSafeRadiusM",
+        "artifactCountMin",
+        "artifactCountMax",
+        "artifactBudgetSafetyMultiplier",
+        "generationMaxAttempts",
+        "mandatoryEvidenceDistanceMaxM",
+        "optionalRoomChance"
+      ],
+      "properties": {
+        "roomCountMin": {
+          "default": 8,
+          "description": "map.roomCountMin: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "roomCountMax": {
+          "default": 12,
+          "description": "map.roomCountMax: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "criticalPathRoomsMin": {
+          "default": 4,
+          "description": "map.criticalPathRoomsMin: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "loopCountMin": {
+          "default": 1,
+          "description": "map.loopCountMin: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "corridorClearanceM": {
+          "default": 1.8,
+          "description": "map.corridorClearanceM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "doorClearanceM": {
+          "default": 1.4,
+          "description": "map.doorClearanceM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spawnSafeRadiusM": {
+          "default": 8,
+          "description": "map.spawnSafeRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "artifactCountMin": {
+          "default": 3,
+          "description": "map.artifactCountMin: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "artifactCountMax": {
+          "default": 8,
+          "description": "map.artifactCountMax: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "artifactBudgetSafetyMultiplier": {
+          "default": 1.1,
+          "description": "map.artifactBudgetSafetyMultiplier: proposed design baseline; not playtested.",
+          "type": "number",
+          "maximum": 10,
+          "minimum": 1
+        },
+        "generationMaxAttempts": {
+          "default": 20,
+          "description": "map.generationMaxAttempts: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "mandatoryEvidenceDistanceMaxM": {
+          "default": 40,
+          "description": "map.mandatoryEvidenceDistanceMaxM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "optionalRoomChance": {
+          "default": 0.25,
+          "description": "map.optionalRoomChance: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zoneRadiusM",
+        "cargoHoldSec",
+        "launchHoldSec",
+        "boardingCountdownSec",
+        "minimumActiveBoarded",
+        "deadlineWarningSec",
+        "rescueDownedInZone"
+      ],
+      "properties": {
+        "zoneRadiusM": {
+          "default": 4,
+          "description": "extraction.zoneRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cargoHoldSec": {
+          "default": 1,
+          "description": "extraction.cargoHoldSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "launchHoldSec": {
+          "default": 2,
+          "description": "extraction.launchHoldSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "boardingCountdownSec": {
+          "default": 12,
+          "description": "extraction.boardingCountdownSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimumActiveBoarded": {
+          "default": 1,
+          "description": "extraction.minimumActiveBoarded: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "deadlineWarningSec": {
+          "default": 120,
+          "description": "extraction.deadlineWarningSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rescueDownedInZone": {
+          "default": true,
+          "description": "extraction.rescueDownedInZone: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "toolSlots",
+        "consumableSlots",
+        "anchorSlots",
+        "capsuleSlots",
+        "carrySlots",
+        "consumableStackLimit",
+        "batteryMax",
+        "emitterDrainPerSec",
+        "flashlightDrainPerSec",
+        "supplyRechargePerSec",
+        "supplyInteractionSec",
+        "scannerPassiveDrainPerSec",
+        "flareDurationSec",
+        "flareQuietRadiusM",
+        "supplyGhostSafeRadiusM"
+      ],
+      "properties": {
+        "toolSlots": {
+          "default": 3,
+          "description": "inventory.toolSlots: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "consumableSlots": {
+          "default": 2,
+          "description": "inventory.consumableSlots: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "anchorSlots": {
+          "default": 1,
+          "description": "inventory.anchorSlots: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "capsuleSlots": {
+          "default": 1,
+          "description": "inventory.capsuleSlots: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "carrySlots": {
+          "default": 1,
+          "description": "inventory.carrySlots: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "consumableStackLimit": {
+          "default": 2,
+          "description": "inventory.consumableStackLimit: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "batteryMax": {
+          "default": 100,
+          "description": "inventory.batteryMax: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "emitterDrainPerSec": {
+          "default": 1.5,
+          "description": "inventory.emitterDrainPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "flashlightDrainPerSec": {
+          "default": 0.08,
+          "description": "inventory.flashlightDrainPerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "supplyRechargePerSec": {
+          "default": 10,
+          "description": "inventory.supplyRechargePerSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "supplyInteractionSec": {
+          "default": 1,
+          "description": "inventory.supplyInteractionSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "scannerPassiveDrainPerSec": {
+          "default": 0,
+          "description": "inventory.scannerPassiveDrainPerSec: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0
+        },
+        "flareDurationSec": {
+          "default": 20,
+          "description": "inventory.flareDurationSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "flareQuietRadiusM": {
+          "default": 3,
+          "description": "inventory.flareQuietRadiusM: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "supplyGhostSafeRadiusM": {
+          "default": 0,
+          "description": "inventory.supplyGhostSafeRadiusM: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0
+        }
+      }
+    },
+    "missions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseArtifactQuotaCredits",
+        "requiredCapturedSpirits",
+        "optionalObjectivesMax",
+        "minimumResearchEvidenceForWithdrawal",
+        "rewardedEvidenceTypesPerSpeciesMax"
+      ],
+      "properties": {
+        "baseArtifactQuotaCredits": {
+          "default": 160,
+          "description": "missions.baseArtifactQuotaCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "requiredCapturedSpirits": {
+          "default": 1,
+          "description": "missions.requiredCapturedSpirits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "optionalObjectivesMax": {
+          "default": 2,
+          "description": "missions.optionalObjectivesMax: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "minimumResearchEvidenceForWithdrawal": {
+          "default": 1,
+          "description": "missions.minimumResearchEvidenceForWithdrawal: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "rewardedEvidenceTypesPerSpeciesMax": {
+          "default": 2,
+          "description": "missions.rewardedEvidenceTypesPerSpeciesMax: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialCredits",
+        "contractBonusCredits",
+        "optionalBonusCredits",
+        "maxOptionalBonuses",
+        "captureResearch",
+        "evidenceResearch",
+        "failureConfirmedEvidenceResearchCap",
+        "researchPerRank",
+        "creditRoundingUnit",
+        "minimumUpgradeCostCredits",
+        "paidConsumableCostCredits",
+        "upgradeMaxLevel",
+        "upgradeCostMultiplierPerLevel",
+        "upgradePowerCapRatio",
+        "tradeEnabled"
+      ],
+      "properties": {
+        "initialCredits": {
+          "default": 0,
+          "description": "economy.initialCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "contractBonusCredits": {
+          "default": 120,
+          "description": "economy.contractBonusCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "optionalBonusCredits": {
+          "default": 40,
+          "description": "economy.optionalBonusCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "maxOptionalBonuses": {
+          "default": 2,
+          "description": "economy.maxOptionalBonuses: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "captureResearch": {
+          "default": 20,
+          "description": "economy.captureResearch: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "evidenceResearch": {
+          "default": 3,
+          "description": "economy.evidenceResearch: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "failureConfirmedEvidenceResearchCap": {
+          "default": 3,
+          "description": "economy.failureConfirmedEvidenceResearchCap: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "researchPerRank": {
+          "default": 50,
+          "description": "economy.researchPerRank: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "creditRoundingUnit": {
+          "default": 1,
+          "description": "economy.creditRoundingUnit: proposed design baseline; not playtested.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimumUpgradeCostCredits": {
+          "default": 200,
+          "description": "economy.minimumUpgradeCostCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "paidConsumableCostCredits": {
+          "default": 30,
+          "description": "economy.paidConsumableCostCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "upgradeMaxLevel": {
+          "default": 2,
+          "description": "economy.upgradeMaxLevel: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "upgradeCostMultiplierPerLevel": {
+          "default": 1.75,
+          "description": "economy.upgradeCostMultiplierPerLevel: proposed design baseline; not playtested.",
+          "type": "number",
+          "maximum": 10,
+          "minimum": 1
+        },
+        "upgradePowerCapRatio": {
+          "default": 0.15,
+          "description": "economy.upgradePowerCapRatio: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tradeEnabled": {
+          "default": false,
+          "description": "economy.tradeEnabled: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialModuleSlots",
+        "moduleUpgradeCostCredits",
+        "moduleUpgradeResearchRequired",
+        "constructionDurationSec",
+        "collectionCapacity",
+        "minimumHabitatComfort",
+        "maxComfort",
+        "initialComfort",
+        "careComfortGain",
+        "careActionsPerDebrief",
+        "expeditionComfortLoss",
+        "researchSessionComfortRequired",
+        "researchSessionComfortCost",
+        "researchPerNewSpeciesSession",
+        "releaseResearchBonus",
+        "offlineComfortDecayPerHour",
+        "careCostCredits"
+      ],
+      "properties": {
+        "initialModuleSlots": {
+          "default": 3,
+          "description": "base.initialModuleSlots: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "moduleUpgradeCostCredits": {
+          "default": 250,
+          "description": "base.moduleUpgradeCostCredits: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "moduleUpgradeResearchRequired": {
+          "default": 20,
+          "description": "base.moduleUpgradeResearchRequired: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "constructionDurationSec": {
+          "default": 0,
+          "description": "base.constructionDurationSec: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0
+        },
+        "collectionCapacity": {
+          "default": 4,
+          "description": "base.collectionCapacity: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "minimumHabitatComfort": {
+          "default": 30,
+          "description": "base.minimumHabitatComfort: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxComfort": {
+          "default": 100,
+          "description": "base.maxComfort: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "initialComfort": {
+          "default": 60,
+          "description": "base.initialComfort: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "careComfortGain": {
+          "default": 10,
+          "description": "base.careComfortGain: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "careActionsPerDebrief": {
+          "default": 2,
+          "description": "base.careActionsPerDebrief: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "expeditionComfortLoss": {
+          "default": 5,
+          "description": "base.expeditionComfortLoss: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "researchSessionComfortRequired": {
+          "default": 50,
+          "description": "base.researchSessionComfortRequired: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "researchSessionComfortCost": {
+          "default": 10,
+          "description": "base.researchSessionComfortCost: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "researchPerNewSpeciesSession": {
+          "default": 5,
+          "description": "base.researchPerNewSpeciesSession: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "releaseResearchBonus": {
+          "default": 0,
+          "description": "base.releaseResearchBonus: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0
+        },
+        "offlineComfortDecayPerHour": {
+          "default": 0,
+          "description": "base.offlineComfortDecayPerHour: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "number",
+          "const": 0
+        },
+        "careCostCredits": {
+          "default": 0,
+          "description": "base.careCostCredits: proposed design baseline; not playtested. Locked by v0.1 design invariants; changing this requires a design revision.",
+          "type": "integer",
+          "const": 0
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "simulationHzTarget",
+        "snapshotHzTarget",
+        "reconnectGraceSec",
+        "abandonedRoomGraceSec",
+        "maxCommandsPerSec",
+        "inputExpireSec",
+        "maxCompensationSec",
+        "disconnectTargetGraceSec"
+      ],
+      "properties": {
+        "simulationHzTarget": {
+          "default": 30,
+          "description": "network.simulationHzTarget: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "snapshotHzTarget": {
+          "default": 10,
+          "description": "network.snapshotHzTarget: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reconnectGraceSec": {
+          "default": 60,
+          "description": "network.reconnectGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "abandonedRoomGraceSec": {
+          "default": 60,
+          "description": "network.abandonedRoomGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxCommandsPerSec": {
+          "default": 60,
+          "description": "network.maxCommandsPerSec: proposed design baseline; not playtested.",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "inputExpireSec": {
+          "default": 0.25,
+          "description": "network.inputExpireSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxCompensationSec": {
+          "default": 0.15,
+          "description": "network.maxCompensationSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.25
+        },
+        "disconnectTargetGraceSec": {
+          "default": 3,
+          "description": "network.disconnectTargetGraceSec: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "ux": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultLocale",
+        "subtitleDefault",
+        "cameraShakeDefault",
+        "flashEffectsDefault",
+        "holdToggleDefault",
+        "touchTargetMinCssPx",
+        "bodyTextMinCssPx",
+        "criticalTextContrastTarget",
+        "uiScaleMin",
+        "uiScaleMax",
+        "fovMinDeg",
+        "fovDefaultDeg",
+        "fovMaxDeg",
+        "lowQualityPixelRatioCap",
+        "highQualityPixelRatioCap"
+      ],
+      "properties": {
+        "defaultLocale": {
+          "default": "vi",
+          "description": "ux.defaultLocale: proposed design baseline; not playtested.",
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "vi",
+            "en"
+          ]
+        },
+        "subtitleDefault": {
+          "default": true,
+          "description": "ux.subtitleDefault: proposed design baseline; not playtested.",
+          "type": "boolean"
+        },
+        "cameraShakeDefault": {
+          "default": false,
+          "description": "ux.cameraShakeDefault: proposed design baseline; not playtested.",
+          "type": "boolean"
+        },
+        "flashEffectsDefault": {
+          "default": false,
+          "description": "ux.flashEffectsDefault: proposed design baseline; not playtested.",
+          "type": "boolean"
+        },
+        "holdToggleDefault": {
+          "default": true,
+          "description": "ux.holdToggleDefault: proposed design baseline; not playtested.",
+          "type": "boolean"
+        },
+        "touchTargetMinCssPx": {
+          "default": 48,
+          "description": "ux.touchTargetMinCssPx: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bodyTextMinCssPx": {
+          "default": 16,
+          "description": "ux.bodyTextMinCssPx: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "criticalTextContrastTarget": {
+          "default": 4.5,
+          "description": "ux.criticalTextContrastTarget: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 21
+        },
+        "uiScaleMin": {
+          "default": 0.8,
+          "description": "ux.uiScaleMin: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "uiScaleMax": {
+          "default": 1.5,
+          "description": "ux.uiScaleMax: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fovMinDeg": {
+          "default": 65,
+          "description": "ux.fovMinDeg: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 40,
+          "maximum": 120
+        },
+        "fovDefaultDeg": {
+          "default": 80,
+          "description": "ux.fovDefaultDeg: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 40,
+          "maximum": 120
+        },
+        "fovMaxDeg": {
+          "default": 100,
+          "description": "ux.fovMaxDeg: proposed design baseline; not playtested.",
+          "type": "number",
+          "minimum": 40,
+          "maximum": 120
+        },
+        "lowQualityPixelRatioCap": {
+          "default": 1,
+          "description": "ux.lowQualityPixelRatioCap: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "highQualityPixelRatioCap": {
+          "default": 1.75,
+          "description": "ux.highQualityPixelRatioCap: proposed design baseline; not playtested.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

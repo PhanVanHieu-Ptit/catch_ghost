@@ -1,0 +1,122 @@
+# Lộ trình và hiện trạng
+
+Ngày ghi nhận brief: **29/11/2026** (Asia/Ho_Chi_Minh).
+
+## Hiện trạng đã kiểm tra
+
+- Repository ban đầu chỉ có `README.md` và Git metadata.
+- Đã ghi nhận brief, quy ước phát triển, kiến trúc mục tiêu, lộ trình và yêu
+  cầu provenance tài sản.
+- Đã soạn [GDD v0.1](game-design-document.md), [hồ sơ hệ thống](design/README.md),
+  balance/content JSON, schema và acceptance matrix. Đây là thiết kế đề xuất,
+  chưa có gameplay hoặc kết quả playtest.
+- Đã thiết lập pnpm workspace, React/Vite client, Colyseus host cho health và
+  diagnostic protocol, shared/game-core/protocol/content/ui, TypeScript strict,
+  lint/format, Vitest, Playwright, hooks, GitHub CI và Docker development.
+- Chưa có gameplay, cảnh 3D, physics adapter, database hoặc production deployment.
+- Chưa có game chạy được và chưa có milestone gameplay nào hoàn thành.
+
+Lộ trình dưới đây thể hiện thứ tự dự kiến, không phải cam kết thời gian.
+Mỗi nhiệm vụ cụ thể cần kiểm tra lại codebase và nêu implementation plan.
+Scope chi tiết theo [MVP/priority matrix](design/mvp-and-roadmap.md): P0 solo
+vertical slice, P1 co-op MVP, P2 mở rộng. Milestone IDs đồng bộ với GDD v0.1;
+gate D0 chỉ hoàn thành tài liệu, không hoàn thành M0 hoặc M1.
+
+## M0 — Nền tảng kỹ thuật
+
+**Trạng thái: đang triển khai — đã có workspace/tooling và host nền tảng.**
+Chưa nghiệm thu M0: thiếu cảnh 3D, nhân vật có va chạm, input và settings.
+Diagnostic room không hoàn thành milestone multiplayer.
+
+- React + TypeScript strict + Vite; R3F/Drei/Three.js, Rapier, Zustand.
+- Ranh giới domain/simulation/runtime/rendering/UI và dữ liệu balance ban đầu.
+- Design tokens, cấu trúc i18n vi/en, settings và input actions dùng chung.
+- Thiết lập lint, typecheck, Vitest, Playwright, production build và hướng dẫn chạy.
+- Cảnh 3D tối thiểu, nhân vật có va chạm và lifecycle cleanup.
+
+**Nghiệm thu:** cài đặt và chạy được từ checkout sạch; các lệnh kiểm tra đã
+cấu hình chạy thành công; điều khiển nhân vật trong cảnh có va chạm; lỗi load
+WebGL/assets có phản hồi phù hợp; chưa tuyên bố hỗ trợ multiplayer.
+
+## M1 — Prototype single-player có vòng chơi khép kín
+
+**Trạng thái: chưa triển khai. Phụ thuộc M0.**
+
+- Một nhiệm vụ và địa điểm hư cấu nguyên bản, đủ lối đi để khám phá và rút lui.
+- Preparation → exploration → collect → encounter → capture → extraction
+  → kết quả → quay về trạm.
+- Theo budget GDD v0.1: ba loại cổ vật có hành vi riêng, hai loài lựa chọn có
+  dấu hiệu nhận diện và cộng hưởng có thể thành công/thất bại; một ghost active
+  mỗi mission; một location kit modular cùng tutorial/recovery contract.
+- Dị biến phản ứng với hành động và tạo ít nhất một thay đổi môi trường.
+- Kết quả phân biệt hoàn thành, thất bại và rút lui sớm; rewards/research cơ bản.
+- UI/điều khiển desktop và touch, vi/en và accessibility settings cơ bản.
+- Dùng hình học/asset tự tạo hoặc tài sản có giấy phép được ghi nhận đầy đủ.
+
+**Nghiệm thu:** chơi trọn vòng mà không dùng console hoặc debug shortcut;
+test luật capture/extraction/rewards; E2E luồng thành công và thất bại;
+chạy lại nhiệm vụ không nhân đôi phần thưởng hoặc giữ trạng thái trận cũ.
+
+## M2 — Co-op authoritative 1–4 người
+
+**Trạng thái: chưa triển khai. Phụ thuộc M1.**
+
+- Node.js/Colyseus/WebSocket, lobby/room và server-owned simulation.
+- Đồng bộ vị trí, tương tác, cổ vật đang mang, linh thể, dị biến và extraction.
+- Xác thực command, xử lý join/leave/reconnect và tranh chấp tương tác.
+- Cơ chế phối hợp có tác dụng thực tế, nhưng vẫn cho phép solo.
+
+**Nghiệm thu:** nhiều client chạy nhiệm vụ cùng nhau; server từ chối input
+không hợp lệ; không thể tự cấp rewards bằng client; test reconnect và hai
+người tương tác cùng vật; đo độ trễ và chi phí đồng bộ trong điều kiện xác định.
+
+## M3 — Tiến trình, căn cứ và nghiên cứu
+
+**Trạng thái: chưa triển khai. Phụ thuộc M2.**
+
+- PostgreSQL, migrations, hồ sơ người chơi và lưu tiến trình.
+- Inventory, upgrades nhân vật/thiết bị/căn cứ, research unlocks.
+- Collection/chăm sóc linh thể và tiến trình cốt truyện qua nhiệm vụ.
+- Content budget P1: tổng hai location kits, bốn loài, sáu loại cổ vật, bốn
+  nghề, contract địa điểm kế tiếp và chương truyện đầu; tất cả chưa triển khai.
+- Settlement có transaction/idempotency; Redis phục vụ session/coordination
+  theo nhu cầu thực tế.
+
+**Nghiệm thu:** dữ liệu tồn tại sau khi khởi động lại; retry không nhân đôi
+rewards; không mua khi thiếu tài nguyên; nghiên cứu/mở khóa khớp dữ liệu;
+migration và quy trình phục hồi được kiểm tra.
+
+## M4 — Release candidate: chất lượng và vận hành
+
+**Trạng thái: chưa triển khai. Phụ thuộc các hệ thống cần mở rộng.**
+
+- Hoàn tất nội dung P0/P1 và hồ sơ truyện nguyên bản theo budget GDD.
+- Tinh chỉnh nhịp kinh dị/hài hước, feedback cộng hưởng và cân bằng solo/co-op.
+- Âm thanh, VFX, animation, ánh sáng; manifest giấy phép và hồ sơ thiết kế.
+- QA desktop/tablet/mobile; hoàn thiện vi/en, accessibility và performance tiers.
+- Docker/Nginx, WebSocket routing, cấu hình dịch vụ, secrets, CI, healthchecks,
+  logging, backup/restore và deployment/rollback.
+- Kiểm thử hồi quy, nhiều phòng, mất kết nối/lỗi dịch vụ; tài liệu vận hành
+  và known issues được ghi nhận trung thực.
+
+**Nghiệm thu:** nội dung không có tham chiếu thiếu; playtest các cấp độ khó;
+kiểm tra từng thiết bị/browser đã công bố hỗ trợ; không có tài sản chưa rõ quyền
+sử dụng; acceptance P0/P1 và phục hồi/rollback thực tế đạt bằng chứng.
+
+## M5 — Expansion sau MVP
+
+**Trạng thái: chưa triển khai. P2, phụ thuộc M0–M4.**
+
+- Biome/địa điểm và chương truyện mở rộng, investigation/transport templates.
+- Decor, layout tự do hoặc voice tùy chọn chỉ sau khi có spec/QA riêng.
+- Public matching hoặc nhiều ghost active cần bổ sung authority, safety và
+  moderation/UX phù hợp trước triển khai.
+
+**Nghiệm thu:** nội dung được chọn có spec và acceptance riêng, không phá
+invariant/baseline solo viability hoặc làm hỏng các gate MVP đã đạt.
+
+## Nguyên tắc cập nhật
+
+Chỉ đánh dấu hoàn thành khi tính năng đã tồn tại và có bằng chứng kiểm tra.
+Ghi rõ lệnh đã chạy, lỗi môi trường và giới hạn kiểm chứng trong báo cáo nhiệm vụ.
+Không lấy tài liệu kiến trúc hoặc UI mô phỏng làm bằng chứng hệ thống hoạt động.

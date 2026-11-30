@@ -1,0 +1,23 @@
+{
+  "name": "@da-hanh/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --enable-source-maps dist/index.js",
+    "start": "node --enable-source-maps dist/index.js",
+    "build": "tsc -b",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.30",
+    "@colyseus/ws-transport": "0.18.5",
+    "@da-hanh/shared": "workspace:*",
+    "@da-hanh/protocol": "workspace:*",
+    "dotenv": "^17.2.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "0.18.10"
+  }
+}

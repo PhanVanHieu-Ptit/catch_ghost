@@ -1,0 +1,91 @@
+# Acceptance matrix và kế hoạch kiểm chứng
+
+**Trạng thái:** chưa chạy gameplay test. Tất cả scenario dưới đây là tiêu chí
+nghiệm thu cho implementation tương lai, không phải báo cáo pass.
+Chi tiết từng ID ở tài liệu hệ thống trong [index](README.md).
+
+## Ma trận xuyên hệ thống
+
+| ID / priority | Given → When | Then bắt buộc | Kiểm chứng dự kiến |
+| --- | --- | --- | --- |
+| DC-01 / P0 | Mission đã Resolving → gửi launch/deposit/settle lặp | Một outcome, một manifest, không item/reward lặp | Domain + integration. |
+| DC-02 / P1 | Roster đã Deploy → một người rời/reconnect | Quota/profile giữ nguyên, đúng entity/token | Multi-context. |
+| DC-03 / P0 | Launch/capture/hit sát deadline → chạy trước/đúng/sau boundary | Đúng event ordering của contract | Simulation table-driven. |
+| DC-04 / P0 | Baseline solo không upgrade → chơi mỗi loài/map P0 | Có đường hoàn thành toàn bộ primary | E2E + playtest. |
+| DC-05 / P1 | Technical failure có journal → abort/retry | Không reward, refund paid consumables đúng một lần | Persistence integration. |
+| WN-01/02 / P0 | Bỏ qua lore; đổi seed cùng node → chơi/read briefing | Hiểu objective; canon không mâu thuẫn | Content + UX review. |
+| WN-03/04 / P1 | Khách thiếu prerequisite → thắng cùng host, replay sau | Không skip node, replay unlock đúng, vi/en refs đủ | Domain/content. |
+| CS-01/02 / P0 | Cùng movement log → đổi FPS/pause | Walk/sprint/stamina theo simulation, solo khả thi | Runtime + playtest. |
+| CS-03 / P0 | Down có token → self/assisted revive; down lần nữa | Token người nhận tiêu một, hết token chỉ rescue | Domain/E2E. |
+| CS-04/05 / P1 | Trùng nghề/skill spam/passive+upgrade → dùng/reconnect | Cooldown đúng, invalid không tiêu, reduction capped | Domain + multi-client. |
+| CI-01/02 / P0 | Touch/keyboard, toggle/hold → core actions, blur input | Tương đương gameplay, không input stuck | Browser + thiết bị thật. |
+| CI-03/04 / P0/P1 | Tường/ngoài reach hoặc hai người pickup → interact | Invalid reject, một custody transition | Physics integration/network. |
+| CI-05 / P0 | Actor mắc geometry → unstuck nhiều lần | Safe reachable point, không shortcut cargo, cooldown/cost đúng | Geometry fixtures. |
+| PA-01/02 / P0 | Heaviest cargo/full kit/impact contacts → carry và va chạm | Dưới hard cap, route clear, damage đúng một lần, no friendly fire | Physics/gameplay. |
+| PA-03 / P0 | Cargo ra ngoài bounds → recovery | Cùng ID/integrity, safe point, không auto-extract | Integration. |
+| PA-04 / P1 | Pair carry → disconnect/drop một người | Takeover hợp lệ hoặc hạ, không nhân vật/lực vô hạn | Multi-context/physics. |
+| PA-05 / P0 | Mỗi artifact archetype → kích hoạt/counterplay | Cue/behavior/cooldown riêng không soft-lock solo | Content/playtest. |
+| GA-01/02 / P0 | Target sau tường hoặc né windup → AI tấn công | Không omniscience/hit xuyên tường, có telegraph | Domain + spatial. |
+| GA-03/04 / P0 | Scan đúng vùng, nav target invalid → chờ guarantee/timeout | Đủ evidence, không teleport/chặn primary | AI/world fixtures. |
+| GA-05 / P1 | Ghost đã seal → reconnect client | Không respawn/attack hoặc paid evidence lặp | Network. |
+| RC-01/02 / P0 | Mỗi loài; thiếu evidence/pin/LOS/recipe → channel | Baseline đúng thì capture; sai thì không gain, reason rõ | Simulation/E2E. |
+| RC-03 / P0 | Invalid dt ngắn/dài, pulse → channel | Grace không gain miễn phí, decay/lock đúng FPS-independent | Domain timing. |
+| RC-04/05 / P1 | Hai primaries/helpers hoặc capsule đầy → seal; deadline | Một seal, cap helpers, không thưởng nếu chưa extracted | Race + boundary tests. |
+| AN-01/02 / P0 | Action log/quiet/spam/calibration → meter update | Công thức/cooldown/hysteresis đúng, counter hữu hạn | Domain. |
+| AN-03/04 / P0/P1 | Band cao, người bước vào corridor đang swap | Event cancel/safe route, không kẹp/sửa true evidence | World integration. |
+| PM-01/02 / P0 | Seed suite, mọi roster profile → generate/validate | Graph/hash ổn định, clearance/evidence/worst-value đủ | Seed/property cases + geometry. |
+| PM-03/04 / P0/P1 | Candidate/fallback fail, stale topology intent | Fallback hợp lệ hoặc SystemAbort; stale mutation reject | Generation/replication. |
+| EX-01/02 / P0 | Đủ/thiếu quota, seal chưa deposit, escrow rồi wipe | Success/Withdrawn/Lost đúng; không auto-credit escrow | Domain/E2E. |
+| EX-03 / P0 | Operator bị hit tại tick launch/deadline | Damage trước commit; equality deadline hợp lệ nếu vẫn đủ Active | Boundary fixture. |
+| EX-04/05 / P1 | Downed trong zone, người ngoài, disconnect/cancel | Rescue đúng, LeftBehind đúng, consent version/cancel đúng | Multi-context. |
+| IE-01/02 / P0 | Credits đáy/hết pin → supply/scan/capture | Không soft-lock hoặc buộc paid cell; slots/load đúng | E2E. |
+| IE-03/04 / P1 | Full pin/stack/load, consume retry, transfer race | Reject không mất đồ; commit một lần, không số âm | Domain/network. |
+| QM-01/02 / P0 | Rút cargo hoặc optional fail/tutorial lặp | Primary cập nhật; optional không chặn; tutorial không grants | Domain/E2E. |
+| QM-03/04 / P1 | Party lệch progression hoặc invalid mission refs | Không skip story; invalid chặn trước timer/consume | Content/party integration. |
+| PE-01/02 / P0 | Mỗi outcome, first/known evidence, rounding | Grant đúng, no code farm, không bankrupt baseline | Data-driven domain. |
+| PE-03/04 / P1 | Retry/concurrent purchase/DB mất sau commit | Một grant, transaction atomic, pending/resume đúng | DB fault integration. |
+| PE-05 / P0/P1 | Mua thiếu tiền/level max; stack upgrades | Không trừ sai, power cap, primary không yêu cầu nâng cấp | Domain/UX. |
+| BC-01/02 / P1 | Guest build, collection đầy/loài trùng → grant/build | Permission đúng, archive không mất loài, no duplicate ghost cargo | Base integration. |
+| BC-03/04 / P1 | Logout/reload care/research → trở lại/retry | Không offline penalty, care counter đúng, first-session grant một | Clock/persistence fixtures. |
+| BC-05 / P0 | P1 feature chưa có → mở trạm | Hub/Harness chơi được, không CTA giả | UX review/E2E. |
+| MP-01/02 / P1 | Bốn client tranh item; host rời | Một custody, authority không reset, transfer lobby quyền đúng | Multi-context. |
+| MP-03 / P1 | Reconnect trước/sau grace; all-disconnect; resolved | Đúng avatar/outcome/eligibility, không free kit/token | Time/network faults. |
+| MP-04/05 / P1 | Forged/rate flood + RTT/loss profiles | Server reject, không dupe/soft-lock, báo quality limits | Protocol/network integration. |
+| MP-06 / P1 | Crash trước/sau manifest/DB commit | Journal dẫn tới abort hoặc replay đã commit, không cả hai | Service restart/fault injection. |
+| UX-01/03/05 / P0 | vi/en/text scale/portrait/keyboard/touch | Critical actions/text/focus đúng, no input bleed/injection | E2E + manual devices. |
+| UX-02 / P0 | Mute/grayscale/reduced-motion/flash | Đủ evidence/cue và cùng timing, không cần microphone | Accessibility playtest. |
+| UX-04 / P1 | Pending save/reconnect/LeftBehind | Trạng thái cá nhân rõ, không thông báo grant giả | Network/UX review. |
+| AS-01 / P0 | Low/reduced quality → xem/nghe cues | Silhouette/readability/meaning giữ nguyên | Art/audio review. |
+| AS-02/03 / P1 | Lặp enter/exit và audit shipped assets | Resource counts bounded, provenance/credits đầy đủ | Profiling + license audit. |
+| BCF-01/02/04 / P0 | Config valid/invalid/changed → preflight/new mission | Fail đúng path hoặc tuning mới; examples đúng phép tính | Documentation/data checks, sau này domain tests. |
+| BCF-03 / P1 | Config publish giữa trận/settle retry | Trận giữ version snapshot, không tính reward theo config mới | Server/persistence integration. |
+
+## Seed suite và coverage bắt buộc
+
+P0 dự kiến suite tự động seed 0–199 cho mỗi roster profile và từng ghost P0;
+suite này kiểm tra generation/preflight toán khi module có, không tuyên bố
+đã chơi hết seed. Thêm fixtures: room-min/max, corridor hẹp nhất, heavy cargo,
+artifact budget đúng sát ngưỡng, evidence thiếu, maximum generation attempts,
+fallback invalid và region mutation vừa bị occupied.
+
+P1 thêm mỗi location/difficulty/ghost và party sizes theo config, cùng malformed
+content cases. QA thủ công chọn seeds thất bại từng có và seeds có route dài,
+không chỉ happy path. Roster profile test ở P0 có thể là generator data test,
+không đồng nghĩa đã có multiplayer client.
+
+Boundary cases dùng thời gian `deadline − tick`, `deadline`, `deadline + tick`;
+revive bleedout tương tự. Kiểm capsule reserve/full, load đúng soft/hard cap,
+frequency đúng/ngoài tolerance một epsilon, upgrade đúng giá/max level,
+meter threshold ± hysteresis và duplicate request ID.
+
+## Bằng chứng nghiệm thu sau này
+
+Mỗi run lưu commit/config/content version, seed/profile, command/test IDs,
+result thật, logs/screenshot khi cần và limitations. Test simulation pass
+không thay cho WebGL/audio/touch QA. Viewport emulation không thay cho thiết
+bị thật. Lint/typecheck/build pass không chứng minh game balance hoặc license.
+Blocker P0/P1 chưa đạt phải giữ gate chưa hoàn thành.
+
+Ở bước GDD chỉ kiểm tra: file/link/JSON/schema subset, references, toán cấu
+hình và tính nhất quán nội dung. Chưa có nguồn để chạy Vitest/Playwright,
+lint/typecheck/build hoặc đo FPS; không ghi chúng là đã đạt.

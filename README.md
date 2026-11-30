@@ -1,1 +1,176 @@
-# catch_ghost
+# DA HANH – NIGHTSHIFT ANOMALY
+
+**Dạ Hành – Hồ sơ dị giới** là dự án game web 3D co-op horror extraction
+cho 1–4 người, mang bối cảnh Việt Nam hư cấu năm 2042. Thành viên Trạm Điều
+Tra Số 13 khám phá địa điểm dị thường, thu hồi cổ vật, thu phục linh thể bằng
+cộng hưởng và tìm đường rút lui.
+
+**Hiện trạng:** pnpm monorepo đã có client React/Vite, server Colyseus, năm
+package, kiểm tra kiến trúc, TypeScript strict, lint/format, tests, CI và Docker
+dev. Client hiển thị trạng thái nền tảng, chuyển vi/en và kiểm tra health thật.
+Server có `/health` cùng phòng `diagnostics` chỉ dùng ở development/test.
+Chưa có gameplay, cảnh 3D, Rapier adapter, nhiệm vụ co-op hoặc persistence.
+GDD v0.1 và balance/content vẫn là đề xuất chưa playtest; M0 chưa hoàn tất.
+
+## Cấu trúc workspace
+
+```text
+apps/client/          React + Vite; composition root, networking, i18n, UI store
+apps/server/          Node.js + Colyseus; environment, health, diagnostic room
+packages/game-core/   Fixed timestep và physics/input contracts, không React/DOM
+packages/shared/      Types, constants, errors và structured logger
+packages/protocol/    Versioned network messages và Zod schemas
+packages/content/     Validated technical simulation defaults
+packages/ui/          Reusable presentation components, React peer dependency
+docs/                 Kiến trúc, GDD, roadmap và đặc tả
+assets/               Manifest provenance; chưa có media asset
+tools/                Boundary checker, clean script, Docker dev, asset policy
+tests/e2e/            Playwright kiểm tra health, lỗi kết nối và vi/en
+```
+
+## Cài đặt
+
+Yêu cầu Node.js **22.12+ trong dòng 22**, pnpm **10.33.0** (pin tại
+`packageManager`), Git. Có thể dùng `nvm use` theo `.nvmrc`.
+
+```sh
+corepack enable
+corepack prepare pnpm@10.33.0 --activate
+pnpm install --frozen-lockfile
+cp apps/client/.env.example apps/client/.env
+cp apps/server/.env.example apps/server/.env
+```
+
+Các giá trị mặc định chạy local được ngay cả khi chưa tạo `.env`. `pnpm install`
+kích hoạt Husky; pre-commit chạy format/lint, pre-push chạy typecheck/test/build.
+CI và Docker dùng `HUSKY=0`. Không cần PostgreSQL/Redis cho nền tảng này.
+`msgpackr-extract` là native acceleration tùy chọn; build script bị chặn có chủ
+đích, codec JavaScript vẫn hoạt động. Chỉ `esbuild` được phép chạy install script.
+
+## Development
+
+```sh
+pnpm dev
+```
+
+- Client: <http://localhost:5173>.
+- Health server: <http://localhost:2567/health>.
+- Build runtime trước, sau đó chạy TypeScript watch, Vite HMR và Node watch.
+  Dependency ở `packages/*` được build theo project references; Node theo dõi
+  output JavaScript đã import. Dừng cả ba tiến trình bằng Ctrl+C.
+- Nếu chạy riêng: `pnpm build:runtime`, sau đó
+  `pnpm --filter @da-hanh/client dev` hoặc `pnpm --filter @da-hanh/server dev`.
+  Dùng `pnpm dev` để có watch cho shared packages.
+- App alias `@/` trỏ tới `apps/client/src`; cross-package imports dùng
+  `@da-hanh/*` qua pnpm `workspace:*`, ESM exports và declaration files.
+  Không import sâu vào `src`/`dist` của package khác.
+
+`apps/client/.env`: `VITE_SERVER_URL` là HTTP(S) origin của server,
+`VITE_LOG_LEVEL` là debug/info/warn/error. **Mọi `VITE_*` đều công khai trong
+bundle**; không đặt secret ở đây. Thay đổi biến Vite cần restart/rebuild.
+
+`apps/server/.env`: `HOST` mặc định `127.0.0.1`, `PORT` mặc định `2567`,
+`NODE_ENV` là development/test/production, `LOG_LEVEL` là debug/info/warn/error.
+Chạy qua workspace scripts để dotenv đọc đúng thư mục app. Biến môi trường
+process ưu tiên hơn `.env`. Cấu hình sai làm bootstrap thất bại; port sai không
+được tự đổi âm thầm. Chưa khai báo DB/Redis URL vì chưa có adapter sử dụng.
+
+Logging của ứng dụng xuất JSON theo scope/event/level; platform thêm timestamp. Logger dùng
+chung lọc level và che các field credential theo tên. Chỉ log metadata có chủ
+đích, không truyền raw payload/secret/message lỗi dịch vụ vào log. React error
+boundary xử lý lỗi render; bootstrap và network có đường báo lỗi riêng.
+Server xử lý SIGINT/SIGTERM và lỗi process bằng graceful shutdown có deadline.
+
+## Kiểm tra
+
+```sh
+pnpm check           # format, lint + architecture, typecheck, Vitest, production build
+pnpm test:watch      # Vitest watch; chạy pnpm dev cùng lúc nếu sửa shared packages
+pnpm exec playwright install chromium
+pnpm test:e2e        # production client preview + server thật, dùng port 4173/2567
+```
+
+E2E cần hai port trống và `VITE_SERVER_URL` trỏ tới server local. Khi dùng cấu
+hình client khác, chạy `VITE_SERVER_URL=http://127.0.0.1:2567 pnpm test:e2e`.
+`pnpm lint` kiểm tra đồ thị package và các layer client; game-core biên dịch với
+`lib: [ES2022]`, `types: []`, không có DOM/Node. Tests gồm timestep độc lập FPS,
+catch-up cap, schema chống field giả/version sai, env, logging và HTTP/WebSocket
+Colyseus thật. Chưa đo hiệu năng hoặc xác nhận hỗ trợ touch/thiết bị.
+
+Các tài liệu thiết kế có sẵn trong `docs/design`, GDD, brief và originality được
+giữ nguyên định dạng qua `.prettierignore`; mã/cấu hình và tài liệu kiến trúc mới
+được kiểm tra bằng Prettier.
+
+Các lệnh riêng: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`,
+`pnpm format`, `pnpm build`. `pnpm clean` xóa output/build cache của workspace.
+GitHub Actions chạy cùng kiểm tra, Chromium E2E và build/smoke Docker Compose.
+
+## Production build
+
+```sh
+pnpm build
+NODE_ENV=production pnpm --filter @da-hanh/server start
+pnpm --filter @da-hanh/client preview  # chỉ kiểm tra output tại local
+```
+
+Client output: `apps/client/dist` (phục vụ bằng static hosting/Nginx).
+Server output: `apps/server/dist`; package output: `packages/*/dist` có `.js`,
+`.d.ts` và source maps. Lệnh build dùng thứ tự dependency của TypeScript
+project references; không cần bundler hoặc alias rewrite cho Node.
+
+Đặt `VITE_SERVER_URL` công khai chính xác **trước khi build** client. Với server,
+đặt `HOST=0.0.0.0` nếu chạy sau proxy/container, chọn `PORT`, `NODE_ENV=production`
+và `LOG_LEVEL` ở runtime. Diagnostic room không được đăng ký trong production.
+Để chạy Node output, giữ các workspace manifests, node_modules và output của
+các package mà server phụ thuộc; không chỉ copy riêng `apps/server/dist`.
+
+Đây là build nền tảng, chưa phải cấu hình production gameplay. Authentication,
+rate limit HTTP, TLS/reverse proxy WebSocket, persistence/migrations và scale
+nhiều server sẽ triển khai khi có tính năng tương ứng. Docker hiện dành cho dev.
+
+## Docker development
+
+Yêu cầu Docker Engine/Desktop đang chạy và Docker Compose **2.22+** hỗ trợ watch.
+
+```sh
+docker compose config --quiet
+docker compose up --build --watch
+# Hoặc chạy nền không watch:
+docker compose up --build -d --wait
+docker compose logs -f
+docker compose down --volumes
+```
+
+Container chạy cả Vite và Colyseus, chỉ publish port trên loopback máy host.
+Compose watch đồng bộ source, TypeScript build output tự cập nhật; pnpm lockfile
+thay đổi sẽ rebuild image. Thay đổi app config/tsconfig/Dockerfile nên chạy lại
+`docker compose up --build --watch`. Dependencies/output ở trong image, không
+mount node_modules của macOS vào Linux. Server healthcheck chỉ xác nhận HTTP;
+CI kiểm tra thêm Vite. Không có container PostgreSQL/Redis giả.
+
+## Tài liệu dự án
+
+- [Brief sản phẩm](docs/PRODUCT_BRIEF.md)
+- [Game Design Document v0.1](docs/game-design-document.md)
+- [Đặc tả hệ thống và acceptance matrix](docs/design/README.md)
+- [Dữ liệu balance đề xuất](docs/design/config/balance.default.json)
+- [Quy ước làm việc và ngữ cảnh cho coding agent](AGENTS.md)
+- [Kiến trúc mục tiêu](docs/ARCHITECTURE.md)
+- [Lộ trình và điều kiện nghiệm thu](docs/ROADMAP.md)
+- [Hồ sơ nguyên bản và quy tắc provenance](docs/ORIGINALITY.md)
+- [Manifest giấy phép tài sản](assets/licenses.json)
+
+## Hướng triển khai
+
+Ưu tiên nền tảng kỹ thuật và prototype single-player có vòng chơi khép kín,
+sau đó mới triển khai co-op authoritative, persistence và nội dung mở rộng.
+P0 nghiệm thu prototype solo; P1 là MVP co-op; P2 là mở rộng sau MVP. Giai
+đoạn GDD chỉ tạo tài liệu/dữ liệu thiết kế, không triển khai gameplay.
+
+Stack đã chọn: React, TypeScript strict, Vite, Three.js, React Three Fiber,
+Drei, Rapier, Zustand, Colyseus/WebSocket, Node.js, PostgreSQL, Redis,
+Vitest, Playwright, Docker và Nginx. UI dùng CSS Modules hoặc CSS thuần
+với design tokens; hỗ trợ vi/en, desktop/tablet/mobile và accessibility settings.
+
+Chỉ tham khảo ở cấp độ thể loại; sử dụng thiết kế nguyên bản và tài sản có
+nguồn gốc, quyền sử dụng rõ ràng.

@@ -1,0 +1,68 @@
+import { AppError, type Disposable, type SimulationConfig, type Vector3 } from '@da-hanh/shared';
+
+/** Rapier belongs in an adapter. Core owns no engine handles or browser resources. */
+export interface PhysicsPort extends Disposable {
+  step(deltaSeconds: number): void;
+  raycast(origin: Vector3, direction: Vector3, maxDistance: number): Vector3 | null;
+}
+
+/** Input adapters translate devices into intentions, never authoritative coordinates. */
+export interface InputIntent {
+  readonly sequence: number;
+  readonly moveX: number;
+  readonly moveZ: number;
+}
+
+export interface StepResult {
+  readonly steps: number;
+  readonly alpha: number;
+  readonly droppedSeconds: number;
+}
+
+/** Caller supplies elapsed seconds and systems; no timers, DOM, rendering or transport. */
+export class FixedStepRunner {
+  private accumulator = 0;
+  readonly stepSeconds: number;
+  private readonly maxCatchupSteps: number;
+
+  constructor(
+    config: SimulationConfig,
+    private readonly step: (seconds: number) => void,
+  ) {
+    if (
+      !Number.isInteger(config.fixedStepHz) ||
+      config.fixedStepHz < 1 ||
+      config.fixedStepHz > 240 ||
+      !Number.isInteger(config.maxCatchupSteps) ||
+      config.maxCatchupSteps < 1 ||
+      config.maxCatchupSteps > 20
+    ) {
+      throw new AppError('INVALID_TIMESTEP', 'Invalid fixed timestep configuration');
+    }
+    this.stepSeconds = 1 / config.fixedStepHz;
+    this.maxCatchupSteps = config.maxCatchupSteps;
+  }
+
+  advance(elapsedSeconds: number): StepResult {
+    if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) {
+      throw new AppError('INVALID_DELTA', 'Elapsed seconds must be finite and non-negative');
+    }
+    const acceptedSeconds = Math.min(elapsedSeconds, this.stepSeconds * this.maxCatchupSteps);
+    this.accumulator += acceptedSeconds;
+    let steps = 0;
+    while (this.accumulator + Number.EPSILON >= this.stepSeconds && steps < this.maxCatchupSteps) {
+      this.step(this.stepSeconds);
+      this.accumulator = Math.max(0, this.accumulator - this.stepSeconds);
+      steps += 1;
+    }
+    return {
+      steps,
+      alpha: this.accumulator / this.stepSeconds,
+      droppedSeconds: elapsedSeconds - acceptedSeconds,
+    };
+  }
+
+  reset(): void {
+    this.accumulator = 0;
+  }
+}

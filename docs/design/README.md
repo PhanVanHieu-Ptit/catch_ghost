@@ -1,0 +1,39 @@
+# Hồ sơ thiết kế chuyên sâu
+
+Phiên bản **0.1.0 — design proposal**, ngày **29/11/2026**.
+Điểm vào: [Game Design Document](../game-design-document.md).
+Đây là thiết kế, không phải mô tả tính năng đã được triển khai hay đã playtest.
+
+| Tài liệu | Chủ đề |
+| --- | --- |
+| [Design contract](design-contract.md) | Invariants, state machine, kết quả trận, thứ tự giải quyết sự kiện |
+| [World & narrative](world-and-narrative.md) | Thế giới, timeline, nhân vật truyện, cấu trúc hồ sơ |
+| [Characters & skills](characters-and-skills.md) | Nghề nghiệp, vai trò, sống/gục, kỹ năng |
+| [Controls & interaction](controls-and-interaction.md) | Input, tương tác và xử lý tranh chấp |
+| [Physics & artifacts](physics-and-artifacts.md) | Carry, integrity, hành vi cổ vật, cứu vật mắc kẹt |
+| [Ghost AI](ghost-ai.md) | Senses, state machine, evidence và điều kiện công bằng |
+| [Resonance capture](resonance-capture.md) | Nhận diện, công thức cộng hưởng và ngắt luồng |
+| [Anomaly](anomaly-system.md) | Áp lực dị biến, event director và môi trường động |
+| [Procedural maps](procedural-map-generation.md) | Sinh graph, xác thực khả năng hoàn thành, fallback |
+| [Extraction](extraction-system.md) | Cargo escrow, boarding, deadline và outcome |
+| [Inventory & equipment](inventory-and-equipment.md) | Slots, pin, supplies và kit tối thiểu |
+| [Quests & missions](quests-and-missions.md) | Objective predicates, mission states và story flags |
+| [Progression & economy](progression-and-economy.md) | Settlement, rewards, sinks và chống nhân đôi |
+| [Base & ghost care](base-building-and-ghost-care.md) | Căn cứ, collection, comfort và nghiên cứu |
+| [Multiplayer](multiplayer-gameplay.md) | Authority, reconnect, consensus và phối hợp |
+| [UI/UX & accessibility](ui-ux-accessibility-localization.md) | Screens, touch, localization, settings |
+| [Art & sound](art-and-sound-direction.md) | Ngôn ngữ tạo hình, âm thanh và asset provenance |
+| [Balance & configuration](balance-and-configuration.md) | Đơn vị, công thức, giới hạn và validation |
+| [MVP & roadmap](mvp-and-roadmap.md) | P0/P1/P2, milestone gates và rủi ro |
+| [Acceptance matrix](acceptance-matrix.md) | Scenario nghiệm thu liên hệ xuyên hệ thống |
+| [Balance JSON](config/balance.default.json) | Thông số tuning được tách khỏi prose và mã gameplay |
+| [Balance schema](config/balance.schema.json) | Kiểu, bounds và các field khóa theo design invariant |
+| [Content catalog JSON](config/content.catalog.json) | Content ID, thông số riêng cho từng loại, đề xuất P0/P1 |
+
+Thứ tự đọc: GDD → design contract → tài liệu hệ thống liên quan → configuration
+→ acceptance matrix. Các file JSON là dữ liệu thiết kế, chưa được ứng dụng load.
+
+Quy tắc ưu tiên: brief gốc và yêu cầu trực tiếp của người dùng → design contract
+cho invariants/kết quả trận → tài liệu hệ thống cho thuật toán → JSON cho giá trị
+tuning. Nếu prose và JSON lệch giá trị, dùng JSON và cập nhật prose; không dùng
+config để vô hiệu hóa invariant. Thay đổi luật cần sửa contract và acceptance.
