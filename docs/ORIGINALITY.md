@@ -44,7 +44,7 @@ Khác biệt chủ đích: nghề điều tra ca đêm tại hạ tầng hư c�
 vi công việc, thu phục bằng ổn định nhịp có thông tin tiếp cận đa kênh, chăm
 sóc liên kết loài không phạt offline. Đây là hồ sơ sáng tạo, không là kết quả
 tra cứu nhãn hiệu hoặc bảo đảm pháp lý về tính độc quyền tên/ý tưởng.
-Manifest asset vẫn rỗng vì bước này chỉ tạo tài liệu và cấu hình thiết kế.
+Ở bước GDD, manifest asset vẫn rỗng vì chỉ tạo tài liệu và cấu hình thiết kế.
 
 Đây là ghi nhận provenance thiết kế, không phải kết luận pháp lý về đăng ký
 thương hiệu hoặc quyền sở hữu. Những kiểm tra đó chưa được thực hiện.
@@ -57,7 +57,7 @@ chưa duyệt với nội dung đã chốt. Liên kết asset thực tế qua ID
 
 ## Asset license manifest
 
-`assets/licenses.json` hiện có danh sách rỗng vì chưa có asset được nhập.
+`assets/licenses.json` ghi các asset thực tế, kể cả hình vẽ bằng mã nội bộ.
 Mỗi asset hoặc bộ asset cùng nguồn/giấy phép cần một entry:
 
 | Trường | Nội dung |
@@ -82,3 +82,22 @@ không giả định đầu ra tự động có một giấy phép nguồn mở.
 
 Khi có nghĩa vụ attribution hoặc phân phối văn bản giấy phép, bổ sung file
 credits/license tương ứng vào bản phân phối thực tế, không chỉ giữ manifest.
+
+## Design System — DH-DES-UI-001
+
+Ngày: **01/12/2026**. Tác giả thực hiện: Codex theo yêu cầu Design System và
+art direction của chủ dự án. Trạng thái: UI prototype đã triển khai; chưa là
+renderer gameplay, thiết kế nhân vật cuối cùng hoặc canon mới.
+
+Thiết kế nội bộ “Bàn trực Trạm 13” gồm nền xanh mực/ngọc tối, hành động hổ phách,
+năng lượng dị giới tím, khung thiết bị đo cũ và số hồ sơ. SVG nguyên bản mô tả
+bến thư hư cấu qua cửa kính bàn quan sát, máy đo tín hiệu, đường dây, mặt nước
+và đường chỉ tím. Biểu trưng trạm, icon và glyph nghề do Codex vẽ trực tiếp bằng
+SVG/CSS; không nhập hoặc tái tạo asset, UI, bố cục nhận diện từ game tham chiếu.
+Font chỉ dùng system stacks, không phân phối file font ngoài.
+
+Tài liệu: [Design System](DESIGN_SYSTEM.md). Asset ID `dh-ui-vectors-001` trong
+[manifest](../assets/licenses.json) trỏ đến file thực. Đây là tác phẩm nội bộ
+theo yêu cầu dự án; không tự gán CC0 hay giấy phép nguồn mở cho chủ sở hữu.
+Không có nguồn bên thứ ba hoặc nghĩa vụ attribution bên thứ ba được đưa vào
+bộ hình vẽ này. Ghi nhận provenance không phải kết luận pháp lý về bản quyền.

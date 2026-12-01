@@ -1,4 +1,24 @@
 {
   "schemaVersion": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "dh-ui-vectors-001",
+      "paths": [
+        "apps/client/src/ui/StationScene.tsx",
+        "packages/ui/src/index.tsx",
+        "packages/ui/styles.css",
+        "apps/client/src/ui/screens.css"
+      ],
+      "kind": "code-native-vector-and-interface",
+      "title": "Station 13 desk illustration, emblem, character glyphs and interface icons",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#design-system--dh-des-ui-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#design-system--dh-des-ui-001",
+      "attribution": "",
+      "modifications": "Original SVG paths and CSS shapes authored directly in the repository; no imported reference assets.",
+      "createdOrAcquiredOn": "2026-12-01",
+      "provenanceNotes": "Code-native artwork generated in this development session from the user’s art-direction brief. No external image, font, audio or game reference assets imported. Project owner has not assigned a separate public asset license."
+    }
+  ]
 }

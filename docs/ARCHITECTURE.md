@@ -2,7 +2,9 @@
 
 **Trạng thái:** Monorepo nền tảng đã triển khai theo cấu trúc dưới đây. Runtime
 hiện có fixed-step runner, contracts, env/schema validation, logging, UI health
-probe và Colyseus diagnostics; chưa có gameplay, rendering 3D hoặc physics adapter.
+probe và Colyseus diagnostics; UI có [Design System](DESIGN_SYSTEM.md), 10 màn
+hình prototype, preferences lưu cục bộ và menu input. Chưa có gameplay, rendering
+3D hoặc physics adapter.
 Các hệ thống nhiệm vụ, persistence và co-op bên dưới vẫn là kiến trúc mục tiêu.
 Stack tuân theo yêu cầu sản phẩm.
 Luật gameplay chi tiết theo [GDD v0.1](game-design-document.md) và
@@ -29,15 +31,15 @@ luôn deterministic. Trong co-op, trạng thái server là nguồn sự thật.
 
 ## Workspace và chiều phụ thuộc
 
-| Package     | Trách nhiệm hiện tại                                  | Workspace dependency cho phép                      |
-| ----------- | ----------------------------------------------------- | -------------------------------------------------- |
-| `shared`    | Types, constants, errors, logger qua injected sink    | Không                                              |
-| `game-core` | Fixed timestep, input intent và physics port          | `shared`                                           |
-| `protocol`  | Versioned health/ping/pong/error schemas              | `shared`                                           |
-| `content`   | JSON technical defaults và validation                 | `shared`                                           |
-| `ui`        | Stateless presentation; app truyền chuỗi đã dịch      | Không; React peer                                  |
-| `client`    | Bootstrap, health transport, vi/en, Zustand UI events | `shared`, `game-core`, `protocol`, `content`, `ui` |
-| `server`    | Colyseus host, health, diagnostic room trong dev/test | `shared`, `game-core`, `protocol`, `content`       |
+| Package     | Trách nhiệm hiện tại                                        | Workspace dependency cho phép                      |
+| ----------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| `shared`    | Types, constants, errors, logger qua injected sink          | Không                                              |
+| `game-core` | Fixed timestep, input intent và physics port                | `shared`                                           |
+| `protocol`  | Versioned health/ping/pong/error schemas                    | `shared`                                           |
+| `content`   | JSON technical defaults và validation                       | `shared`                                           |
+| `ui`        | Presentation và local interaction; app truyền chuỗi đã dịch | Không; React peer                                  |
+| `client`    | Bootstrap, health transport, vi/en, Zustand UI events       | `shared`, `game-core`, `protocol`, `content`, `ui` |
+| `server`    | Colyseus host, health, diagnostic room trong dev/test       | `shared`, `game-core`, `protocol`, `content`       |
 
 Dependency thực tế chỉ khai báo khi có code dùng. Đồ thị này là allowlist,
 được kiểm tra bởi `tools/check-boundaries.mjs` trong lint/CI; import chéo tương

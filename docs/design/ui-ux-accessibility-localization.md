@@ -92,3 +92,12 @@ UI khi release, không hiển thị raw key cho người dùng.
   không nói team Success đồng nghĩa người Lost nhận credits.
 - **UX-05 (P0/P1):** không missing key critical, không placeholder sai/HTML injection;
   đổi locale trong notebook/capture không thay data hoặc hủy channel vô cớ.
+
+## UI prototype đã triển khai — 01/12/2026
+
+Xem [Design System](../DESIGN_SYSTEM.md) cho tokens, component APIs, 10 màn
+hình và hành vi keyboard/touch/standard gamepad. Settings lưu VI/EN, cỡ chữ,
+reduced motion, high contrast và captions mẫu. HUD/outcome là snapshot minh
+họa được ghi nhãn, không là gameplay hoặc kết quả trận thật. Chưa nghiệm thu
+UX-01/02/03 của vòng chơi; chưa có audio engine, quality, gameplay remap hoặc
+chứng nhận thiết bị/accessibility. Các yêu cầu sản phẩm ở trên vẫn là mục tiêu.
