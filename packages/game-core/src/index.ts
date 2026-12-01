@@ -14,9 +14,9 @@ export interface InputIntent {
 }
 
 export interface StepResult {
-  readonly steps: number;
-  readonly alpha: number;
-  readonly droppedSeconds: number;
+  steps: number;
+  alpha: number;
+  droppedSeconds: number;
 }
 
 /** Caller supplies elapsed seconds and systems; no timers, DOM, rendering or transport. */
@@ -43,7 +43,7 @@ export class FixedStepRunner {
     this.maxCatchupSteps = config.maxCatchupSteps;
   }
 
-  advance(elapsedSeconds: number): StepResult {
+  advance(elapsedSeconds: number, output?: StepResult): StepResult {
     if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) {
       throw new AppError('INVALID_DELTA', 'Elapsed seconds must be finite and non-negative');
     }
@@ -55,14 +55,16 @@ export class FixedStepRunner {
       this.accumulator = Math.max(0, this.accumulator - this.stepSeconds);
       steps += 1;
     }
-    return {
-      steps,
-      alpha: this.accumulator / this.stepSeconds,
-      droppedSeconds: elapsedSeconds - acceptedSeconds,
-    };
+    const result = output ?? { steps: 0, alpha: 0, droppedSeconds: 0 };
+    result.steps = steps;
+    result.alpha = this.accumulator / this.stepSeconds;
+    result.droppedSeconds = elapsedSeconds - acceptedSeconds;
+    return result;
   }
 
   reset(): void {
     this.accumulator = 0;
   }
 }
+
+export * from './engine.js';

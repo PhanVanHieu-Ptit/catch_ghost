@@ -10,17 +10,24 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@da-hanh/shared": "workspace:*",
+    "@da-hanh/content": "workspace:*",
+    "@da-hanh/game-core": "workspace:*",
     "@da-hanh/protocol": "workspace:*",
+    "@da-hanh/shared": "workspace:*",
     "@da-hanh/ui": "workspace:*",
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "three": "0.187.0",
     "zod": "^4.3.6",
     "zustand": "^5.0.9"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "^5.1.2",
     "vite": "7.3.1"
   }

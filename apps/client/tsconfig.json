@@ -11,7 +11,8 @@
     "declarationMap": false,
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "resolveJsonModule": true
   },
   "include": ["src"],
   "references": [
@@ -23,6 +24,12 @@
     },
     {
       "path": "../../packages/ui"
+    },
+    {
+      "path": "../../packages/game-core"
+    },
+    {
+      "path": "../../packages/content"
     }
   ]
 }

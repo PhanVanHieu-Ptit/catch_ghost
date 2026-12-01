@@ -1,0 +1,256 @@
+.engine-shell {
+  height: 100dvh;
+  min-height: 620px;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+.engine-session {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.engine-session > div:first-child {
+  position: absolute !important;
+  inset: 0;
+}
+.engine-session canvas {
+  touch-action: none;
+  outline-offset: -3px;
+}
+.engine-top {
+  position: absolute;
+  inset: 20px 24px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.engine-top h1 {
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  margin: 4px 0;
+}
+.engine-top .dh-actions {
+  pointer-events: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.engine-top p {
+  margin: 0;
+}
+.engine-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 24px monospace;
+  pointer-events: none;
+  color: #fff5dd;
+  text-shadow: 0 1px 4px #000;
+}
+.engine-objective {
+  position: absolute;
+  inset: 110px 24px auto;
+  pointer-events: none;
+  max-width: 620px;
+  background: #0b2024d9;
+  border-left: 2px solid #c2a067;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+}
+.engine-bottom {
+  position: absolute;
+  inset: auto 24px 20px;
+  pointer-events: none;
+}
+.engine-instructions {
+  font-size: 0.72rem;
+  text-shadow: 0 1px 4px #000;
+}
+.engine-instructions p {
+  margin: 3px 0;
+}
+.engine-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #0b2024e8;
+  border: 1px solid var(--color-border);
+  width: fit-content;
+  pointer-events: auto;
+}
+.engine-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.68rem;
+}
+.engine-settings input {
+  width: 90px;
+  accent-color: var(--color-amber);
+}
+.engine-settings select {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid #688078;
+  padding: 4px;
+}
+.engine-caption {
+  background: #0b2024e8;
+  width: fit-content;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  margin: 5px 0;
+}
+.engine-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 8px;
+}
+.engine-controls button {
+  pointer-events: auto;
+}
+.engine-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 4px;
+  pointer-events: auto;
+}
+.engine-dpad button {
+  touch-action: none;
+  color: var(--color-text);
+  background: #10292be8;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  font-size: 20px;
+}
+.engine-forward {
+  grid-column: 2;
+}
+.engine-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.engine-back {
+  grid-column: 2;
+  grid-row: 2;
+}
+.engine-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.engine-debug {
+  position: absolute;
+  top: 170px;
+  left: 24px;
+  background: #071719e8;
+  border: 1px solid #65bd9c;
+  padding: 12px;
+  pointer-events: none;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+}
+.engine-debug dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 18px;
+  margin: 8px 0 0;
+}
+.engine-debug dd {
+  margin: 0;
+  text-align: right;
+  color: #9adfc8;
+}
+.engine-pause {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 480px);
+  background: #102c2ff5;
+  border: 1px solid var(--color-amber);
+  padding: 24px;
+  box-shadow: 0 12px 80px #000a;
+}
+.engine-pause h2 {
+  margin-top: 0;
+}
+.engine-pause p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.engine-load {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 16px;
+  text-align: center;
+}
+.engine-load progress {
+  width: min(80%, 380px);
+  accent-color: #d5a664;
+}
+@media (max-width: 700px) {
+  .engine-shell {
+    min-height: 700px;
+  }
+  .engine-top {
+    inset: 12px 12px auto;
+    flex-wrap: wrap;
+  }
+  .engine-top .dh-actions {
+    gap: 4px;
+  }
+  .engine-top button,
+  .engine-settings button {
+    font-size: 0.7rem;
+    padding: 7px;
+    min-height: 38px;
+  }
+  .engine-objective {
+    inset: 130px 12px auto;
+    font-size: 0.72rem;
+  }
+  .engine-bottom {
+    inset: auto 12px 12px;
+  }
+  .engine-debug {
+    left: 12px;
+    top: 200px;
+    font-size: 10px;
+    padding: 6px;
+  }
+  .engine-settings {
+    gap: 6px;
+    padding: 6px;
+  }
+  .engine-settings input {
+    width: 64px;
+  }
+  .engine-controls > button {
+    max-width: 52%;
+    font-size: 0.8rem;
+  }
+  .engine-instructions {
+    font-size: 0.65rem;
+  }
+}
+
+.engine-top > div:first-child {
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+.engine-instructions {
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  padding: var(--space-1) var(--space-2);
+  width: fit-content;
+}

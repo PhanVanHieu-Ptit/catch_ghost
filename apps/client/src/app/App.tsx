@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Logger } from '@da-hanh/shared';
 import {
   CharacterCard,
@@ -28,6 +28,8 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const PrototypeGame = lazy(() => import('./PrototypeGame'));
+
 type Overlay = 'help' | 'pause' | 'leave' | 'reset' | null;
 const navigation: readonly { screen: Screen; label: MessageKey; icon: IconName }[] = [
   { screen: 'main', label: 'main', icon: 'station' },
@@ -45,6 +47,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [prototype, setPrototype] = useState(false);
   const state = useUiStore();
   const { locale, screen, navigate } = state;
   const t = (key: MessageKey) => translate(locale, key);
@@ -90,7 +93,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     if (overlay) setOverlay(null);
     else if (screen === 'hud') setOverlay('pause');
     else state.back();
-  });
+  }, !prototype);
 
   const check = async () => {
     pending.current?.abort();
@@ -138,6 +141,12 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (prototype)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <PrototypeGame onExit={() => setPrototype(false)} />
+      </Suspense>
+    );
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
@@ -250,6 +259,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <h2>{t('heroLine2')}</h2>
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
+                    <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
                     <GameButton variant="primary" onClick={() => changeScreen('characters')}>
                       <Icon name="signal" />
                       {t('start')}

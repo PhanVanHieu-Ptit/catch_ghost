@@ -16,8 +16,10 @@ Ngày ghi nhận brief: **29/11/2026** (Asia/Ho_Chi_Minh).
 - Đã triển khai Design System với tokens, 15 component tái sử dụng và 10 màn hình
   UI prototype; settings VI/EN/accessibility lưu cục bộ, input menu keyboard/touch/
   standard gamepad. Xem [phạm vi và giới hạn](DESIGN_SYSTEM.md).
-- Chưa có gameplay, cảnh 3D, physics adapter, database hoặc production deployment.
-- Chưa có game chạy được và chưa có milestone gameplay nào hoàn thành.
+- Đã có [sandbox engine M0](ENGINE_FOUNDATION.md), cảnh phòng/hành lang,
+  capsule Rapier, cửa/công tắc/pickup/end, input desktop/touch, preload/fallback,
+  debug metrics và lifecycle cleanup. Chưa có database hoặc production deployment.
+- Đã có sandbox 3D chơi thử; chưa có vòng nhiệm vụ hoặc milestone gameplay M1 hoàn thành.
 
 Lộ trình dưới đây thể hiện thứ tự dự kiến, không phải cam kết thời gian.
 Mỗi nhiệm vụ cụ thể cần kiểm tra lại codebase và nêu implementation plan.
@@ -28,9 +30,10 @@ gate D0 chỉ hoàn thành tài liệu, không hoàn thành M0 hoặc M1.
 ## M0 — Nền tảng kỹ thuật
 
 **Trạng thái: đang triển khai — đã có workspace/tooling và host nền tảng.**
-Chưa nghiệm thu M0: thiếu cảnh 3D, nhân vật có va chạm và gameplay input.
-Settings giao diện và input menu đã có; không thay thế controls/quality/audio
-của gameplay.
+Cảnh 3D, nhân vật có va chạm và gameplay input đã có trong sandbox M0.
+Có controls, quality, master volume/cue chữ riêng cho sandbox; chưa QA thiết bị
+thật hoặc đo performance budget. Gate tổng thể chưa tự coi là hoàn thành từ UI.
+Settings giao diện và input menu vẫn độc lập.
 Diagnostic room không hoàn thành milestone multiplayer.
 
 - React + TypeScript strict + Vite; R3F/Drei/Three.js, Rapier, Zustand.

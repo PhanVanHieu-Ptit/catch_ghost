@@ -122,3 +122,11 @@ zone, launch không hợp lệ. Capture/deposit cùng tick có thể được t�
   nghề khác hoặc nâng cấp. Một lần gục có cơ hội tự cứu nếu còn đủ thời gian.
 - **DC-05:** SystemAbort không trừ bền vững, không cấp rewards; failure thông
   thường không làm mất nâng cấp hoặc gây số dư âm.
+
+
+## Bổ sung hiện trạng M0 — 01/12/2026
+
+Sandbox kỹ thuật M0 hiện thực theo [engine contract](../ENGINE_FOUNDATION.md),
+không dùng state machine nhiệm vụ, custody cargo hoặc settlement. Mẫu kiểm định
+nhặt tức thời và cờ hoàn tất chỉ là kiểm tra tương tác; không cấp reward/progress.
+Luật P0/P1 ở trên giữ trạng thái đề xuất, chưa được sandbox nghiệm thu.

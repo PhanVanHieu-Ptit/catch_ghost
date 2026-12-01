@@ -11,7 +11,9 @@ dev. Client có [Design System nguyên bản](docs/DESIGN_SYSTEM.md): tokens, 15
 component, 10 màn hình UI prototype, VI/EN, settings lưu cục bộ và input menu
 keyboard/touch/standard gamepad. Kiểm tra health vẫn dùng server thật.
 Server có `/health` cùng phòng `diagnostics` chỉ dùng ở development/test.
-Chưa có gameplay, cảnh 3D, Rapier adapter, nhiệm vụ co-op hoặc persistence.
+Đã có [sandbox engine 3D M0](docs/ENGINE_FOUNDATION.md): phòng/hành lang, capsule
+va chạm Rapier, cửa tương tác, pickup/end, desktop/touch input và debug. Vào bằng
+nút **Vào prototype 3D** trên Bàn trực. Chưa có vòng nhiệm vụ, co-op hoặc persistence.
 GDD v0.1 và balance/content vẫn là đề xuất chưa playtest; M0 chưa hoàn tất.
 
 ## Cấu trúc workspace
@@ -19,10 +21,10 @@ GDD v0.1 và balance/content vẫn là đề xuất chưa playtest; M0 chưa ho�
 ```text
 apps/client/          React + Vite; composition root, networking, i18n, UI store
 apps/server/          Node.js + Colyseus; environment, health, diagnostic room
-packages/game-core/   Fixed timestep và physics/input contracts, không React/DOM
+packages/game-core/   Fixed timestep, registry, sandbox simulation; không React/DOM
 packages/shared/      Types, constants, errors và structured logger
 packages/protocol/    Versioned network messages và Zod schemas
-packages/content/     Validated technical simulation defaults
+packages/content/     Validated simulation defaults và scene/tuning sandbox
 packages/ui/          Reusable presentation components, React peer dependency
 docs/                 Kiến trúc, GDD, roadmap và đặc tả
 assets/               Manifest provenance của hình vẽ SVG/CSS nội bộ
@@ -153,6 +155,7 @@ CI kiểm tra thêm Vite. Không có container PostgreSQL/Redis giả.
 
 ## Tài liệu dự án
 
+- [Nền tảng engine 3D M0](docs/ENGINE_FOUNDATION.md)
 - [Design System và component contracts](docs/DESIGN_SYSTEM.md)
 - [Brief sản phẩm](docs/PRODUCT_BRIEF.md)
 - [Game Design Document v0.1](docs/game-design-document.md)

@@ -101,3 +101,15 @@ Tài liệu: [Design System](DESIGN_SYSTEM.md). Asset ID `dh-ui-vectors-001` tro
 theo yêu cầu dự án; không tự gán CC0 hay giấy phép nguồn mở cho chủ sở hữu.
 Không có nguồn bên thứ ba hoặc nghĩa vụ attribution bên thứ ba được đưa vào
 bộ hình vẽ này. Ghi nhận provenance không phải kết luận pháp lý về bản quyền.
+
+## Buồng kiểm định engine — DH-DES-ENGINE-001
+
+Ngày: **01/12/2026**. Tác giả: Codex theo yêu cầu nền tảng engine của chủ dự án.
+Phòng chữ nhật nối hành lang thẳng, bàn/tủ/thùng khối, cửa trượt có hai công tắc,
+mẫu kiểm định tím, vạch bắt đầu và bảng kết thúc xanh là nội dung sandbox kỹ thuật
+tự thiết kế trong repo; không trở thành địa điểm/cổ vật canon của GDD.
+Texture ô gạch SVG, animation quay mẫu và cue cửa/nhặt/từ chối/kết thúc tổng hợp
+bằng Web Audio được viết trực tiếp; không nhập model, ảnh, font hoặc audio ngoài.
+Asset ID `dh-engine-kit-001` trong manifest; hồ sơ [engine](ENGINE_FOUNDATION.md).
+Giấy phép dependency theo lockfile và license của package; nội dung nội bộ không
+tự gán CC0 hoặc giấy phép công khai khi chủ sở hữu chưa quyết định.
