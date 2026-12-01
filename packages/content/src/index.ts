@@ -15,9 +15,45 @@ export const defaultSimulationConfig: Readonly<SimulationConfig> = Object.freeze
 import prototype from './prototype.json' with { type: 'json' };
 
 const triple = z.tuple([z.number().finite(), z.number().finite(), z.number().finite()]);
+export const playerConfigSchema = z
+  .strictObject({
+    walkSpeed: z.number().positive().max(10),
+    sprintSpeed: z.number().positive().max(15),
+    crouchSpeed: z.number().positive().max(10),
+    jumpSpeed: z.number().positive().max(10),
+    terminalSpeed: z.number().positive().max(50),
+    maxStamina: z.number().positive().max(1000),
+    sprintDrain: z.number().positive().max(1000),
+    staminaRegen: z.number().positive().max(1000),
+    regenDelay: z.number().nonnegative().max(10),
+    sprintRecovery: z.number().positive(),
+    crouchHalfHeight: z.number().positive().max(1),
+    maxSlopeDegrees: z.number().min(1).max(80),
+    slideSlopeDegrees: z.number().min(1).max(85),
+    stepHeight: z.number().positive().max(0.5),
+    stepWidth: z.number().positive().max(1),
+    groundSnap: z.number().positive().max(0.5),
+    softLoad: z.number().nonnegative(),
+    hardLoad: z.number().positive(),
+    minLoadSpeed: z.number().positive().max(1),
+    stride: z.number().positive().max(3),
+    cameraResponse: z.number().positive().max(60),
+    thirdPersonDistance: z.number().positive().max(5),
+    cameraRadius: z.number().min(0.08).max(0.3),
+    bobAmplitude: z.number().nonnegative().max(0.05),
+  })
+  .refine(
+    (c) =>
+      c.crouchSpeed <= c.walkSpeed &&
+      c.walkSpeed <= c.sprintSpeed &&
+      c.sprintRecovery <= c.maxStamina &&
+      c.softLoad < c.hardLoad &&
+      c.maxSlopeDegrees <= c.slideSlopeDegrees,
+    'Inconsistent player tuning',
+  );
 export const prototypeSchema = z
   .strictObject({
-    speed: z.number().positive().max(10),
+    controller: playerConfigSchema,
     reach: z.number().positive().max(5),
     gravity: z.number().positive().max(30),
     doorSpeed: z.number().positive().max(10),
@@ -38,6 +74,8 @@ export const prototypeSchema = z
       .min(1),
   })
   .superRefine((config, ctx) => {
+    if (config.controller.crouchHalfHeight >= config.playerHalfHeight)
+      ctx.addIssue({ code: 'custom', message: 'Crouch must reduce capsule height' });
     const ids = config.entities.map((entity) => entity.id);
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({ code: 'custom', message: 'Duplicate entity ID' });

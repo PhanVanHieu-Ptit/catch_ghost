@@ -9,10 +9,16 @@ import {
   LineBasicMaterial,
   type Mesh,
 } from 'three';
-import type { EngineInput, EntityRegistry, PrototypeDefinition } from '@da-hanh/game-core';
+import type {
+  EngineInput,
+  EntityRegistry,
+  PrototypeDefinition,
+  PlayerController,
+} from '@da-hanh/game-core';
 import type { AssetManager } from './AssetManager';
 import { AnimationManager } from './AnimationManager';
-import { CameraController } from './CameraController';
+import { CameraController, type CameraClip } from './CameraController';
+import { PlayerAvatar } from './PlayerAvatar';
 
 export interface RenderFrame {
   alpha: number;
@@ -23,6 +29,12 @@ interface GameCanvasProps {
   fallbackMessage: string;
   registry: EntityRegistry;
   config: PrototypeDefinition;
+  motor: PlayerController;
+  input: EngineInput;
+  clipCamera: CameraClip;
+  thirdPerson: boolean;
+  bobbing: boolean;
+  paused: boolean;
   assets: AssetManager;
   debug: boolean;
   reducedMotion: boolean;
@@ -49,6 +61,7 @@ function updateTransforms(
 }
 function WorldView(props: GameCanvasProps) {
   const meshes = useRef(new Map<string, Mesh>());
+  const renderFrame = useRef<RenderFrame>({ alpha: 0, input: props.input, paused: props.paused });
   const cameraController = useMemo(() => new CameraController(), []);
   const animation = useRef(new AnimationManager());
   const debugGeometry = useMemo(() => {
@@ -103,12 +116,21 @@ function WorldView(props: GameCanvasProps) {
   );
   useFrame(({ camera }, delta) => {
     const frame = props.onFrame(delta, gl.info.render.calls);
+    renderFrame.current = frame;
     cameraController.update(
       camera,
       props.registry.require('player'),
       frame.input,
       frame.alpha,
-      props.config.eyeOffset,
+      props.config.eyeOffset -
+        (props.motor.crouched
+          ? 2 * (props.config.playerHalfHeight - props.config.controller.crouchHalfHeight)
+          : 0),
+      props.motor,
+      frame.paused ? 0 : delta,
+      props.thirdPerson,
+      props.bobbing && !reducedMotion && !frame.paused,
+      props.clipCamera,
     );
     updateTransforms(meshes.current, props.registry, frame.alpha);
     if (!frame.paused && !reducedMotion) animation.current.update(Math.min(delta, 0.1));
@@ -127,9 +149,17 @@ function WorldView(props: GameCanvasProps) {
         debugGeometry.setDrawRange(0, count);
       }
     }
-  });
+  }, -2);
   return (
     <>
+      <PlayerAvatar
+        player={props.registry.require('player')}
+        motor={props.motor}
+        input={props.input}
+        visible={props.thirdPerson}
+        frame={renderFrame}
+        reducedMotion={reducedMotion}
+      />
       <PerspectiveCamera makeDefault fov={70} near={0.05} far={60} position={[0, 1.55, 3.5]} />
       <color attach="background" args={['#0a191f']} />
       <fog attach="fog" args={['#0a191f', 7, 24]} />

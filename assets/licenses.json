@@ -39,6 +39,25 @@
       "modifications": "Original primitive geometry/layout, SVG tile, animation keyframes and Web Audio oscillator cues authored directly. No third-party content imported.",
       "createdOrAcquiredOn": "2026-12-01",
       "provenanceNotes": "Technical M0 sandbox, separate from proposed canon and mission balance. No external model, texture, font, recording or reference game asset. Software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-player-presentation-001",
+      "paths": [
+        "apps/client/src/rendering/PlayerAvatar.tsx",
+        "apps/client/src/rendering/AnimationManager.ts",
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/rendering/PlayerAnimations.ts"
+      ],
+      "kind": "procedural-avatar-animation-and-audio",
+      "title": "Station controller blockout avatar, ten state poses and synthesized footstep",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
+      "attribution": "",
+      "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. No imported character, motion capture or recording.",
+      "createdOrAcquiredOn": "2026-12-01",
+      "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses."
     }
   ]
 }

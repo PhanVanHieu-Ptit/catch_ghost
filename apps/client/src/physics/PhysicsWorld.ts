@@ -21,10 +21,34 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
   private readonly ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 });
   private readonly nextPosition = { x: 0, y: 0, z: 0 };
   private disposed = false;
+  private crouched = false;
+  grounded = false;
+  ceiling = false;
+  private readonly standingShape: RAPIER.Capsule;
+  private readonly crouchingShape: RAPIER.Capsule;
+  private readonly cameraShape: RAPIER.Ball;
+  private readonly identity = { x: 0, y: 0, z: 0, w: 1 };
+  private readonly cameraDirection = { x: 0, y: 0, z: 0 };
+  private readonly crouchOffset: number;
+  private readonly snap: number;
+  private readonly stepHeight: number;
+  private readonly stepWidth: number;
   constructor(config: PrototypeDefinition) {
+    const tuning = config.controller;
+    this.standingShape = new RAPIER.Capsule(config.playerHalfHeight, config.playerRadius);
+    this.crouchingShape = new RAPIER.Capsule(tuning.crouchHalfHeight, config.playerRadius);
+    this.cameraShape = new RAPIER.Ball(tuning.cameraRadius);
+    this.crouchOffset = config.playerHalfHeight - tuning.crouchHalfHeight;
+    this.snap = tuning.groundSnap;
+    this.stepHeight = tuning.stepHeight;
+    this.stepWidth = tuning.stepWidth;
     this.world = new RAPIER.World({ x: 0, y: -config.gravity, z: 0 });
     this.controller = this.world.createCharacterController(0.015);
     this.controller.setSlideEnabled(true);
+    this.controller.setMaxSlopeClimbAngle((tuning.maxSlopeDegrees * Math.PI) / 180);
+    this.controller.setMinSlopeSlideAngle((tuning.slideSlopeDegrees * Math.PI) / 180);
+    this.controller.enableSnapToGround(this.snap);
+    this.controller.enableAutostep(this.stepHeight, this.stepWidth, false);
     for (const entity of config.entities) {
       if (entity.kind === 'start') continue;
       const [x, y, z] = entity.position;
@@ -51,14 +75,69 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     return this.ids.size;
   }
   movePlayer(delta: Vector3): void {
+    if (delta.y > 0) this.controller.disableSnapToGround();
+    else this.controller.enableSnapToGround(this.snap);
+    if (this.grounded && delta.y <= 0)
+      this.controller.enableAutostep(this.stepHeight, this.stepWidth, false);
+    else this.controller.disableAutostep();
     this.controller.computeColliderMovement(this.capsule, delta);
     const movement = this.controller.computedMovement();
+    this.grounded = this.controller.computedGrounded();
+    this.ceiling = delta.y > 0 && movement.y < delta.y - 0.001;
     const position = this.player.translation();
     this.nextPosition.x = position.x + movement.x;
     this.nextPosition.y = position.y + movement.y;
     this.nextPosition.z = position.z + movement.z;
     this.player.setNextKinematicTranslation(this.nextPosition);
   }
+  /** Keep feet fixed; expanding is rejected under any overhang. */
+  setCrouched(value: boolean): boolean {
+    if (value === this.crouched) return this.crouched;
+    if (
+      !value &&
+      this.world.intersectionWithShape(
+        this.player.translation(),
+        this.identity,
+        this.standingShape,
+        undefined,
+        undefined,
+        this.capsule,
+      )
+    )
+      return true;
+    this.crouched = value;
+    this.capsule.setShape(value ? this.crouchingShape : this.standingShape);
+    this.capsule.setTranslationWrtParent({ x: 0, y: value ? -this.crouchOffset : 0, z: 0 });
+    this.world.propagateModifiedBodyPositionsToColliders();
+    return this.crouched;
+  }
+  /** Sweep a camera volume, so the near plane cannot pass corners as a point ray can. */
+  clipCamera = (
+    origin: Vector3,
+    desired: Vector3,
+    output: { x: number; y: number; z: number },
+  ): void => {
+    const direction = this.cameraDirection;
+    direction.x = desired.x - origin.x;
+    direction.y = desired.y - origin.y;
+    direction.z = desired.z - origin.z;
+    const hit = this.world.castShape(
+      origin,
+      this.identity,
+      direction,
+      this.cameraShape,
+      0,
+      1,
+      true,
+      undefined,
+      undefined,
+      this.capsule,
+    );
+    const fraction = hit ? Math.max(0, hit.time_of_impact - 0.01) : 1;
+    output.x = origin.x + direction.x * fraction;
+    output.y = origin.y + direction.y * fraction;
+    output.z = origin.z + direction.z * fraction;
+  };
   moveDoor(id: string, position: Vector3): void {
     this.bodies.get(id)?.setNextKinematicTranslation(position);
   }

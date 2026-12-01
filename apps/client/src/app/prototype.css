@@ -31,6 +31,7 @@
   margin: 4px 0;
 }
 .engine-top .dh-actions {
+  margin-top: 0;
   pointer-events: auto;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -216,7 +217,7 @@
     min-height: 38px;
   }
   .engine-objective {
-    inset: 130px 12px auto;
+    inset: 145px 12px auto;
     font-size: 0.72rem;
   }
   .engine-bottom {
@@ -224,7 +225,7 @@
   }
   .engine-debug {
     left: 12px;
-    top: 200px;
+    top: 260px;
     font-size: 10px;
     padding: 6px;
   }
@@ -253,4 +254,129 @@
   background: color-mix(in srgb, var(--color-surface) 92%, transparent);
   padding: var(--space-1) var(--space-2);
   width: fit-content;
+}
+
+.engine-player-status {
+  position: absolute;
+  top: 178px;
+  right: 24px;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.engine-player-status label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.engine-player-status meter {
+  width: 90px;
+}
+.engine-joystick {
+  display: none;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: #10292be8;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  pointer-events: auto;
+}
+.engine-joystick span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  color: var(--color-background);
+  pointer-events: none;
+}
+.engine-touch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 150px;
+}
+.engine-touch-actions button {
+  touch-action: none;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.engine-bindings {
+  position: relative;
+}
+.engine-bindings summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 8px;
+}
+.engine-bindings > div {
+  position: absolute;
+  z-index: 5;
+  bottom: 100%;
+  left: 0;
+  width: min(280px, 75vw);
+  max-height: 45dvh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 12px;
+}
+.engine-bindings label {
+  margin-bottom: 6px;
+}
+.engine-bindings input[readonly] {
+  width: 100%;
+}
+.engine-bindings p {
+  font-size: 0.75rem;
+}
+.engine-settings input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+@media (pointer: coarse) {
+  .engine-joystick {
+    display: flex;
+  }
+  .engine-dpad {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .engine-player-status {
+    top: 205px;
+    right: 12px;
+    font-size: 0.7rem;
+  }
+  .engine-controls {
+    gap: 8px;
+  }
+  .engine-touch-actions {
+    max-width: 82px;
+  }
+  .engine-touch-actions button {
+    width: 100%;
+    font-size: 0.7rem;
+  }
+  .engine-controls > button {
+    max-width: 40%;
+  }
+  .engine-instructions p:last-child {
+    display: none;
+  }
+  .engine-settings {
+    position: relative;
+    overflow: visible;
+  }
+  .engine-bindings {
+    position: static;
+  }
 }

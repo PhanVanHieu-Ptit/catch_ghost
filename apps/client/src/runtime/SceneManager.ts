@@ -48,6 +48,9 @@ export class SceneManager {
               : null,
         collected: sim.collected,
         completed: sim.completed,
+        playerState: sim.controller.state,
+        stamina: sim.controller.stamina,
+        grounded: sim.controller.grounded,
       });
       this.frameCount = 0;
       this.frameElapsed = 0;

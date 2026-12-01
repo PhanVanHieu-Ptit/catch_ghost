@@ -17,3 +17,62 @@ it('advances bound animation and releases it on disposal', () => {
   manager.update(0.25);
   expect(object.rotation.y).toBe(rotation);
 });
+
+it('blends player actions and restores the complete idle pose after carrying', async () => {
+  const { playerClips } = await import('./PlayerAnimations.js');
+  const root = new Object3D();
+  for (const name of ['leftLeg', 'rightLeg', 'leftArm', 'rightArm', 'rig']) {
+    const node = new Object3D();
+    node.name = name;
+    root.add(node);
+  }
+  const manager = new AnimationManager();
+  manager.addPlayer(root, playerClips());
+  manager.transition(root, 'Idle');
+  manager.update(0.2);
+  manager.transition(root, 'Carrying');
+  manager.update(0.08);
+  const arm = root.getObjectByName('rightArm')!;
+  expect(arm.rotation.x).toBeLessThan(0);
+  expect(arm.rotation.x).toBeGreaterThan(-1.1);
+  manager.update(0.2);
+  expect(arm.rotation.x).toBeCloseTo(-1.1);
+  manager.transition(root, 'Idle');
+  manager.update(0.2);
+  expect(arm.rotation.x).toBeCloseTo(0);
+  manager.transition(root, 'Incapacitated', 0);
+  manager.update(0);
+  expect(root.getObjectByName('rig')!.rotation.x).toBeCloseTo(1.3);
+  manager.dispose();
+});
+
+it('blends walking legs independently while carrying with both arms', async () => {
+  const { playerClips } = await import('./PlayerAnimations.js');
+  const root = new Object3D();
+  for (const name of ['leftLeg', 'rightLeg', 'leftArm', 'rightArm', 'rig']) {
+    const node = new Object3D();
+    node.name = name;
+    root.add(node);
+  }
+  const upper = new AnimationManager();
+  const lower = new AnimationManager();
+  upper.addPlayer(root, playerClips('upper'));
+  lower.addPlayer(root, playerClips('lower'));
+  upper.transition(root, 'Carrying', 0);
+  lower.transition(root, 'Walking', 0);
+  upper.update(0.1);
+  lower.update(0.1);
+  const leg = root.getObjectByName('leftLeg')!;
+  const start = leg.rotation.x;
+  upper.update(0.2);
+  lower.update(0.2);
+  expect(leg.rotation.x).not.toBeCloseTo(start);
+  expect(root.getObjectByName('rightArm')!.rotation.x).toBeCloseTo(-1.1);
+  lower.transition(root, 'Idle');
+  upper.update(0.2);
+  lower.update(0.2);
+  expect(leg.rotation.x).toBeCloseTo(0);
+  expect(root.getObjectByName('rightArm')!.rotation.x).toBeCloseTo(-1.1);
+  upper.dispose();
+  lower.dispose();
+});

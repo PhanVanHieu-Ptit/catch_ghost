@@ -128,3 +128,11 @@ invariant/baseline solo viability hoặc làm hỏng các gate MVP đã đạt.
 Chỉ đánh dấu hoàn thành khi tính năng đã tồn tại và có bằng chứng kiểm tra.
 Ghi rõ lệnh đã chạy, lỗi môi trường và giới hạn kiểm chứng trong báo cáo nhiệm vụ.
 Không lấy tài liệu kiến trúc hoặc UI mô phỏng làm bằng chứng hệ thống hoạt động.
+
+## Cập nhật controller M0 — 01/12/2026
+
+Đã triển khai [Player Controller](PLAYER_CONTROLLER.md) với walk/sprint/crouch/
+jump, stamina, 10 state, remap/hold-toggle, joystick, touch look, camera 1st/3rd
+person, KCC slope/stair/clearance và animation/audio blockout. Carrying hiện
+được nối cờ nhặt mẫu; Capturing/Incapacitated nhận activity context, chưa có
+capture/damage/revive gameplay. M1 và multiplayer M2 vẫn chưa hoàn thành.

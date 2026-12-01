@@ -108,13 +108,13 @@ test.describe('touch sandbox', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    const forward = page.getByRole('button', { name: 'Tiến', exact: true });
+    const forward = page.getByTestId('virtual-joystick');
     const box = await forward.boundingBox();
     if (!box) throw new Error('Touch movement control missing');
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchStart',
-      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + 5 }],
     });
     await expect.poll(() => z(page)).toBeLessThan(3);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -135,4 +135,151 @@ test.describe('touch sandbox', () => {
     await page.getByRole('button', { name: 'Tạm dừng', exact: true }).tap();
     await expect(page.getByRole('button', { name: 'Chạy lại từ đầu' })).toBeVisible();
   });
+  test('keeps joystick, look and interaction pointers independent', async ({ page }) => {
+    await launch(page);
+    const joystick = await page.getByTestId('virtual-joystick').boundingBox();
+    if (!joystick) throw new Error('Joystick missing');
+    const cdp = await page.context().newCDPSession(page);
+    const stick = { id: 1, x: joystick.x + joystick.width / 2, y: joystick.y + 5 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [stick] });
+    await expect.poll(() => z(page)).toBeLessThan(2.9);
+    const interact = await page
+      .getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })
+      .boundingBox();
+    if (!interact) throw new Error('Interaction button missing');
+    const button = {
+      id: 2,
+      x: interact.x + interact.width / 2,
+      y: interact.y + interact.height / 2,
+    };
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [stick, button],
+    });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [button] });
+    await expect(
+      page.getByText('Đã nhặt mẫu vật · Qua cửa, tìm bảng xanh cuối hành lang.'),
+    ).toBeVisible();
+    const afterInteract = await z(page);
+    const look = { id: 3, x: 220, y: 350 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [stick, look] });
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [stick, { ...look, x: 250 }],
+    });
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [{ ...look, x: 250 }],
+    });
+    await expect.poll(() => z(page)).toBeLessThan(afterInteract - 0.3);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(page.getByTestId('player-state')).toHaveText('Đang mang mẫu');
+  });
+});
+
+test('runs, spends stamina, crouches, jumps with remapped input and switches cameras', async ({
+  page,
+}, testInfo) => {
+  await launch(page);
+  await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+  await page.locator('canvas').focus();
+  await page.keyboard.down('Shift');
+  await page.keyboard.down('w');
+  await expect(page.getByTestId('player-state')).toHaveText('Đang chạy');
+  await expect
+    .poll(async () => Number(await page.getByTestId('player-stamina').getAttribute('value')))
+    .toBeLessThan(99);
+  await page.keyboard.up('w');
+  await page.keyboard.up('Shift');
+  await page.keyboard.down('Control');
+  await expect(page.getByTestId('player-state')).toHaveText('Đang cúi');
+  await page.keyboard.up('Control');
+  await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+  await page.getByText('Đổi phím', { exact: true }).click();
+  const jump = page.getByRole('textbox', { name: 'Nhảy', exact: true });
+  await jump.focus();
+  await page.keyboard.press('j');
+  await expect(jump).toHaveValue('KeyJ');
+  await page.getByText('Đổi phím', { exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Góc nhìn thứ ba', exact: true }).check();
+  await page.locator('canvas').focus();
+  await page.keyboard.press('j');
+  await expect(page.getByTestId('player-state')).toHaveText('Đang nhảy');
+  await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+  await page.screenshot({ path: testInfo.outputPath('engine-third-person.png') });
+  await page.getByRole('checkbox', { name: 'Nhấp nhô camera', exact: true }).check();
+  await page.getByRole('checkbox', { name: 'Góc nhìn thứ ba', exact: true }).uncheck();
+});
+
+test('keeps drag-look and keyboard movement available when pointer lock is rejected', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(new Error('Denied'));
+  });
+  await launch(page);
+  await page.getByRole('button', { name: 'Khóa con trỏ', exact: true }).click();
+  await expect(page.getByText('Không khóa được con trỏ. Kéo trên cảnh để nhìn.')).toBeVisible();
+  const canvas = page.locator('canvas');
+  const bounds = await canvas.boundingBox();
+  if (!bounds) throw new Error('Canvas missing');
+  await page.mouse.move(bounds.x + 220, bounds.y + 350);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + 240, bounds.y + 355);
+  await page.mouse.up();
+  await page.keyboard.down('w');
+  await expect.poll(() => z(page)).toBeLessThan(3.2);
+  await page.keyboard.up('w');
+});
+
+test('locks the pointer on a user gesture and clears held movement when released', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const native = HTMLCanvasElement.prototype.requestPointerLock;
+    HTMLCanvasElement.prototype.requestPointerLock = async function () {
+      try {
+        await native.call(this);
+      } catch (error) {
+        document.body.dataset.lockError = error instanceof Error ? error.name : String(error);
+        throw error;
+      }
+    };
+  });
+  await launch(page);
+  await page.bringToFront();
+  await page.getByRole('button', { name: 'Khóa con trỏ', exact: true }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.pointerLockElement?.tagName ?? document.body.dataset.lockError),
+    )
+    .toBeTruthy();
+  const unsupported = await page.evaluate(() => document.body.dataset.lockError);
+  test.skip(
+    unsupported === 'WrongDocumentError',
+    'This Chromium headless runtime rejects native Pointer Lock on a connected canvas.',
+  );
+  await expect.poll(() => page.evaluate(() => document.pointerLockElement?.tagName)).toBe('CANVAS');
+  await page.mouse.move(20, 10);
+  await page.keyboard.down('w');
+  await expect.poll(() => z(page)).toBeLessThan(3.3);
+  await page.evaluate(() => document.exitPointerLock());
+  await page.keyboard.up('w');
+  await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+});
+
+test('clears held input on pointer-lock loss events and window blur', async ({ page }) => {
+  await launch(page);
+  await page.locator('canvas').focus();
+  await page.keyboard.down('w');
+  await expect.poll(() => z(page)).toBeLessThan(3.3);
+  await page.evaluate(() => document.dispatchEvent(new Event('pointerlockchange')));
+  await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+  await page.keyboard.up('w');
+  await page.keyboard.down('w');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect(page.getByRole('button', { name: 'Chạy lại từ đầu', exact: true })).toBeVisible();
+  await page.keyboard.up('w');
+  await page.getByRole('button', { name: 'Tiếp tục kiểm định', exact: true }).last().click();
+  await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
 });

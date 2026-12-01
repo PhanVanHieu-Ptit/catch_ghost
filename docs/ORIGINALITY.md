@@ -113,3 +113,12 @@ bằng Web Audio được viết trực tiếp; không nhập model, ảnh, font
 Asset ID `dh-engine-kit-001` trong manifest; hồ sơ [engine](ENGINE_FOUNDATION.md).
 Giấy phép dependency theo lockfile và license của package; nội dung nội bộ không
 tự gán CC0 hoặc giấy phép công khai khi chủ sở hữu chưa quyết định.
+
+## Player Controller — DH-DES-PLAYER-001
+
+Ngày **01/12/2026**, Codex thực hiện theo yêu cầu Player Controller. Avatar
+blockout bằng hộp, rig tay/chân, mười animation state và cue bước chân Web Audio
+được viết trực tiếp trong repo; không nhập model, motion capture, texture hay
+recording ngoài. Đây là presentation sandbox, chưa là nhân vật canon.
+Asset `dh-player-presentation-001` trong manifest ghi file thực; không tự gán
+giấy phép công khai cho nội dung nội bộ. Xem [controller](PLAYER_CONTROLLER.md).

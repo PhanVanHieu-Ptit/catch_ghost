@@ -149,3 +149,11 @@ Schema/content version mismatch chặn ready và yêu cầu update, không im l�
   đó; reconnect/DB retry dùng version snapshot cũ.
 - **BCF-04 (P0):** examples mass/quota/value/capture/reward được kiểm tra bằng
   tính toán độc lập; không gọi chúng là test gameplay đã pass.
+
+## Tuning player motor kỹ thuật
+
+[Baseline motor](config/player-controller.default.json) và [schema](config/player-controller.schema.json)
+đồng bộ section `controller` trong runtime `packages/content/src/prototype.json`.
+Walk/sprint/crouch/stamina/load giữ baseline `cfg.player` ở balance.default.json;
+jump, stance, KCC và camera dùng contract [Player Controller M0](../PLAYER_CONTROLLER.md).
+Zod runtime kiểm tra cả quan hệ giữa các field trước tạo physics world.

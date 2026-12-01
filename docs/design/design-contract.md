@@ -130,3 +130,14 @@ Sandbox kỹ thuật M0 hiện thực theo [engine contract](../ENGINE_FOUNDATIO
 không dùng state machine nhiệm vụ, custody cargo hoặc settlement. Mẫu kiểm định
 nhặt tức thời và cờ hoàn tất chỉ là kiểm tra tương tác; không cấp reward/progress.
 Luật P0/P1 ở trên giữ trạng thái đề xuất, chưa được sandbox nghiệm thu.
+
+## Contract motor M0 mở rộng
+
+[Player Controller](../PLAYER_CONTROLLER.md) là contract của movement kỹ thuật,
+tách biệt Active/Downed/Lost ở trên. State ưu tiên Incapacitated, airborne,
+Interacting, Capturing, Carrying rồi stance/locomotion. Activity nhận từ gameplay,
+không từ raw input. Cúi kiểm tra headroom; jump chỉ từ grounded; sprint/crouch
+loại trừ; stamina theo simulation time, pause không hồi/drain. Tuning runtime
+`prototype.json.controller` đồng bộ [baseline motor](config/player-controller.default.json)
+và [schema](config/player-controller.schema.json). Nhảy và camera thứ ba là tùy
+chọn theo yêu cầu mới, không tạo yêu cầu platforming cho primary objectives.

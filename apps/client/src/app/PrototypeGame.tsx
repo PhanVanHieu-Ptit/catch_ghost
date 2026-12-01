@@ -8,6 +8,8 @@ import { DebugOverlay } from '@/ui/DebugOverlay';
 import { translate } from '@/i18n';
 import { useUiStore } from '@/ui/store';
 import './prototype.css';
+import { VirtualJoystick } from './VirtualJoystick';
+import { defaultBindings, type InputAction } from '../input/InputManager';
 
 class CanvasBoundary extends Component<
   PropsWithChildren<{ onFailure(): void }>,
@@ -46,6 +48,10 @@ function Session({
   const [audio, setAudio] = useState(false);
   const [lockDenied, setLockDenied] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
+  const [thirdPerson, setThirdPerson] = useState(false);
+  const [bobbing, setBobbing] = useState(false);
+  const [bindings, setBindings] = useState(() => structuredClone(session.input.bindings));
+  const [bindingError, setBindingError] = useState(false);
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setSystemReduced(media.matches);
@@ -95,13 +101,21 @@ function Session({
           ? 'engineBlocked'
           : snapshot.event === 'finish'
             ? 'engineComplete'
-            : 'engineQuiet';
+            : snapshot.event === 'footstep'
+              ? 'engineFootstep'
+              : 'engineQuiet';
   return (
     <div className="engine-session">
       <CanvasBoundary onFailure={onFailure}>
         <GameCanvas
           registry={session.simulation.registry}
           config={prototypeDefinition}
+          motor={session.simulation.controller}
+          input={session.input.state}
+          clipCamera={session.physics.clipCamera}
+          thirdPerson={thirdPerson}
+          bobbing={bobbing}
+          paused={paused || snapshot.completed}
           assets={session.assets}
           fallbackMessage={t('engineLoadError')}
           debug={debug}
@@ -141,6 +155,19 @@ function Session({
               : 'engineFindItem',
         )}
       </div>
+      <div className="engine-player-status">
+        <span data-testid="player-state">{t(`player${snapshot.playerState}`)}</span>
+        <label>
+          {t('engineStamina')}{' '}
+          <meter
+            data-testid="player-stamina"
+            min="0"
+            max={prototypeDefinition.controller.maxStamina}
+            value={snapshot.stamina}
+          />
+          <span>{Math.round(snapshot.stamina)}</span>
+        </label>
+      </div>
       {paused || snapshot.completed ? (
         <section className="engine-pause" aria-label={t('pause')}>
           <h2>{t(snapshot.completed ? 'engineComplete' : 'pause')}</h2>
@@ -167,6 +194,65 @@ function Session({
           <p>{t('engineScope')}</p>
         </div>
         <div className="engine-settings">
+          <label>
+            <input
+              type="checkbox"
+              checked={thirdPerson}
+              onChange={(event) => setThirdPerson(event.target.checked)}
+            />
+            {t('engineThirdPerson')}
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={bobbing}
+              disabled={reducedMotion || systemReduced}
+              onChange={(event) => setBobbing(event.target.checked)}
+            />
+            {t('engineBobbing')}
+          </label>
+          <details className="engine-bindings">
+            <summary>{t('engineBindings')}</summary>
+            <div>
+              {(Object.keys(defaultBindings) as InputAction[]).map((action) => (
+                <label key={action}>
+                  {t(`input${action}`)}
+                  <input
+                    aria-label={t(`input${action}`)}
+                    value={bindings[action].join(' / ')}
+                    readOnly
+                    onKeyDown={(event) => {
+                      if (event.code === 'Tab' || event.code === 'Escape') return;
+                      event.preventDefault();
+                      event.stopPropagation();
+                      const accepted = session.input.rebind(action, event.code);
+                      setBindingError(!accepted);
+                      if (accepted) setBindings(structuredClone(session.input.bindings));
+                    }}
+                  />
+                </label>
+              ))}
+              <p>{t(bindingError ? 'engineBindingError' : 'engineBindingHint')}</p>
+              <label>
+                <input
+                  type="checkbox"
+                  onChange={(event) => {
+                    session.input.setToggle('sprint', event.target.checked);
+                  }}
+                />
+                {t('engineSprintToggle')}
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  onChange={(event) => {
+                    session.input.setToggle('crouch', event.target.checked);
+                  }}
+                />
+                {t('engineCrouchToggle')}
+              </label>
+            </div>
+          </details>
           <label>
             {t('engineQuality')}
             <select
@@ -231,9 +317,15 @@ function Session({
           </p>
         )}
         <div className="engine-controls">
+          <VirtualJoystick
+            input={session.input}
+            label={t('engineJoystick')}
+            disabled={paused || snapshot.completed}
+          />
           <div className="engine-dpad" aria-label={t('engineMove')}>
             {(['forward', 'left', 'back', 'right'] as const).map((action, index) => (
               <button
+                disabled={paused || snapshot.completed}
                 key={action}
                 className={`engine-${action}`}
                 aria-label={t(
@@ -259,12 +351,38 @@ function Session({
               </button>
             ))}
           </div>
+          <div className="engine-touch-actions">
+            {(['sprint', 'crouch', 'jump'] as const).map((action) => (
+              <button
+                key={action}
+                disabled={paused || snapshot.completed}
+                aria-label={t(`input${action}`)}
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  session.input.touch(event.pointerId, action);
+                }}
+                onPointerUp={(event) => session.input.release(event.pointerId)}
+                onPointerCancel={(event) => session.input.release(event.pointerId)}
+                onLostPointerCapture={(event) => session.input.release(event.pointerId)}
+              >
+                {t(`input${action}`)}
+              </button>
+            ))}
+          </div>
           <GameButton
             variant="primary"
             disabled={!snapshot.target || paused || snapshot.completed}
-            onClick={() => session.input.interact()}
+            onPointerDown={(event) => {
+              event.preventDefault();
+              session.input.interact();
+            }}
+            onClick={(event) => {
+              // A secondary touch has no synthesized click; keyboard activation still does.
+              if (event.detail === 0) session.input.interact();
+            }}
           >
-            {t(targetKey)} <kbd>E</kbd>
+            {t(targetKey)} <kbd>{bindings.interact[0]?.replace('Key', '')}</kbd>
           </GameButton>
         </div>
       </footer>

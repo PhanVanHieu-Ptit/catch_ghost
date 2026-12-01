@@ -1,5 +1,11 @@
 import { FixedStepRunner, type StepResult } from './index.js';
 import type { SimulationConfig, Vector3 } from '@da-hanh/shared';
+import {
+  PlayerController,
+  type PlayerConfig,
+  type PlayerInput,
+  type PlayerGround,
+} from './player.js';
 
 export type EntityKind = 'solid' | 'door' | 'door-switch' | 'pickup' | 'start' | 'end' | 'player';
 export type Triple = readonly [number, number, number];
@@ -11,7 +17,7 @@ export interface EntityDefinition {
   readonly color: string;
 }
 export interface PrototypeDefinition {
-  readonly speed: number;
+  readonly controller: PlayerConfig;
   readonly reach: number;
   readonly gravity: number;
   readonly doorSpeed: number;
@@ -56,14 +62,8 @@ export class EntityRegistry {
     this.entities.clear();
   }
 }
-export interface EngineInput {
-  moveX: number;
-  moveZ: number;
-  yaw: number;
-  pitch: number;
-  interact: boolean;
-}
-export interface EnginePhysics {
+export type EngineInput = PlayerInput;
+export interface EnginePhysics extends PlayerGround {
   movePlayer(delta: Vector3): void;
   readPosition(id: string, output: { x: number; y: number; z: number }): void;
   moveDoor(id: string, position: Vector3): void;
@@ -71,7 +71,7 @@ export interface EnginePhysics {
   trace(origin: Vector3, direction: Vector3, reach: number): string | null;
   step(seconds: number): void;
 }
-export type PrototypeEvent = 'door' | 'pickup' | 'blocked' | 'finish';
+export type PrototypeEvent = 'door' | 'pickup' | 'blocked' | 'finish' | 'footstep';
 export class InteractionSystem {
   target: string | null = null;
   private readonly origin = { x: 0, y: 0, z: 0 };
@@ -81,9 +81,9 @@ export class InteractionSystem {
     private readonly physics: EnginePhysics,
     private readonly config: PrototypeDefinition,
   ) {}
-  update(player: Entity, input: EngineInput): void {
+  update(player: Entity, input: EngineInput, eyeOffset = this.config.eyeOffset): void {
     this.origin.x = player.position.x;
-    this.origin.y = player.position.y + this.config.eyeOffset;
+    this.origin.y = player.position.y + eyeOffset;
     this.origin.z = player.position.z;
     const cosPitch = Math.cos(input.pitch);
     this.direction.x = -Math.sin(input.yaw) * cosPitch;
@@ -107,12 +107,11 @@ export class PrototypeSimulation {
   readonly interaction: InteractionSystem;
   readonly player: Entity;
   readonly door: Entity;
+  readonly controller: PlayerController;
   collected = false;
   completed = false;
   doorOpen = false;
   time = 0;
-  private verticalSpeed = 0;
-  private readonly movement = { x: 0, y: 0, z: 0 };
   constructor(
     readonly config: PrototypeDefinition,
     private readonly physics: EnginePhysics,
@@ -121,6 +120,7 @@ export class PrototypeSimulation {
     this.registry = new EntityRegistry(config.entities);
     this.player = this.registry.require('player');
     this.door = this.registry.require('door');
+    this.controller = new PlayerController(config.controller, config.gravity);
     this.interaction = new InteractionSystem(this.registry, physics, config);
   }
   step(seconds: number, input: EngineInput): void {
@@ -134,15 +134,7 @@ export class PrototypeSimulation {
       entity.previous.y = entity.position.y;
       entity.previous.z = entity.position.z;
     }
-    const length = Math.max(1, Math.hypot(input.moveX, input.moveZ));
-    const speed = (this.config.speed * seconds) / length;
-    this.movement.x =
-      (input.moveX * Math.cos(input.yaw) + input.moveZ * Math.sin(input.yaw)) * speed;
-    this.movement.z =
-      (-input.moveX * Math.sin(input.yaw) + input.moveZ * Math.cos(input.yaw)) * speed;
-    this.verticalSpeed = Math.max(-12, this.verticalSpeed - this.config.gravity * seconds);
-    this.movement.y = this.verticalSpeed * seconds;
-    this.physics.movePlayer(this.movement);
+    this.physics.movePlayer(this.controller.prepare(seconds, input, this.physics));
     // A sliding door reopens before it can close onto a player in the aperture.
     if (
       !this.doorOpen &&
@@ -157,16 +149,23 @@ export class PrototypeSimulation {
       Math.min(Math.abs(targetY - this.door.position.y), this.config.doorSpeed * seconds);
     this.physics.moveDoor(this.door.definition.id, this.door.position);
     this.physics.step(seconds);
-    const oldY = this.player.position.y;
     this.physics.readPosition('player', this.player.position);
-    if (this.player.position.y >= oldY - 0.001) this.verticalSpeed = 0;
-    this.interaction.update(this.player, input);
+    this.controller.resolve(
+      this.physics,
+      Math.hypot(
+        this.player.position.x - this.player.previous.x,
+        this.player.position.z - this.player.previous.z,
+      ),
+    );
+    if (this.controller.footstep) this.emit('footstep');
+    this.interaction.update(this.player, input, this.eyeOffset);
     if (input.interact) {
       input.interact = false;
       // Always use the current fixed-tick raycast, never a stale UI candidate.
       const entity = this.interaction.target
         ? this.registry.require(this.interaction.target)
         : null;
+      if (!entity || !this.controller.beginInteraction()) return;
       if (entity?.definition.kind === 'door' || entity?.definition.kind === 'door-switch') {
         this.doorOpen = !this.doorOpen;
         this.emit('door');
@@ -175,6 +174,7 @@ export class PrototypeSimulation {
         entity.active = false;
         this.physics.remove(entity.definition.id);
         this.collected = true;
+        this.controller.setActivity({ carrying: true });
         this.interaction.target = null;
         this.emit('pickup');
       }
@@ -185,6 +185,14 @@ export class PrototypeSimulation {
         } else this.emit('blocked');
       }
     }
+  }
+  get eyeOffset(): number {
+    return (
+      this.config.eyeOffset -
+      (this.controller.crouched
+        ? 2 * (this.config.playerHalfHeight - this.config.controller.crouchHalfHeight)
+        : 0)
+    );
   }
 }
 /** One render clock feeds bounded fixed ticks; renderer receives interpolation alpha. */

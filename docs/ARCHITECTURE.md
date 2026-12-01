@@ -202,3 +202,11 @@ Xem [module, clock, preload/disposal và giới hạn kiểm chứng](ENGINE_FOU
 `runtime/SceneManager` nối `input/`, `physics/` và `rendering/`; core simulation
 không biết Rapier/React/Three. Zustand vanilla store xuất snapshot 4 Hz cho UI.
 Sandbox không dùng server, không cấp rewards hoặc tuyên bố authority multiplayer.
+
+## Player motor hiện có
+
+[Player Controller M0](PLAYER_CONTROLLER.md) tách pure motor/state/stamina trong
+`game-core/player` khỏi device mapping, Rapier contacts và camera/animation/audio.
+Fixed tick nhận intent; rendering đọc state và UI lấy snapshot 4 Hz. Activity
+context là dữ liệu do gameplay/authority cung cấp, không là action tùy ý từ input.
+Chưa có server movement hoặc prediction/reconciliation.

@@ -30,10 +30,20 @@ export class AudioManager {
     const envelope = ctx.createGain();
     this.gain.gain.value = this.volume;
     oscillator.type = 'sine';
-    oscillator.frequency.value = { door: 160, pickup: 620, blocked: 110, finish: 880 }[event];
+    oscillator.frequency.value = {
+      door: 160,
+      pickup: 620,
+      blocked: 110,
+      finish: 880,
+      footstep: 75,
+    }[event];
     envelope.gain.setValueAtTime(0, ctx.currentTime);
-    envelope.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.015);
-    envelope.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    envelope.gain.linearRampToValueAtTime(
+      event === 'footstep' ? 0.1 : 0.2,
+      ctx.currentTime + 0.015,
+    );
+    const duration = event === 'footstep' ? 0.09 : 0.3;
+    envelope.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
     oscillator.connect(envelope);
     envelope.connect(this.gain);
     this.voices.set(oscillator, envelope);
@@ -43,7 +53,7 @@ export class AudioManager {
       this.voices.delete(oscillator);
     };
     oscillator.start();
-    oscillator.stop(ctx.currentTime + 0.32);
+    oscillator.stop(ctx.currentTime + duration + 0.02);
   }
   pause(): void {
     for (const [voice, envelope] of this.voices) {

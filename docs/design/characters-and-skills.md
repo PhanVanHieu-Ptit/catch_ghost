@@ -69,3 +69,10 @@ hiếm mua bằng tiền thật hoặc level gate khiến người mới không 
 - **CS-04 (P1):** bốn nghề/trùng nghề đều chơi được; reject active vô ích không
   mất cooldown; reconnect không reset active/cooldown.
 - **CS-05 (P1):** load penalty/passive/upgrade được tính một lần, không vượt power cap.
+
+## Player motor M0
+
+Theo yêu cầu controller, đã thêm jump tùy chọn và 10 state trình diễn/movement;
+[xem luật triển khai](../PLAYER_CONTROLLER.md). Stamina theo fixed timestep;
+cạn về walk, chờ hồi ngưỡng trước sprint lại. Capture/incapacitation là context
+của motor, không chứng minh damage/revive/capture nhiệm vụ đã triển khai.

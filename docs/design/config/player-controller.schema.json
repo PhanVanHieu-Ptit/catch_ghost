@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://da-hanh.invalid/schema/player-controller.schema.json",
+  "title": "DA HANH technical player controller baseline",
+  "description": "Runtime additionally validates crouchSpeed <= walkSpeed <= sprintSpeed; sprintRecovery <= maxStamina; softLoad < hardLoad; maxSlopeDegrees <= slideSlopeDegrees; crouchHalfHeight < standing playerHalfHeight. Prototype baseline, not playtested mission balance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "walkSpeed",
+    "sprintSpeed",
+    "crouchSpeed",
+    "jumpSpeed",
+    "terminalSpeed",
+    "maxStamina",
+    "sprintDrain",
+    "staminaRegen",
+    "regenDelay",
+    "sprintRecovery",
+    "crouchHalfHeight",
+    "maxSlopeDegrees",
+    "slideSlopeDegrees",
+    "stepHeight",
+    "stepWidth",
+    "groundSnap",
+    "softLoad",
+    "hardLoad",
+    "minLoadSpeed",
+    "stride",
+    "cameraResponse",
+    "thirdPersonDistance",
+    "cameraRadius",
+    "bobAmplitude"
+  ],
+  "properties": {
+    "walkSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "sprintSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 15
+    },
+    "crouchSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "jumpSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "terminalSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50
+    },
+    "maxStamina": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
+    "sprintDrain": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
+    "staminaRegen": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
+    "regenDelay": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "sprintRecovery": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "crouchHalfHeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "maxSlopeDegrees": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 80
+    },
+    "slideSlopeDegrees": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 85
+    },
+    "stepHeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.5
+    },
+    "stepWidth": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "groundSnap": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.5
+    },
+    "softLoad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "hardLoad": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "minLoadSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "stride": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3
+    },
+    "cameraResponse": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+    },
+    "thirdPersonDistance": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5
+    },
+    "cameraRadius": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.3
+    },
+    "bobAmplitude": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05
+    }
+  }
+}

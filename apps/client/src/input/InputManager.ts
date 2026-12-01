@@ -1,42 +1,89 @@
 import type { EngineInput } from '@da-hanh/game-core';
 
-/** Keyboard, mouse and independent touch pointers feed one reusable intent. */
+export const defaultBindings = {
+  forward: ['KeyW', 'ArrowUp'],
+  back: ['KeyS', 'ArrowDown'],
+  left: ['KeyA', 'ArrowLeft'],
+  right: ['KeyD', 'ArrowRight'],
+  sprint: ['ShiftLeft', 'ShiftRight'],
+  crouch: ['ControlLeft', 'ControlRight'],
+  jump: ['Space'],
+  interact: ['KeyE'],
+} satisfies Record<string, string[]>;
+export type InputAction = keyof typeof defaultBindings;
+export type Bindings = Record<InputAction, string[]>;
+const actions = Object.keys(defaultBindings) as InputAction[];
+
+/** Devices produce intents only; this mapping can be replaced without changing the motor. */
 export class InputManager {
-  readonly state: EngineInput = { moveX: 0, moveZ: 0, yaw: 0, pitch: 0, interact: false };
+  readonly state: EngineInput = {
+    moveX: 0,
+    moveZ: 0,
+    yaw: 0,
+    pitch: 0,
+    interact: false,
+    sprint: false,
+    crouch: false,
+    jump: false,
+  };
+  readonly bindings: Bindings = structuredClone(defaultBindings);
   sensitivity = 1;
+  sprintToggle = false;
+  crouchToggle = false;
+  private sprintLatched = false;
+  private crouchLatched = false;
   private readonly keys = new Set<string>();
-  private readonly pointers = new Map<number, string>();
+  private readonly pointers = new Map<number, InputAction>();
+  private joystickId: number | null = null;
+  private joystickX = 0;
+  private joystickZ = 0;
   private canvas: HTMLCanvasElement | null = null;
   private drag: number | null = null;
   private lastX = 0;
   private lastY = 0;
   private enabled = true;
   private detach: (() => void) | undefined;
-  private readonly allowed = new Set([
-    'KeyW',
-    'KeyA',
-    'KeyS',
-    'KeyD',
-    'ArrowUp',
-    'ArrowDown',
-    'ArrowLeft',
-    'ArrowRight',
-    'KeyE',
-  ]);
+  setToggle(action: 'sprint' | 'crouch', value: boolean): void {
+    this.reset();
+    if (action === 'sprint') this.sprintToggle = value;
+    else this.crouchToggle = value;
+  }
+  rebind(action: InputAction, code: string): boolean {
+    if (
+      !/^(Key[A-Z]|Digit[0-9]|Space|Shift(Left|Right)|Control(Left|Right)|Alt(Left|Right)|Arrow(Up|Down|Left|Right))$/.test(
+        code,
+      ) ||
+      actions.some((other) => other !== action && this.bindings[other].includes(code))
+    )
+      return false;
+    this.reset();
+    this.bindings[action] = [code];
+    return true;
+  }
+  private press(action: InputAction): void {
+    if (action === 'interact') this.state.interact = true;
+    if (action === 'jump') this.state.jump = true;
+    if (action === 'sprint' && this.sprintToggle) this.sprintLatched = !this.sprintLatched;
+    if (action === 'crouch' && this.crouchToggle) this.crouchLatched = !this.crouchLatched;
+  }
   attach(canvas: HTMLCanvasElement): void {
     this.detach?.();
+    this.reset();
     this.canvas = canvas;
     canvas.tabIndex = 0;
     const keydown = (event: KeyboardEvent) => {
-      if (!this.enabled || document.activeElement !== canvas || !this.allowed.has(event.code))
-        return;
+      if (!this.enabled || document.activeElement !== canvas) return;
+      const action = actions.find((action) => this.bindings[action].includes(event.code));
+      if (!action) return;
       event.preventDefault();
+      if (!event.repeat && !this.held(action)) this.press(action);
       this.keys.add(event.code);
-      if (event.code === 'KeyE' && !event.repeat) this.state.interact = true;
     };
     const keyup = (event: KeyboardEvent) => this.keys.delete(event.code);
     const down = (event: PointerEvent) => {
-      if (!this.enabled) return;
+      if (!this.enabled || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      // One look finger; joystick/buttons own their independent pointers.
+      if (this.drag !== null) return;
       canvas.focus({ preventScroll: true });
       this.drag = event.pointerId;
       this.lastX = event.clientX;
@@ -47,12 +94,9 @@ export class InputManager {
       if (!this.enabled) return;
       const locked = document.pointerLockElement === canvas;
       if (!locked && this.drag !== event.pointerId) return;
-      const x = locked ? event.movementX : event.clientX - this.lastX;
-      const y = locked ? event.movementY : event.clientY - this.lastY;
-      this.state.yaw = (this.state.yaw - x * 0.002 * this.sensitivity) % (Math.PI * 2);
-      this.state.pitch = Math.max(
-        -1.4,
-        Math.min(1.4, this.state.pitch - y * 0.002 * this.sensitivity),
+      this.look(
+        locked ? event.movementX : event.clientX - this.lastX,
+        locked ? event.movementY : event.clientY - this.lastY,
       );
       this.lastX = event.clientX;
       this.lastY = event.clientY;
@@ -89,31 +133,57 @@ export class InputManager {
       canvas.removeEventListener('blur', reset);
     };
   }
-  private held(a: string, b: string, touch: string): boolean {
-    if (this.keys.has(a) || this.keys.has(b)) return true;
-    for (const action of this.pointers.values()) if (action === touch) return true;
+  look(x: number, y: number): void {
+    if (!this.enabled || !Number.isFinite(x) || !Number.isFinite(y)) return;
+    this.state.yaw = (this.state.yaw - x * 0.002 * this.sensitivity) % (Math.PI * 2);
+    this.state.pitch = Math.max(
+      -1.4,
+      Math.min(1.4, this.state.pitch - y * 0.002 * this.sensitivity),
+    );
+  }
+  private held(action: InputAction): boolean {
+    if (this.bindings[action].some((key) => this.keys.has(key))) return true;
+    for (const held of this.pointers.values()) if (held === action) return true;
     return false;
   }
   sample(): EngineInput {
-    this.state.moveX =
-      Number(this.held('KeyD', 'ArrowRight', 'right')) -
-      Number(this.held('KeyA', 'ArrowLeft', 'left'));
-    this.state.moveZ =
-      Number(this.held('KeyS', 'ArrowDown', 'back')) -
-      Number(this.held('KeyW', 'ArrowUp', 'forward'));
+    this.state.moveX = Math.max(
+      -1,
+      Math.min(1, this.joystickX + Number(this.held('right')) - Number(this.held('left'))),
+    );
+    this.state.moveZ = Math.max(
+      -1,
+      Math.min(1, this.joystickZ + Number(this.held('back')) - Number(this.held('forward'))),
+    );
+    this.state.sprint = this.sprintToggle ? this.sprintLatched : this.held('sprint');
+    this.state.crouch = this.crouchToggle ? this.crouchLatched : this.held('crouch');
     return this.state;
   }
-  touch(id: number, action: string): void {
-    if (this.enabled) this.pointers.set(id, action);
+  joystick(id: number, x: number, z: number): void {
+    if (!this.enabled || (this.joystickId !== null && this.joystickId !== id)) return;
+    this.joystickId = id;
+    const length = Math.max(1, Math.hypot(x, z));
+    this.joystickX = Number.isFinite(x) ? x / length : 0;
+    this.joystickZ = Number.isFinite(z) ? z / length : 0;
+  }
+  touch(id: number, action: InputAction): void {
+    if (!this.enabled) return;
+    if (!this.held(action)) this.press(action);
+    this.pointers.set(id, action);
   }
   release(id: number): void {
     this.pointers.delete(id);
+    if (this.joystickId === id) {
+      this.joystickId = null;
+      this.joystickX = 0;
+      this.joystickZ = 0;
+    }
   }
   interact(): void {
     if (this.enabled) this.state.interact = true;
   }
   setSensitivity(value: number): void {
-    this.sensitivity = Math.min(2, Math.max(0.2, value));
+    if (Number.isFinite(value)) this.sensitivity = Math.min(2, Math.max(0.2, value));
   }
   focus(): void {
     this.canvas?.focus({ preventScroll: true });
@@ -123,7 +193,7 @@ export class InputManager {
     this.canvas.focus({ preventScroll: true });
     try {
       await this.canvas.requestPointerLock();
-      return true;
+      return document.pointerLockElement === this.canvas;
     } catch {
       return false;
     }
@@ -138,10 +208,20 @@ export class InputManager {
   reset(): void {
     this.keys.clear();
     this.pointers.clear();
+    this.joystickId = null;
+    this.joystickX = 0;
+    this.joystickZ = 0;
     this.drag = null;
-    this.state.moveX = 0;
-    this.state.moveZ = 0;
-    this.state.interact = false;
+    this.sprintLatched = false;
+    this.crouchLatched = false;
+    Object.assign(this.state, {
+      moveX: 0,
+      moveZ: 0,
+      interact: false,
+      sprint: false,
+      crouch: false,
+      jump: false,
+    });
   }
   dispose(): void {
     this.setEnabled(false);
