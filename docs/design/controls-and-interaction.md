@@ -72,3 +72,11 @@ một vật khác khi target mất. Không auto-spam cho đến khi tương tác
 - **CI-04 (P1):** hai client nhặt/deposit một item chỉ chuyển custody một lần.
 - **CI-05 (P0):** unstuck hợp lệ cứu khỏi geometry nhưng không rút ngắn tuyến
   cargo hoặc tăng reward; cooldown không reset qua pause/reconnect.
+
+
+## Bổ sung hiện trạng M0 — 01/12/2026
+
+[Sandbox engine M0](../ENGINE_FOUNDATION.md) đã có WASD/arrows, drag/pointer lock,
+touch D-pad nhiều pointer, E/nút tương tác, pause/blur release và raycast reach/LOS.
+Nhặt mẫu kiểm định tức thời không thực hiện pickup channel/carry của P0; chưa có
+revive, target cycling, ping, unstuck hoặc gamepad gameplay.

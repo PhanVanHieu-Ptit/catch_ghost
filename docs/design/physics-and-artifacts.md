@@ -107,3 +107,11 @@ skill; không reset cooldown hoặc xóa pulse đã phát.
   vô hạn; người còn lại chỉ takeover nếu load hợp lệ.
 - **PA-05 (P0):** cả ba Living Artifacts có cue/counterplay quan sát được,
   cooldown không reset bằng đổi owner và không chặn solo completion.
+
+
+## Bổ sung hiện trạng M0 — 01/12/2026
+
+[Sandbox engine M0](../ENGINE_FOUNDATION.md) dùng Rapier capsule KCC, kiến trúc/
+vật dụng fixed, cửa trượt kinematic với công tắc hai phía và kiểm tra aperture
+trước khi đóng xuống. Chưa có dynamic cargo, custody/carry/integrity/recovery;
+pickup chỉ gỡ collider của mẫu kiểm định một lần.

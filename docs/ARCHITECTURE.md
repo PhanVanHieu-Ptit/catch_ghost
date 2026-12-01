@@ -3,8 +3,8 @@
 **Trạng thái:** Monorepo nền tảng đã triển khai theo cấu trúc dưới đây. Runtime
 hiện có fixed-step runner, contracts, env/schema validation, logging, UI health
 probe và Colyseus diagnostics; UI có [Design System](DESIGN_SYSTEM.md), 10 màn
-hình prototype, preferences lưu cục bộ và menu input. Chưa có gameplay, rendering
-3D hoặc physics adapter.
+hình prototype, preferences lưu cục bộ và menu input. Đã có [sandbox engine M0](ENGINE_FOUNDATION.md) với R3F/Three/Drei, Rapier adapter,
+input gameplay, runtime session và tương tác kỹ thuật. Chưa có vòng nhiệm vụ.
 Các hệ thống nhiệm vụ, persistence và co-op bên dưới vẫn là kiến trúc mục tiêu.
 Stack tuân theo yêu cầu sản phẩm.
 Luật gameplay chi tiết theo [GDD v0.1](game-design-document.md) và
@@ -61,10 +61,10 @@ apps/server/src/
   server.ts            # host factory, HTTP health, explicit lifecycle
   index.ts             # bootstrap, logging, signals và fatal errors
 packages/
-  game-core/src/       # FixedStepRunner, PhysicsPort, InputIntent
+  game-core/src/       # FixedStepRunner, GameLoop, EntityRegistry, sandbox simulation
   shared/src/          # types/constants/errors/logger
   protocol/src/        # versioned schemas và DTO
-  content/src/         # validated runtime.default.json (chỉ timestep)
+  content/src/         # validated runtime.default.json và prototype.json
   ui/src/              # StatusPanel, không gọi networking/simulation
 assets/licenses.json
 docs/
@@ -72,17 +72,17 @@ tests/e2e/
 tools/                 # architecture checks, clean, Docker dev, asset policy
 ```
 
-Các layer tiếp theo chỉ tạo khi triển khai tính năng tương ứng:
+Các layer sau đã có adapter sandbox M0; networking gameplay/persistence vẫn chưa có:
 
 - `input/`: keyboard/mouse/touch → intentions, dispose listeners; không gọi physics,
   rendering, transport hoặc UI. Runtime chọn đích local/server cho intentions.
 - `physics/`: Rapier adapter thực thi `PhysicsPort`, quản lý/free world; không
-  gọi rendering/input/networking/UI. Chưa cài Rapier khi chưa có adapter dùng.
+  gọi rendering/input/networking/UI. Adapter Rapier KCC/raycast/fixed world đã có trong sandbox.
 - `rendering/`: R3F/Three.js/Drei đọc snapshot/ref do runtime truyền, sở hữu GPU
   lifecycle; không import physics/input/networking/UI hoặc quyết định gameplay.
 - `runtime/`: composition của input, simulation, physics và session; sở hữu clock,
   fixed-step loop và cleanup. Truyền read-only snapshot cho rendering và sự kiện
-  có chọn lọc cho UI. Chưa tạo loop không có gameplay chỉ để chạy rỗng.
+  có chọn lọc cho UI. Loop sandbox điều khiển movement/door/pickup/end; không chạy simulation rỗng.
 - `networking/`: encode/validate DTO, kết nối/reconnect và dispose socket; không
   import UI/rendering/physics/input. Composition root chuyển kết quả vào UI/runtime.
 - `ui/`: presentation/settings/view state; không import các layer vận hành hoặc
@@ -195,3 +195,10 @@ Chỉ bắt đầu co-op sau khi vòng chơi solo đã được kiểm chứng.
 Phiên bản dependency đã khóa tại `pnpm-lock.yaml`; asset pipeline xử lý media, thiết bị tối thiểu và hosting chưa chốt.
 GDD/roadmap có target FPS và content budget đề xuất, chưa phải số đã đo hoặc
 asset đã có. Chốt production decisions bằng kiểm tra và ADR tại gate tương ứng.
+
+## Engine sandbox M0 hiện có
+
+Xem [module, clock, preload/disposal và giới hạn kiểm chứng](ENGINE_FOUNDATION.md).
+`runtime/SceneManager` nối `input/`, `physics/` và `rendering/`; core simulation
+không biết Rapier/React/Three. Zustand vanilla store xuất snapshot 4 Hz cho UI.
+Sandbox không dùng server, không cấp rewards hoặc tuyên bố authority multiplayer.

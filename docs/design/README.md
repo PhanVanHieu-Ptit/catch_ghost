@@ -38,3 +38,6 @@ Quy tắc ưu tiên: brief gốc và yêu cầu trực tiếp của người dù
 cho invariants/kết quả trận → tài liệu hệ thống cho thuật toán → JSON cho giá trị
 tuning. Nếu prose và JSON lệch giá trị, dùng JSON và cập nhật prose; không dùng
 config để vô hiệu hóa invariant. Thay đổi luật cần sửa contract và acceptance.
+
+[Nền tảng engine M0 đã triển khai](../ENGINE_FOUNDATION.md) mô tả sandbox kỹ thuật,
+tách khỏi nghiệm thu vòng chơi P0 và co-op P1.

@@ -1,0 +1,65 @@
+import type { PrototypeEvent } from '@da-hanh/game-core';
+
+/** Original procedural cues, activated only after a user gesture; captions remain independent. */
+export class AudioManager {
+  private context: AudioContext | undefined;
+  private gain: GainNode | undefined;
+  private readonly voices = new Map<OscillatorNode, GainNode>();
+  volume = 0.25;
+  setVolume(value: number): void {
+    this.volume = Math.min(1, Math.max(0, value));
+    if (this.gain) this.gain.gain.value = this.volume;
+  }
+  async unlock(): Promise<boolean> {
+    try {
+      this.context ??= new AudioContext();
+      if (!this.gain) {
+        this.gain = this.context.createGain();
+        this.gain.connect(this.context.destination);
+      }
+      await this.context.resume();
+      return this.context.state === 'running';
+    } catch {
+      return false;
+    }
+  }
+  cue(event: PrototypeEvent): void {
+    const ctx = this.context;
+    if (!ctx || !this.gain || ctx.state !== 'running') return;
+    const oscillator = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    this.gain.gain.value = this.volume;
+    oscillator.type = 'sine';
+    oscillator.frequency.value = { door: 160, pickup: 620, blocked: 110, finish: 880 }[event];
+    envelope.gain.setValueAtTime(0, ctx.currentTime);
+    envelope.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.015);
+    envelope.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    oscillator.connect(envelope);
+    envelope.connect(this.gain);
+    this.voices.set(oscillator, envelope);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      envelope.disconnect();
+      this.voices.delete(oscillator);
+    };
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 0.32);
+  }
+  pause(): void {
+    for (const [voice, envelope] of this.voices) {
+      voice.onended = null;
+      voice.stop();
+      voice.disconnect();
+      envelope.disconnect();
+    }
+    this.voices.clear();
+    void this.context?.suspend().catch(() => undefined);
+  }
+  dispose(): void {
+    this.pause();
+    this.gain?.disconnect();
+    void this.context?.close().catch(() => undefined);
+    this.context = undefined;
+    this.gain = undefined;
+  }
+}

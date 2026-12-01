@@ -89,3 +89,13 @@ Blocker P0/P1 chưa đạt phải giữ gate chưa hoàn thành.
 Ở bước GDD chỉ kiểm tra: file/link/JSON/schema subset, references, toán cấu
 hình và tính nhất quán nội dung. Chưa có nguồn để chạy Vitest/Playwright,
 lint/typecheck/build hoặc đo FPS; không ghi chúng là đã đạt.
+
+
+## Bổ sung hiện trạng M0 — 01/12/2026
+
+Các kiểm tra kỹ thuật có thể chạy trong [engine sandbox](../ENGINE_FOUNDATION.md):
+clock 30 Hz/5 catch-up, 30/60/144 render FPS invariance, collider floor/wall/door,
+nearest-hit/reach, pickup một lần, end predicate, pause, restart, lỗi asset/context
+và touch emulation. Scene/tuning nằm ở `packages/content/src/prototype.json`, được
+validate; không sửa baseline `docs/design/config` hoặc tuyên bố DC/PA/CI mission
+acceptance hoàn thành. Chưa có full P0 loop hoặc kiểm chứng trên thiết bị thật.

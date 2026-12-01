@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent } from 'react';
 import { dispatchMenuAction, gamepadActions, heldGamepadActions, type MenuAction } from './input';
-export function useMenuInput(onBack: () => void) {
+export function useMenuInput(onBack: () => void, enabled = true) {
   const back = useEffectEvent(onBack);
   useEffect(() => {
+    if (!enabled) return;
     const keydown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'Escape') {
@@ -50,5 +51,5 @@ export function useMenuInput(onBack: () => void) {
       window.removeEventListener('keydown', keydown);
       window.clearInterval(interval);
     };
-  }, []);
+  }, [enabled]);
 }

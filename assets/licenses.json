@@ -19,6 +19,26 @@
       "modifications": "Original SVG paths and CSS shapes authored directly in the repository; no imported reference assets.",
       "createdOrAcquiredOn": "2026-12-01",
       "provenanceNotes": "Code-native artwork generated in this development session from the user’s art-direction brief. No external image, font, audio or game reference assets imported. Project owner has not assigned a separate public asset license."
+    },
+    {
+      "id": "dh-engine-kit-001",
+      "paths": [
+        "packages/content/src/prototype.json",
+        "apps/client/public/assets/station-grid.svg",
+        "apps/client/src/rendering/GameCanvas.tsx",
+        "apps/client/src/rendering/AssetManager.ts",
+        "apps/client/src/rendering/AudioManager.ts"
+      ],
+      "kind": "procedural-3d-texture-animation-and-audio",
+      "title": "Test chamber 13 sandbox kit, tile texture, sample turn and synthesized cues",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001",
+      "attribution": "",
+      "modifications": "Original primitive geometry/layout, SVG tile, animation keyframes and Web Audio oscillator cues authored directly. No third-party content imported.",
+      "createdOrAcquiredOn": "2026-12-01",
+      "provenanceNotes": "Technical M0 sandbox, separate from proposed canon and mission balance. No external model, texture, font, recording or reference game asset. Software dependencies retain their own licenses."
     }
   ]
 }
