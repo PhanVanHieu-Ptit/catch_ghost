@@ -7,7 +7,9 @@ cộng hưởng và tìm đường rút lui.
 
 **Hiện trạng:** pnpm monorepo đã có client React/Vite, server Colyseus, năm
 package, kiểm tra kiến trúc, TypeScript strict, lint/format, tests, CI và Docker
-dev. Client hiển thị trạng thái nền tảng, chuyển vi/en và kiểm tra health thật.
+dev. Client có [Design System nguyên bản](docs/DESIGN_SYSTEM.md): tokens, 15
+component, 10 màn hình UI prototype, VI/EN, settings lưu cục bộ và input menu
+keyboard/touch/standard gamepad. Kiểm tra health vẫn dùng server thật.
 Server có `/health` cùng phòng `diagnostics` chỉ dùng ở development/test.
 Chưa có gameplay, cảnh 3D, Rapier adapter, nhiệm vụ co-op hoặc persistence.
 GDD v0.1 và balance/content vẫn là đề xuất chưa playtest; M0 chưa hoàn tất.
@@ -23,9 +25,9 @@ packages/protocol/    Versioned network messages và Zod schemas
 packages/content/     Validated technical simulation defaults
 packages/ui/          Reusable presentation components, React peer dependency
 docs/                 Kiến trúc, GDD, roadmap và đặc tả
-assets/               Manifest provenance; chưa có media asset
+assets/               Manifest provenance của hình vẽ SVG/CSS nội bộ
 tools/                Boundary checker, clean script, Docker dev, asset policy
-tests/e2e/            Playwright kiểm tra health, lỗi kết nối và vi/en
+tests/e2e/            Playwright: health, UI flows, focus, touch, input, responsive
 ```
 
 ## Cài đặt
@@ -95,7 +97,8 @@ hình client khác, chạy `VITE_SERVER_URL=http://127.0.0.1:2567 pnpm test:e2e`
 `pnpm lint` kiểm tra đồ thị package và các layer client; game-core biên dịch với
 `lib: [ES2022]`, `types: []`, không có DOM/Node. Tests gồm timestep độc lập FPS,
 catch-up cap, schema chống field giả/version sai, env, logging và HTTP/WebSocket
-Colyseus thật. Chưa đo hiệu năng hoặc xác nhận hỗ trợ touch/thiết bị.
+Colyseus thật; UI tests có touch/gamepad emulation và layout 390/768/1440px.
+Chưa đo hiệu năng gameplay, thử tay cầm hoặc thiết bị cảm ứng thật.
 
 Các tài liệu thiết kế có sẵn trong `docs/design`, GDD, brief và originality được
 giữ nguyên định dạng qua `.prettierignore`; mã/cấu hình và tài liệu kiến trúc mới
@@ -150,6 +153,7 @@ CI kiểm tra thêm Vite. Không có container PostgreSQL/Redis giả.
 
 ## Tài liệu dự án
 
+- [Design System và component contracts](docs/DESIGN_SYSTEM.md)
 - [Brief sản phẩm](docs/PRODUCT_BRIEF.md)
 - [Game Design Document v0.1](docs/game-design-document.md)
 - [Đặc tả hệ thống và acceptance matrix](docs/design/README.md)

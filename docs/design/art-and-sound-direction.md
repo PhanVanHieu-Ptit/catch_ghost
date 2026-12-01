@@ -90,3 +90,11 @@ người gục hoặc phá telegraph. Chưa có nhu cầu TTS/nhạc/image gener
   ra location không tăng GPU/audio resources không giới hạn.
 - **AS-03 (P1):** mọi asset shipped có provenance và attribution thực sự trong
   phân phối; không asset thiếu giấy phép; critical sound rõ ở mono/mute captions.
+
+## Design System UI — cập nhật 01/12/2026
+
+Theo art direction trực tiếp của chủ dự án, UI dùng nền xanh mực/ngọc tối,
+accent hổ phách cho hành động và tím cho năng lượng dị giới. Xanh ngọc còn
+biểu thị trạng thái/tín hiệu ổn định. Chi tiết triển khai và provenance theo
+[Design System](../DESIGN_SYSTEM.md). Đây là cập nhật presentation, không đổi
+balance, điều kiện capture hoặc nội dung canon đề xuất trong GDD.

@@ -13,6 +13,9 @@ Ngày ghi nhận brief: **29/11/2026** (Asia/Ho_Chi_Minh).
 - Đã thiết lập pnpm workspace, React/Vite client, Colyseus host cho health và
   diagnostic protocol, shared/game-core/protocol/content/ui, TypeScript strict,
   lint/format, Vitest, Playwright, hooks, GitHub CI và Docker development.
+- Đã triển khai Design System với tokens, 15 component tái sử dụng và 10 màn hình
+  UI prototype; settings VI/EN/accessibility lưu cục bộ, input menu keyboard/touch/
+  standard gamepad. Xem [phạm vi và giới hạn](DESIGN_SYSTEM.md).
 - Chưa có gameplay, cảnh 3D, physics adapter, database hoặc production deployment.
 - Chưa có game chạy được và chưa có milestone gameplay nào hoàn thành.
 
@@ -25,7 +28,9 @@ gate D0 chỉ hoàn thành tài liệu, không hoàn thành M0 hoặc M1.
 ## M0 — Nền tảng kỹ thuật
 
 **Trạng thái: đang triển khai — đã có workspace/tooling và host nền tảng.**
-Chưa nghiệm thu M0: thiếu cảnh 3D, nhân vật có va chạm, input và settings.
+Chưa nghiệm thu M0: thiếu cảnh 3D, nhân vật có va chạm và gameplay input.
+Settings giao diện và input menu đã có; không thay thế controls/quality/audio
+của gameplay.
 Diagnostic room không hoàn thành milestone multiplayer.
 
 - React + TypeScript strict + Vite; R3F/Drei/Three.js, Rapier, Zustand.

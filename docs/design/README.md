@@ -22,6 +22,7 @@ Phiên bản **0.1.0 — design proposal**, ngày **29/11/2026**.
 | [Base & ghost care](base-building-and-ghost-care.md) | Căn cứ, collection, comfort và nghiên cứu |
 | [Multiplayer](multiplayer-gameplay.md) | Authority, reconnect, consensus và phối hợp |
 | [UI/UX & accessibility](ui-ux-accessibility-localization.md) | Screens, touch, localization, settings |
+| [Design System đã triển khai](../DESIGN_SYSTEM.md) | Tokens, component contracts, 10 màn UI prototype và giới hạn kiểm tra |
 | [Art & sound](art-and-sound-direction.md) | Ngôn ngữ tạo hình, âm thanh và asset provenance |
 | [Balance & configuration](balance-and-configuration.md) | Đơn vị, công thức, giới hạn và validation |
 | [MVP & roadmap](mvp-and-roadmap.md) | P0/P1/P2, milestone gates và rủi ro |

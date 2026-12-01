@@ -1,38 +1,109 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Logger } from '@da-hanh/shared';
-import { StatusPanel } from '@da-hanh/ui';
+import {
+  CharacterCard,
+  ConfirmDialog,
+  EmptyState,
+  EquipmentSlot,
+  ErrorState,
+  GameButton,
+  GameModal,
+  GamePanel,
+  GameTabs,
+  GameTooltip,
+  Icon,
+  ItemCard,
+  LoadingScreen,
+  Notification,
+  StatusIndicator,
+  type IconName,
+} from '@da-hanh/ui';
 import { checkServerHealth } from '@/networking/health';
-import { translate } from '@/i18n';
-import { useUiStore } from '@/ui/store';
+import { translate, type MessageKey } from '@/i18n';
+import { useUiStore, type Screen } from '@/ui/store';
+import { equipment, professions } from '@/ui/catalog';
+import { StationScene } from '@/ui/StationScene';
+import { SettingsScreen } from '@/ui/SettingsScreen';
+import { MissionScreen } from '@/ui/MissionScreen';
+import { useMenuInput } from '@/ui/useMenuInput';
+import type HudScreen from '@/ui/HudScreen';
 
+type Overlay = 'help' | 'pause' | 'leave' | 'reset' | null;
+const navigation: readonly { screen: Screen; label: MessageKey; icon: IconName }[] = [
+  { screen: 'main', label: 'main', icon: 'station' },
+  { screen: 'characters', label: 'characters', icon: 'person' },
+  { screen: 'missions', label: 'missions', icon: 'mission' },
+  { screen: 'inventory', label: 'inventory', icon: 'bag' },
+];
+const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKey]> = {
+  characters: ['characterTitle', 'characterDesc'],
+  lobby: ['lobbyTitle', 'lobbyDesc'],
+  missions: ['missionTitle', 'missionDesc2'],
+  settings: ['settingsTitle', 'settingsDesc'],
+  inventory: ['inventoryTitle', 'inventoryDesc'],
+  results: ['resultsTitle', 'resultsDesc'],
+  loading: ['loadingTitle', 'loadingDemoDesc'],
+};
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
-  const locale = useUiStore((state) => state.locale);
-  const connection = useUiStore((state) => state.connection);
+  const state = useUiStore();
+  const { locale, screen, navigate } = state;
+  const t = (key: MessageKey) => translate(locale, key);
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [notification, setNotification] = useState<MessageKey | null>(null);
+  const [inventoryTab, setInventoryTab] = useState<'tools' | 'artifacts'>('tools');
+  const [outcome, setOutcome] = useState<'success' | 'withdrawn' | 'lost'>('success');
+  const [hudModule, setHudModule] = useState<{
+    Component: typeof HudScreen;
+  } | null>(null);
+  const [loadState, setLoadState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const main = useRef<HTMLElement>(null);
   const pending = useRef<AbortController | null>(null);
-  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  const mounted = useRef(true);
+  const loadingId = useRef(0);
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    document.documentElement.dataset.motion = state.reducedMotion ? 'reduced' : 'system';
+    document.documentElement.dataset.contrast = state.highContrast ? 'high' : 'normal';
+    document.documentElement.style.fontSize = `${16 * state.uiScale}px`;
+  }, [state.reducedMotion, state.highContrast, state.uiScale]);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!document.querySelector('dialog[open]')) main.current?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [screen]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
       pending.current?.abort();
-      pending.current = null;
-    },
-    [],
-  );
+    };
+  }, []);
+  useEffect(() => {
+    if (!notification) return;
+    const timer = window.setTimeout(() => setNotification(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [notification]);
+  useMenuInput(() => {
+    if (overlay) setOverlay(null);
+    else if (screen === 'hud') setOverlay('pause');
+    else state.back();
+  });
 
   const check = async () => {
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
-    useUiStore.getState().setConnection('checking');
+    state.setConnection('checking');
     const timeout = window.setTimeout(() => controller.abort(), 5000);
     try {
       await checkServerHealth(serverUrl, controller.signal);
-      if (pending.current === controller) useUiStore.getState().setConnection('online');
+      if (mounted.current && pending.current === controller) state.setConnection('online');
     } catch {
-      if (pending.current === controller) {
-        useUiStore.getState().setConnection('offline');
+      if (mounted.current && pending.current === controller) {
+        state.setConnection('offline');
         log('warn', 'client.health_check_failed');
       }
     } finally {
@@ -40,42 +111,606 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       if (pending.current === controller) pending.current = null;
     }
   };
+  const openHud = async () => {
+    const request = ++loadingId.current;
+    setLoadState('loading');
+    navigate('loading');
+    try {
+      const module = await import('@/ui/HudScreen');
+      if (
+        mounted.current &&
+        request === loadingId.current &&
+        useUiStore.getState().screen === 'loading'
+      ) {
+        setHudModule({ Component: module.default });
+        setLoadState('idle');
+        navigate('hud');
+      }
+    } catch {
+      if (mounted.current && request === loadingId.current) setLoadState('error');
+    }
+  };
+  const profile = professions[state.character] ?? professions[0]!;
+  const item = equipment[state.equipment] ?? equipment[0]!;
+  const changeScreen = (next: Screen) => {
+    loadingId.current++;
+    setLoadState('idle');
+    navigate(next);
+  };
 
   return (
-    <main>
-      <header>
-        <p>{t('subtitle')}</p>
-        <h1>{t('title')}</h1>
-      </header>
-      <label>
-        {t('language')}{' '}
-        <select
-          value={locale}
-          onChange={(event) =>
-            useUiStore.getState().setLocale(event.target.value === 'en' ? 'en' : 'vi')
-          }
-        >
-          <option value="vi">Tiếng Việt</option>
-          <option value="en">English</option>
-        </select>
-      </label>
-      <StatusPanel title={t('foundation')}>
-        <p>{t('description')}</p>
-      </StatusPanel>
-      <StatusPanel title={t('server')}>
-        <p role="status" aria-live="polite">
-          {t(connection)}
-        </p>
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        {t('skip')}
+      </a>
+      <aside className="sidebar">
         <button
-          type="button"
-          disabled={connection === 'checking'}
-          onClick={() => {
-            void check();
-          }}
+          className="station-brand"
+          aria-label={t('main')}
+          onClick={() => changeScreen('main')}
         >
-          {t('check')}
+          <span className="station-emblem">
+            <Icon name="signal" size={29} />
+            <span>13</span>
+          </span>
+          <span>
+            {t('station')}
+            <strong>{t('stationNumber')}</strong>
+          </span>
         </button>
-      </StatusPanel>
-    </main>
+        <div className="sidebar-divider" />
+        <p className="sidebar-label dh-eyebrow">{t('nightshift')}</p>
+        <nav aria-label={t('subtitle')}>
+          {navigation.map((entry, index) => (
+            <button
+              className={`nav-item ${screen === entry.screen ? 'active' : ''}`}
+              aria-current={screen === entry.screen ? 'page' : undefined}
+              key={entry.screen}
+              aria-label={t(entry.label)}
+              onClick={() => changeScreen(entry.screen)}
+            >
+              <Icon name={entry.icon} />
+              <span>{t(entry.label)}</span>
+              <span className="nav-index">0{index + 1}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="station-mark" aria-hidden="true">
+            <span>13</span>
+            <i />
+          </div>
+          <p>
+            {t('stationNote')}
+            <br />
+            {t('stationNote2')}
+          </p>
+          <button
+            className={`nav-item ${screen === 'settings' ? 'active' : ''}`}
+            aria-label={t('settings')}
+            aria-current={screen === 'settings' ? 'page' : undefined}
+            onClick={() => changeScreen('settings')}
+          >
+            <Icon name="settings" />
+            <span>{t('settings')}</span>
+          </button>
+        </div>
+      </aside>
+      <div className="app-workspace">
+        <header className="topbar">
+          <div className="topbar-location">
+            <span className="live-dot" />
+            <span>{t('year')}</span>
+            <span className="topbar-rule" />
+            <span>{t('nightshift')}</span>
+          </div>
+          <div className="topbar-tools">
+            <span className="prototype-tag">{t('uiPreview')}</span>
+            <label className="language-picker">
+              <span className="sr-only">{t('language')}</span>
+              <select
+                value={locale}
+                onChange={(event) => state.setLocale(event.target.value === 'en' ? 'en' : 'vi')}
+              >
+                <option value="vi">VI</option>
+                <option value="en">EN</option>
+              </select>
+            </label>
+            <GameButton
+              variant="ghost"
+              aria-label={t('helpTitle')}
+              onClick={() => setOverlay('help')}
+            >
+              <Icon name="help" />
+            </GameButton>
+          </div>
+        </header>
+        <main
+          id="main-content"
+          ref={main}
+          tabIndex={-1}
+          className={`main-content screen-${screen}`}
+        >
+          {screen === 'main' ? (
+            <>
+              <div className="home-hero">
+                <div className="hero-copy">
+                  <p className="dh-eyebrow hero-kicker">
+                    <span />
+                    {t('heroKicker')}
+                  </p>
+                  <h1>
+                    {t('heroTitle')}
+                    <span className="title-period">.</span>
+                  </h1>
+                  <div className="hero-subline">
+                    <span />
+                    {t('heroLine')}
+                  </div>
+                  <h2>{t('heroLine2')}</h2>
+                  <p className="hero-description">{t('heroDescription')}</p>
+                  <div className="hero-actions">
+                    <GameButton variant="primary" onClick={() => changeScreen('characters')}>
+                      <Icon name="signal" />
+                      {t('start')}
+                      <Icon name="arrow" />
+                    </GameButton>
+                    <GameButton variant="ghost" onClick={() => changeScreen('missions')}>
+                      {t('explore')}
+                      <span aria-hidden="true">↗</span>
+                    </GameButton>
+                  </div>
+                  <div className="hero-availability">
+                    <StatusIndicator>{t('stationReady')}</StatusIndicator>
+                    <span>
+                      {t('solo')} / {t('uiPreview')}
+                    </span>
+                  </div>
+                </div>
+                <div className="hero-visual">
+                  <StationScene />
+                  <div className="scene-corner corner-tl" />
+                  <div className="scene-corner corner-br" />
+                  <div className="scene-top">
+                    <span>{t('signalLabel')}</span>
+                    <Icon name="signal" size={16} />
+                  </div>
+                  <div className="scene-coordinate">
+                    13° / 2042
+                    <br />
+                    BS—01
+                  </div>
+                  <div className="signal-callout">
+                    <span className="signal-symbol">
+                      <Icon name="signal" size={22} />
+                    </span>
+                    <span>
+                      <strong>{t('signalDetected')}</strong>
+                      <small>{t('signalNote')}</small>
+                    </span>
+                    <span className="signal-bars" aria-hidden="true">
+                      ▂▄▆▄▂▅▃
+                    </span>
+                  </div>
+                  <div className="scene-bottom">
+                    <span>
+                      <i />
+                      {t('signalFooter')}
+                    </span>
+                    <span>CH.013</span>
+                  </div>
+                </div>
+              </div>
+              <div className="home-bottom">
+                <button className="case-card" onClick={() => changeScreen('missions')}>
+                  <span className="case-thumbnail">
+                    <StationScene variant="field" />
+                  </span>
+                  <span>
+                    <span className="dh-eyebrow">
+                      {t('currentFile')} <span className="case-code">01</span>
+                    </span>
+                    <strong>{t('missionName')}</strong>
+                    <span className="case-meta">
+                      {t('missionCode')}
+                      <span>◇ {t('danger')}</span>
+                    </span>
+                  </span>
+                  <Icon name="arrow" />
+                </button>
+                <div className="shift-note">
+                  <span className="note-icon">
+                    <Icon name="mission" size={24} />
+                  </span>
+                  <div>
+                    <p className="dh-eyebrow">{t('fieldNote')}</p>
+                    <p>{t('joke')}</p>
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {screen !== 'hud' && (
+                <div className="page-heading">
+                  <div>
+                    <p className="dh-eyebrow">
+                      {t('subtitle')} <span>/ {t(screen)}</span>
+                    </p>
+                    <h1>{t(screenCopy[screen][0])}</h1>
+                    <p>{t(screenCopy[screen][1])}</p>
+                  </div>
+                  <GameButton variant="ghost" aria-label={t('back')} onClick={() => state.back()}>
+                    <Icon name="back" />
+                  </GameButton>
+                </div>
+              )}
+              {screen === 'characters' && (
+                <>
+                  <div className="character-grid">
+                    {professions.map((entry, index) => (
+                      <CharacterCard
+                        key={entry.id}
+                        index={index}
+                        name={t(entry.name)}
+                        role={`${t('characters')} / 0${index + 1}`}
+                        description={t(entry.description)}
+                        selected={state.character === index}
+                        onSelect={() => state.selectCharacter(index)}
+                      />
+                    ))}
+                  </div>
+                  <div className="page-action-bar">
+                    <p>
+                      <span className="muted">{t('selectedProfile')}:</span> {t(profile.name)}
+                    </p>
+                    <GameButton variant="primary" onClick={() => changeScreen('lobby')}>
+                      {t('toLobby')}
+                      <Icon name="arrow" />
+                    </GameButton>
+                  </div>
+                </>
+              )}
+              {screen === 'missions' && (
+                <MissionScreen onSelect={() => setNotification('chosen')} />
+              )}
+              {screen === 'lobby' && (
+                <>
+                  <div className="lobby-grid">
+                    <GamePanel title={t('roster')} eyebrow="01 / SOLO">
+                      <div className="roster-person">
+                        <span className="roster-avatar">
+                          <Icon name="person" size={42} />
+                        </span>
+                        <div>
+                          <strong>{t('you')}</strong>
+                          <p>{t(profile.name)}</p>
+                          <StatusIndicator>{t('localProfile')}</StatusIndicator>
+                        </div>
+                      </div>
+                      <p className="muted coop-note">{t('coopUnavailable')}</p>
+                      <GameButton variant="ghost" onClick={() => changeScreen('characters')}>
+                        {t('characters')}
+                        <Icon name="arrow" />
+                      </GameButton>
+                    </GamePanel>
+                    <GamePanel title={t('mission')} eyebrow={t('missionCode')}>
+                      <div className="lobby-mission-image">
+                        <StationScene variant="field" />
+                      </div>
+                      <h3>{state.mission === 'recovery' ? t('missionName') : t('tutorial')}</h3>
+                      <p className="muted future-copy">
+                        {state.mission === 'recovery' ? t('missionDesc') : t('tutorialDesc')}
+                      </p>
+                      <GameButton variant="ghost" onClick={() => changeScreen('missions')}>
+                        {t('changeMission')}
+                        <Icon name="arrow" />
+                      </GameButton>
+                    </GamePanel>
+                  </div>
+                  <GamePanel title={t('kit')}>
+                    <div className="equipment-slots">
+                      {equipment.map((entry, index) => (
+                        <EquipmentSlot
+                          key={entry.id}
+                          label={t(entry.name)}
+                          index={index + 1}
+                          active={state.equipment === index}
+                          onSelect={() => {
+                            state.selectEquipment(index);
+                            changeScreen('inventory');
+                          }}
+                        >
+                          <Icon name={entry.icon} size={30} />
+                        </EquipmentSlot>
+                      ))}
+                    </div>
+                  </GamePanel>
+                  <div className="page-action-bar">
+                    <div>
+                      <StatusIndicator tone={state.ready ? 'teal' : 'amber'}>
+                        {state.ready ? t('readyStatus') : t('notReady')}
+                      </StatusIndicator>
+                      <p className="muted small-copy">{t('previewExplanation')}</p>
+                    </div>
+                    <div className="dh-actions">
+                      <GameButton
+                        aria-pressed={state.ready}
+                        onClick={() => state.setReady(!state.ready)}
+                      >
+                        {state.ready ? t('ready') : t('notReady')}
+                      </GameButton>
+                      <GameButton
+                        variant="primary"
+                        disabled={!state.ready}
+                        onClick={() => {
+                          void openHud();
+                        }}
+                      >
+                        {t('launchPreview')}
+                        <Icon name="arrow" />
+                      </GameButton>
+                    </div>
+                  </div>
+                </>
+              )}
+              {screen === 'settings' && (
+                <SettingsScreen
+                  onReset={() => setOverlay('reset')}
+                  onCheck={() => {
+                    void check();
+                  }}
+                />
+              )}
+              {screen === 'inventory' && (
+                <>
+                  <GameTabs<'tools' | 'artifacts'>
+                    panelId="inventory-panel"
+                    label={t('inventory')}
+                    tabs={(['tools', 'artifacts'] as const).map((id) => ({ id, label: t(id) }))}
+                    value={inventoryTab}
+                    onChange={setInventoryTab}
+                  />
+                  <div id="inventory-panel" role="tabpanel" aria-label={t(inventoryTab)}>
+                    {inventoryTab === 'tools' ? (
+                      <div className="inventory-layout">
+                        <div className="stack">
+                          {equipment.map((entry, index) => (
+                            <ItemCard
+                              key={entry.id}
+                              title={t(entry.name)}
+                              description={t(entry.description)}
+                              icon={entry.icon}
+                              selected={state.equipment === index}
+                              onSelect={() => state.selectEquipment(index)}
+                            />
+                          ))}
+                        </div>
+                        <GamePanel title={t('equipmentDetail')}>
+                          <p className="dh-eyebrow">{t('baselineKit')}</p>
+                          <div className="equipment-preview">
+                            <div className="equipment-orbit" />
+                            <Icon name={item.icon} size={100} />
+                          </div>
+                          <h3>{t(item.name)}</h3>
+                          <p className="muted future-copy">{t(item.description)}</p>
+                          <StatusIndicator>{t('sampleData')}</StatusIndicator>
+                          <GameButton variant="ghost" onClick={() => state.back()}>
+                            <Icon name="back" />
+                            {t('back')}
+                          </GameButton>
+                        </GamePanel>
+                      </div>
+                    ) : (
+                      <GamePanel>
+                        <EmptyState title={t('noArtifacts')} description={t('noArtifactsDesc')}>
+                          <GameButton onClick={() => changeScreen('missions')}>
+                            {t('explore')}
+                          </GameButton>
+                        </EmptyState>
+                      </GamePanel>
+                    )}
+                  </div>
+                </>
+              )}
+              {screen === 'loading' && (
+                <>
+                  {loadState === 'error' ? (
+                    <ErrorState
+                      title={t('loadingFailed')}
+                      description={t('loadingErrorDesc')}
+                      retryLabel={t('reload')}
+                      onRetry={() => window.location.reload()}
+                    />
+                  ) : (
+                    <LoadingScreen
+                      title={t('loadingTitle')}
+                      description={
+                        loadState === 'loading' ? t('loadingDesc') : t('loadingDemoDesc')
+                      }
+                      label={loadState === 'loading' ? t('loadingLabel') : t('loadingDemo')}
+                    >
+                      {loadState !== 'loading' && (
+                        <GameButton
+                          variant="primary"
+                          onClick={() => {
+                            void openHud();
+                          }}
+                        >
+                          {t('launchPreview')}
+                          <Icon name="arrow" />
+                        </GameButton>
+                      )}
+                    </LoadingScreen>
+                  )}
+                </>
+              )}
+              {screen === 'hud' && hudModule && (
+                <hudModule.Component onPause={() => setOverlay('pause')} />
+              )}
+              {screen === 'hud' && !hudModule && (
+                <ErrorState
+                  title={t('loadingFailed')}
+                  description={t('loadingDesc')}
+                  retryLabel={t('retry')}
+                  onRetry={() => {
+                    void openHud();
+                  }}
+                />
+              )}
+              {screen === 'results' && (
+                <>
+                  <GameTabs<'success' | 'withdrawn' | 'lost'>
+                    panelId="results-panel"
+                    label={t('reportOutcome')}
+                    value={outcome}
+                    onChange={setOutcome}
+                    tabs={(['success', 'withdrawn', 'lost'] as const).map((id) => ({
+                      id,
+                      label: t(id),
+                    }))}
+                  />
+                  <div
+                    id="results-panel"
+                    className="results-layout"
+                    role="tabpanel"
+                    aria-label={t(outcome)}
+                  >
+                    <GamePanel>
+                      <div className={`report-seal seal-${outcome}`}>
+                        <Icon
+                          name={
+                            outcome === 'success'
+                              ? 'check'
+                              : outcome === 'withdrawn'
+                                ? 'back'
+                                : 'close'
+                          }
+                          size={64}
+                        />
+                      </div>
+                      <div className="report-summary">
+                        <p className="dh-eyebrow">{t('reportOutcome')}</p>
+                        <h2>{t(outcome)}</h2>
+                        <p className="muted">{t(`${outcome}Desc`)}</p>
+                        <StatusIndicator tone="amber">{t('sampleData')}</StatusIndicator>
+                      </div>
+                    </GamePanel>
+                    <GamePanel>
+                      <EmptyState title={t('settlement')} description={t('settlementDesc')} />
+                    </GamePanel>
+                  </div>
+                  <div className="page-action-bar">
+                    <p className="dh-eyebrow">{t('prototypeNote')}</p>
+                    <GameButton variant="primary" onClick={() => changeScreen('main')}>
+                      {t('returnStation')}
+                      <Icon name="arrow" />
+                    </GameButton>
+                  </div>
+                </>
+              )}
+            </>
+          )}
+        </main>
+        <footer className="app-footer">
+          <div className="input-hints">
+            <span>
+              <kbd>↑ ↓</kbd> {t('keyboardHint')}
+            </span>
+            <span>
+              <kbd>↵ / A</kbd> {t('selectHint')}
+            </span>
+            <span>
+              <kbd>ESC / B</kbd> {t('backHint')}
+            </span>
+          </div>
+          <span className="touch-hint">{t('touchHint')}</span>
+          <div className="footer-right">
+            <GameTooltip label={t('prototypeNote')}>
+              <Icon name="eye" size={15} />
+            </GameTooltip>
+            <button onClick={() => changeScreen('loading')}>{t('loading')}</button>
+            <button onClick={() => changeScreen('results')}>{t('results')}</button>
+            <span>{t('build')}</span>
+          </div>
+        </footer>
+      </div>
+      <GameModal
+        open={overlay === 'help'}
+        title={t('helpTitle')}
+        closeLabel={t('close')}
+        onClose={() => setOverlay(null)}
+      >
+        <p>{t('helpDesc')}</p>
+        <div className="dh-actions">
+          <GameButton variant="primary" onClick={() => setOverlay(null)}>
+            {t('close')}
+          </GameButton>
+        </div>
+      </GameModal>
+      <GameModal
+        open={overlay === 'pause'}
+        title={t('pauseTitle')}
+        closeLabel={t('close')}
+        onClose={() => setOverlay(null)}
+      >
+        <p>{t('pauseDesc')}</p>
+        <div className="pause-actions">
+          <GameButton variant="primary" onClick={() => setOverlay(null)}>
+            {t('resume')}
+            <Icon name="arrow" />
+          </GameButton>
+          <GameButton
+            onClick={() => {
+              setOverlay(null);
+              changeScreen('settings');
+            }}
+          >
+            {t('settings')}
+          </GameButton>
+          <GameButton
+            onClick={() => {
+              setOverlay(null);
+              changeScreen('inventory');
+            }}
+          >
+            {t('inventory')}
+          </GameButton>
+          <GameButton
+            onClick={() => {
+              setOverlay(null);
+              changeScreen('results');
+            }}
+          >
+            {t('viewReport')}
+          </GameButton>
+          <GameButton variant="danger" onClick={() => setOverlay('leave')}>
+            {t('leave')}
+          </GameButton>
+        </div>
+      </GameModal>
+      <ConfirmDialog
+        open={overlay === 'leave' || overlay === 'reset'}
+        title={t(overlay === 'reset' ? 'resetTitle' : 'leaveTitle')}
+        description={t(overlay === 'reset' ? 'resetDesc' : 'leaveDesc')}
+        confirmLabel={t('confirm')}
+        cancelLabel={t('cancel')}
+        onClose={() => setOverlay(overlay === 'leave' ? 'pause' : null)}
+        onConfirm={() => {
+          if (overlay === 'reset') state.resetPreferences();
+          else changeScreen('main');
+          setOverlay(null);
+        }}
+      />
+      {notification && (
+        <Notification
+          title={t(notification)}
+          dismissLabel={t('close')}
+          onDismiss={() => setNotification(null)}
+        >
+          <p>{t('prototypeNote')}</p>
+        </Notification>
+      )}
+    </div>
   );
 }
