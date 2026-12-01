@@ -140,7 +140,8 @@ thiết bị; **nghiên cứu viên Vũ Mộc** diễn giải hồ sơ và chăm
 
 ## 5. Điều khiển và tương tác
 
-Góc nhìn thứ nhất, đi/chạy/cúi; không jump/platforming bắt buộc. Chuột để nhìn,
+Góc nhìn thứ nhất, đi/chạy/cúi; jump và góc nhìn thứ ba là tùy chọn theo yêu cầu
+controller mới. Không jump/platforming bắt buộc. Xem [controller M0](PLAYER_CONTROLLER.md). Chuột để nhìn,
 WASD di chuyển; thao tác có remap, hold/toggle; cảm ứng có joystick, kéo nhìn
 và action button theo ngữ cảnh. Đèn đeo người hoạt động khi đang dùng hai tay.
 

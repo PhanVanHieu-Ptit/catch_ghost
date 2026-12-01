@@ -68,3 +68,4 @@ export class FixedStepRunner {
 }
 
 export * from './engine.js';
+export * from './player.js';

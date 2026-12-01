@@ -1,5 +1,6 @@
 import { createStore } from 'zustand/vanilla';
 import { defaultSimulationConfig } from '@da-hanh/content';
+import type { PlayerState, PrototypeEvent } from '@da-hanh/game-core';
 export interface SessionSnapshot {
   fixedStepHz: number;
   fps: number;
@@ -14,7 +15,10 @@ export interface SessionSnapshot {
   target: 'door' | 'pickup' | 'end' | null;
   collected: boolean;
   completed: boolean;
-  event: 'door' | 'pickup' | 'blocked' | 'finish' | null;
+  event: PrototypeEvent | null;
+  playerState: PlayerState;
+  stamina: number;
+  grounded: boolean;
 }
 export function createSessionStore() {
   return createStore<SessionSnapshot>(() => ({
@@ -32,5 +36,8 @@ export function createSessionStore() {
     collected: false,
     completed: false,
     event: null,
+    playerState: 'Idle',
+    stamina: 100,
+    grounded: false,
   }));
 }

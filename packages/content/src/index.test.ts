@@ -20,7 +20,7 @@ it('accepts the technical baseline and rejects unsafe timestep configuration', (
 
 it('rejects an invalid prototype before a partial physics world can be created', () => {
   expect(prototypeSchema.safeParse(prototypeDefinition).success).toBe(true);
-  expect(prototypeSchema.safeParse({ ...prototypeDefinition, speed: -1 }).success).toBe(false);
+  expect(prototypeSchema.safeParse({ ...prototypeDefinition, gravity: -1 }).success).toBe(false);
   expect(
     prototypeSchema.safeParse({
       ...prototypeDefinition,
@@ -39,4 +39,16 @@ it('rejects an invalid prototype before a partial physics world can be created',
       entities: prototypeDefinition.entities.map((entity) => ({ ...entity, size: [0, 1, 1] })),
     }).success,
   ).toBe(false);
+});
+
+it('rejects impossible movement, stance and stamina tuning', () => {
+  for (const controller of [
+    { ...prototypeDefinition.controller, sprintSpeed: 1 },
+    { ...prototypeDefinition.controller, crouchHalfHeight: 0.7 },
+    { ...prototypeDefinition.controller, sprintDrain: 0 },
+    { ...prototypeDefinition.controller, sprintRecovery: 101 },
+    { ...prototypeDefinition.controller, hardLoad: 10 },
+    { ...prototypeDefinition.controller, maxSlopeDegrees: 60, slideSlopeDegrees: 45 },
+  ])
+    expect(prototypeSchema.safeParse({ ...prototypeDefinition, controller }).success).toBe(false);
 });

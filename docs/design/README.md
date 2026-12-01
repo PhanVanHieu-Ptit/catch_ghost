@@ -41,3 +41,7 @@ config để vô hiệu hóa invariant. Thay đổi luật cần sửa contract 
 
 [Nền tảng engine M0 đã triển khai](../ENGINE_FOUNDATION.md) mô tả sandbox kỹ thuật,
 tách khỏi nghiệm thu vòng chơi P0 và co-op P1.
+
+[Player Controller M0 mở rộng](../PLAYER_CONTROLLER.md) có
+[tuning riêng](config/player-controller.default.json) và
+[schema](config/player-controller.schema.json); không thay full mission balance loader.

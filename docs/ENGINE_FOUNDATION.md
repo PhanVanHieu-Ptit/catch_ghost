@@ -102,3 +102,12 @@ có jump/crouch/stairs, AI, mission timer hoặc physics/network determinism.
 Rapier compat đóng gói WASM base64 làm lazy chunk engine lớn (khoảng 5.3 MB trước
 gzip); Vite cảnh báo chunk size. Production asset streaming/compression và
 performance budgets cần được đo/tối ưu ở nhiệm vụ sau.
+
+## Player Controller mở rộng — 01/12/2026
+
+[Xem controller contract](PLAYER_CONTROLLER.md): WASD, sprint/crouch/jump, stamina,
+state machine, remapping/hold-toggle, analog touch joystick, camera thứ ba tùy
+chọn, KCC slope/stairs/ground/ceiling/clearance, camera clipping và avatar/audio
+blockout. Mô tả WASD/D-pad ở trên là nền tảng ban đầu; controller mới thay
+D-pad bằng joystick trên thiết bị có coarse pointer. Carrying có cờ nhặt mẫu;
+Capturing/Incapacitated có API activity, chưa có hệ thống capture/damage nhiệm vụ.

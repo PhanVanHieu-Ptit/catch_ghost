@@ -99,3 +99,19 @@ nearest-hit/reach, pickup một lần, end predicate, pause, restart, lỗi asse
 và touch emulation. Scene/tuning nằm ở `packages/content/src/prototype.json`, được
 validate; không sửa baseline `docs/design/config` hoặc tuyên bố DC/PA/CI mission
 acceptance hoàn thành. Chưa có full P0 loop hoặc kiểm chứng trên thiết bị thật.
+
+## Nghiệm thu player motor M0
+
+| ID | Scenario | Kết quả yêu cầu | Bằng chứng trong repo |
+| --- | --- | --- | --- |
+| PC-01 | Analog/diagonal/yaw, 30/60/144 FPS và pause | Không tăng tốc chéo; distance/stamina theo fixed tick; pause đóng băng | `player.test.ts`, `PhysicsWorld.test.ts` |
+| PC-02 | Sprint cạn, giữ nút, chờ và hồi | Clamp 0/max; regen delay; hồi ngưỡng rồi chạy lại | `player.test.ts` |
+| PC-03 | Idle/walk/run/crouch/jump/fall, interaction/carry/capture/incapacitation | Guard và ưu tiên state; activity không bỏ qua movement restrictions | `player.test.ts`, route integration |
+| PC-04 | Floor, wall, low beam, stair, high step, slope và ceiling | Không xuyên; headroom guard; tiếp đất; bậc thấp/dốc hợp lệ đi được | `PlayerMotor.test.ts`, `PhysicsWorld.test.ts` dùng Rapier thật |
+| PC-05 | Camera 1st/3rd, tường/góc, bobbing off | Volume sweep; smoothing; không bob khi tắt | `CameraController.test.ts`, `PlayerMotor.test.ts`, E2E options |
+| PC-06 | Remap, toggle, joystick + look/buttons, lock fallback/blur | Pointer độc lập; nhả input; không gửi movement từ settings | `InputManager.test.ts`, `engine.spec.ts` |
+| PC-07 | Đổi pose carry → idle và footsteps | Cross-fade; reset pose; bước chỉ theo travel trên ground | `AnimationManager.test.ts`, `player.test.ts` |
+
+PC-03 kiểm chứng Capturing/Incapacitated qua motor context; chưa nghiệm thu
+capture/damage nhiệm vụ hoặc server authority. Browser touch emulation chưa
+là QA tablet/mobile thật. Chi tiết: [Player Controller](../PLAYER_CONTROLLER.md).

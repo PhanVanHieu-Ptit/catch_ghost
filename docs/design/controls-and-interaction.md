@@ -80,3 +80,11 @@ một vật khác khi target mất. Không auto-spam cho đến khi tương tác
 touch D-pad nhiều pointer, E/nút tương tác, pause/blur release và raycast reach/LOS.
 Nhặt mẫu kiểm định tức thời không thực hiện pickup channel/carry của P0; chưa có
 revive, target cycling, ping, unstuck hoặc gamepad gameplay.
+
+## Player controller M0 mở rộng
+
+[Contract triển khai](../PLAYER_CONTROLLER.md) và [tuning](config/player-controller.default.json)
+quy định motor hiện tại. Space nhảy tùy chọn; không bắt buộc platforming. Có
+remap trong phiên, hold/toggle sprint/crouch, joystick analog thật và touch look
+độc lập. Jump là edge; blur/lock loss/pause xóa cả latch. Instant interaction
+M0 đi qua state Interacting một tick, không hoàn thành channel/custody P0.
