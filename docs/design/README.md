@@ -45,3 +45,7 @@ tách khỏi nghiệm thu vòng chơi P0 và co-op P1.
 [Player Controller M0 mở rộng](../PLAYER_CONTROLLER.md) có
 [tuning riêng](config/player-controller.default.json) và
 [schema](config/player-controller.schema.json); không thay full mission balance loader.
+
+Runtime sandbox: [Interaction và Physics Objects](../INTERACTION_SYSTEM.md),
+baseline `config/interaction-objects.default.json` và schema tương ứng. Đây là
+loader kỹ thuật cùng prototype, chưa là full mission design-config loader.

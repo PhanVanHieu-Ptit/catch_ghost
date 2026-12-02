@@ -115,3 +115,17 @@ acceptance hoàn thành. Chưa có full P0 loop hoặc kiểm chứng trên thi�
 PC-03 kiểm chứng Capturing/Incapacitated qua motor context; chưa nghiệm thu
 capture/damage nhiệm vụ hoặc server authority. Browser touch emulation chưa
 là QA tablet/mobile thật. Chi tiết: [Player Controller](../PLAYER_CONTROLLER.md).
+
+## Nghiệm thu interaction/cargo sandbox M0 — 02/12/2026
+
+| ID | Scenario | Yêu cầu | Bằng chứng |
+| --- | --- | --- | --- |
+| IO-01 | Ray, priority, stale target/permission | Không xuyên occluder, không commit target hủy | `interaction.test.ts`, `PhysicsWorld.test.ts` |
+| IO-02 | Nhặt/thả/xoay/đặt | Một collider/ID, placement support/clearance, load giải phóng | `Objects.test.ts`, browser route |
+| IO-03 | Heavy carry / overweight | Chặn quá hard cap, giảm tốc, chặn sprint/jump hai tay, drain/hồi stamina | `Objects.test.ts`, `player.test.ts` |
+| IO-04 | Hai actor tranh vật / pair mất owner | Một owner solo, chờ đủ pair, chia đủ mass, hạ khi rời hoặc quá xa | `Objects.test.ts` (domain nhiều actor, chưa network) |
+| IO-05 | Wall/blocked/bounds/penetration | Không kéo xuyên, timeout hạ, recovery giữ ID/integrity | `Objects.test.ts` Rapier |
+| IO-06 | Impact / rest / máy đo | Damage khi vượt ngưỡng, không drain lúc nằm yên; pin/counters/readings thật | `Objects.test.ts` |
+
+Chi tiết và giới hạn: [Interaction System](../INTERACTION_SYSTEM.md). Các IO
+không thay thế CI/PA/MP nghiệm thu nhiệm vụ, network hoặc thiết bị thật.

@@ -88,3 +88,11 @@ quy định motor hiện tại. Space nhảy tùy chọn; không bắt buộc pl
 remap trong phiên, hold/toggle sprint/crouch, joystick analog thật và touch look
 độc lập. Jump là edge; blur/lock loss/pause xóa cả latch. Instant interaction
 M0 đi qua state Interacting một tick, không hoàn thành channel/custody P0.
+
+## Interaction sandbox mở rộng — 02/12/2026
+
+[Contract triển khai](../INTERACTION_SYSTEM.md) thay thế pickup xóa collider M0
+bằng registry/prompt/action priority và cargo dynamic. Có G thả, V đặt, R/T xoay,
+I hồ sơ, U dùng máy đo; cả nút UI/remap VI/EN. Ray reach/LOS/permission được
+kiểm lại lúc commit; target hủy không commit. Chưa có mission channel/revive/ping
+hoặc multiplayer transport. Baseline kỹ thuật: `config/interaction-objects.*.json`.

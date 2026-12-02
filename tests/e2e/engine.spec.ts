@@ -4,6 +4,7 @@ async function launch(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await page.getByRole('combobox', { name: 'Chất lượng', exact: true }).selectOption('low');
   await page.getByRole('button', { name: 'Chẩn đoán', exact: true }).click();
   await expect
     .poll(async () => Number(await page.getByTestId('engine-calls').textContent()))
@@ -20,22 +21,25 @@ test('renders a real scene, completes the route, pauses and starts a clean sessi
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await launch(page);
-  await expect(page.getByTestId('engine-colliders')).toHaveText('20');
+  await expect(page.getByTestId('engine-colliders')).toHaveText('24');
   await page.screenshot({ path: testInfo.outputPath('engine-room.png') });
   await page.locator('canvas').focus();
+  await page.keyboard.down('ControlLeft');
   await page.keyboard.down('w');
   await expect(page.getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })).toBeEnabled();
   await page.keyboard.up('w');
+  await expect(page.getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })).toBeEnabled();
   await page.keyboard.press('e');
+  await page.keyboard.up('ControlLeft');
   await expect(
     page.getByText('Đã nhặt mẫu vật · Qua cửa, tìm bảng xanh cuối hành lang.'),
   ).toBeVisible();
-  await expect(page.getByTestId('engine-colliders')).toHaveText('19');
+  await expect(page.getByTestId('engine-colliders')).toHaveText('24');
   await page.keyboard.down('w');
   await expect(page.getByRole('button', { name: 'Mở / đóng cửa E', exact: true })).toBeEnabled();
   await page.keyboard.up('w');
   await page.keyboard.press('e');
-  await expect(page.getByRole('status')).toContainText('[Tiếng cửa trượt]');
+  await expect(page.getByTestId('door-state')).toHaveText('Cửa đang mở');
   await page.keyboard.press('Escape');
   const pausedZ = await z(page);
   await page.keyboard.down('w');
@@ -58,7 +62,7 @@ test('renders a real scene, completes the route, pauses and starts a clean sessi
   await page.getByRole('button', { name: 'Chạy lại từ đầu' }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: 'Chẩn đoán', exact: true }).click();
-  await expect(page.getByTestId('engine-colliders')).toHaveText('20');
+  await expect(page.getByTestId('engine-colliders')).toHaveText('24');
   await expect.poll(() => z(page)).toBe(3.5);
   await page.getByRole('button', { name: 'Trở về trạm', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Vào prototype 3D', exact: true })).toBeVisible();
@@ -74,7 +78,7 @@ test('reports an asset failure and retries without retaining an old world', asyn
   await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: 'Chẩn đoán', exact: true }).click();
-  await expect(page.getByTestId('engine-colliders')).toHaveText('20');
+  await expect(page.getByTestId('engine-colliders')).toHaveText('24');
 });
 
 test('recovers from WebGL context loss and leaves while assets are loading', async ({ page }) => {
@@ -143,6 +147,11 @@ test.describe('touch sandbox', () => {
     const stick = { id: 1, x: joystick.x + joystick.width / 2, y: joystick.y + 5 };
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [stick] });
     await expect.poll(() => z(page)).toBeLessThan(2.9);
+    // Keep the joystick finger captured but neutral while resolving the context button.
+    // This avoids walking beyond the target during browser/renderer scheduling delays.
+    const neutral = { ...stick, y: joystick.y + joystick.height / 2 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [neutral] });
+    await expect(page.getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })).toBeEnabled();
     const interact = await page
       .getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })
       .boundingBox();
@@ -154,7 +163,7 @@ test.describe('touch sandbox', () => {
     };
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchStart',
-      touchPoints: [stick, button],
+      touchPoints: [neutral, button],
     });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [button] });
     await expect(
@@ -174,6 +183,16 @@ test.describe('touch sandbox', () => {
     await expect.poll(() => z(page)).toBeLessThan(afterInteract - 0.3);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(page.getByTestId('player-state')).toHaveText('Đang mang mẫu');
+    // Secondary touches must also trigger object commands without a synthesized click.
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [stick] });
+    const drop = await page.getByRole('button', { name: 'Thả đồ G', exact: true }).boundingBox();
+    if (!drop) throw new Error('Drop button missing');
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [stick, { id: 4, x: drop.x + drop.width / 2, y: drop.y + drop.height / 2 }],
+    });
+    await expect(page.getByTestId('cargo-load')).toContainText('0.0 kg');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   });
 });
 
@@ -282,4 +301,39 @@ test('clears held input on pointer-lock loss events and window blur', async ({ p
   await page.keyboard.up('w');
   await page.getByRole('button', { name: 'Tiếp tục kiểm định', exact: true }).last().click();
   await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+});
+
+test('carries a real object, inspects its record, places it and clears the weight', async ({
+  page,
+}, testInfo) => {
+  await launch(page);
+  await page.locator('canvas').focus();
+  await page.keyboard.down('ControlLeft');
+  await page.keyboard.down('w');
+  await expect(page.getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })).toBeEnabled();
+  await page.keyboard.up('w');
+  await expect(page.getByRole('button', { name: 'Nhặt mẫu vật E', exact: true })).toBeEnabled();
+  await page.keyboard.press('e');
+  await page.keyboard.up('ControlLeft');
+  await expect(page.getByTestId('cargo-load')).toContainText('3.0 kg');
+  await expect(page.getByTestId('engine-colliders')).toHaveText('24');
+  await page.getByRole('button', { name: 'Xem hồ sơ I', exact: true }).click();
+  const record = page.getByRole('region', { name: 'Hồ sơ cổ vật' });
+  await expect(record).toContainText('Mẫu Chuông Im');
+  await expect(record).toContainText('3 kg');
+  await record.getByRole('button', { name: 'Đóng', exact: true }).click();
+  await expect(record).toHaveCount(0);
+  await page.getByRole('button', { name: 'Xoay phải R', exact: true }).click();
+  // Look down and away from the display stand to find a broad clear floor area.
+  await page.mouse.move(750, 220);
+  await page.mouse.down();
+  await page.mouse.move(450, 650, { steps: 20 });
+  await page.mouse.up();
+  const place = page.getByRole('button', { name: 'Đặt đồ V', exact: true });
+  await expect(place).toBeEnabled();
+  await page.screenshot({ path: testInfo.outputPath('object-placement.png') });
+  await place.click();
+  await expect(page.getByTestId('cargo-load')).toContainText('0.0 kg');
+  await expect(page.getByRole('button', { name: 'Thả đồ G', exact: true })).toBeDisabled();
+  await expect(page.getByTestId('engine-colliders')).toHaveText('24');
 });

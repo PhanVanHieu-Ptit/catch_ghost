@@ -1,5 +1,11 @@
 import RAPIER from '@dimforge/rapier3d-compat';
-import type { EnginePhysics, PhysicsPort, PrototypeDefinition } from '@da-hanh/game-core';
+import type {
+  EnginePhysics,
+  PhysicsPort,
+  PrototypeDefinition,
+  ObjectPose,
+  Placement,
+} from '@da-hanh/game-core';
 import type { Vector3 } from '@da-hanh/shared';
 
 let initialization: Promise<void> | undefined;
@@ -21,6 +27,16 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
   private readonly ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 });
   private readonly nextPosition = { x: 0, y: 0, z: 0 };
   private disposed = false;
+  private readonly cargo = new Map<
+    string,
+    { shape: RAPIER.Cuboid; query: RAPIER.Cuboid; weight: number; half: Vector3 }
+  >();
+  private readonly carryTargets = new Map<string, Vector3>();
+  private readonly held = new Set<string>();
+  private readonly impacts = new Map<string, number>();
+  private readonly velocities = new Map<string, Vector3>();
+  private readonly events = new RAPIER.EventQueue(true);
+  private readonly tuning: PrototypeDefinition['objects'];
   private crouched = false;
   grounded = false;
   ceiling = false;
@@ -34,6 +50,7 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
   private readonly stepHeight: number;
   private readonly stepWidth: number;
   constructor(config: PrototypeDefinition) {
+    this.tuning = config.objects;
     const tuning = config.controller;
     this.standingShape = new RAPIER.Capsule(config.playerHalfHeight, config.playerRadius);
     this.crouchingShape = new RAPIER.Capsule(tuning.crouchHalfHeight, config.playerRadius);
@@ -55,13 +72,40 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
       const body = this.world.createRigidBody(
         (entity.kind === 'player' || entity.kind === 'door'
           ? RAPIER.RigidBodyDesc.kinematicPositionBased()
-          : RAPIER.RigidBodyDesc.fixed()
+          : entity.cargo
+            ? RAPIER.RigidBodyDesc.dynamic()
+                .setCcdEnabled(true)
+                .setLinearDamping(0.6)
+                .setAngularDamping(4)
+            : RAPIER.RigidBodyDesc.fixed()
         ).setTranslation(x, y, z),
       );
       const shape =
         entity.kind === 'player'
           ? RAPIER.ColliderDesc.capsule(config.playerHalfHeight, config.playerRadius)
           : RAPIER.ColliderDesc.cuboid(entity.size[0] / 2, entity.size[1] / 2, entity.size[2] / 2);
+      if (entity.cargo) {
+        shape
+          .setMass(entity.cargo.weight)
+          .setFriction(0.8)
+          .setRestitution(0.08)
+          .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS);
+        const [hx, hy, hz] = entity.size.map((v) => v / 2) as [number, number, number];
+        this.cargo.set(entity.id, {
+          shape: new RAPIER.Cuboid(hx, hy, hz),
+          query: new RAPIER.Cuboid(
+            Math.max(0.01, hx - 0.025),
+            Math.max(0.01, hy - 0.025),
+            Math.max(0.01, hz - 0.025),
+          ),
+          weight: entity.cargo.weight,
+          half: { x: hx, y: hy, z: hz },
+        });
+      }
+      // Group 1: character, group 2: architecture, group 4: cargo.
+      shape.setCollisionGroups(
+        entity.kind === 'player' ? 0x00010006 : entity.cargo ? 0x00040007 : 0x00020007,
+      );
       const collider = this.world.createCollider(shape, body);
       this.bodies.set(entity.id, body);
       this.ids.set(collider.handle, entity.id);
@@ -80,7 +124,13 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     if (this.grounded && delta.y <= 0)
       this.controller.enableAutostep(this.stepHeight, this.stepWidth, false);
     else this.controller.disableAutostep();
-    this.controller.computeColliderMovement(this.capsule, delta);
+    this.controller.computeColliderMovement(
+      this.capsule,
+      delta,
+      undefined,
+      this.capsule.collisionGroups(),
+      (collider) => !this.held.has(this.ids.get(collider.handle) ?? ''),
+    );
     const movement = this.controller.computedMovement();
     this.grounded = this.controller.computedGrounded();
     this.ceiling = delta.y > 0 && movement.y < delta.y - 0.001;
@@ -132,6 +182,8 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
       undefined,
       undefined,
       this.capsule,
+      undefined,
+      (collider) => !this.held.has(this.ids.get(collider.handle) ?? ''),
     );
     const fraction = hit ? Math.max(0, hit.time_of_impact - 0.01) : 1;
     output.x = origin.x + direction.x * fraction;
@@ -155,23 +207,310 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     this.ids.delete(body.collider(0).handle);
     this.world.removeRigidBody(body);
     this.bodies.delete(id);
+    this.cargo.delete(id);
+    this.held.delete(id);
+    this.carryTargets.delete(id);
+    this.impacts.delete(id);
+    this.velocities.delete(id);
   }
-  private cast(origin: Vector3, direction: Vector3, maxDistance: number) {
+  private cast(origin: Vector3, direction: Vector3, maxDistance: number, exclude?: string) {
     Object.assign(this.ray.origin, origin);
     Object.assign(this.ray.dir, direction);
-    return this.world.castRay(this.ray, maxDistance, true, undefined, undefined, this.capsule);
+    return this.world.castRay(
+      this.ray,
+      maxDistance,
+      true,
+      undefined,
+      undefined,
+      this.capsule,
+      undefined,
+      (c) => this.ids.get(c.handle) !== exclude,
+    );
   }
-  trace(origin: Vector3, direction: Vector3, maxDistance: number): string | null {
-    const hit = this.cast(origin, direction, maxDistance);
+  trace(origin: Vector3, direction: Vector3, maxDistance: number, exclude?: string): string | null {
+    const hit = this.cast(origin, direction, maxDistance, exclude);
     return hit ? (this.ids.get(hit.collider.handle) ?? null) : null;
   }
   raycast(origin: Vector3, direction: Vector3, maxDistance: number): Vector3 | null {
     const hit = this.cast(origin, direction, maxDistance);
     return hit ? this.ray.pointAt(hit.timeOfImpact) : null;
   }
+  readObject(id: string, pose: ObjectPose): boolean {
+    const body = this.bodies.get(id);
+    if (!body || !this.cargo.has(id)) return false;
+    Object.assign(pose.position, body.translation());
+    Object.assign(pose.rotation, body.rotation());
+    return true;
+  }
+  setHeld(id: string, held: boolean): void {
+    const body = this.bodies.get(id);
+    if (!body) return;
+    if (held) this.held.add(id);
+    else {
+      this.held.delete(id);
+      this.carryTargets.delete(id);
+    }
+    body.setGravityScale(held ? 0 : 1, true);
+    body.collider(0).setCollisionGroups(held ? 0x00040006 : 0x00040007);
+  }
+  releaseObject(id: string): void {
+    const body = this.bodies.get(id);
+    if (!body) return;
+    body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+    body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+  }
+  private objectFilter = (id: string) => (c: RAPIER.Collider) => {
+    const other = this.ids.get(c.handle);
+    return other !== id && other !== 'player';
+  };
+  driveObject(id: string, target: Vector3, yaw: number, seconds: number): boolean {
+    const body = this.bodies.get(id),
+      cargo = this.cargo.get(id);
+    if (!body || !cargo) return false;
+    const p = body.translation(),
+      v = body.linvel(),
+      t = this.tuning;
+    const previous = this.carryTargets.get(id);
+    const targetVelocity = previous
+      ? {
+          x: (target.x - previous.x) / seconds,
+          y: (target.y - previous.y) / seconds,
+          z: (target.z - previous.z) / seconds,
+        }
+      : { x: 0, y: 0, z: 0 };
+    const targetSpeed = Math.min(
+      1,
+      t.maxSpeed /
+        Math.max(0.001, Math.hypot(targetVelocity.x, targetVelocity.y, targetVelocity.z)),
+    );
+    this.carryTargets.set(id, { ...target });
+    const acceleration = {
+      x: (target.x - p.x) * t.spring + (targetVelocity.x * targetSpeed - v.x) * t.damping,
+      y: (target.y - p.y) * t.spring + (targetVelocity.y * targetSpeed - v.y) * t.damping,
+      z: (target.z - p.z) * t.spring + (targetVelocity.z * targetSpeed - v.z) * t.damping,
+    };
+    const factor = Math.min(
+      1,
+      t.maxAcceleration /
+        Math.max(0.001, Math.hypot(acceleration.x, acceleration.y, acceleration.z)),
+    );
+    const velocity = {
+      x: v.x + acceleration.x * factor * seconds,
+      y: v.y + acceleration.y * factor * seconds,
+      z: v.z + acceleration.z * factor * seconds,
+    };
+    const speedFactor = Math.min(
+      1,
+      t.maxSpeed / Math.max(0.001, Math.hypot(velocity.x, velocity.y, velocity.z)),
+    );
+    velocity.x *= speedFactor;
+    velocity.y *= speedFactor;
+    velocity.z *= speedFactor;
+    const hit = this.world.castShape(
+      p,
+      body.rotation(),
+      velocity,
+      cargo.query,
+      0.015,
+      seconds,
+      true,
+      undefined,
+      undefined,
+      body.collider(0),
+      undefined,
+      this.objectFilter(id),
+    );
+    const travel = hit ? Math.max(0, hit.time_of_impact / seconds - 0.02) : 1;
+    velocity.x *= travel;
+    velocity.y *= travel;
+    velocity.z *= travel;
+    body.setLinvel(velocity, true);
+    const q = body.rotation();
+    const currentYaw = Math.atan2(2 * (q.w * q.y + q.x * q.z), 1 - 2 * (q.y * q.y + q.z * q.z));
+    const delta = Math.atan2(Math.sin(yaw - currentYaw), Math.cos(yaw - currentYaw));
+    const nextYaw =
+      currentYaw +
+      Math.max(-t.maxAngularSpeed * seconds, Math.min(t.maxAngularSpeed * seconds, delta));
+    const next = { x: 0, y: Math.sin(nextYaw / 2), z: 0, w: Math.cos(nextYaw / 2) };
+    // Small fixed-tick yaw steps and a conservative swept rotation envelope prevent corner clipping.
+    const envelope = new RAPIER.Cuboid(
+      cargo.half.x + cargo.half.z * Math.abs(Math.sin(nextYaw - currentYaw)),
+      cargo.half.y,
+      cargo.half.z + cargo.half.x * Math.abs(Math.sin(nextYaw - currentYaw)),
+    );
+    const blockedRotation = this.world.intersectionWithShape(
+      p,
+      q,
+      envelope,
+      undefined,
+      undefined,
+      body.collider(0),
+      undefined,
+      this.objectFilter(id),
+    );
+    body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+    if (!blockedRotation && this.isObjectClear(id, { position: p, rotation: next }))
+      body.setRotation(next, true);
+    return !hit;
+  }
+  isObjectClear(id: string, pose: ObjectPose): boolean {
+    const body = this.bodies.get(id),
+      cargo = this.cargo.get(id);
+    return Boolean(
+      body &&
+      cargo &&
+      !this.world.intersectionWithShape(
+        pose.position,
+        pose.rotation,
+        cargo.query,
+        undefined,
+        undefined,
+        body.collider(0),
+        undefined,
+        this.objectFilter(id),
+      ),
+    );
+  }
+  placement(
+    id: string,
+    origin: Vector3,
+    direction: Vector3,
+    yaw: number,
+    reach: number,
+  ): Placement | null {
+    const body = this.bodies.get(id),
+      cargo = this.cargo.get(id);
+    if (!body || !cargo) return null;
+    Object.assign(this.ray.origin, origin);
+    Object.assign(this.ray.dir, direction);
+    const hit = this.world.castRayAndGetNormal(
+      this.ray,
+      reach,
+      true,
+      undefined,
+      undefined,
+      this.capsule,
+      undefined,
+      (c) => this.ids.get(c.handle) !== id,
+    );
+    if (!hit) return null;
+    const point = this.ray.pointAt(hit.timeOfImpact);
+    const pose: Placement = {
+      position: { x: point.x, y: point.y + cargo.half.y + 0.02, z: point.z },
+      rotation: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) },
+      valid: hit.normal.y > 0.9,
+    };
+    pose.valid &&= this.isObjectClear(id, pose);
+    // Check support under all four corners: no balancing a wide crate on a tiny ledge.
+    for (const x of [-1, 1])
+      for (const z of [-1, 1]) {
+        const lx = x * cargo.half.x * 0.9,
+          lz = z * cargo.half.z * 0.9;
+        const support = new RAPIER.Ray(
+          {
+            x: point.x + lx * Math.cos(yaw) + lz * Math.sin(yaw),
+            y: point.y + 0.06,
+            z: point.z - lx * Math.sin(yaw) + lz * Math.cos(yaw),
+          },
+          { x: 0, y: -1, z: 0 },
+        );
+        const floor = this.world.castRay(
+          support,
+          0.14,
+          true,
+          undefined,
+          undefined,
+          body.collider(0),
+          undefined,
+          (c) =>
+            this.ids.get(c.handle) !== 'player' && !this.cargo.has(this.ids.get(c.handle) ?? ''),
+        );
+        if (!floor) pose.valid = false;
+      }
+    const p = body.translation();
+    const path = { x: pose.position.x - p.x, y: pose.position.y - p.y, z: pose.position.z - p.z };
+    if (
+      this.world.castShape(
+        p,
+        body.rotation(),
+        path,
+        cargo.query,
+        0,
+        1,
+        true,
+        undefined,
+        undefined,
+        body.collider(0),
+        undefined,
+        this.objectFilter(id),
+      )
+    )
+      pose.valid = false;
+    // Also forbid placing into the actor capsule.
+    if (
+      this.world.intersectionWithShape(
+        pose.position,
+        pose.rotation,
+        cargo.query,
+        undefined,
+        undefined,
+        body.collider(0),
+      )
+    )
+      pose.valid = false;
+    return pose;
+  }
+  placeObject(id: string, pose: ObjectPose): boolean {
+    if (!this.isObjectClear(id, pose)) return false;
+    const body = this.bodies.get(id)!;
+    body.setTranslation(pose.position, true);
+    body.setRotation(pose.rotation, true);
+    this.releaseObject(id);
+    this.world.propagateModifiedBodyPositionsToColliders();
+    return true;
+  }
+  recoverObject(id: string, pose: ObjectPose): boolean {
+    const body = this.bodies.get(id),
+      cargo = this.cargo.get(id);
+    if (!body || !cargo) return false;
+    if (
+      this.world.intersectionWithShape(
+        pose.position,
+        pose.rotation,
+        cargo.query,
+        undefined,
+        undefined,
+        body.collider(0),
+      )
+    ) {
+      body.setGravityScale(0, true);
+      this.releaseObject(id);
+      return false;
+    }
+    const placed = this.placeObject(id, pose);
+    if (placed) this.setHeld(id, false);
+    return placed;
+  }
+  impactSpeed(id: string): number {
+    const impact = this.impacts.get(id) ?? 0;
+    this.impacts.delete(id);
+    return impact;
+  }
   step(seconds: number): void {
+    for (const [id, body] of this.bodies) this.velocities.set(id, body.linvel());
     this.world.timestep = seconds;
-    this.world.step();
+    this.world.step(this.events);
+    this.events.drainContactForceEvents((event) => {
+      const a = this.ids.get(event.collider1()),
+        b = this.ids.get(event.collider2());
+      if (!a || !b || a === 'player' || b === 'player') return;
+      const va = this.velocities.get(a)!,
+        vb = this.velocities.get(b)!,
+        n = event.maxForceDirection();
+      const speed = Math.abs((va.x - vb.x) * n.x + (va.y - vb.y) * n.y + (va.z - vb.z) * n.z);
+      for (const id of [a, b])
+        if (this.cargo.has(id)) this.impacts.set(id, Math.max(this.impacts.get(id) ?? 0, speed));
+    });
   }
   debug() {
     return this.world.debugRender();
@@ -181,6 +520,12 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     this.disposed = true;
     this.world.removeCharacterController(this.controller);
     this.world.free();
+    this.events.free();
+    this.cargo.clear();
+    this.held.clear();
+    this.carryTargets.clear();
+    this.impacts.clear();
+    this.velocities.clear();
     this.bodies.clear();
     this.ids.clear();
   }

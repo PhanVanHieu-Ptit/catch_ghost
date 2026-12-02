@@ -58,8 +58,9 @@ describe('Rapier sandbox integration', () => {
       input.interact = true;
       tick();
       expect(sim.collected).toBe(true);
-      expect(sim.registry.require('pickup').active).toBe(false);
-      expect(physics.colliderCount).toBe(19);
+      expect(sim.registry.require('pickup').active).toBe(true);
+      expect(sim.objects.held('player')?.id).toBe('pickup');
+      expect(physics.colliderCount).toBe(prototypeDefinition.entities.length - 1);
       input.interact = true;
       tick();
       expect(events.filter((event) => event === 'pickup')).toHaveLength(1);
@@ -147,6 +148,10 @@ describe('Rapier sandbox integration', () => {
       sim.step(1 / 30, { moveX: 0, moveZ: 0, yaw: 0, pitch: 0, interact: true });
       expect(sim.completed).toBe(false);
       expect(events).toEqual(['blocked']);
+      sim.collected = true;
+      sim.step(1 / 30, { moveX: 0, moveZ: 0, yaw: 0, pitch: 0, interact: true });
+      expect(sim.completed).toBe(false);
+      expect(events).toEqual(['blocked', 'blocked']);
     } finally {
       physics.dispose();
     }

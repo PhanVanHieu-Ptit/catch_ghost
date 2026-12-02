@@ -1,0 +1,27 @@
+{
+  "holdDistance": 1.1,
+  "spring": 35,
+  "damping": 9,
+  "maxAcceleration": 35,
+  "maxSpeed": 4,
+  "maxAngularSpeed": 2.5,
+  "rotationStep": 0.2617993877991494,
+  "maxStretch": 3.2,
+  "pairDistance": 2.6,
+  "blockedReleaseSeconds": 1.5,
+  "recoverySeconds": 0.8,
+  "impactThreshold": 3.5,
+  "impactDamage": 4,
+  "impactCooldown": 0.4,
+  "carryDrainPerKg": 0.2,
+  "boundsMin": [
+    -4.5,
+    -2,
+    -10.5
+  ],
+  "boundsMax": [
+    4.5,
+    6,
+    6.5
+  ]
+}

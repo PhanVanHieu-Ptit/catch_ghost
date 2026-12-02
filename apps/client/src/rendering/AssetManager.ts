@@ -5,6 +5,8 @@ import type { PrototypeDefinition } from '@da-hanh/game-core';
 export class AssetManager {
   readonly box = new BoxGeometry(1, 1, 1);
   readonly materials = new Map<string, MeshStandardMaterial>();
+  private highlighted: string | null = null;
+  private readonly baseEmission = new Map<string, number>();
   private texture: Texture | undefined;
   private disposed = false;
   private readonly abort = new AbortController();
@@ -50,6 +52,23 @@ export class AssetManager {
           emissiveIntensity: 0.3,
         }),
       );
+      this.baseEmission.set(entity.id, this.materials.get(entity.id)!.emissive.getHex());
+    }
+  }
+  setInteractionTarget(id: string | null): void {
+    if (id === this.highlighted) return;
+    if (this.highlighted) {
+      const previous = this.materials.get(this.highlighted);
+      if (previous) {
+        previous.emissive.setHex(this.baseEmission.get(this.highlighted) ?? 0);
+        previous.emissiveIntensity = 0.3;
+      }
+    }
+    this.highlighted = id;
+    const next = id ? this.materials.get(id) : undefined;
+    if (next) {
+      next.emissive.copy(next.color);
+      next.emissiveIntensity = 0.7;
     }
   }
   dispose(): void {
@@ -59,6 +78,8 @@ export class AssetManager {
     this.box.dispose();
     for (const material of this.materials.values()) material.dispose();
     this.materials.clear();
+    this.baseEmission.clear();
+    this.highlighted = null;
     this.texture?.dispose();
   }
 }

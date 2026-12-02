@@ -51,9 +51,47 @@ export const playerConfigSchema = z
       c.maxSlopeDegrees <= c.slideSlopeDegrees,
     'Inconsistent player tuning',
   );
+export const objectTuningSchema = z
+  .strictObject({
+    holdDistance: z.number().min(0.7).max(2),
+    spring: z.number().positive().max(100),
+    damping: z.number().positive().max(40),
+    maxAcceleration: z.number().positive().max(100),
+    maxSpeed: z.number().positive().max(8),
+    maxAngularSpeed: z.number().positive().max(6),
+    rotationStep: z
+      .number()
+      .positive()
+      .max(Math.PI / 4),
+    maxStretch: z.number().positive().max(5),
+    pairDistance: z.number().positive().max(4),
+    blockedReleaseSeconds: z.number().positive().max(5),
+    recoverySeconds: z.number().positive().max(5),
+    impactThreshold: z.number().positive().max(20),
+    impactDamage: z.number().positive().max(50),
+    impactCooldown: z.number().min(0.1).max(3),
+    carryDrainPerKg: z.number().nonnegative().max(5),
+    boundsMin: triple,
+    boundsMax: triple,
+  })
+  .refine(
+    (c) => c.maxStretch > c.holdDistance && c.boundsMin.every((v, i) => v < c.boundsMax[i]!),
+    'Inconsistent object bounds/stretch',
+  );
+const cargoSchema = z
+  .strictObject({
+    weight: z.number().positive().max(100),
+    durability: z.number().positive().max(1000),
+    carriers: z.union([z.literal(1), z.literal(2)]),
+    twoHanded: z.boolean(),
+    label: z.enum(['sampleName', 'heavyName', 'pairName']),
+    information: z.enum(['sampleInfo', 'heavyInfo', 'pairInfo']),
+  })
+  .refine((c) => c.carriers !== 2 || c.twoHanded, 'Pair cargo needs both hands');
 export const prototypeSchema = z
   .strictObject({
     controller: playerConfigSchema,
+    objects: objectTuningSchema,
     reach: z.number().positive().max(5),
     gravity: z.number().positive().max(30),
     doorSpeed: z.number().positive().max(10),
@@ -65,9 +103,26 @@ export const prototypeSchema = z
       .array(
         z.strictObject({
           id: z.string().min(1),
-          kind: z.enum(['solid', 'door', 'door-switch', 'pickup', 'start', 'end', 'player']),
+          kind: z.enum([
+            'solid',
+            'door',
+            'door-switch',
+            'pickup',
+            'device',
+            'start',
+            'end',
+            'player',
+          ]),
           position: triple,
           size: triple.refine((values) => values.every((value) => value > 0)),
+          cargo: cargoSchema.optional(),
+          device: z
+            .strictObject({
+              battery: z.number().positive().max(1000),
+              useCost: z.number().positive().max(1000),
+            })
+            .refine((d) => d.useCost <= d.battery, 'Device use exceeds capacity')
+            .optional(),
           color: z.string().regex(/^#[0-9a-f]{6}$/i),
         }),
       )
@@ -76,6 +131,27 @@ export const prototypeSchema = z
   .superRefine((config, ctx) => {
     if (config.controller.crouchHalfHeight >= config.playerHalfHeight)
       ctx.addIssue({ code: 'custom', message: 'Crouch must reduce capsule height' });
+    for (const entity of config.entities) {
+      if (
+        (entity.kind === 'pickup') !== Boolean(entity.cargo) ||
+        (entity.kind === 'device') !== Boolean(entity.device)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message: `Missing or incompatible cargo/device: ${entity.id}`,
+        });
+      if (
+        entity.cargo &&
+        entity.position.some(
+          (v, i) =>
+            v - entity.size[i]! / 2 < config.objects.boundsMin[i]! ||
+            v + entity.size[i]! / 2 > config.objects.boundsMax[i]!,
+        )
+      )
+        ctx.addIssue({ code: 'custom', message: `Cargo socket outside bounds: ${entity.id}` });
+      if (entity.cargo && entity.cargo.weight / entity.cargo.carriers > config.controller.hardLoad)
+        ctx.addIssue({ code: 'custom', message: `Uncarryable mass: ${entity.id}` });
+    }
     const ids = config.entities.map((entity) => entity.id);
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({ code: 'custom', message: 'Duplicate entity ID' });

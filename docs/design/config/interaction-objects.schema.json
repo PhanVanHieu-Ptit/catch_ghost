@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interaction and objects technical tuning",
+  "description": "Additionally require boundsMin < boundsMax per axis and maxStretch > holdDistance; enforced by runtime Zod.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "holdDistance",
+    "spring",
+    "damping",
+    "maxAcceleration",
+    "maxSpeed",
+    "maxAngularSpeed",
+    "rotationStep",
+    "maxStretch",
+    "pairDistance",
+    "blockedReleaseSeconds",
+    "recoverySeconds",
+    "impactThreshold",
+    "impactDamage",
+    "impactCooldown",
+    "carryDrainPerKg",
+    "boundsMin",
+    "boundsMax"
+  ],
+  "properties": {
+    "holdDistance": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 2
+    },
+    "spring": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "damping": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 40
+    },
+    "maxAcceleration": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "maxSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 8
+    },
+    "maxAngularSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 6
+    },
+    "rotationStep": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.7853981633974483
+    },
+    "maxStretch": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5
+    },
+    "pairDistance": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 4
+    },
+    "blockedReleaseSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5
+    },
+    "recoverySeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5
+    },
+    "impactThreshold": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 20
+    },
+    "impactDamage": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50
+    },
+    "impactCooldown": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3
+    },
+    "carryDrainPerKg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "boundsMin": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "boundsMax": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

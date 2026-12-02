@@ -210,3 +210,11 @@ Sandbox không dùng server, không cấp rewards hoặc tuyên bố authority m
 Fixed tick nhận intent; rendering đọc state và UI lấy snapshot 4 Hz. Activity
 context là dữ liệu do gameplay/authority cung cấp, không là action tùy ý từ input.
 Chưa có server movement hoặc prediction/reconciliation.
+
+## Interaction/cargo runtime — 02/12/2026
+
+[Interaction System](INTERACTION_SYSTEM.md) bổ sung domain registry/detector,
+PhysicsObjectSystem nhiều actor và ObjectPhysics port trong game-core; client
+Rapier adapter sở hữu dynamic cargo, CCD/queries/impact queue. SceneManager
+nối motor/input/snapshot/renderer và dispose domain trước physics. Domain
+không import platform; chưa kết nối Colyseus gameplay hoặc persistence.

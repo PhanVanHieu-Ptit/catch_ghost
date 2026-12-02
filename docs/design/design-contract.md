@@ -141,3 +141,14 @@ loại trừ; stamina theo simulation time, pause không hồi/drain. Tuning run
 `prototype.json.controller` đồng bộ [baseline motor](config/player-controller.default.json)
 và [schema](config/player-controller.schema.json). Nhảy và camera thứ ba là tùy
 chọn theo yêu cầu mới, không tạo yêu cầu platforming cho primary objectives.
+
+## Contract tương tác/cargo M0 — 02/12/2026
+
+[Interaction System](../INTERACTION_SYSTEM.md) là nguồn contract runtime hiện tại.
+Vật có một instance/body, ownership atomic; một actor một slot, mass pair chia
+đủ 50/50, hai người mới nâng. Disconnect/drop mất một grip giải phóng cả cặp.
+Đặt tính pose bằng query authority, không nhận pose UI. Recovery cùng ID/độ bền
+về socket gốc, không hoàn thành đích hoặc sửa durability. Heavy movement drain
+0.2 stamina/kg/s, chỉ khi đang đi có tải. Damage là max normal impact mỗi
+vật/tick, cooldown 0.4 s. Đây là bổ sung kỹ thuật, không đổi state machine
+mission, settlement hay xác nhận network authority đã tồn tại.

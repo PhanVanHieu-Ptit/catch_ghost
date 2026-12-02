@@ -36,6 +36,12 @@ export class AudioManager {
       blocked: 110,
       finish: 880,
       footstep: 75,
+      drop: 190,
+      place: 250,
+      inspect: 420,
+      use: 540,
+      recovery: 300,
+      damage: 120,
     }[event];
     envelope.gain.setValueAtTime(0, ctx.currentTime);
     envelope.gain.linearRampToValueAtTime(

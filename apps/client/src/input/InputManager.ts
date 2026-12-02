@@ -9,6 +9,12 @@ export const defaultBindings = {
   crouch: ['ControlLeft', 'ControlRight'],
   jump: ['Space'],
   interact: ['KeyE'],
+  drop: ['KeyG'],
+  place: ['KeyV'],
+  rotate: ['KeyR'],
+  rotateBack: ['KeyT'],
+  inspect: ['KeyI'],
+  use: ['KeyU'],
 } satisfies Record<string, string[]>;
 export type InputAction = keyof typeof defaultBindings;
 export type Bindings = Record<InputAction, string[]>;
@@ -61,7 +67,10 @@ export class InputManager {
     return true;
   }
   private press(action: InputAction): void {
-    if (action === 'interact') this.state.interact = true;
+    if (['interact', 'drop', 'place', 'rotate', 'rotateBack', 'inspect', 'use'].includes(action))
+      this.command(
+        action as 'interact' | 'drop' | 'place' | 'rotate' | 'rotateBack' | 'inspect' | 'use',
+      );
     if (action === 'jump') this.state.jump = true;
     if (action === 'sprint' && this.sprintToggle) this.sprintLatched = !this.sprintLatched;
     if (action === 'crouch' && this.crouchToggle) this.crouchLatched = !this.crouchLatched;
@@ -179,6 +188,11 @@ export class InputManager {
       this.joystickZ = 0;
     }
   }
+  command(
+    action: 'interact' | 'drop' | 'place' | 'rotate' | 'rotateBack' | 'inspect' | 'use',
+  ): void {
+    if (this.enabled) this.state[action] = true;
+  }
   interact(): void {
     if (this.enabled) this.state.interact = true;
   }
@@ -218,6 +232,12 @@ export class InputManager {
       moveX: 0,
       moveZ: 0,
       interact: false,
+      drop: false,
+      place: false,
+      rotate: false,
+      rotateBack: false,
+      inspect: false,
+      use: false,
       sprint: false,
       crouch: false,
       jump: false,
