@@ -2,21 +2,22 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Grid, PerspectiveCamera } from '@react-three/drei';
 import {
-  AnimationClip,
   BufferAttribute,
   BufferGeometry,
-  NumberKeyframeTrack,
   LineBasicMaterial,
+  Quaternion,
   type Mesh,
+  type MeshBasicMaterial,
 } from 'three';
 import type {
   EngineInput,
   EntityRegistry,
   PrototypeDefinition,
   PlayerController,
+  PhysicsObjectSystem,
+  InteractionDetector,
 } from '@da-hanh/game-core';
 import type { AssetManager } from './AssetManager';
-import { AnimationManager } from './AnimationManager';
 import { CameraController, type CameraClip } from './CameraController';
 import { PlayerAvatar } from './PlayerAvatar';
 
@@ -30,6 +31,8 @@ interface GameCanvasProps {
   registry: EntityRegistry;
   config: PrototypeDefinition;
   motor: PlayerController;
+  objects: PhysicsObjectSystem;
+  interaction: InteractionDetector;
   input: EngineInput;
   clipCamera: CameraClip;
   thirdPerson: boolean;
@@ -44,6 +47,7 @@ interface GameCanvasProps {
   getDebug(): { vertices: Float32Array; colors: Float32Array };
   onFailure(): void;
 }
+const rotationScratch = new Quaternion();
 function updateTransforms(
   meshes: Map<string, Mesh>,
   registry: EntityRegistry,
@@ -52,6 +56,9 @@ function updateTransforms(
   for (const [id, mesh] of meshes) {
     const entity = registry.require(id);
     mesh.visible = entity.active;
+    mesh.quaternion.copy(entity.previousRotation);
+    rotationScratch.copy(entity.rotation);
+    mesh.quaternion.slerp(rotationScratch, alpha);
     mesh.position.set(
       entity.previous.x + (entity.position.x - entity.previous.x) * alpha,
       entity.previous.y + (entity.position.y - entity.previous.y) * alpha,
@@ -63,7 +70,7 @@ function WorldView(props: GameCanvasProps) {
   const meshes = useRef(new Map<string, Mesh>());
   const renderFrame = useRef<RenderFrame>({ alpha: 0, input: props.input, paused: props.paused });
   const cameraController = useMemo(() => new CameraController(), []);
-  const animation = useRef(new AnimationManager());
+  const preview = useRef<Mesh>(null);
   const debugGeometry = useMemo(() => {
     const geometry = new BufferGeometry();
     geometry.setAttribute('position', new BufferAttribute(new Float32Array(65536 * 3), 3));
@@ -93,20 +100,6 @@ function WorldView(props: GameCanvasProps) {
     gl.domElement.addEventListener('webglcontextlost', failed);
     return () => gl.domElement.removeEventListener('webglcontextlost', failed);
   }, [gl, onReady, onFailure]);
-  useEffect(() => {
-    const manager = new AnimationManager();
-    animation.current = manager;
-    const pickup = meshes.current.get('pickup');
-    if (pickup && !reducedMotion) {
-      manager.add(
-        pickup,
-        new AnimationClip('sample-turn', 8, [
-          new NumberKeyframeTrack('.rotation[y]', [0, 8], [0, Math.PI * 2]),
-        ]),
-      );
-    }
-    return () => manager.dispose();
-  }, [reducedMotion]);
   useEffect(
     () => () => {
       debugGeometry.dispose();
@@ -133,7 +126,19 @@ function WorldView(props: GameCanvasProps) {
       props.clipCamera,
     );
     updateTransforms(meshes.current, props.registry, frame.alpha);
-    if (!frame.paused && !reducedMotion) animation.current.update(Math.min(delta, 0.1));
+    const held = props.objects.held('player');
+    const placement = props.objects.preview('player', props.config.reach);
+    if (preview.current) {
+      preview.current.visible = Boolean(held && placement);
+      if (held && placement) {
+        preview.current.position.copy(placement.position);
+        preview.current.quaternion.copy(placement.rotation);
+        preview.current.scale.set(...props.registry.require(held.id).definition.size);
+        const material = preview.current.material as MeshBasicMaterial;
+        material.color.set(placement.valid ? '#71e7ac' : '#f09678');
+      }
+    }
+    props.assets.setInteractionTarget(props.interaction.target);
     if (props.debug) {
       debugClock.current += delta;
       if (debugClock.current >= 0.25) {
@@ -152,6 +157,10 @@ function WorldView(props: GameCanvasProps) {
   }, -2);
   return (
     <>
+      <mesh ref={preview} visible={false}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial color="#71e7ac" wireframe transparent opacity={0.8} />
+      </mesh>
       <PlayerAvatar
         player={props.registry.require('player')}
         motor={props.motor}

@@ -136,3 +136,10 @@ jump, stamina, 10 state, remap/hold-toggle, joystick, touch look, camera 1st/3rd
 person, KCC slope/stair/clearance và animation/audio blockout. Carrying hiện
 được nối cờ nhặt mẫu; Capturing/Incapacitated nhận activity context, chưa có
 capture/damage/revive gameplay. M1 và multiplayer M2 vẫn chưa hoàn thành.
+
+## Cập nhật kỹ thuật — 02/12/2026
+
+Sandbox có [interaction/cargo vật lý](INTERACTION_SYSTEM.md): nhặt, mang,
+thả/đặt/xoay, cửa/công tắc/máy đo/hồ sơ, tải và stamina, durability/recovery.
+Domain pair-carry/race/disconnect có test nhiều actor, chưa có client co-op
+hoặc authoritative gameplay room. M1/P0/P1 toàn bộ chưa được coi là hoàn tất.

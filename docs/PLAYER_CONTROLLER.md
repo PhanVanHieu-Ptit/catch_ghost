@@ -1,5 +1,9 @@
 # Player Controller — sandbox solo M0
 
+**Cập nhật 02/12/2026:** interaction/cargo vật lý đã được bổ sung; hiện trạng
+và giới hạn theo [Interaction System](INTERACTION_SYSTEM.md). Mô tả pickup
+xóa collider/cờ mang mẫu bên dưới là lịch sử M0 ban đầu.
+
 Ngày triển khai: **01/12/2026**. Mở **Vào prototype 3D** từ Bàn trực.
 Controller chạy trong sandbox hiện có; chưa có nhiệm vụ, capture gameplay,
 damage/revive, inventory vật lý hoặc multiplayer authoritative.
@@ -114,3 +118,11 @@ Trong Chromium headless của môi trường phát triển, native Pointer Lock 
 chối với `WrongDocumentError` dù canvas connected và thuộc document hiện tại.
 Test native được skip riêng khi gặp đúng lỗi này; fallback và lock-loss handler
 vẫn được kiểm tra. Cần QA Pointer Lock native bằng browser desktop tương tác.
+
+## Tích hợp cargo vật lý — 02/12/2026
+
+[Interaction System](INTERACTION_SYSTEM.md) thay cờ nhặt mẫu bằng quyền giữ
+rigid body. Activity carrying/twoHanded/loadKg lấy từ custody mỗi fixed tick;
+thả/đặt/mất owner xóa tải ở tick kế. Motor drain theo load khi đi bộ mang đồ,
+đứng lại hồi sau delay. Mẫu không bị xóa khi nhặt; door/end vẫn raycast được
+qua vật đang giữ. Phần mô tả cờ mang mẫu ban đầu ở trên đã được thay thế.

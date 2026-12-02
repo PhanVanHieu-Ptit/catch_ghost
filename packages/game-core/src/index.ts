@@ -69,3 +69,6 @@ export class FixedStepRunner {
 
 export * from './engine.js';
 export * from './player.js';
+
+export * from './interaction.js';
+export * from './objects.js';

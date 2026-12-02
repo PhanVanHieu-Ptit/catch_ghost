@@ -1,5 +1,9 @@
 # Nền tảng engine 3D — M0
 
+**Cập nhật 02/12/2026:** interaction/cargo vật lý đã được bổ sung; hiện trạng
+và giới hạn theo [Interaction System](INTERACTION_SYSTEM.md). Mô tả pickup
+xóa collider/cờ mang mẫu bên dưới là lịch sử M0 ban đầu.
+
 Ngày triển khai: **01/12/2026**. Đây là sandbox kỹ thuật solo “Buồng kiểm định
 13”, độc lập với HUD mẫu và các nhiệm vụ đề xuất của GDD. Chưa có capture,
 Living Artifacts, carry/inventory, rewards, server authority hoặc co-op.
@@ -111,3 +115,11 @@ chọn, KCC slope/stairs/ground/ceiling/clearance, camera clipping và avatar/au
 blockout. Mô tả WASD/D-pad ở trên là nền tảng ban đầu; controller mới thay
 D-pad bằng joystick trên thiết bị có coarse pointer. Carrying có cờ nhặt mẫu;
 Capturing/Incapacitated có API activity, chưa có hệ thống capture/damage nhiệm vụ.
+
+## Tích hợp Interaction và Physics Objects — 02/12/2026
+
+[Contract mới](INTERACTION_SYSTEM.md) thay pickup xóa collider và animation
+quay mẫu bằng cargo dynamic có mass/custody/durability/recovery, quaternion
+physics, registry/prompt, drop/place/rotate/inspect/device. Mô tả M0 ban đầu
+ở trên giữ làm lịch sử; hiện trạng cargo theo contract mới. Co-op networking,
+mission loop và rewards vẫn chưa có.

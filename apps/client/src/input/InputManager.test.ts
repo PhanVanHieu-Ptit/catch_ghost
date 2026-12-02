@@ -75,3 +75,22 @@ it('rejects conflicting bindings and resets latched actions on focus loss', () =
   input.reset();
   expect(input.sample().crouch).toBe(false);
 });
+
+it('maps object actions as single edges and clears all pending commands on disable/reset', () => {
+  const input = new InputManager();
+  for (const action of ['drop', 'place', 'rotate', 'rotateBack', 'inspect', 'use'] as const) {
+    input.touch(1, action);
+    expect(input.sample()[action]).toBe(true);
+    input.state[action] = false;
+    expect(input.sample()[action]).toBe(false);
+    input.release(1);
+    input.command(action);
+    input.setEnabled(false);
+    expect(input.sample()[action]).toBe(false);
+    input.command(action);
+    expect(input.sample()[action]).toBe(false);
+    input.setEnabled(true);
+  }
+  expect(input.rebind('drop', 'KeyE')).toBe(false);
+  expect(input.rebind('drop', 'KeyH')).toBe(true);
+});

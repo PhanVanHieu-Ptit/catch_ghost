@@ -115,3 +115,14 @@ skill; không reset cooldown hoặc xóa pulse đã phát.
 vật dụng fixed, cửa trượt kinematic với công tắc hai phía và kiểm tra aperture
 trước khi đóng xuống. Chưa có dynamic cargo, custody/carry/integrity/recovery;
 pickup chỉ gỡ collider của mẫu kiểm định một lần.
+
+## Physics objects sandbox — 02/12/2026
+
+[Contract triển khai](../INTERACTION_SYSTEM.md) bổ sung dynamic cargo có mass,
+custody, spring/cap/sweep/CCD, place/rotate, impact durability và recovery về
+socket gốc. Motor nhận load thực và drain khi mang đi bộ. Pair domain chia
+50/50, chờ đủ người mới nâng và hạ khi mất owner; chưa có co-op qua mạng.
+Baseline: `config/interaction-objects.default.json` + schema; runtime Zod ở
+content package. Impact dùng max relative normal speed/vật/tick và cooldown,
+chưa là event ledger/value mission đề xuất phía trên. Không nghiệm thu PA-05
+Living Artifacts, escrow, nav recovery hoặc network PA-04 từ sandbox này.

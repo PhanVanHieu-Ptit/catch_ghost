@@ -17,6 +17,7 @@ export class SceneManager {
   loop!: GameLoop;
   readonly store = createSessionStore();
   private readonly frame: RenderFrame = { alpha: 0, input: this.input.state, paused: false };
+  private captionHoldUntil = 0;
   private frameCount = 0;
   private frameElapsed = 0;
   disposed = false;
@@ -30,7 +31,30 @@ export class SceneManager {
       const target = sim.interaction.target
         ? sim.registry.require(sim.interaction.target).definition.kind
         : null;
+      const held = sim.objects.held('player');
+      const inspected = sim.inspected ? sim.objects.objects.get(sim.inspected) : null;
+      const targetCargo = sim.interaction.target
+        ? sim.objects.objects.get(sim.interaction.target)
+        : null;
       this.store.setState({
+        prompt: sim.interaction.prompt,
+        loadKg: sim.objects.load('player'),
+        held: held
+          ? {
+              id: held.id,
+              definition: held.definition,
+              durability: held.durability,
+              waiting: held.state === 'waiting',
+            }
+          : null,
+        inspected: inspected
+          ? { definition: inspected.definition, durability: inspected.durability }
+          : null,
+        targetCargo: targetCargo
+          ? { definition: targetCargo.definition, durability: targetCargo.durability }
+          : null,
+        device: sim.interaction.target ? (sim.devices.get(sim.interaction.target) ?? null) : null,
+        canPlace: sim.objects.preview('player', sim.config.reach)?.valid ?? false,
         fps: this.frameCount / this.frameElapsed,
         frameMs: (this.frameElapsed * 1000) / this.frameCount,
         drawCalls: calls,
@@ -43,9 +67,10 @@ export class SceneManager {
         target:
           target === 'door-switch'
             ? 'door'
-            : target === 'door' || target === 'pickup' || target === 'end'
+            : target === 'door' || target === 'pickup' || target === 'end' || target === 'device'
               ? target
               : null,
+        doorOpen: sim.doorOpen,
         collected: sim.collected,
         completed: sim.completed,
         playerState: sim.controller.state,
@@ -84,7 +109,12 @@ export class SceneManager {
         session.physics,
         (value) => {
           session.audio.cue(value);
-          session.store.setState({ event: value });
+          // Keep contextual cues readable instead of immediately replacing them with footsteps.
+          const now = session.simulation?.time ?? 0;
+          if (value !== 'footstep' || now >= session.captionHoldUntil) {
+            session.store.setState({ event: value });
+            if (value !== 'footstep') session.captionHoldUntil = now + 1.2;
+          }
           event(value);
         },
       );
@@ -111,7 +141,7 @@ export class SceneManager {
     this.input.dispose();
     this.audio.dispose();
     this.assets.dispose();
+    this.simulation?.dispose();
     this.physics?.dispose();
-    this.simulation?.registry.dispose();
   }
 }

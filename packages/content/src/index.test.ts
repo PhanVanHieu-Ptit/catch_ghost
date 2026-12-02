@@ -52,3 +52,29 @@ it('rejects impossible movement, stance and stamina tuning', () => {
   ])
     expect(prototypeSchema.safeParse({ ...prototypeDefinition, controller }).success).toBe(false);
 });
+
+it('rejects invalid object mass, roles, device capacity and recovery bounds', () => {
+  for (const objects of [
+    { ...prototypeDefinition.objects, maxAcceleration: -1 },
+    { ...prototypeDefinition.objects, maxSpeed: Infinity },
+    { ...prototypeDefinition.objects, recoverySeconds: 0 },
+    { ...prototypeDefinition.objects, boundsMax: prototypeDefinition.objects.boundsMin },
+  ])
+    expect(prototypeSchema.safeParse({ ...prototypeDefinition, objects }).success).toBe(false);
+  const sample = prototypeDefinition.entities.find((e) => e.id === 'pickup')!;
+  for (const cargo of [
+    undefined,
+    { ...sample.cargo!, weight: 60 },
+    { ...sample.cargo!, durability: 0 },
+    { ...sample.cargo!, carriers: 2, twoHanded: false },
+  ]) {
+    expect(
+      prototypeSchema.safeParse({
+        ...prototypeDefinition,
+        entities: prototypeDefinition.entities.map((e) =>
+          e.id === 'pickup' ? { ...e, cargo } : e,
+        ),
+      }).success,
+    ).toBe(false);
+  }
+});

@@ -58,6 +58,26 @@
       "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. No imported character, motion capture or recording.",
       "createdOrAcquiredOn": "2026-12-01",
       "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-interaction-fixtures-001",
+      "paths": [
+        "packages/content/src/prototype.json",
+        "apps/client/src/rendering/GameCanvas.tsx",
+        "apps/client/src/rendering/AssetManager.ts",
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/i18n/index.ts"
+      ],
+      "kind": "procedural-3d-interface-audio-and-text",
+      "title": "Silent Bell sample, Rhythm Counting Case, Unison Frame, calibrator and placement cues",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#interaction-fixtures--dh-des-interaction-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#interaction-fixtures--dh-des-interaction-001",
+      "attribution": "",
+      "modifications": "Original primitive fixtures, VI/EN records, wireframe preview, highlights and synthesized oscillator cues authored in code. Replaces decorative sample rotation with physics-owned orientation.",
+      "createdOrAcquiredOn": "2026-12-02",
+      "provenanceNotes": "Technical sandbox fixtures, not proposed canon or imported IP. No external content or new software dependency introduced."
     }
   ]
 }

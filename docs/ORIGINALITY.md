@@ -122,3 +122,13 @@ blockout bằng hộp, rig tay/chân, mười animation state và cue bước ch
 recording ngoài. Đây là presentation sandbox, chưa là nhân vật canon.
 Asset `dh-player-presentation-001` trong manifest ghi file thực; không tự gán
 giấy phép công khai cho nội dung nội bộ. Xem [controller](PLAYER_CONTROLLER.md).
+
+## Interaction fixtures — DH-DES-INTERACTION-001
+
+Ngày **02/12/2026**, Codex thực hiện theo yêu cầu Interaction/Physics Objects.
+Mẫu Chuông Im, Hòm Đếm Nhịp, Khung Đồng Nhịp, bệ thấp và máy đo kiểm định là
+fixture sandbox tự thiết kế bằng primitive và văn bản VI/EN trong repo; chưa
+là canon/cổ vật Living Artifacts. Khung placement, highlight và cue drop/place/
+inspect/use/recovery/damage do code tạo, không nhập mesh/ảnh/font/audio ngoài.
+Asset `dh-interaction-fixtures-001` ghi provenance và file thực trong manifest.
+Quyền nội dung nội bộ theo chủ dự án, không tự gán giấy phép công khai.

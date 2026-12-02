@@ -84,7 +84,7 @@ function Session({
     session.setPaused(paused || snapshot.completed);
     if (!paused && !snapshot.completed && audio) void session.audio.unlock();
   }, [session, paused, audio, snapshot.completed]);
-  const targetKey =
+  const legacyTargetKey =
     snapshot.target === 'door'
       ? 'engineDoor'
       : snapshot.target === 'pickup'
@@ -92,6 +92,10 @@ function Session({
         : snapshot.target === 'end'
           ? 'engineEnd'
           : 'engineAim';
+  const targetKey =
+    snapshot.prompt && !['pickup', 'door', 'switch', 'finish'].includes(snapshot.prompt.action)
+      ? (`interaction${snapshot.prompt.action}` as const)
+      : legacyTargetKey;
   const eventKey =
     snapshot.event === 'door'
       ? 'engineDoorCue'
@@ -103,7 +107,9 @@ function Session({
             ? 'engineComplete'
             : snapshot.event === 'footstep'
               ? 'engineFootstep'
-              : 'engineQuiet';
+              : snapshot.event
+                ? (`engineEvent${snapshot.event}` as const)
+                : 'engineQuiet';
   return (
     <div className="engine-session">
       <CanvasBoundary onFailure={onFailure}>
@@ -111,6 +117,8 @@ function Session({
           registry={session.simulation.registry}
           config={prototypeDefinition}
           motor={session.simulation.controller}
+          objects={session.simulation.objects}
+          interaction={session.simulation.interaction}
           input={session.input.state}
           clipCamera={session.physics.clipCamera}
           thirdPerson={thirdPerson}
@@ -168,6 +176,67 @@ function Session({
           <span>{Math.round(snapshot.stamina)}</span>
         </label>
       </div>
+      <aside className="engine-cargo" aria-label={t('cargoHeld')}>
+        <div data-testid="cargo-load">
+          {t('cargoLoad')}: {snapshot.loadKg.toFixed(1)} kg
+        </div>
+        {(snapshot.held ?? snapshot.targetCargo) &&
+          (() => {
+            const cargo = snapshot.held ?? snapshot.targetCargo!;
+            return (
+              <>
+                <strong>{t(cargo.definition.label)}</strong>
+                <div>
+                  {t('cargoDurability')}: {Math.round(cargo.durability)} /{' '}
+                  {cargo.definition.durability}
+                </div>
+                {cargo.definition.carriers === 2 && (
+                  <p>{t(snapshot.held?.waiting ? 'cargoWaiting' : 'cargoPair')}</p>
+                )}
+              </>
+            );
+          })()}
+        {snapshot.target === 'door' && (
+          <p data-testid="door-state">
+            {t(snapshot.doorOpen ? 'cargoDoorOpen' : 'cargoDoorClosed')}
+          </p>
+        )}
+        {snapshot.prompt?.disabled && <p role="status">{t(`reason${snapshot.prompt.disabled}`)}</p>}
+        {snapshot.device && (
+          <div>
+            {t('cargoBattery')}: {snapshot.device.battery}% · {t('cargoUses')}:{' '}
+            {snapshot.device.uses}
+            <p>
+              {t('cargoScan')}: {snapshot.device.readings.length}
+            </p>
+            {snapshot.device.readings.map((reading) => (
+              <p key={reading.id}>
+                {t(session.simulation.objects.objects.get(reading.id)!.definition.label)}:{' '}
+                {Math.round(reading.durability)}
+              </p>
+            ))}
+          </div>
+        )}
+        {snapshot.held && <p>{t('cargoPlacement')}</p>}
+      </aside>
+      {snapshot.inspected && (
+        <section className="engine-inspection" aria-label={t('cargoInspection')}>
+          <strong>{t(snapshot.inspected.definition.label)}</strong>
+          <p>{t(snapshot.inspected.definition.information)}</p>
+          <p>
+            {snapshot.inspected.definition.weight} kg · {t('cargoDurability')}:{' '}
+            {Math.round(snapshot.inspected.durability)}
+          </p>
+          <GameButton
+            onClick={() => {
+              session.simulation.closeInspection();
+              session.input.focus();
+            }}
+          >
+            {t('close')}
+          </GameButton>
+        </section>
+      )}
       {paused || snapshot.completed ? (
         <section className="engine-pause" aria-label={t('pause')}>
           <h2>{t(snapshot.completed ? 'engineComplete' : 'pause')}</h2>
@@ -316,6 +385,28 @@ function Session({
             {t(eventKey)}
           </p>
         )}
+        <div className="engine-object-actions">
+          {(['drop', 'place', 'rotateBack', 'rotate', 'inspect'] as const).map((action) => (
+            <GameButton
+              key={action}
+              disabled={
+                paused ||
+                snapshot.completed ||
+                (action === 'inspect' ? !snapshot.held && !snapshot.targetCargo : !snapshot.held) ||
+                (action === 'place' && !snapshot.canPlace)
+              }
+              onPointerDown={(event) => {
+                event.preventDefault();
+                session.input.command(action);
+              }}
+              onClick={(event) => {
+                if (event.detail === 0) session.input.command(action);
+              }}
+            >
+              {t(`input${action}`)} <kbd>{bindings[action][0]?.replace('Key', '')}</kbd>
+            </GameButton>
+          ))}
+        </div>
         <div className="engine-controls">
           <VirtualJoystick
             input={session.input}
@@ -372,7 +463,9 @@ function Session({
           </div>
           <GameButton
             variant="primary"
-            disabled={!snapshot.target || paused || snapshot.completed}
+            disabled={
+              !snapshot.prompt || Boolean(snapshot.prompt.disabled) || paused || snapshot.completed
+            }
             onPointerDown={(event) => {
               event.preventDefault();
               session.input.interact();

@@ -56,6 +56,7 @@ export interface PlayerActivity {
   loadKg: number;
   capturing: boolean;
   incapacitated: boolean;
+  carryDrainPerKg: number;
 }
 export interface PlayerGround {
   readonly grounded: boolean;
@@ -80,6 +81,7 @@ export class PlayerController {
     loadKg: 0,
     capturing: false,
     incapacitated: false,
+    carryDrainPerKg: 0,
   };
   private regenWait = 0;
   private exhausted = false;
@@ -144,7 +146,12 @@ export class PlayerController {
         this.exhausted = true;
         this.running = false;
       }
-    } else {
+    } else if (!(
+      this.activity.carrying &&
+      this.moving &&
+      this.grounded &&
+      this.activity.carryDrainPerKg > 0
+    )) {
       const regenTime = Math.max(0, seconds - this.regenWait);
       this.regenWait = Math.max(0, this.regenWait - seconds);
       this.stamina = Math.min(
@@ -161,6 +168,19 @@ export class PlayerController {
       ),
     );
     speed *= 1 - loadRatio * (1 - this.config.minLoadSpeed);
+    if (
+      this.activity.carrying &&
+      this.moving &&
+      this.grounded &&
+      !this.activity.incapacitated &&
+      this.activity.carryDrainPerKg > 0
+    ) {
+      this.stamina = Math.max(
+        0,
+        this.stamina - this.activity.loadKg * this.activity.carryDrainPerKg * seconds,
+      );
+      this.regenWait = this.config.regenDelay;
+    }
     const yaw = Number.isFinite(input.yaw) ? input.yaw : 0;
     this.movement.x = ((x * Math.cos(yaw) + z * Math.sin(yaw)) * speed * seconds) / length;
     this.movement.z = ((-x * Math.sin(yaw) + z * Math.cos(yaw)) * speed * seconds) / length;
