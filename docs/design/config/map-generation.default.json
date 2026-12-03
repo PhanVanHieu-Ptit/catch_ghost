@@ -1,0 +1,20 @@
+{
+  "kitId": "station-zero",
+  "kitVersion": "1.0.0",
+  "tuning": {
+    "maxAttempts": 20,
+    "minimumLoops": 1,
+    "minimumExtractionHops": 3,
+    "agentRadius": 0.35,
+    "agentHeight": 1.8,
+    "cargoWidth": 1.4,
+    "clearance": 0.1,
+    "spawnSafeRadius": 8,
+    "lootMin": 3,
+    "lootMax": 8,
+    "ghostCount": 1,
+    "eventCount": 2,
+    "eventStartSeconds": 15,
+    "eventEndSeconds": 120
+  }
+}

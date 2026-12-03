@@ -1,5 +1,7 @@
 import type { Locale } from '@da-hanh/shared';
+import { mapVi, mapEn } from './maps';
 const vi = {
+  ...mapVi,
   cargoDoorOpen: 'Cửa đang mở',
   cargoDoorClosed: 'Cửa đang đóng',
   inputdrop: 'Thả đồ',
@@ -323,6 +325,7 @@ const vi = {
 };
 export type MessageKey = keyof typeof vi;
 const en: Record<MessageKey, string> = {
+  ...mapEn,
   cargoDoorOpen: 'Door open',
   cargoDoorClosed: 'Door closed',
   inputdrop: 'Drop object',

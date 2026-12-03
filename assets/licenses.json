@@ -78,6 +78,26 @@
       "modifications": "Original primitive fixtures, VI/EN records, wireframe preview, highlights and synthesized oscillator cues authored in code. Replaces decorative sample rotation with physics-owned orientation.",
       "createdOrAcquiredOn": "2026-12-02",
       "provenanceNotes": "Technical sandbox fixtures, not proposed canon or imported IP. No external content or new software dependency introduced."
+    },
+    {
+      "id": "dh-map-station-zero-001",
+      "paths": [
+        "packages/content/src/station-zero.json",
+        "apps/client/src/app/MapDebugViewer.tsx",
+        "apps/client/src/app/map-debug.css",
+        "apps/client/src/rendering/MapPreview.tsx",
+        "apps/client/src/i18n/maps.ts"
+      ],
+      "kind": "procedural-modular-3d-vector-interface-and-text",
+      "title": "Station Zero modular blockout kit, diagnostic floorplan and spawn fixtures",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#ga-tàu-số-0--dh-des-map-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#ga-tàu-số-0--dh-des-map-001",
+      "attribution": "",
+      "modifications": "Original room templates, primitive fixtures, seeded floorplans, SVG map and read-only 3D preview authored directly in code. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-03",
+      "provenanceNotes": "Technical map blockout and localized placement fixtures, not final artwork, approved lore or live AI/artifact behavior. Project owner has not assigned a separate public asset license. Software dependencies retain their own licenses."
     }
   ]
 }

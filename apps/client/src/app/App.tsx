@@ -29,6 +29,7 @@ import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
+const MapDebugViewer = lazy(() => import('./MapDebugViewer'));
 
 type Overlay = 'help' | 'pause' | 'leave' | 'reset' | null;
 const navigation: readonly { screen: Screen; label: MessageKey; icon: IconName }[] = [
@@ -48,6 +49,9 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const [prototype, setPrototype] = useState(false);
+  const [mapViewer, setMapViewer] = useState(() =>
+    new URLSearchParams(location.hash.slice(1)).has('map'),
+  );
   const state = useUiStore();
   const { locale, screen, navigate } = state;
   const t = (key: MessageKey) => translate(locale, key);
@@ -63,6 +67,11 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const pending = useRef<AbortController | null>(null);
   const mounted = useRef(true);
   const loadingId = useRef(0);
+  useEffect(() => {
+    const syncMapLink = () => setMapViewer(new URLSearchParams(location.hash.slice(1)).has('map'));
+    window.addEventListener('hashchange', syncMapLink);
+    return () => window.removeEventListener('hashchange', syncMapLink);
+  }, []);
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -93,7 +102,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     if (overlay) setOverlay(null);
     else if (screen === 'hud') setOverlay('pause');
     else state.back();
-  }, !prototype);
+  }, !prototype && !mapViewer);
 
   const check = async () => {
     pending.current?.abort();
@@ -141,6 +150,12 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (mapViewer)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <MapDebugViewer onExit={() => setMapViewer(false)} />
+      </Suspense>
+    );
   if (prototype)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -260,6 +275,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
                     <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
+                    <GameButton onClick={() => setMapViewer(true)}>{t('mapLaunch')}</GameButton>
                     <GameButton variant="primary" onClick={() => changeScreen('characters')}>
                       <Icon name="signal" />
                       {t('start')}

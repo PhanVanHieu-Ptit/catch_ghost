@@ -6,6 +6,14 @@ content từ [catalog](config/content.catalog.json), tiền tố `content`.
 
 ## Invariants
 
+**Cập nhật địa điểm 03/12/2026:** theo yêu cầu trực tiếp, kit đầu tiên là
+**Ga tàu số 0**, thay Bến Sương trong proposal cũ. Runtime map contract xem
+[Map System](../MAP_SYSTEM.md): cùng seed + algorithm/kit version tái tạo cùng
+output; chỉ trả candidate sau validate rooms/doors, connectivity, cargo route
+hình học, navigation và spawn safety. Retry/fallback đều bounded và validated;
+fallback lỗi chặn tạo session. Seed debug không cấp quyền authority/rewards.
+Loot/ghost/events hiện là placement fixtures, chưa đáp ứng mission quota/evidence.
+
 - Một session có một `missionInstanceId`, seed, `contentVersion`, `balanceVersion`
   và roster đã chốt khi Deploy. Cấu hình không đổi giữa trận.
 - Solo có một người; co-op tối đa `cfg.session.maxPlayers`. Không có luật mục

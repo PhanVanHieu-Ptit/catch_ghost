@@ -132,3 +132,19 @@ là canon/cổ vật Living Artifacts. Khung placement, highlight và cue drop/p
 inspect/use/recovery/damage do code tạo, không nhập mesh/ảnh/font/audio ngoài.
 Asset `dh-interaction-fixtures-001` ghi provenance và file thực trong manifest.
 Quyền nội dung nội bộ theo chủ dự án, không tự gán giấy phép công khai.
+
+## Ga tàu số 0 — DH-DES-MAP-001
+
+Ngày **03/12/2026**, Codex thực hiện Map System theo brief mới của chủ dự án:
+sảnh, phòng vé/chờ/hành lý/điều hành, sân ga, hầm kỹ thuật, khu bí mật và
+extraction. Modular floorplan, 18 template primitive, portal/socket conventions,
+props blockout và viewer SVG/3D được viết trực tiếp trong repository, không
+tham chiếu bố cục nhà ga thật hoặc bản đồ/IP game khác. Đây là kit đầu tiên
+thay Bến Sương theo yêu cầu mới, chưa là art hoặc world story cuối cùng.
+
+Chuông giao ca, Đồng hồ sân ga, Vé khứ hồi; Hành khách cuối, Người giữ tín hiệu;
+Thông báo trống, Luồng lạnh, Tín hiệu trễ là tên fixture VI/EN nội bộ để kiểm tra
+placement, chưa phê duyệt canon/behavior/AI/audio. Không nhập model, ảnh, texture,
+font hoặc recording. Asset `dh-map-station-zero-001` trong manifest ghi các file
+thực; nội dung giữ quyền theo chủ dự án, không tự gán giấy phép công khai.
+Contract và giới hạn: [Map System](MAP_SYSTEM.md).

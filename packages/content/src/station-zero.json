@@ -1,0 +1,1932 @@
+{
+  "id": "station-zero",
+  "version": "1.0.0",
+  "labelKey": "mapStationZero",
+  "cellSize": 12,
+  "wallHeight": 3.2,
+  "wallThickness": 0.2,
+  "requiredAreas": [
+    "hall",
+    "ticket",
+    "waiting",
+    "baggage",
+    "control",
+    "platform",
+    "tunnel",
+    "secret",
+    "extraction"
+  ],
+  "entryArea": "hall",
+  "extractionArea": "extraction",
+  "rooms": [
+    {
+      "id": "hall-0",
+      "area": "hall",
+      "labelKey": "mapAreaHall",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "hall-1",
+      "area": "hall",
+      "labelKey": "mapAreaHall",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket-0",
+      "area": "ticket",
+      "labelKey": "mapAreaTicket",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket-1",
+      "area": "ticket",
+      "labelKey": "mapAreaTicket",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "waiting-0",
+      "area": "waiting",
+      "labelKey": "mapAreaWaiting",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "waiting-1",
+      "area": "waiting",
+      "labelKey": "mapAreaWaiting",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "baggage-0",
+      "area": "baggage",
+      "labelKey": "mapAreaBaggage",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "baggage-1",
+      "area": "baggage",
+      "labelKey": "mapAreaBaggage",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "control-0",
+      "area": "control",
+      "labelKey": "mapAreaControl",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "control-1",
+      "area": "control",
+      "labelKey": "mapAreaControl",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "platform-0",
+      "area": "platform",
+      "labelKey": "mapAreaPlatform",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 0.6,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "platform-1",
+      "area": "platform",
+      "labelKey": "mapAreaPlatform",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 0.6,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunnel-0",
+      "area": "tunnel",
+      "labelKey": "mapAreaTunnel",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunnel-1",
+      "area": "tunnel",
+      "labelKey": "mapAreaTunnel",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "secret-0",
+      "area": "secret",
+      "labelKey": "mapAreaSecret",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "secret-1",
+      "area": "secret",
+      "labelKey": "mapAreaSecret",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "extraction-0",
+      "area": "extraction",
+      "labelKey": "mapAreaExtraction",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": 4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "extraction-1",
+      "area": "extraction",
+      "labelKey": "mapAreaExtraction",
+      "size": {
+        "x": 12,
+        "z": 12
+      },
+      "rotations": [0, 1, 2, 3],
+      "doors": [
+        {
+          "id": "north",
+          "side": "north",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "east",
+          "side": "east",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "south",
+          "side": "south",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        },
+        {
+          "id": "west",
+          "side": "west",
+          "offset": 0,
+          "width": 2.4,
+          "height": 2.8,
+          "profile": "station-standard"
+        }
+      ],
+      "spawns": [
+        {
+          "id": "player",
+          "kind": "player",
+          "position": {
+            "x": -2,
+            "z": -2
+          },
+          "radius": 0.55
+        },
+        {
+          "id": "loot",
+          "kind": "loot",
+          "position": {
+            "x": 2,
+            "z": -2
+          },
+          "radius": 0.5
+        },
+        {
+          "id": "ghost",
+          "kind": "ghost",
+          "position": {
+            "x": 2,
+            "z": 2
+          },
+          "radius": 0.65
+        },
+        {
+          "id": "extraction",
+          "kind": "extraction",
+          "position": {
+            "x": -2,
+            "z": 2
+          },
+          "radius": 1
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "position": {
+            "x": 0,
+            "z": 3
+          },
+          "radius": 0.4
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "fixture",
+          "position": {
+            "x": -4.2,
+            "z": 4.2
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.4,
+            "z": 1.4
+          }
+        }
+      ]
+    }
+  ],
+  "lootTable": ["artifact.shift-bell", "artifact.platform-clock", "artifact.return-ticket"],
+  "ghostTable": ["spirit.last-passenger", "spirit.signal-keeper"],
+  "eventTable": ["event.empty-announcement", "event.cold-draft", "event.delayed-signal"],
+  "tuning": {
+    "maxAttempts": 20,
+    "minimumLoops": 1,
+    "minimumExtractionHops": 3,
+    "agentRadius": 0.35,
+    "agentHeight": 1.8,
+    "cargoWidth": 1.4,
+    "clearance": 0.1,
+    "spawnSafeRadius": 8,
+    "lootMin": 3,
+    "lootMax": 8,
+    "ghostCount": 1,
+    "eventCount": 2,
+    "eventStartSeconds": 15,
+    "eventEndSeconds": 120
+  }
+}

@@ -16,6 +16,11 @@ va chạm Rapier, cửa tương tác, pickup/end, desktop/touch input và debug.
 nút **Vào prototype 3D** trên Bàn trực. Chưa có vòng nhiệm vụ, co-op hoặc persistence.
 GDD v0.1 và balance/content vẫn là đề xuất chưa playtest; M0 chưa hoàn tất.
 
+Đã có [Map System — Ga tàu số 0](docs/MAP_SYSTEM.md): modular templates,
+seeded generation, validator, navigation và viewer 2D/3D. Mở **Kiểm định bản đồ**
+để tái tạo seed, xem spawn/đường đi/collider và xuất JSON. Đây là công cụ map
+blockout; loot/ghost/event/extraction chưa nối vào vòng gameplay.
+
 ## Cấu trúc workspace
 
 ```text

@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "labelKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "cellSize": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "wallHeight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "wallThickness": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "requiredAreas": {
+      "minItems": 2,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "entryArea": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "extractionArea": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "rooms": {
+      "minItems": 2,
+      "maxItems": 256,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "labelKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "size": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "z"
+            ],
+            "additionalProperties": false
+          },
+          "rotations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "doors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "north",
+                    "east",
+                    "south",
+                    "west"
+                  ]
+                },
+                "offset": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "profile": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "id",
+                "side",
+                "offset",
+                "width",
+                "height",
+                "profile"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "spawns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "player",
+                    "loot",
+                    "ghost",
+                    "extraction",
+                    "event"
+                  ]
+                },
+                "position": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "z"
+                  ],
+                  "additionalProperties": false
+                },
+                "radius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "position",
+                "radius"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "obstacles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "position": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "z"
+                  ],
+                  "additionalProperties": false
+                },
+                "size": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "y": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "z": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "position",
+                "size"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "area",
+          "labelKey",
+          "size",
+          "rotations",
+          "doors",
+          "spawns",
+          "obstacles"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lootTable": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "ghostTable": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "eventTable": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "tuning": {
+      "type": "object",
+      "properties": {
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "minimumLoops": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "minimumExtractionHops": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 63
+        },
+        "agentRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "agentHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cargoWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "clearance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spawnSafeRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lootMin": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "lootMax": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "ghostCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "eventCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "eventStartSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "eventEndSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "maxAttempts",
+        "minimumLoops",
+        "minimumExtractionHops",
+        "agentRadius",
+        "agentHeight",
+        "cargoWidth",
+        "clearance",
+        "spawnSafeRadius",
+        "lootMin",
+        "lootMax",
+        "ghostCount",
+        "eventCount",
+        "eventStartSeconds",
+        "eventEndSeconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "labelKey",
+    "cellSize",
+    "wallHeight",
+    "wallThickness",
+    "requiredAreas",
+    "entryArea",
+    "extractionArea",
+    "rooms",
+    "lootTable",
+    "ghostTable",
+    "eventTable",
+    "tuning"
+  ],
+  "additionalProperties": false
+}
