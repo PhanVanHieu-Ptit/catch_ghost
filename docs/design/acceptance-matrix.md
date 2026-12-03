@@ -1,8 +1,23 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
-**Trạng thái:** chưa chạy gameplay test. Tất cả scenario dưới đây là tiêu chí
-nghiệm thu cho implementation tương lai, không phải báo cáo pass.
+**Trạng thái:** chưa nghiệm thu vòng gameplay P0/P1. Các scenario mission trong
+ma trận xuyên hệ thống là tiêu chí cho implementation tương lai; phần MS bên
+dưới ghi riêng phạm vi map blockout đã triển khai và bộ kiểm thử tương ứng.
 Chi tiết từng ID ở tài liệu hệ thống trong [index](README.md).
+
+## Map blockout đã triển khai — 03/12/2026
+
+| ID | Hành vi kỹ thuật | Kiểm chứng |
+| --- | --- | --- |
+| MS-01 | Cùng seed/algorithm/kit version → cùng graph, placement/hash; stream ambient độc lập | `MapSystem.test.ts`, `navigation.test.ts` |
+| MS-02 | 1.000 seed → đủ chín khu vực, connected, cửa/geometry/nav và spawn safety hợp lệ | `MapSystem.test.ts` |
+| MS-03 | Candidate fail tới cap → validated fallback; fallback fail → MapGenerationError trước trả map | `MapSystem.test.ts` |
+| MS-04 | Sweep player/cargo qua mọi nav edge và spawn; chặn tường/props, dispose world | `MapCollisionWorld.test.ts`, 30 seed Rapier |
+| MS-05 | Nhập seed, reload link/version, chọn phòng/layer, export, 2D/3D, VI/EN, touch viewport | `map-system.spec.ts` |
+| MS-06 | Kit school với area/template IDs khác → generate/validate không sửa core | `MapSystem.test.ts` |
+
+Đây là acceptance kỹ thuật [Ga tàu số 0](../MAP_SYSTEM.md), không đánh dấu
+PM-02/03 đầy đủ, roster quota/evidence/capture, gameplay mission hoặc P0 hoàn thành.
 
 ## Ma trận xuyên hệ thống
 

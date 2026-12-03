@@ -1,4 +1,5 @@
 import type { SimulationConfig } from '@da-hanh/shared';
+export * from './maps.js';
 import { z } from 'zod';
 import defaults from './runtime.default.json' with { type: 'json' };
 

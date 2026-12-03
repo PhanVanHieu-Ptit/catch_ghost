@@ -49,3 +49,9 @@ tách khỏi nghiệm thu vòng chơi P0 và co-op P1.
 Runtime sandbox: [Interaction và Physics Objects](../INTERACTION_SYSTEM.md),
 baseline `config/interaction-objects.default.json` và schema tương ứng. Đây là
 loader kỹ thuật cùng prototype, chưa là full mission design-config loader.
+
+[Map System — Ga tàu số 0](../MAP_SYSTEM.md) có generator/validator và debug
+viewer 2D/3D đã triển khai. Yêu cầu mới 03/12/2026 chọn Ga tàu số 0 làm kit đầu
+tiên; Bến Sương/Kênh Vắng trong proposal cũ chưa là runtime content. Kit runtime
+`packages/content/src/station-zero.json`; baseline kỹ thuật tại
+`config/map-generation.default.json`, schema tại `config/map-kit.schema.json`.

@@ -125,6 +125,14 @@ invariant/baseline solo viability hoặc làm hỏng các gate MVP đã đạt.
 
 ## Nguyên tắc cập nhật
 
+### Map System — 03/12/2026
+
+Đã triển khai [Ga tàu số 0](MAP_SYSTEM.md), kit đầu tiên theo yêu cầu mới:
+chín khu vực, seeded modular generation, geometric/navigation/spawn validator,
+fallback có validation, static Rapier adapter và debug viewer 2D/3D với seed
+link/JSON export. Có seed suite và test Rapier; chưa có vòng nhiệm vụ, AI,
+event playback, mission quota/evidence validator hoặc multiplayer. M1 chưa hoàn tất.
+
 Chỉ đánh dấu hoàn thành khi tính năng đã tồn tại và có bằng chứng kiểm tra.
 Ghi rõ lệnh đã chạy, lỗi môi trường và giới hạn kiểm chứng trong báo cáo nhiệm vụ.
 Không lấy tài liệu kiến trúc hoặc UI mô phỏng làm bằng chứng hệ thống hoạt động.

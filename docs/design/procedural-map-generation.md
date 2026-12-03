@@ -1,8 +1,16 @@
 # Procedural Map Generation
 
-**Ưu tiên:** P0 modular graph và seed validation cho Bến Sương; P1 nhiều kit,
+**Ưu tiên:** P0 modular graph và seed validation cho Ga tàu số 0; P1 nhiều kit,
 nhánh swap; P2 biome/multi-floor mở rộng. Tuning: `cfg.map`, quota/party snapshot.
 Phụ thuộc: [artifacts](physics-and-artifacts.md), [evidence](ghost-ai.md).
+
+**Hiện trạng 03/12/2026:** yêu cầu mới chọn Ga tàu số 0 làm bản đồ đầu tiên,
+thay Bến Sương trong proposal. [Runtime kỹ thuật](../MAP_SYSTEM.md) đã có kit
+modular một tầng, 9 khu vực/18 template, seeded streams, placement, nav/geometry/
+spawn validator, retry/fallback và viewer. Baseline kỹ thuật:
+`config/map-generation.default.json`; kit schema: `config/map-kit.schema.json`.
+Các ràng buộc mission quota/evidence, dynamic topology và multiplayer bên dưới
+vẫn là mục tiêu, chưa được thực thi hoặc nghiệm thu bởi blockout này.
 
 ## Input/output contract
 

@@ -4,6 +4,11 @@
 phát hành khi chưa có benchmark, nhân lực, lịch asset và playtest.
 Phụ thuộc: [GDD](../game-design-document.md), [acceptance](acceptance-matrix.md).
 
+**Điều chỉnh 03/12/2026:** Ga tàu số 0 thay Bến Sương làm kit đầu tiên theo
+yêu cầu mới. Generator/validator/viewer đã có ở mức [blockout](../MAP_SYSTEM.md);
+contract/story cũ mang tên Bến Sương vẫn là đề xuất cần author lại khi làm
+mission, chưa tồn tại runtime và không thuộc nghiệm thu map kỹ thuật.
+
 ## Định nghĩa sản phẩm theo gate
 
 - **P0 / Solo vertical slice:** kiểm chứng vòng chơi và tính khả thi kỹ thuật.
@@ -20,7 +25,7 @@ không làm điều kiện ngầm để primary của P0/P1 chơi được.
 | Hệ thống | P0 — Solo slice | P1 — Co-op MVP | P2 — Expansion |
 | --- | --- | --- | --- |
 | Core loop | Preparation đến debrief, Success/Withdrawn/Lost, retry | Shared loop, personal result, persistent settlement | Contract modifiers nâng cao. |
-| World/story | Vân Triều, Trạm 13, Bến Sương, một hồ sơ mở/kết | Chương đầu nối Kênh Vắng, NPC thoại theo flags | Nhánh truyện và nhiều chương. |
+| World/story | Vân Triều, Trạm 13, Ga tàu số 0, một hồ sơ mở/kết | Chương đầu nối Kênh Vắng, NPC thoại theo flags | Nhánh truyện và nhiều chương. |
 | Nghề/skill | Điều tra viên, baseline action set | Bốn nghề, passive/active có cap | Cosmetic và skill sidegrades không bắt buộc. |
 | Controls | Keyboard/mouse, touch, hold-toggle/remap | Cross-device party và UI consensus | Gamepad nếu có QA riêng. |
 | Physics/cargo | Solo spring carry, integrity, recovery | Pair carry và custody races | Vật đa pha có spec riêng. |
@@ -47,7 +52,7 @@ hiển thị chọn mission chưa author. Những mục nội dung bắt buộc 
 
 | Nội dung | Gate solo | Gate co-op MVP |
 | --- | --- | --- |
-| Location kits | Bến Sương, gồm fallback và modular variants | Bến Sương + Kênh Vắng, mỗi kit có fallback/cargo routes. |
+| Location kits | Ga tàu số 0, gồm fallback và modular variants | Ga tàu số 0 + kit kế tiếp cần chốt, mỗi kit có fallback/cargo routes. |
 | Spirit archetypes | Bóng Khâu Giờ, Người Gấp Lối | Thêm Kẻ Hứng Mưa, Khách Trễ Đèn; cần profile/evidence/capture recipe đầy đủ. |
 | Artifact archetypes | Chuông Lệch, Hộp Thư Ngược, Khung Mưa | Thêm Bản Đồ Thở, Gương Ngoài Khung, Cuộn Chỉ Ngược. |
 | Professions | Điều tra viên | Bốn nghề. |

@@ -31,7 +31,10 @@ Mốc năm là dữ liệu truyện, không phải thông số balance. Không t
 
 ## Địa điểm
 
-- **Nhà Chuyển Thư Bến Sương (P0):** quầy tiếp nhận, phòng chia tuyến, kho
+- **Ga tàu số 0 (kit đầu tiên, yêu cầu 03/12/2026):** sảnh chính, phòng bán vé,
+  phòng chờ, kho hành lý, phòng điều hành, sân ga, hầm kỹ thuật, khu bí mật và
+  extraction. [Blockout runtime](../MAP_SYSTEM.md) đã có; truyện/mission chưa author.
+- **Nhà Chuyển Thư Bến Sương (đề xuất về sau):** quầy tiếp nhận, phòng chia tuyến, kho
   khung thư, hành lang mái tôn và sân trung chuyển. Khám phá câu hỏi: ai vẫn
   đang giao thư sau khi trạm đóng cửa? Extraction ở sân, supply tại bàn trực.
 - **Khu Lưu Trữ Kênh Vắng (P1):** kho hồ sơ điều tiết nước; ngăn kéo phản chiếu

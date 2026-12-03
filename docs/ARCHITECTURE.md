@@ -6,6 +6,9 @@ probe và Colyseus diagnostics; UI có [Design System](DESIGN_SYSTEM.md), 10 mà
 hình prototype, preferences lưu cục bộ và menu input. Đã có [sandbox engine M0](ENGINE_FOUNDATION.md) với R3F/Three/Drei, Rapier adapter,
 input gameplay, runtime session và tương tác kỹ thuật. Chưa có vòng nhiệm vụ.
 Các hệ thống nhiệm vụ, persistence và co-op bên dưới vẫn là kiến trúc mục tiêu.
+Đã có [Map System](MAP_SYSTEM.md): shared map contracts, validated location kit
+trong content, generator/validator/navigation thuần game-core và debug viewer
+2D/3D ở client. Chưa tích hợp map vào mission session hay gameplay server.
 Stack tuân theo yêu cầu sản phẩm.
 Luật gameplay chi tiết theo [GDD v0.1](game-design-document.md) và
 [design contract](design/design-contract.md); baseline tuning theo

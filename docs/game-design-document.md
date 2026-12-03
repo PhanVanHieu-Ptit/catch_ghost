@@ -103,8 +103,10 @@ Năm 2042, **Đêm Lệch Pha** làm các địa điểm lưu giữ ký ức v�
 các nhịp ký ức đang tìm cách tự hoàn chỉnh. Trạm Điều Tra Số 13 có nhiệm vụ
 đưa vật nguy hiểm ra khỏi cộng đồng và thu phục bằng ổn định cộng hưởng.
 
-Địa bàn đầu tiên là thị trấn hư cấu **Vân Triều**. **Nhà Chuyển Thư Bến Sương**,
-một điểm phân phối thư ven kênh đã dừng hoạt động, là map P0. Đề xuất P1:
+Địa bàn đề xuất là thị trấn hư cấu **Vân Triều**. Theo yêu cầu mới 03/12/2026,
+**Ga tàu số 0** là map đầu tiên, thay **Nhà Chuyển Thư Bến Sương** của proposal cũ.
+[Map blockout](MAP_SYSTEM.md) đã có generator/validator/viewer; nhiệm vụ và
+nội dung truyện vẫn chưa triển khai. Bến Sương giữ vai trò địa điểm đề xuất về sau. Đề xuất P1:
 **Khu Lưu Trữ Kênh Vắng**, nối hồ sơ hạ tầng và ký ức cư dân.
 
 | Mốc truyện | Sự kiện đề xuất |
@@ -210,7 +212,7 @@ Sinh modular graph có critical path, vòng kết nối, spawn, extraction, ghos
 zone, evidence sockets, supply và cargo sockets. Cùng seed + content/config
 version phải tạo cùng layout; không hứa physics replay bit-identical.
 
-P0 chỉ biến thể graph/phòng trong một bộ Bến Sương; không hứa sinh mesh vô hạn.
+P0 chỉ biến thể graph/phòng trong một bộ Ga tàu số 0; không hứa sinh mesh vô hạn.
 Validator kiểm tra connectivity, clearances, minimum loot value ở worst-case
 integrity, evidence đủ phân biệt, supply và mọi primary có thể hoàn thành solo.
 Thất bại nhiều lần dùng map fallback đã duyệt; fallback cũng phải đạt cùng quota
