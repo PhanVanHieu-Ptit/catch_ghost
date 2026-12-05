@@ -146,7 +146,8 @@ test.describe('touch sandbox', () => {
     const cdp = await page.context().newCDPSession(page);
     const stick = { id: 1, x: joystick.x + joystick.width / 2, y: joystick.y + 5 };
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [stick] });
-    await expect.poll(() => z(page)).toBeLessThan(2.9);
+    // Stop before stepping onto the stand; coarse polling can miss the interaction window.
+    await expect.poll(() => z(page), { intervals: [50] }).toBeLessThan(2.9);
     // Keep the joystick finger captured but neutral while resolving the context button.
     // This avoids walking beyond the target during browser/renderer scheduling delays.
     const neutral = { ...stick, y: joystick.y + joystick.height / 2 };

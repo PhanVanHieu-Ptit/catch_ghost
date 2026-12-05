@@ -61,3 +61,4 @@ export function createLogger(
     sink({ level, scope, event, fields: safeFields });
   };
 }
+export * from './artifacts.js';

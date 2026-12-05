@@ -55,3 +55,8 @@ viewer 2D/3D đã triển khai. Yêu cầu mới 03/12/2026 chọn Ga tàu số 
 tiên; Bến Sương/Kênh Vắng trong proposal cũ chưa là runtime content. Kit runtime
 `packages/content/src/station-zero.json`; baseline kỹ thuật tại
 `config/map-generation.default.json`, schema tại `config/map-kit.schema.json`.
+
+[Artifact System — runtime](../ARTIFACT_SYSTEM.md) có catalog 30 mẫu, 9 behavior,
+escrow/manifest và Codex trong solo lab. Baseline/schema `config/artifacts.*`
+được sinh từ runtime content; `content.catalog.json` trước đây vẫn là proposal,
+không phải loader hoặc tuning runtime của hệ này.

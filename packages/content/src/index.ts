@@ -166,3 +166,4 @@ export const prototypeSchema = z
 
 /** Technical sandbox tuning, separate from proposed mission balance. */
 export const prototypeDefinition = prototypeSchema.parse(prototype);
+export * from './artifacts.js';

@@ -1,0 +1,1951 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "artifacts-1.0.0",
+  "tuning": {
+    "rarities": {
+      "Common": {
+        "spawnWeight": 50,
+        "valueMultiplier": 1
+      },
+      "Uncommon": {
+        "spawnWeight": 27,
+        "valueMultiplier": 1
+      },
+      "Rare": {
+        "spawnWeight": 14,
+        "valueMultiplier": 1
+      },
+      "Epic": {
+        "spawnWeight": 6,
+        "valueMultiplier": 1
+      },
+      "Legendary": {
+        "spawnWeight": 2,
+        "valueMultiplier": 1
+      },
+      "Anomalous": {
+        "spawnWeight": 1,
+        "valueMultiplier": 1
+      }
+    },
+    "valueFloor": 0.25,
+    "extraction": {
+      "radius": 2.8,
+      "launchSeconds": 2,
+      "deadlineSeconds": 900,
+      "quota": 150
+    },
+    "maxStepSeconds": 0.1
+  },
+  "artifacts": [
+    {
+      "id": "chuong_lech",
+      "name": "artifact.chuong_lech.name",
+      "description": "artifact.chuong_lech.description",
+      "rarity": "Common",
+      "value": 45,
+      "weight": 1.2,
+      "size": [0.22, 0.28, 0.22],
+      "durability": 100,
+      "anomalyContribution": 0.03,
+      "behaviorType": "randomAudio",
+      "behaviors": [
+        {
+          "type": "randomAudio",
+          "interval": [10, 18],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#b6b2a2",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 180,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.chuong_lech.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "ve_chua_bam",
+      "name": "artifact.ve_chua_bam.name",
+      "description": "artifact.ve_chua_bam.description",
+      "rarity": "Common",
+      "value": 56,
+      "weight": 1.55,
+      "size": [0.3, 0.33, 0.34],
+      "durability": 100,
+      "anomalyContribution": 0.03,
+      "behaviorType": "selfMove",
+      "behaviors": [
+        {
+          "type": "selfMove",
+          "interval": [10, 18],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": false,
+          "radius": 1.2,
+          "speed": 0.28
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#b6b2a2",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 197,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.ve_chua_bam.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "ca_muc_day",
+      "name": "artifact.ca_muc_day.name",
+      "description": "artifact.ca_muc_day.description",
+      "rarity": "Common",
+      "value": 67,
+      "weight": 1.9,
+      "size": [0.38, 0.38, 0.22],
+      "durability": 100,
+      "anomalyContribution": 0.03,
+      "behaviorType": "weightShift",
+      "behaviors": [
+        {
+          "type": "weightShift",
+          "interval": [10, 18],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "multiplier": [0.65, 1.6]
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#b6b2a2",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 214,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.ca_muc_day.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "den_cho_so",
+      "name": "artifact.den_cho_so.name",
+      "description": "artifact.den_cho_so.description",
+      "rarity": "Common",
+      "value": 78,
+      "weight": 2.25,
+      "size": [0.22, 0.43, 0.34],
+      "durability": 100,
+      "anomalyContribution": 0.03,
+      "behaviorType": "light",
+      "behaviors": [
+        {
+          "type": "light",
+          "interval": [10, 18],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#b6b2a2",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 231,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.den_cho_so.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "coi_goi_bui",
+      "name": "artifact.coi_goi_bui.name",
+      "description": "artifact.coi_goi_bui.description",
+      "rarity": "Common",
+      "value": 89,
+      "weight": 2.6,
+      "size": [0.3, 0.28, 0.22],
+      "durability": 100,
+      "anomalyContribution": 0.03,
+      "behaviorType": "attractSpirit",
+      "behaviors": [
+        {
+          "type": "attractSpirit",
+          "interval": [10, 18],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 9,
+          "strength": 0.7
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#b6b2a2",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 248,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.coi_goi_bui.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "hop_thu_nguoc",
+      "name": "artifact.hop_thu_nguoc.name",
+      "description": "artifact.hop_thu_nguoc.description",
+      "rarity": "Uncommon",
+      "value": 90,
+      "weight": 1.9,
+      "size": [0.38, 0.33, 0.34],
+      "durability": 110,
+      "anomalyContribution": 0.06,
+      "behaviorType": "selfMove",
+      "behaviors": [
+        {
+          "type": "selfMove",
+          "interval": [11, 20],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": false,
+          "radius": 1.2,
+          "speed": 0.28
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#77b59d",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 265,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.hop_thu_nguoc.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "kim_do_vang",
+      "name": "artifact.kim_do_vang.name",
+      "description": "artifact.kim_do_vang.description",
+      "rarity": "Uncommon",
+      "value": 101,
+      "weight": 2.25,
+      "size": [0.22, 0.38, 0.22],
+      "durability": 110,
+      "anomalyContribution": 0.06,
+      "behaviorType": "interference",
+      "behaviors": [
+        {
+          "type": "interference",
+          "interval": [11, 20],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 4,
+          "strength": 0.65
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#77b59d",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 282,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.kim_do_vang.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "cuon_chi_nguoc",
+      "name": "artifact.cuon_chi_nguoc.name",
+      "description": "artifact.cuon_chi_nguoc.description",
+      "rarity": "Uncommon",
+      "value": 112,
+      "weight": 2.6,
+      "size": [0.3, 0.43, 0.34],
+      "durability": 110,
+      "anomalyContribution": 0.06,
+      "behaviorType": "illusion",
+      "behaviors": [
+        {
+          "type": "illusion",
+          "interval": [11, 20],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 2,
+          "count": 2
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#77b59d",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 299,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.cuon_chi_nguoc.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "muoi_can_suong",
+      "name": "artifact.muoi_can_suong.name",
+      "description": "artifact.muoi_can_suong.description",
+      "rarity": "Uncommon",
+      "value": 123,
+      "weight": 2.95,
+      "size": [0.38, 0.28, 0.22],
+      "durability": 110,
+      "anomalyContribution": 0.06,
+      "behaviorType": "weightShift",
+      "behaviors": [
+        {
+          "type": "weightShift",
+          "interval": [11, 20],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "multiplier": [0.65, 1.6]
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#77b59d",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 316,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.muoi_can_suong.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "nut_ong_dem",
+      "name": "artifact.nut_ong_dem.name",
+      "description": "artifact.nut_ong_dem.description",
+      "rarity": "Uncommon",
+      "value": 134,
+      "weight": 3.3,
+      "size": [0.22, 0.33, 0.34],
+      "durability": 110,
+      "anomalyContribution": 0.06,
+      "behaviorType": "environment",
+      "behaviors": [
+        {
+          "type": "environment",
+          "interval": [11, 20],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "event": "lightDim",
+          "radius": 5,
+          "strength": 0.5
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#77b59d",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 333,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.nut_ong_dem.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "khung_mua",
+      "name": "artifact.khung_mua.name",
+      "description": "artifact.khung_mua.description",
+      "rarity": "Rare",
+      "value": 170,
+      "weight": 2.6,
+      "size": [0.3, 0.38, 0.22],
+      "durability": 120,
+      "anomalyContribution": 0.09,
+      "behaviorType": "illusion",
+      "behaviors": [
+        {
+          "type": "illusion",
+          "interval": [12, 22],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 2,
+          "count": 2
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#79b6ce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 350,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.khung_mua.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "guong_ngoai_khung",
+      "name": "artifact.guong_ngoai_khung.name",
+      "description": "artifact.guong_ngoai_khung.description",
+      "rarity": "Rare",
+      "value": 181,
+      "weight": 2.95,
+      "size": [0.38, 0.43, 0.34],
+      "durability": 120,
+      "anomalyContribution": 0.09,
+      "behaviorType": "light",
+      "behaviors": [
+        {
+          "type": "light",
+          "interval": [12, 22],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#79b6ce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 367,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.guong_ngoai_khung.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "ban_do_tho",
+      "name": "artifact.ban_do_tho.name",
+      "description": "artifact.ban_do_tho.description",
+      "rarity": "Rare",
+      "value": 192,
+      "weight": 3.3,
+      "size": [0.22, 0.28, 0.22],
+      "durability": 120,
+      "anomalyContribution": 0.09,
+      "behaviorType": "attractSpirit",
+      "behaviors": [
+        {
+          "type": "attractSpirit",
+          "interval": [12, 22],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 9,
+          "strength": 0.7
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#79b6ce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 384,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.ban_do_tho.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "con_dau_truot",
+      "name": "artifact.con_dau_truot.name",
+      "description": "artifact.con_dau_truot.description",
+      "rarity": "Rare",
+      "value": 203,
+      "weight": 3.65,
+      "size": [0.3, 0.33, 0.34],
+      "durability": 120,
+      "anomalyContribution": 0.09,
+      "behaviorType": "teleport",
+      "behaviors": [
+        {
+          "type": "teleport",
+          "interval": [12, 22],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": false,
+          "radius": 1.4,
+          "attempts": 6
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#79b6ce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 401,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.con_dau_truot.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "loa_khong_mang",
+      "name": "artifact.loa_khong_mang.name",
+      "description": "artifact.loa_khong_mang.description",
+      "rarity": "Rare",
+      "value": 214,
+      "weight": 4.0,
+      "size": [0.38, 0.38, 0.22],
+      "durability": 120,
+      "anomalyContribution": 0.09,
+      "behaviorType": "interference",
+      "behaviors": [
+        {
+          "type": "interference",
+          "interval": [12, 22],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 4,
+          "strength": 0.65
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 3,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#79b6ce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 418,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.loa_khong_mang.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": false,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "dong_ho_giu_cho",
+      "name": "artifact.dong_ho_giu_cho.name",
+      "description": "artifact.dong_ho_giu_cho.description",
+      "rarity": "Epic",
+      "value": 310,
+      "weight": 3.3,
+      "size": [0.22, 0.43, 0.34],
+      "durability": 130,
+      "anomalyContribution": 0.12,
+      "behaviorType": "light",
+      "behaviors": [
+        {
+          "type": "light",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        },
+        {
+          "type": "randomAudio",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#ae8cce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 435,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.dong_ho_giu_cho.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "vali_doi_vai",
+      "name": "artifact.vali_doi_vai.name",
+      "description": "artifact.vali_doi_vai.description",
+      "rarity": "Epic",
+      "value": 321,
+      "weight": 3.65,
+      "size": [0.3, 0.28, 0.22],
+      "durability": 130,
+      "anomalyContribution": 0.12,
+      "behaviorType": "weightShift",
+      "behaviors": [
+        {
+          "type": "weightShift",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "multiplier": [0.65, 1.6]
+        },
+        {
+          "type": "randomAudio",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#ae8cce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 452,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.vali_doi_vai.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "bien_loi_ve",
+      "name": "artifact.bien_loi_ve.name",
+      "description": "artifact.bien_loi_ve.description",
+      "rarity": "Epic",
+      "value": 332,
+      "weight": 4.0,
+      "size": [0.38, 0.33, 0.34],
+      "durability": 130,
+      "anomalyContribution": 0.12,
+      "behaviorType": "illusion",
+      "behaviors": [
+        {
+          "type": "illusion",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 2,
+          "count": 2
+        },
+        {
+          "type": "randomAudio",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#ae8cce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 469,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.bien_loi_ve.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "guoc_go_nhip",
+      "name": "artifact.guoc_go_nhip.name",
+      "description": "artifact.guoc_go_nhip.description",
+      "rarity": "Epic",
+      "value": 343,
+      "weight": 4.35,
+      "size": [0.22, 0.38, 0.22],
+      "durability": 130,
+      "anomalyContribution": 0.12,
+      "behaviorType": "selfMove",
+      "behaviors": [
+        {
+          "type": "selfMove",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": false,
+          "radius": 1.2,
+          "speed": 0.28
+        },
+        {
+          "type": "randomAudio",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#ae8cce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 486,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.guoc_go_nhip.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "khoa_den_vang",
+      "name": "artifact.khoa_den_vang.name",
+      "description": "artifact.khoa_den_vang.description",
+      "rarity": "Epic",
+      "value": 354,
+      "weight": 4.7,
+      "size": [0.3, 0.43, 0.34],
+      "durability": 130,
+      "anomalyContribution": 0.12,
+      "behaviorType": "environment",
+      "behaviors": [
+        {
+          "type": "environment",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "event": "lightDim",
+          "radius": 5,
+          "strength": 0.5
+        },
+        {
+          "type": "randomAudio",
+          "interval": [13, 24],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#ae8cce",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 503,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.khoa_den_vang.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "hat_mua_dong",
+      "name": "artifact.hat_mua_dong.name",
+      "description": "artifact.hat_mua_dong.description",
+      "rarity": "Legendary",
+      "value": 540,
+      "weight": 4.0,
+      "size": [0.38, 0.28, 0.22],
+      "durability": 140,
+      "anomalyContribution": 0.15,
+      "behaviorType": "teleport",
+      "behaviors": [
+        {
+          "type": "teleport",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": false,
+          "radius": 1.4,
+          "attempts": 6
+        },
+        {
+          "type": "randomAudio",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#dcbd72",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 520,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.hat_mua_dong.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "so_ban_giao_trang",
+      "name": "artifact.so_ban_giao_trang.name",
+      "description": "artifact.so_ban_giao_trang.description",
+      "rarity": "Legendary",
+      "value": 551,
+      "weight": 4.35,
+      "size": [0.22, 0.33, 0.34],
+      "durability": 140,
+      "anomalyContribution": 0.15,
+      "behaviorType": "randomAudio",
+      "behaviors": [
+        {
+          "type": "randomAudio",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#dcbd72",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 537,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.so_ban_giao_trang.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "mam_gom_gio",
+      "name": "artifact.mam_gom_gio.name",
+      "description": "artifact.mam_gom_gio.description",
+      "rarity": "Legendary",
+      "value": 562,
+      "weight": 4.7,
+      "size": [0.3, 0.38, 0.22],
+      "durability": 140,
+      "anomalyContribution": 0.15,
+      "behaviorType": "attractSpirit",
+      "behaviors": [
+        {
+          "type": "attractSpirit",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 9,
+          "strength": 0.7
+        },
+        {
+          "type": "randomAudio",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#dcbd72",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 554,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.mam_gom_gio.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "thau_den_day",
+      "name": "artifact.thau_den_day.name",
+      "description": "artifact.thau_den_day.description",
+      "rarity": "Legendary",
+      "value": 573,
+      "weight": 5.05,
+      "size": [0.38, 0.43, 0.34],
+      "durability": 140,
+      "anomalyContribution": 0.15,
+      "behaviorType": "light",
+      "behaviors": [
+        {
+          "type": "light",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        },
+        {
+          "type": "randomAudio",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#dcbd72",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 571,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.thau_den_day.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "cot_moc_ngu",
+      "name": "artifact.cot_moc_ngu.name",
+      "description": "artifact.cot_moc_ngu.description",
+      "rarity": "Legendary",
+      "value": 584,
+      "weight": 5.4,
+      "size": [0.22, 0.28, 0.22],
+      "durability": 140,
+      "anomalyContribution": 0.15,
+      "behaviorType": "teleport",
+      "behaviors": [
+        {
+          "type": "teleport",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": false,
+          "radius": 1.4,
+          "attempts": 6
+        },
+        {
+          "type": "randomAudio",
+          "interval": [14, 26],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#dcbd72",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 588,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.cot_moc_ngu.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "tem_chua_in",
+      "name": "artifact.tem_chua_in.name",
+      "description": "artifact.tem_chua_in.description",
+      "rarity": "Anomalous",
+      "value": 420,
+      "weight": 4.7,
+      "size": [0.3, 0.33, 0.34],
+      "durability": 150,
+      "anomalyContribution": 0.18,
+      "behaviorType": "illusion",
+      "behaviors": [
+        {
+          "type": "illusion",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 2,
+          "count": 2
+        },
+        {
+          "type": "randomAudio",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        },
+        {
+          "type": "light",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#dd8faa",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 605,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.tem_chua_in.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "qua_can_am",
+      "name": "artifact.qua_can_am.name",
+      "description": "artifact.qua_can_am.description",
+      "rarity": "Anomalous",
+      "value": 431,
+      "weight": 5.05,
+      "size": [0.38, 0.38, 0.22],
+      "durability": 150,
+      "anomalyContribution": 0.18,
+      "behaviorType": "weightShift",
+      "behaviors": [
+        {
+          "type": "weightShift",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "multiplier": [0.65, 1.6]
+        },
+        {
+          "type": "randomAudio",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        },
+        {
+          "type": "light",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#dd8faa",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 622,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.qua_can_am.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "radio_so_khong",
+      "name": "artifact.radio_so_khong.name",
+      "description": "artifact.radio_so_khong.description",
+      "rarity": "Anomalous",
+      "value": 442,
+      "weight": 5.4,
+      "size": [0.22, 0.43, 0.34],
+      "durability": 150,
+      "anomalyContribution": 0.18,
+      "behaviorType": "interference",
+      "behaviors": [
+        {
+          "type": "interference",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 4,
+          "strength": 0.65
+        },
+        {
+          "type": "randomAudio",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        },
+        {
+          "type": "light",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.0
+      },
+      "model": {
+        "primitive": "box",
+        "color": "#dd8faa",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 639,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.radio_so_khong.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "then_cua_mua",
+      "name": "artifact.then_cua_mua.name",
+      "description": "artifact.then_cua_mua.description",
+      "rarity": "Anomalous",
+      "value": 453,
+      "weight": 5.75,
+      "size": [0.3, 0.28, 0.22],
+      "durability": 150,
+      "anomalyContribution": 0.18,
+      "behaviorType": "environment",
+      "behaviors": [
+        {
+          "type": "environment",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "event": "pipeKnock",
+          "radius": 5,
+          "strength": 0.5
+        },
+        {
+          "type": "randomAudio",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        },
+        {
+          "type": "light",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.2
+      },
+      "model": {
+        "primitive": "sphere",
+        "color": "#dd8faa",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "sine",
+        "frequency": 656,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.then_cua_mua.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    },
+    {
+      "id": "hop_dem_vong",
+      "name": "artifact.hop_dem_vong.name",
+      "description": "artifact.hop_dem_vong.description",
+      "rarity": "Anomalous",
+      "value": 464,
+      "weight": 6.1,
+      "size": [0.38, 0.33, 0.34],
+      "durability": 150,
+      "anomalyContribution": 0.18,
+      "behaviorType": "attractSpirit",
+      "behaviors": [
+        {
+          "type": "attractSpirit",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 9,
+          "strength": 0.7
+        },
+        {
+          "type": "randomAudio",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "radius": 8
+        },
+        {
+          "type": "light",
+          "interval": [15, 28],
+          "chance": 0.75,
+          "duration": 3,
+          "whileCarried": true,
+          "intensity": 3,
+          "radius": 4,
+          "color": "#7ad5c3"
+        }
+      ],
+      "spawnRules": {
+        "locations": ["station-zero", "sandbox"],
+        "areas": ["any"],
+        "minAnomaly": 0,
+        "maxAnomaly": 100,
+        "minPlayers": 1,
+        "maxPerMission": 1,
+        "weight": 1.4
+      },
+      "model": {
+        "primitive": "cylinder",
+        "color": "#dd8faa",
+        "emissive": "#183c36"
+      },
+      "audio": {
+        "waveform": "triangle",
+        "frequency": 673,
+        "duration": 0.4,
+        "gain": 0.12,
+        "caption": "artifact.hop_dem_vong.caption"
+      },
+      "interactionRules": {
+        "inspect": true,
+        "pickup": true,
+        "carriers": 1,
+        "twoHanded": true,
+        "depositSeconds": 0.6,
+        "minimumExtractDurability": 0
+      }
+    }
+  ],
+  "strings": {
+    "vi": {
+      "artifact.chuong_lech.name": "Chuông Lệch",
+      "artifact.chuong_lech.description": "Chuông giao ca luôn ngân chậm một nhịp; bọc mềm giúp nhận ra tiếng thật.",
+      "artifact.chuong_lech.caption": "Chuông Lệch: có tín hiệu dị thường",
+      "artifact.ve_chua_bam.name": "Vé Chưa Bấm",
+      "artifact.ve_chua_bam.description": "Tấm vé tự nhích về mép bàn như sợ lỡ chuyến không có lịch.",
+      "artifact.ve_chua_bam.caption": "Vé Chưa Bấm: có tín hiệu dị thường",
+      "artifact.ca_muc_day.name": "Ca Mực Đầy",
+      "artifact.ca_muc_day.description": "Chiếc ca rỗng nặng dần như có người tiếp mực từ phía dưới.",
+      "artifact.ca_muc_day.caption": "Ca Mực Đầy: có tín hiệu dị thường",
+      "artifact.den_cho_so.name": "Đèn Chờ Số",
+      "artifact.den_cho_so.description": "Đèn bàn chỉ sáng khi không còn ai chờ đến lượt.",
+      "artifact.den_cho_so.caption": "Đèn Chờ Số: có tín hiệu dị thường",
+      "artifact.coi_goi_bui.name": "Còi Gọi Bụi",
+      "artifact.coi_goi_bui.description": "Không thổi vẫn có hơi; tiếng gọi khiến ký ức quanh ga quay đầu.",
+      "artifact.coi_goi_bui.caption": "Còi Gọi Bụi: có tín hiệu dị thường",
+      "artifact.hop_thu_nguoc.name": "Hộp Thư Ngược",
+      "artifact.hop_thu_nguoc.description": "Miệng hộp quay về phòng vừa rời; đừng thả nó gần mép bậc.",
+      "artifact.hop_thu_nguoc.caption": "Hộp Thư Ngược: có tín hiệu dị thường",
+      "artifact.kim_do_vang.name": "Kim Đo Vắng",
+      "artifact.kim_do_vang.description": "Kim đồng hồ đo nhích theo điều không có; máy đo bên cạnh dễ đọc sai.",
+      "artifact.kim_do_vang.caption": "Kim Đo Vắng: có tín hiệu dị thường",
+      "artifact.cuon_chi_nguoc.name": "Cuộn Chỉ Ngược",
+      "artifact.cuon_chi_nguoc.description": "Sợi chỉ in một đường dẫn không tồn tại; dấu vọng không phải bằng chứng.",
+      "artifact.cuon_chi_nguoc.caption": "Cuộn Chỉ Ngược: có tín hiệu dị thường",
+      "artifact.muoi_can_suong.name": "Muôi Cân Sương",
+      "artifact.muoi_can_suong.description": "Muôi giữ một phần sương vô hình; tải đổi ngay khi người mang đứng yên.",
+      "artifact.muoi_can_suong.caption": "Muôi Cân Sương: có tín hiệu dị thường",
+      "artifact.nut_ong_dem.name": "Nút Ống Đêm",
+      "artifact.nut_ong_dem.description": "Nút gỗ làm đường ống gõ nhịp giao ca dù nước đã ngừng chảy.",
+      "artifact.nut_ong_dem.caption": "Nút Ống Đêm: có tín hiệu dị thường",
+      "artifact.khung_mua.name": "Khung Mưa",
+      "artifact.khung_mua.description": "Khung không giữ tranh, chỉ giữ bóng của một cơn mưa chưa tới.",
+      "artifact.khung_mua.caption": "Khung Mưa: có tín hiệu dị thường",
+      "artifact.guong_ngoai_khung.name": "Gương Ngoài Khung",
+      "artifact.guong_ngoai_khung.description": "Mặt gương vẫn nằm trong khung, còn ánh sáng rơi ra ngoài.",
+      "artifact.guong_ngoai_khung.caption": "Gương Ngoài Khung: có tín hiệu dị thường",
+      "artifact.ban_do_tho.name": "Bản Đồ Thở",
+      "artifact.ban_do_tho.description": "Những nếp giấy thở dài và gọi một bước chân không thuộc người mang.",
+      "artifact.ban_do_tho.caption": "Bản Đồ Thở: có tín hiệu dị thường",
+      "artifact.con_dau_truot.name": "Con Dấu Trượt",
+      "artifact.con_dau_truot.description": "Mỗi lần chớp mắt con dấu đã nằm ở chỗ khác trong cùng góc phòng.",
+      "artifact.con_dau_truot.caption": "Con Dấu Trượt: có tín hiệu dị thường",
+      "artifact.loa_khong_mang.name": "Loa Không Màng",
+      "artifact.loa_khong_mang.description": "Chiếc loa không còn màng vẫn phát một âm chuẩn khiến máy dò lạc số.",
+      "artifact.loa_khong_mang.caption": "Loa Không Màng: có tín hiệu dị thường",
+      "artifact.dong_ho_giu_cho.name": "Đồng Hồ Giữ Chỗ",
+      "artifact.dong_ho_giu_cho.description": "Đồng hồ sáng thay cho người gác ghế đã rời ca từ lâu.",
+      "artifact.dong_ho_giu_cho.caption": "Đồng Hồ Giữ Chỗ: có tín hiệu dị thường",
+      "artifact.vali_doi_vai.name": "Vali Đổi Vai",
+      "artifact.vali_doi_vai.description": "Vali chia lại trọng lượng của những hành lý chưa từng được gửi.",
+      "artifact.vali_doi_vai.caption": "Vali Đổi Vai: có tín hiệu dị thường",
+      "artifact.bien_loi_ve.name": "Biển Lối Về",
+      "artifact.bien_loi_ve.description": "Mũi tên luôn chỉ vào một cửa giả; hãy kiểm tra bằng lối đi thật.",
+      "artifact.bien_loi_ve.caption": "Biển Lối Về: có tín hiệu dị thường",
+      "artifact.guoc_go_nhip.name": "Guốc Gõ Nhịp",
+      "artifact.guoc_go_nhip.description": "Một chiếc guốc tự bước nửa nhịp rồi chờ chiếc còn lại không tồn tại.",
+      "artifact.guoc_go_nhip.caption": "Guốc Gõ Nhịp: có tín hiệu dị thường",
+      "artifact.khoa_den_vang.name": "Khóa Đèn Vắng",
+      "artifact.khoa_den_vang.description": "Chìa khóa không mở cửa mà làm những bóng đèn gần đó lặng xuống.",
+      "artifact.khoa_den_vang.caption": "Khóa Đèn Vắng: có tín hiệu dị thường",
+      "artifact.hat_mua_dong.name": "Hạt Mưa Đồng",
+      "artifact.hat_mua_dong.description": "Giọt đồng biến mất rồi trở lại trong tầm tay, không đi qua cửa đóng.",
+      "artifact.hat_mua_dong.caption": "Hạt Mưa Đồng: có tín hiệu dị thường",
+      "artifact.so_ban_giao_trang.name": "Sổ Bàn Giao Trắng",
+      "artifact.so_ban_giao_trang.description": "Trang trắng phát tiếng đọc tên các ca trực chưa diễn ra.",
+      "artifact.so_ban_giao_trang.caption": "Sổ Bàn Giao Trắng: có tín hiệu dị thường",
+      "artifact.mam_gom_gio.name": "Mâm Gom Gió",
+      "artifact.mam_gom_gio.description": "Gió không động lá nhưng những ký ức rời rạc đều dạt về chiếc mâm.",
+      "artifact.mam_gom_gio.caption": "Mâm Gom Gió: có tín hiệu dị thường",
+      "artifact.thau_den_day.name": "Thau Đèn Đầy",
+      "artifact.thau_den_day.description": "Thau không đựng nước; ánh sáng ngọc nằm ngang như một mặt hồ yên.",
+      "artifact.thau_den_day.caption": "Thau Đèn Đầy: có tín hiệu dị thường",
+      "artifact.cot_moc_ngu.name": "Cột Mốc Ngủ",
+      "artifact.cot_moc_ngu.description": "Mốc nhỏ đổi chỗ khi không ai mang, luôn ở trong cùng khoảng nền an toàn.",
+      "artifact.cot_moc_ngu.caption": "Cột Mốc Ngủ: có tín hiệu dị thường",
+      "artifact.tem_chua_in.name": "Tem Chưa In",
+      "artifact.tem_chua_in.description": "Mặt tem trống nhưng in bóng lên không khí; máy đo không nên tin bóng ấy.",
+      "artifact.tem_chua_in.caption": "Tem Chưa In: có tín hiệu dị thường",
+      "artifact.qua_can_am.name": "Quả Cân Âm",
+      "artifact.qua_can_am.description": "Quả cân rỗng đổi tải như đang cân một vật ở căn phòng khác.",
+      "artifact.qua_can_am.caption": "Quả Cân Âm: có tín hiệu dị thường",
+      "artifact.radio_so_khong.name": "Radio Số Không",
+      "artifact.radio_so_khong.description": "Vạch dò nằm ngoài thang số; mọi thiết bị quanh nó có một khoảng im.",
+      "artifact.radio_so_khong.caption": "Radio Số Không: có tín hiệu dị thường",
+      "artifact.then_cua_mua.name": "Then Cửa Mưa",
+      "artifact.then_cua_mua.description": "Then rời cửa làm ống dẫn gõ thành tiếng mưa, không tự khóa lối thoát.",
+      "artifact.then_cua_mua.caption": "Then Cửa Mưa: có tín hiệu dị thường",
+      "artifact.hop_dem_vong.name": "Hộp Đếm Vọng",
+      "artifact.hop_dem_vong.description": "Mỗi tiếng vọng được cất trong hộp lại gọi thêm một ký ức tới nghe.",
+      "artifact.hop_dem_vong.caption": "Hộp Đếm Vọng: có tín hiệu dị thường"
+    },
+    "en": {
+      "artifact.chuong_lech.name": "Offset Bell",
+      "artifact.chuong_lech.description": "A shift bell that rings one beat late; padding helps distinguish its real voice.",
+      "artifact.chuong_lech.caption": "Offset Bell: anomalous activity",
+      "artifact.ve_chua_bam.name": "Unpunched Ticket",
+      "artifact.ve_chua_bam.description": "A ticket inches toward the table edge, afraid of missing an unscheduled train.",
+      "artifact.ve_chua_bam.caption": "Unpunched Ticket: anomalous activity",
+      "artifact.ca_muc_day.name": "Full Ink Cup",
+      "artifact.ca_muc_day.description": "An empty cup grows heavy as though someone refills it from below.",
+      "artifact.ca_muc_day.caption": "Full Ink Cup: anomalous activity",
+      "artifact.den_cho_so.name": "Queue Lamp",
+      "artifact.den_cho_so.description": "A desk lamp glows only after everyone has left the queue.",
+      "artifact.den_cho_so.caption": "Queue Lamp: anomalous activity",
+      "artifact.coi_goi_bui.name": "Dust Whistle",
+      "artifact.coi_goi_bui.description": "It breathes without being blown; nearby station memories turn toward its call.",
+      "artifact.coi_goi_bui.caption": "Dust Whistle: anomalous activity",
+      "artifact.hop_thu_nguoc.name": "Reverse Mailbox",
+      "artifact.hop_thu_nguoc.description": "Its slot turns toward the room just left; keep it away from stair edges.",
+      "artifact.hop_thu_nguoc.caption": "Reverse Mailbox: anomalous activity",
+      "artifact.kim_do_vang.name": "Absence Needle",
+      "artifact.kim_do_vang.description": "Its needle measures what is absent, disrupting instruments nearby.",
+      "artifact.kim_do_vang.caption": "Absence Needle: anomalous activity",
+      "artifact.cuon_chi_nguoc.name": "Reverse Thread",
+      "artifact.cuon_chi_nguoc.description": "Its thread sketches a nonexistent path; the echo is no evidence.",
+      "artifact.cuon_chi_nguoc.caption": "Reverse Thread: anomalous activity",
+      "artifact.muoi_can_suong.name": "Mist Ladle",
+      "artifact.muoi_can_suong.description": "It holds invisible mist, changing the burden when its carrier pauses.",
+      "artifact.muoi_can_suong.caption": "Mist Ladle: anomalous activity",
+      "artifact.nut_ong_dem.name": "Night Pipe Stopper",
+      "artifact.nut_ong_dem.description": "A wooden stopper makes dry pipes tap a shift-change rhythm.",
+      "artifact.nut_ong_dem.caption": "Night Pipe Stopper: anomalous activity",
+      "artifact.khung_mua.name": "Rain Frame",
+      "artifact.khung_mua.description": "It holds no picture, only the image of rain that has yet to arrive.",
+      "artifact.khung_mua.caption": "Rain Frame: anomalous activity",
+      "artifact.guong_ngoai_khung.name": "Unframed Reflection",
+      "artifact.guong_ngoai_khung.description": "The glass stays in its frame while its light falls outside.",
+      "artifact.guong_ngoai_khung.caption": "Unframed Reflection: anomalous activity",
+      "artifact.ban_do_tho.name": "Breathing Map",
+      "artifact.ban_do_tho.description": "Paper folds sigh, calling a footstep that belongs to no carrier.",
+      "artifact.ban_do_tho.caption": "Breathing Map: anomalous activity",
+      "artifact.con_dau_truot.name": "Slipping Seal",
+      "artifact.con_dau_truot.description": "Between glances the stamp slips to another place within the same corner.",
+      "artifact.con_dau_truot.caption": "Slipping Seal: anomalous activity",
+      "artifact.loa_khong_mang.name": "Membraneless Speaker",
+      "artifact.loa_khong_mang.description": "A speaker without a diaphragm emits a reference tone that unsettles detectors.",
+      "artifact.loa_khong_mang.caption": "Membraneless Speaker: anomalous activity",
+      "artifact.dong_ho_giu_cho.name": "Seatkeeping Clock",
+      "artifact.dong_ho_giu_cho.description": "The clock shines for a seat attendant whose shift ended long ago.",
+      "artifact.dong_ho_giu_cho.caption": "Seatkeeping Clock: anomalous activity",
+      "artifact.vali_doi_vai.name": "Burden-Switch Suitcase",
+      "artifact.vali_doi_vai.description": "It redistributes the weight of luggage that was never checked in.",
+      "artifact.vali_doi_vai.caption": "Burden-Switch Suitcase: anomalous activity",
+      "artifact.bien_loi_ve.name": "Homeward Sign",
+      "artifact.bien_loi_ve.description": "Its arrow points toward a false door; trust the actual passage.",
+      "artifact.bien_loi_ve.caption": "Homeward Sign: anomalous activity",
+      "artifact.guoc_go_nhip.name": "Tapping Clog",
+      "artifact.guoc_go_nhip.description": "A lone clog takes half a step, waiting for its nonexistent partner.",
+      "artifact.guoc_go_nhip.caption": "Tapping Clog: anomalous activity",
+      "artifact.khoa_den_vang.name": "Vacant-Light Key",
+      "artifact.khoa_den_vang.description": "It opens no door, quietly dimming the lights nearby.",
+      "artifact.khoa_den_vang.caption": "Vacant-Light Key: anomalous activity",
+      "artifact.hat_mua_dong.name": "Copper Raindrop",
+      "artifact.hat_mua_dong.description": "A copper drop vanishes and returns within reach, never crossing a closed door.",
+      "artifact.hat_mua_dong.caption": "Copper Raindrop: anomalous activity",
+      "artifact.so_ban_giao_trang.name": "Blank Handover Book",
+      "artifact.so_ban_giao_trang.description": "Blank pages read out shifts that have not happened yet.",
+      "artifact.so_ban_giao_trang.caption": "Blank Handover Book: anomalous activity",
+      "artifact.mam_gom_gio.name": "Wind-Gathering Tray",
+      "artifact.mam_gom_gio.description": "No leaf stirs, yet scattered memories drift toward this tray.",
+      "artifact.mam_gom_gio.caption": "Wind-Gathering Tray: anomalous activity",
+      "artifact.thau_den_day.name": "Light-Filled Basin",
+      "artifact.thau_den_day.description": "It holds no water; jade light rests level like a still pond.",
+      "artifact.thau_den_day.caption": "Light-Filled Basin: anomalous activity",
+      "artifact.cot_moc_ngu.name": "Sleeping Milestone",
+      "artifact.cot_moc_ngu.description": "The small marker relocates when uncarried, staying on the same safe floor.",
+      "artifact.cot_moc_ngu.caption": "Sleeping Milestone: anomalous activity",
+      "artifact.tem_chua_in.name": "Unprinted Stamp",
+      "artifact.tem_chua_in.description": "Its blank face prints shapes into air; instruments should not trust them.",
+      "artifact.tem_chua_in.caption": "Unprinted Stamp: anomalous activity",
+      "artifact.qua_can_am.name": "Hollow Counterweight",
+      "artifact.qua_can_am.description": "The hollow weight changes as though weighing something in another room.",
+      "artifact.qua_can_am.caption": "Hollow Counterweight: anomalous activity",
+      "artifact.radio_so_khong.name": "Channel-Zero Radio",
+      "artifact.radio_so_khong.description": "Its dial sits beyond the scale, leaving nearby instruments with a silent gap.",
+      "artifact.radio_so_khong.caption": "Channel-Zero Radio: anomalous activity",
+      "artifact.then_cua_mua.name": "Rain Doorbolt",
+      "artifact.then_cua_mua.description": "The detached bolt makes pipes sound like rain without locking an escape route.",
+      "artifact.then_cua_mua.caption": "Rain Doorbolt: anomalous activity",
+      "artifact.hop_dem_vong.name": "Echo-Counting Box",
+      "artifact.hop_dem_vong.description": "Each echo stored inside calls another memory over to listen.",
+      "artifact.hop_dem_vong.caption": "Echo-Counting Box: anomalous activity"
+    }
+  }
+}

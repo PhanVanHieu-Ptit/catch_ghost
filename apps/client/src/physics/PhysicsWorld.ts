@@ -1,6 +1,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import type {
   EnginePhysics,
+  EntityDefinition,
   PhysicsPort,
   PrototypeDefinition,
   ObjectPose,
@@ -490,6 +491,110 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     const placed = this.placeObject(id, pose);
     if (placed) this.setHeld(id, false);
     return placed;
+  }
+  restoreArtifact(definition: EntityDefinition, position: Vector3): boolean {
+    if (!definition.cargo || this.bodies.has(definition.id)) return false;
+    const [hx, hy, hz] = definition.size.map((n) => n / 2) as [number, number, number];
+    const query = new RAPIER.Cuboid(
+      Math.max(0.01, hx - 0.025),
+      Math.max(0.01, hy - 0.025),
+      Math.max(0.01, hz - 0.025),
+    );
+    if (this.world.intersectionWithShape(position, this.identity, query)) return false;
+    const body = this.world.createRigidBody(
+      RAPIER.RigidBodyDesc.dynamic()
+        .setTranslation(position.x, position.y, position.z)
+        .setCcdEnabled(true)
+        .setLinearDamping(0.6)
+        .setAngularDamping(4),
+    );
+    const collider = this.world.createCollider(
+      RAPIER.ColliderDesc.cuboid(hx, hy, hz)
+        .setMass(definition.cargo.weight)
+        .setFriction(0.8)
+        .setRestitution(0.08)
+        .setCollisionGroups(0x00040007)
+        .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS),
+      body,
+    );
+    this.bodies.set(definition.id, body);
+    this.ids.set(collider.handle, definition.id);
+    this.cargo.set(definition.id, {
+      shape: new RAPIER.Cuboid(hx, hy, hz),
+      query,
+      weight: definition.cargo.weight,
+      half: { x: hx, y: hy, z: hz },
+    });
+    this.world.propagateModifiedBodyPositionsToColliders();
+    return true;
+  }
+  setArtifactWeight(id: string, weight: number): void {
+    const body = this.bodies.get(id),
+      cargo = this.cargo.get(id);
+    if (!body || !cargo || !Number.isFinite(weight) || weight <= 0) return;
+    cargo.weight = weight;
+    body.collider(0).setMass(weight);
+    body.recomputeMassPropertiesFromColliders();
+  }
+  /** Conservative same-floor sweep, including support at every corner. Teleports use
+   * the same path restriction so they cannot skip a wall, closed door or locked region. */
+  moveArtifact(id: string, target: Vector3): boolean {
+    const body = this.bodies.get(id),
+      cargo = this.cargo.get(id);
+    if (!body || !cargo || this.held.has(id)) return false;
+    const from = body.translation();
+    if (Math.abs(from.y - target.y) > 0.1) return false;
+    if (
+      ![target.x, target.y, target.z].every(
+        (v, i) =>
+          Number.isFinite(v) && v >= this.tuning.boundsMin[i]! && v <= this.tuning.boundsMax[i]!,
+      )
+    )
+      return false;
+    const path = { x: target.x - from.x, y: target.y - from.y, z: target.z - from.z };
+    if (
+      this.world.castShape(
+        from,
+        body.rotation(),
+        path,
+        cargo.query,
+        0.01,
+        1,
+        true,
+        undefined,
+        undefined,
+        body.collider(0),
+        undefined,
+        this.objectFilter(id),
+      )
+    )
+      return false;
+    for (const x of [-1, 1])
+      for (const z of [-1, 1]) {
+        const ray = new RAPIER.Ray(
+          {
+            x: target.x + x * cargo.half.x * 0.9,
+            y: target.y,
+            z: target.z + z * cargo.half.z * 0.9,
+          },
+          { x: 0, y: -1, z: 0 },
+        );
+        if (
+          !this.world.castRay(
+            ray,
+            cargo.half.y + 0.12,
+            true,
+            undefined,
+            undefined,
+            body.collider(0),
+            undefined,
+            (c) =>
+              this.ids.get(c.handle) !== 'player' && !this.cargo.has(this.ids.get(c.handle) ?? ''),
+          )
+        )
+          return false;
+      }
+    return this.placeObject(id, { position: { ...target }, rotation: body.rotation() });
   }
   impactSpeed(id: string): number {
     const impact = this.impacts.get(id) ?? 0;

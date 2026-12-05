@@ -1,3 +1,4 @@
+import { ArtifactEffects, type ArtifactVisualState } from './ArtifactEffects';
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Grid, PerspectiveCamera } from '@react-three/drei';
@@ -6,6 +7,9 @@ import {
   BufferGeometry,
   LineBasicMaterial,
   Quaternion,
+  SphereGeometry,
+  CylinderGeometry,
+  type AmbientLight,
   type Mesh,
   type MeshBasicMaterial,
 } from 'three';
@@ -27,6 +31,7 @@ export interface RenderFrame {
   paused: boolean;
 }
 interface GameCanvasProps {
+  artifact?: ArtifactVisualState | undefined;
   fallbackMessage: string;
   registry: EntityRegistry;
   config: PrototypeDefinition;
@@ -67,6 +72,18 @@ function updateTransforms(
   }
 }
 function WorldView(props: GameCanvasProps) {
+  const ambient = useRef<AmbientLight>(null);
+  const primitive = props.artifact?.definition.model.primitive;
+  const artifactGeometry = useMemo(
+    () =>
+      primitive === 'sphere'
+        ? new SphereGeometry(0.5, 16, 12)
+        : primitive === 'cylinder'
+          ? new CylinderGeometry(0.5, 0.5, 1, 16)
+          : null,
+    [primitive],
+  );
+  useEffect(() => () => artifactGeometry?.dispose(), [artifactGeometry]);
   const meshes = useRef(new Map<string, Mesh>());
   const renderFrame = useRef<RenderFrame>({ alpha: 0, input: props.input, paused: props.paused });
   const cameraController = useMemo(() => new CameraController(), []);
@@ -126,6 +143,21 @@ function WorldView(props: GameCanvasProps) {
       props.clipCamera,
     );
     updateTransforms(meshes.current, props.registry, frame.alpha);
+    const dim = props.artifact
+      ? [...props.artifact.effects.values()].find(
+          (e) => e.behavior.type === 'environment' && e.behavior.event === 'lightDim',
+        )
+      : undefined;
+    if (ambient.current) {
+      const nearby = props.artifact && camera.position.distanceTo(props.artifact.instance.position);
+      const target =
+        dim?.behavior.type === 'environment' &&
+        nearby !== undefined &&
+        nearby <= dim.behavior.radius
+          ? 0.75 * (1 - dim.behavior.strength)
+          : 0.75;
+      ambient.current.intensity += (target - ambient.current.intensity) * Math.min(1, delta * 3);
+    }
     const held = props.objects.held('player');
     const placement = props.objects.preview('player', props.config.reach);
     if (preview.current) {
@@ -161,6 +193,7 @@ function WorldView(props: GameCanvasProps) {
         <boxGeometry args={[1, 1, 1]} />
         <meshBasicMaterial color="#71e7ac" wireframe transparent opacity={0.8} />
       </mesh>
+      {props.artifact && <ArtifactEffects state={props.artifact} />}
       <PlayerAvatar
         player={props.registry.require('player')}
         motor={props.motor}
@@ -172,7 +205,7 @@ function WorldView(props: GameCanvasProps) {
       <PerspectiveCamera makeDefault fov={70} near={0.05} far={60} position={[0, 1.55, 3.5]} />
       <color attach="background" args={['#0a191f']} />
       <fog attach="fog" args={['#0a191f', 7, 24]} />
-      <ambientLight intensity={0.75} color="#9cbabc" />
+      <ambientLight ref={ambient} intensity={0.75} color="#9cbabc" />
       <hemisphereLight args={['#b7dfdd', '#263033', 1]} />
       <directionalLight
         position={[1, 3.2, 3]}
@@ -197,7 +230,11 @@ function WorldView(props: GameCanvasProps) {
               if (mesh) meshes.current.set(entity.definition.id, mesh);
               else meshes.current.delete(entity.definition.id);
             }}
-            geometry={props.assets.box}
+            geometry={
+              entity.definition.id === 'pickup' && artifactGeometry
+                ? artifactGeometry
+                : props.assets.box
+            }
             material={props.assets.materials.get(entity.definition.id)!}
             position={entity.definition.position}
             scale={entity.definition.size}

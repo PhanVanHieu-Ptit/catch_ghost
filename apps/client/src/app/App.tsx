@@ -29,6 +29,7 @@ import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
+const ArtifactLab = lazy(() => import('./ArtifactLab'));
 const MapDebugViewer = lazy(() => import('./MapDebugViewer'));
 
 type Overlay = 'help' | 'pause' | 'leave' | 'reset' | null;
@@ -48,6 +49,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [artifactLab, setArtifactLab] = useState(() => location.hash === '#artifacts');
   const [prototype, setPrototype] = useState(false);
   const [mapViewer, setMapViewer] = useState(() =>
     new URLSearchParams(location.hash.slice(1)).has('map'),
@@ -98,11 +100,14 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     const timer = window.setTimeout(() => setNotification(null), 6000);
     return () => window.clearTimeout(timer);
   }, [notification]);
-  useMenuInput(() => {
-    if (overlay) setOverlay(null);
-    else if (screen === 'hud') setOverlay('pause');
-    else state.back();
-  }, !prototype && !mapViewer);
+  useMenuInput(
+    () => {
+      if (overlay) setOverlay(null);
+      else if (screen === 'hud') setOverlay('pause');
+      else state.back();
+    },
+    !prototype && !mapViewer && !artifactLab,
+  );
 
   const check = async () => {
     pending.current?.abort();
@@ -150,6 +155,12 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (artifactLab)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <ArtifactLab onExit={() => setArtifactLab(false)} />
+      </Suspense>
+    );
   if (mapViewer)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -276,6 +287,9 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <div className="hero-actions">
                     <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
                     <GameButton onClick={() => setMapViewer(true)}>{t('mapLaunch')}</GameButton>
+                    <GameButton onClick={() => setArtifactLab(true)}>
+                      {t('artifactLaunch')}
+                    </GameButton>
                     <GameButton variant="primary" onClick={() => changeScreen('characters')}>
                       <Icon name="signal" />
                       {t('start')}

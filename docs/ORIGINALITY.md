@@ -148,3 +148,14 @@ placement, chưa phê duyệt canon/behavior/AI/audio. Không nhập model, ản
 font hoặc recording. Asset `dh-map-station-zero-001` trong manifest ghi các file
 thực; nội dung giữ quyền theo chủ dự án, không tự gán giấy phép công khai.
 Contract và giới hạn: [Map System](MAP_SYSTEM.md).
+
+## Living Artifacts — DH-DES-ARTIFACT-002
+
+Ngày **04/12/2026**, Codex thực hiện Artifact System theo yêu cầu chủ dự án.
+Catalog mở rộng sáu tên đề xuất DH-DES-ARTIFACT-001 thành 30 cổ vật, năm mỗi
+rarity, với mô tả VI/EN, counterplay, model primitive, âm tổng hợp và ảnh vọng
+wireframe viết trực tiếp. Đồ vật lấy ý niệm phổ quát về công việc ca đêm,
+hạ tầng ga và ký ức vật chất; không nhập thiết kế, model, âm hay lore/IP ngoài.
+Tên, mô tả và hành vi mới vẫn chưa phê duyệt canon/balance playtest. Không tự
+gán giấy phép công khai cho nội dung của chủ dự án. Asset `dh-artifacts-002`
+trong manifest ghi file thực; contract tại [Artifact System](ARTIFACT_SYSTEM.md).

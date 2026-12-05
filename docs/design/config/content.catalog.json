@@ -150,5 +150,11 @@
       "roomTypes": ["archive_lobby", "drawer_hall", "pump_records", "dry_walkway", "service_yard"],
       "fallbackId": "kenh_vang_validated_fallback"
     }
+  },
+  "artifactRuntime": {
+    "status": "implemented-solo-lab",
+    "source": "../../../packages/content/src/artifacts.default.json",
+    "contract": "../../ARTIFACT_SYSTEM.md",
+    "legacyArtifacts": "The artifacts section above is archived design proposal; it is not runtime tuning."
   }
 }

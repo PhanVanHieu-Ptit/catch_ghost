@@ -98,6 +98,26 @@
       "modifications": "Original room templates, primitive fixtures, seeded floorplans, SVG map and read-only 3D preview authored directly in code. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-03",
       "provenanceNotes": "Technical map blockout and localized placement fixtures, not final artwork, approved lore or live AI/artifact behavior. Project owner has not assigned a separate public asset license. Software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-artifacts-002",
+      "paths": [
+        "packages/content/src/artifacts.default.json",
+        "apps/client/src/rendering/ArtifactEffects.tsx",
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/app/ArtifactLab.tsx",
+        "apps/client/src/i18n/artifacts.ts"
+      ],
+      "kind": "original-text-procedural-model-and-audio",
+      "title": "Thirty Station 13 living artifacts, bilingual dossiers and procedural lab presentation",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#living-artifacts--dh-des-artifact-002",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#living-artifacts--dh-des-artifact-002",
+      "attribution": "",
+      "modifications": "Original bilingual names/descriptions, primitive model parameters, synthesized audio and non-interactive echo/light effects authored directly in code. No third-party content imported.",
+      "createdOrAcquiredOn": "2026-12-04",
+      "provenanceNotes": "Catalog extends the earlier six internally proposed names with new descriptions and behavior definitions. Blockout art and tuning are not final canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
     }
   ]
 }

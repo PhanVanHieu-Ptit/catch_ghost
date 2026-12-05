@@ -1,7 +1,9 @@
+import { artifactVi, artifactEn } from './artifacts';
 import type { Locale } from '@da-hanh/shared';
 import { mapVi, mapEn } from './maps';
 const vi = {
   ...mapVi,
+  ...artifactVi,
   cargoDoorOpen: 'Cửa đang mở',
   cargoDoorClosed: 'Cửa đang đóng',
   inputdrop: 'Thả đồ',
@@ -326,6 +328,7 @@ const vi = {
 export type MessageKey = keyof typeof vi;
 const en: Record<MessageKey, string> = {
   ...mapEn,
+  ...artifactEn,
   cargoDoorOpen: 'Door open',
   cargoDoorClosed: 'Door closed',
   inputdrop: 'Drop object',

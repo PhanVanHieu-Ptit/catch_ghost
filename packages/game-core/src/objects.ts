@@ -70,6 +70,7 @@ export interface CargoObject {
   readonly spawn: ObjectPose;
   readonly owners: Set<string>;
   durability: number;
+  weight: number;
   yaw: number;
   state: 'world' | 'waiting' | 'carried' | 'recovery';
   blockedSeconds: number;
@@ -101,6 +102,7 @@ export class PhysicsObjectSystem {
       spawn: poseAt(position),
       owners: new Set(),
       durability: definition.durability,
+      weight: definition.weight,
       yaw: 0,
       state: 'world',
       blockedSeconds: 0,
@@ -115,9 +117,7 @@ export class PhysicsObjectSystem {
   load(actor: string): number {
     const carrier = this.actors.get(actor);
     const held = this.held(actor);
-    return (
-      (carrier?.baseLoad ?? 0) + (held ? held.definition.weight / held.definition.carriers : 0)
-    );
+    return (carrier?.baseLoad ?? 0) + (held ? held.weight / held.definition.carriers : 0);
   }
   pickupReason(actorId: string, id: string): InteractionReason | null {
     const actor = this.actors.get(actorId),
@@ -136,7 +136,7 @@ export class PhysicsObjectSystem {
       [...this.actors.values()].filter((actor) => actor.active).length < 2
     )
       return 'partner';
-    if (actor.baseLoad + object.definition.weight / object.definition.carriers > actor.hardLoad)
+    if (actor.baseLoad + object.weight / object.definition.carriers > actor.hardLoad)
       return 'overweight';
     const origin = {
       x: actor.position.x,
@@ -271,8 +271,7 @@ export class PhysicsObjectSystem {
           (actor) =>
             !actor?.active ||
             !Number.isFinite(actor.baseLoad) ||
-            actor.baseLoad + object.definition.weight / object.definition.carriers >
-              actor.hardLoad ||
+            actor.baseLoad + object.weight / object.definition.carriers > actor.hardLoad ||
             distance(actor.position, p) > this.tuning.maxStretch,
         )
       ) {

@@ -151,3 +151,11 @@ Sandbox có [interaction/cargo vật lý](INTERACTION_SYSTEM.md): nhặt, mang,
 thả/đặt/xoay, cửa/công tắc/máy đo/hồ sơ, tải và stamina, durability/recovery.
 Domain pair-carry/race/disconnect có test nhiều actor, chưa có client co-op
 hoặc authoritative gameplay room. M1/P0/P1 toàn bộ chưa được coi là hoàn tất.
+
+## Tiến độ Artifact System — 04/12/2026
+
+Đã có [runtime artifact lab](ARTIFACT_SYSTEM.md): 30 definition/6 rarity,
+registry/factory/weighted loot/value, 9 behavior, Codex local, artifact escrow
+và manifest extraction. Chưa hoàn thành milestone M1: còn tích hợp nhiệm vụ,
+map gameplay/AI, capture và rewards. Stimulus attraction có contract nhưng chưa
+AI consumer; P1 authority/persistence chưa được triển khai bởi thay đổi này.
