@@ -160,3 +160,16 @@ về socket gốc, không hoàn thành đích hoặc sửa durability. Heavy mov
 0.2 stamina/kg/s, chỉ khi đang đi có tải. Damage là max normal impact mỗi
 vật/tick, cooldown 0.4 s. Đây là bổ sung kỹ thuật, không đổi state machine
 mission, settlement hay xác nhận network authority đã tồn tại.
+
+## Artifact runtime contract — 04/12/2026
+
+[Artifact System](../ARTIFACT_SYSTEM.md) bổ sung catalog 30 mẫu, simulation 9
+behavior và Codex knowledge tách recovered loot. ID instance/cooldown gắn mission,
+không reset bằng đổi owner; behavior không tác động escrow/extracted/lost.
+Ảnh giả không là evidence/entity/cargo. Teleport phải qua sweep/clearance/support,
+không qua khóa hoặc vào extraction. Chỉ manifest đã commit mới tăng recovered
+Codex; pickup/deposit/đứng trong zone không đủ. Withdraw/deposit đổi ledger
+hủy countdown; damage/wipe trước commit; deadline boundary và idempotency như
+contract ở trên. Lab kiểm artifact quota, chưa xác nhận capture/story/credits
+hay triển khai mission Success/P1 authority. Tuning runtime và mirror schema
+ở `config/artifacts.*`; runtime JSON là nguồn duy nhất cho artifact.

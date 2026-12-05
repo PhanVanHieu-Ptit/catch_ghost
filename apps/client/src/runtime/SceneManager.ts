@@ -1,3 +1,4 @@
+import { ArtifactSession, artifactPrototype } from './ArtifactSession';
 import { GameLoop, PrototypeSimulation, type PrototypeEvent } from '@da-hanh/game-core';
 import { defaultSimulationConfig, prototypeDefinition } from '@da-hanh/content';
 import { PhysicsWorld, preloadPhysics } from '../physics/PhysicsWorld';
@@ -15,6 +16,7 @@ export class SceneManager {
   physics!: PhysicsWorld;
   simulation!: PrototypeSimulation;
   loop!: GameLoop;
+  artifacts: ArtifactSession | undefined;
   readonly store = createSessionStore();
   private readonly frame: RenderFrame = { alpha: 0, input: this.input.state, paused: false };
   private captionHoldUntil = 0;
@@ -91,8 +93,10 @@ export class SceneManager {
     progress: (completed: number, total: number) => void,
     event: (event: PrototypeEvent) => void,
     signal: AbortSignal,
+    artifactId?: string,
   ): Promise<SceneManager> {
     const session = new SceneManager();
+    const config = artifactId ? artifactPrototype(artifactId) : prototypeDefinition;
     const abort = () => session.dispose();
     signal.addEventListener('abort', abort, { once: true });
     try {
@@ -100,27 +104,32 @@ export class SceneManager {
       await preloadPhysics();
       if (signal.aborted) throw new Error('Session cancelled');
       progress(1, 3);
-      await session.assets.preload(prototypeDefinition);
+      await session.assets.preload(config);
       if (signal.aborted) throw new Error('Session cancelled');
       progress(2, 3);
-      session.physics = new PhysicsWorld(prototypeDefinition);
-      session.simulation = new PrototypeSimulation(
-        prototypeDefinition,
-        session.physics,
-        (value) => {
-          session.audio.cue(value);
-          // Keep contextual cues readable instead of immediately replacing them with footsteps.
-          const now = session.simulation?.time ?? 0;
-          if (value !== 'footstep' || now >= session.captionHoldUntil) {
-            session.store.setState({ event: value });
-            if (value !== 'footstep') session.captionHoldUntil = now + 1.2;
-          }
-          event(value);
-        },
-      );
-      session.loop = new GameLoop(defaultSimulationConfig, (seconds) =>
-        session.simulation.step(seconds, session.input.sample()),
-      );
+      session.physics = new PhysicsWorld(config);
+      session.simulation = new PrototypeSimulation(config, session.physics, (value) => {
+        session.audio.cue(value);
+        // Keep contextual cues readable instead of immediately replacing them with footsteps.
+        const now = session.simulation?.time ?? 0;
+        if (value !== 'footstep' || now >= session.captionHoldUntil) {
+          session.store.setState({ event: value });
+          if (value !== 'footstep') session.captionHoldUntil = now + 1.2;
+        }
+        event(value);
+      });
+      if (artifactId)
+        session.artifacts = new ArtifactSession(
+          session.simulation,
+          session.physics,
+          session.audio,
+          artifactId,
+        );
+      session.loop = new GameLoop(defaultSimulationConfig, (seconds) => {
+        if (session.simulation.completed) return;
+        session.simulation.step(seconds, session.input.sample());
+        session.artifacts?.step(seconds);
+      });
       progress(3, 3);
       return session;
     } catch (error) {
@@ -141,6 +150,7 @@ export class SceneManager {
     this.input.dispose();
     this.audio.dispose();
     this.assets.dispose();
+    this.artifacts?.dispose();
     this.simulation?.dispose();
     this.physics?.dispose();
   }

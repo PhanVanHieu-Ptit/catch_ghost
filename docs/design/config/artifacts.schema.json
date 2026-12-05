@@ -1,0 +1,1010 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "contentVersion": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]*$"
+    },
+    "tuning": {
+      "type": "object",
+      "properties": {
+        "rarities": {
+          "type": "object",
+          "properties": {
+            "Common": {
+              "type": "object",
+              "properties": {
+                "spawnWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valueMultiplier": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "spawnWeight",
+                "valueMultiplier"
+              ],
+              "additionalProperties": false
+            },
+            "Uncommon": {
+              "type": "object",
+              "properties": {
+                "spawnWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valueMultiplier": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "spawnWeight",
+                "valueMultiplier"
+              ],
+              "additionalProperties": false
+            },
+            "Rare": {
+              "type": "object",
+              "properties": {
+                "spawnWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valueMultiplier": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "spawnWeight",
+                "valueMultiplier"
+              ],
+              "additionalProperties": false
+            },
+            "Epic": {
+              "type": "object",
+              "properties": {
+                "spawnWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valueMultiplier": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "spawnWeight",
+                "valueMultiplier"
+              ],
+              "additionalProperties": false
+            },
+            "Legendary": {
+              "type": "object",
+              "properties": {
+                "spawnWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valueMultiplier": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "spawnWeight",
+                "valueMultiplier"
+              ],
+              "additionalProperties": false
+            },
+            "Anomalous": {
+              "type": "object",
+              "properties": {
+                "spawnWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valueMultiplier": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "spawnWeight",
+                "valueMultiplier"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Common",
+            "Uncommon",
+            "Rare",
+            "Epic",
+            "Legendary",
+            "Anomalous"
+          ],
+          "additionalProperties": false
+        },
+        "valueFloor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "extraction": {
+          "type": "object",
+          "properties": {
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "launchSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "deadlineSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "quota": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "radius",
+            "launchSeconds",
+            "deadlineSeconds",
+            "quota"
+          ],
+          "additionalProperties": false
+        },
+        "maxStepSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1
+        }
+      },
+      "required": [
+        "rarities",
+        "valueFloor",
+        "extraction",
+        "maxStepSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "Common",
+              "Uncommon",
+              "Rare",
+              "Epic",
+              "Legendary",
+              "Anomalous"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "size": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "durability": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "anomalyContribution": {
+            "type": "number",
+            "minimum": 0
+          },
+          "behaviorType": {
+            "type": "string",
+            "enum": [
+              "randomAudio",
+              "selfMove",
+              "weightShift",
+              "light",
+              "attractSpirit",
+              "interference",
+              "illusion",
+              "teleport",
+              "environment"
+            ]
+          },
+          "behaviors": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "randomAudio"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "radius"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "selfMove"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "speed": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "radius",
+                    "speed"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "weightShift"
+                    },
+                    "multiplier": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "multiplier"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "light"
+                    },
+                    "intensity": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "intensity",
+                    "radius",
+                    "color"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "attractSpirit"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "strength": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "radius",
+                    "strength"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "interference"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "strength": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "radius",
+                    "strength"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "illusion"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "radius",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "teleport"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "attempts": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 16
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "radius",
+                    "attempts"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "interval": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "duration": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "whileCarried": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "environment"
+                    },
+                    "event": {
+                      "type": "string",
+                      "enum": [
+                        "lightDim",
+                        "pipeKnock"
+                      ]
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "strength": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "interval",
+                    "chance",
+                    "duration",
+                    "whileCarried",
+                    "type",
+                    "event",
+                    "radius",
+                    "strength"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "spawnRules": {
+            "type": "object",
+            "properties": {
+              "locations": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]*$"
+                }
+              },
+              "areas": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_.-]*$"
+                }
+              },
+              "minAnomaly": {
+                "type": "number",
+                "minimum": 0
+              },
+              "maxAnomaly": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minPlayers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "maxPerMission": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "locations",
+              "areas",
+              "minAnomaly",
+              "maxAnomaly",
+              "minPlayers",
+              "maxPerMission",
+              "weight"
+            ],
+            "additionalProperties": false
+          },
+          "model": {
+            "type": "object",
+            "properties": {
+              "primitive": {
+                "type": "string",
+                "enum": [
+                  "box",
+                  "sphere",
+                  "cylinder"
+                ]
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "emissive": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "primitive",
+              "color",
+              "emissive"
+            ],
+            "additionalProperties": false
+          },
+          "audio": {
+            "type": "object",
+            "properties": {
+              "waveform": {
+                "type": "string",
+                "enum": [
+                  "sine",
+                  "triangle"
+                ]
+              },
+              "frequency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 20000
+              },
+              "duration": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5
+              },
+              "gain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "caption": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              }
+            },
+            "required": [
+              "waveform",
+              "frequency",
+              "duration",
+              "gain",
+              "caption"
+            ],
+            "additionalProperties": false
+          },
+          "interactionRules": {
+            "type": "object",
+            "properties": {
+              "inspect": {
+                "type": "boolean"
+              },
+              "pickup": {
+                "type": "boolean"
+              },
+              "carriers": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              "twoHanded": {
+                "type": "boolean"
+              },
+              "depositSeconds": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minimumExtractDurability": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "inspect",
+              "pickup",
+              "carriers",
+              "twoHanded",
+              "depositSeconds",
+              "minimumExtractDurability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "rarity",
+          "value",
+          "weight",
+          "size",
+          "durability",
+          "anomalyContribution",
+          "behaviorType",
+          "behaviors",
+          "spawnRules",
+          "model",
+          "audio",
+          "interactionRules"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strings": {
+      "type": "object",
+      "properties": {
+        "vi": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "en": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "tuning",
+    "artifacts",
+    "strings"
+  ],
+  "additionalProperties": false
+}

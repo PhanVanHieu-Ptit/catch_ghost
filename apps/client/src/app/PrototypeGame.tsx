@@ -8,6 +8,9 @@ import { DebugOverlay } from '@/ui/DebugOverlay';
 import { translate } from '@/i18n';
 import { useUiStore } from '@/ui/store';
 import './prototype.css';
+import { artifactRegistry } from '../runtime/ArtifactSession';
+import { ArtifactPanel } from './ArtifactPanel';
+import './artifacts.css';
 import { VirtualJoystick } from './VirtualJoystick';
 import { defaultBindings, type InputAction } from '../input/InputManager';
 
@@ -93,9 +96,13 @@ function Session({
           ? 'engineEnd'
           : 'engineAim';
   const targetKey =
-    snapshot.prompt && !['pickup', 'door', 'switch', 'finish'].includes(snapshot.prompt.action)
-      ? (`interaction${snapshot.prompt.action}` as const)
-      : legacyTargetKey;
+    session.artifacts && snapshot.target === 'end'
+      ? snapshot.held
+        ? 'artifactDeposit'
+        : 'artifactLaunchCargo'
+      : snapshot.prompt && !['pickup', 'door', 'switch', 'finish'].includes(snapshot.prompt.action)
+        ? (`interaction${snapshot.prompt.action}` as const)
+        : legacyTargetKey;
   const eventKey =
     snapshot.event === 'door'
       ? 'engineDoorCue'
@@ -111,11 +118,12 @@ function Session({
                 ? (`engineEvent${snapshot.event}` as const)
                 : 'engineQuiet';
   return (
-    <div className="engine-session">
+    <div className={`engine-session${session.artifacts ? ' artifact-mode' : ''}`}>
       <CanvasBoundary onFailure={onFailure}>
         <GameCanvas
           registry={session.simulation.registry}
-          config={prototypeDefinition}
+          config={session.simulation.config}
+          artifact={session.artifacts}
           motor={session.simulation.controller}
           objects={session.simulation.objects}
           interaction={session.simulation.interaction}
@@ -138,7 +146,7 @@ function Session({
       <header className="engine-top">
         <div>
           <p className="dh-eyebrow">{t('station')} 13 / M0</p>
-          <h1>{t('engineTitle')}</h1>
+          <h1>{t(session.artifacts ? 'artifactTitle' : 'engineTitle')}</h1>
         </div>
         <div className="dh-actions">
           <GameButton aria-pressed={debug} onClick={() => setDebug((value) => !value)}>
@@ -150,17 +158,20 @@ function Session({
           <GameButton onClick={onExit}>{t('returnStation')}</GameButton>
         </div>
       </header>
+      {session.artifacts && <ArtifactPanel session={session.artifacts} paused={paused} />}
       {debug && <DebugOverlay locale={locale} metrics={snapshot} />}
       <div className="engine-reticle" aria-hidden="true">
         +
       </div>
       <div className="engine-objective" aria-live="polite">
         {t(
-          snapshot.completed
-            ? 'engineComplete'
-            : snapshot.collected
-              ? 'engineFindEnd'
-              : 'engineFindItem',
+          session.artifacts
+            ? 'artifactHelp'
+            : snapshot.completed
+              ? 'engineComplete'
+              : snapshot.collected
+                ? 'engineFindEnd'
+                : 'engineFindItem',
         )}
       </div>
       <div className="engine-player-status">
@@ -185,7 +196,11 @@ function Session({
             const cargo = snapshot.held ?? snapshot.targetCargo!;
             return (
               <>
-                <strong>{t(cargo.definition.label)}</strong>
+                <strong>
+                  {session.artifacts
+                    ? artifactRegistry.text(session.artifacts.definition.name, locale)
+                    : t(cargo.definition.label)}
+                </strong>
                 <div>
                   {t('cargoDurability')}: {Math.round(cargo.durability)} /{' '}
                   {cargo.definition.durability}
@@ -221,8 +236,16 @@ function Session({
       </aside>
       {snapshot.inspected && (
         <section className="engine-inspection" aria-label={t('cargoInspection')}>
-          <strong>{t(snapshot.inspected.definition.label)}</strong>
-          <p>{t(snapshot.inspected.definition.information)}</p>
+          <strong>
+            {session.artifacts
+              ? artifactRegistry.text(session.artifacts.definition.name, locale)
+              : t(snapshot.inspected.definition.label)}
+          </strong>
+          <p>
+            {session.artifacts
+              ? artifactRegistry.text(session.artifacts.definition.description, locale)
+              : t(snapshot.inspected.definition.information)}
+          </p>
           <p>
             {snapshot.inspected.definition.weight} kg · {t('cargoDurability')}:{' '}
             {Math.round(snapshot.inspected.durability)}
@@ -239,8 +262,16 @@ function Session({
       )}
       {paused || snapshot.completed ? (
         <section className="engine-pause" aria-label={t('pause')}>
-          <h2>{t(snapshot.completed ? 'engineComplete' : 'pause')}</h2>
-          <p>{t('engineScope')}</p>
+          <h2>
+            {t(
+              session.artifacts?.extraction.state === 'lost'
+                ? 'artifactLost'
+                : snapshot.completed
+                  ? 'engineComplete'
+                  : 'pause',
+            )}
+          </h2>
+          <p>{t(session.artifacts ? 'artifactScope' : 'engineScope')}</p>
           <div className="dh-actions">
             {!snapshot.completed && (
               <GameButton
@@ -260,7 +291,7 @@ function Session({
       <footer className="engine-bottom">
         <div className="engine-instructions">
           <p>{t('engineControls')}</p>
-          <p>{t('engineScope')}</p>
+          <p>{t(session.artifacts ? 'artifactScope' : 'engineScope')}</p>
         </div>
         <div className="engine-settings">
           <label>
@@ -482,7 +513,13 @@ function Session({
     </div>
   );
 }
-export default function PrototypeGame({ onExit }: { onExit(): void }) {
+export default function PrototypeGame({
+  onExit,
+  artifactId,
+}: {
+  onExit(): void;
+  artifactId?: string;
+}) {
   const locale = useUiStore((state) => state.locale);
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const [attempt, setAttempt] = useState(0);
@@ -504,6 +541,7 @@ export default function PrototypeGame({ onExit }: { onExit(): void }) {
       },
       () => undefined,
       controller.signal,
+      artifactId,
     )
       .then((session) => {
         if (controller.signal.aborted) {
@@ -520,7 +558,7 @@ export default function PrototypeGame({ onExit }: { onExit(): void }) {
       controller.abort();
       current?.dispose();
     };
-  }, [attempt]);
+  }, [attempt, artifactId]);
   useEffect(() => {
     if (failed) loaded?.session.dispose();
   }, [failed, loaded]);

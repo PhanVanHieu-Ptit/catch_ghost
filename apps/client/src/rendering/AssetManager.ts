@@ -46,9 +46,10 @@ export class AssetManager {
           roughness: 0.85,
           metalness: entity.kind === 'door' ? 0.35 : 0.08,
           emissive:
-            entity.kind === 'pickup' || entity.kind === 'end' || entity.kind === 'start'
+            entity.emissive ??
+            (entity.kind === 'pickup' || entity.kind === 'end' || entity.kind === 'start'
               ? entity.color
-              : '#000000',
+              : '#000000'),
           emissiveIntensity: 0.3,
         }),
       );

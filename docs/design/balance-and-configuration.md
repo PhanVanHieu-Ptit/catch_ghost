@@ -157,3 +157,16 @@ Schema/content version mismatch chặn ready và yêu cầu update, không im l�
 Walk/sprint/crouch/stamina/load giữ baseline `cfg.player` ở balance.default.json;
 jump, stance, KCC và camera dùng contract [Player Controller M0](../PLAYER_CONTROLLER.md).
 Zod runtime kiểm tra cả quan hệ giữa các field trước tạo physics world.
+
+## Artifact runtime tuning — 04/12/2026
+
+`packages/content/src/artifacts.default.json` là nguồn runtime cho 30 mẫu,
+rarity weights/value multipliers, value floor, từng spawn/interaction/behavior,
+model/audio và extraction timing/quota. Không dùng phần artifacts proposal cũ
+trong `content.catalog.json` để cân bằng runtime. Mirror thiết kế ở
+`config/artifacts.default.json`, schema ở `config/artifacts.schema.json`;
+`pnpm content:artifacts:sync` cập nhật và `pnpm content:artifacts:check` kiểm tra.
+Zod bổ sung cross-field validation mà JSON Schema không biểu diễn đầy đủ.
+Catalog được freeze/snapshot mỗi session; config mới chỉ áp lượt sau. Các giá
+trị là baseline chưa playtest; chi tiết đơn vị/công thức trong
+[Artifact System](../ARTIFACT_SYSTEM.md).

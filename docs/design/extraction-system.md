@@ -76,3 +76,13 @@ cùng tick có thể làm không đủ Active; artifact deposit trong cùng tick
   LeftBehind; disconnect trong grace có manifest đúng entity, không miễn phí cứu.
 - **EX-05 (P1):** caller xác nhận current state; chuyển operator/cancel không
   reset timer; mất network sau freeze không duplicate settlement.
+
+## Artifact extraction lab — 04/12/2026
+
+[Artifact runtime](../ARTIFACT_SYSTEM.md) triển khai deposit channel, escrow,
+withdraw, launch countdown/cancel, deadline/wipe và manifest một lần cho
+artifact-only solo lab. Nạp hàng chưa an toàn; rút cargo đổi revision sẽ hủy
+countdown. Chỉ item escrow hợp lệ trong manifest mới tăng recovered Codex;
+đồ còn trên tay và escrow của lượt thất bại không được tính. Safe withdrawal
+giữ ID/độ bền; geometry bị chắn giữ escrow. Đây không là implementation đầy đủ
+capsule/capture, mission outcomes, roster rescue, economy hoặc network ở trên.

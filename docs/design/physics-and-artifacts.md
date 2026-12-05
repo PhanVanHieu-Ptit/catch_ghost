@@ -126,3 +126,15 @@ Baseline: `config/interaction-objects.default.json` + schema; runtime Zod ở
 content package. Impact dùng max relative normal speed/vật/tick và cooldown,
 chưa là event ledger/value mission đề xuất phía trên. Không nghiệm thu PA-05
 Living Artifacts, escrow, nav recovery hoặc network PA-04 từ sandbox này.
+
+## Living Artifact runtime — 04/12/2026
+
+[Artifact System](../ARTIFACT_SYSTEM.md) hiện có 30 mẫu/6 rarity và cả 9 loại
+behavior trong catalog runtime mới. Sáu tên đề xuất cũ được giữ làm ID nhưng
+mô tả/hành vi runtime theo catalog mới, chưa dùng recipe behavior trong
+`content.catalog.json` cũ. Mass hiệu dụng cập nhật cả load của motor và Rapier;
+lease hết/suppress/dispose trả baseline. Self-move/teleport chỉ world, kiểm tra
+sweep/support/bounds và không vào extraction. Primitive/collider dùng cấu hình
+size riêng. Stimulus attraction chờ AI thật; không nghiệm thu ghost integration
+hay full mission PA-05 từ lab. Baseline: `config/artifacts.default.json` cùng
+schema sinh từ runtime Zod; acceptance AS bên matrix.

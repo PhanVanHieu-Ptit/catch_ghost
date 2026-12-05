@@ -144,3 +144,17 @@ là QA tablet/mobile thật. Chi tiết: [Player Controller](../PLAYER_CONTROLLE
 
 Chi tiết và giới hạn: [Interaction System](../INTERACTION_SYSTEM.md). Các IO
 không thay thế CI/PA/MP nghiệm thu nhiệm vụ, network hoặc thiết bị thật.
+
+## Artifact runtime — 04/12/2026
+
+| ID | Hành vi kỹ thuật | Kiểm chứng |
+| --- | --- | --- |
+| AS-01 | 30 definition, 5 mỗi rarity, VI/EN đầy đủ; invalid/duplicate/content refs fail load | `packages/content/src/artifacts.test.ts` |
+| AS-02 | Seeded weighted loot; spawn cap, location, size, weight và disabled rarity được tôn trọng | `ArtifactSystem.test.ts` |
+| AS-03 | 9 behavior có lease/cooldown; mass restore, escrow suppress, teleport bị geometry chặn | `ArtifactSystem.test.ts`, `ArtifactPhysics.test.ts` |
+| AS-04 | Pickup/discovery/deposit chưa là loot; chỉ escrow hợp lệ khi commit mới recovered một lần | `ArtifactSystem.test.ts`, `artifact-system.spec.ts` |
+| AS-05 | Rời zone/down/wipe, late deadline, withdraw/stale ledger không commit; boundary đúng hạn được nhận | `ArtifactSystem.test.ts` |
+| AS-06 | Codex versioned round-trip, reject malformed atomic, VI/EN và reload qua gameplay | `ArtifactSystem.test.ts`, `artifact-system.spec.ts` |
+
+AS xác nhận module/lab, không thay nghiệm thu EX/DC toàn bộ mission, GA AI hoặc
+P1 persistence/network. Balance và hỗ trợ thiết bị thương mại chưa playtest.

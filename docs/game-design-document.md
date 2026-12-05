@@ -374,3 +374,12 @@ chốt sau benchmark, không suy đoán trong GDD.
 
 Tiêu chí theo ID có trong từng đặc tả và [acceptance matrix](design/acceptance-matrix.md).
 Không đánh dấu test pass ở giai đoạn thiết kế; matrix là kế hoạch kiểm chứng.
+
+## Cập nhật runtime Artifact System — 04/12/2026
+
+Theo yêu cầu mới, [Artifact System](ARTIFACT_SYSTEM.md) mở catalog từ sáu mẫu
+proposal thành 30 mẫu với 6 rarity và 9 behavior, có lab solo và Codex. Công
+thức integrity value có `valueFloor` cùng multiplier rarity cấu hình độc lập.
+Catalog JSON mới là nguồn runtime; catalog proposal cũ không điều khiển hệ này.
+Artifact-only extraction đã có escrow/channel/countdown/deadline/manifest, chưa
+là capture/mission Success/economy hoàn chỉnh. Không suy diễn M1/P1 hoàn thành.

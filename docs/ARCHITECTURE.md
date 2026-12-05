@@ -221,3 +221,12 @@ PhysicsObjectSystem nhiều actor và ObjectPhysics port trong game-core; client
 Rapier adapter sở hữu dynamic cargo, CCD/queries/impact queue. SceneManager
 nối motor/input/snapshot/renderer và dispose domain trước physics. Domain
 không import platform; chưa kết nối Colyseus gameplay hoặc persistence.
+
+## Artifact runtime — 04/12/2026
+
+[Artifact System](ARTIFACT_SYSTEM.md): shared contracts → content Zod/JSON →
+game-core registry/factory/loot/rarity/behavior/extraction/Codex. Core nhận
+physics/authority ports, không import renderer/platform; client ArtifactSession
+nối Rapier/audio và local knowledge persistence, UI vẫn nhận clock snapshot.
+Effects có expiry/dispose; echo visuals không tạo entity/evidence/loot. Chưa
+nối map debug fixtures, ghost AI, mission/capture/economy hoặc P1 gameplay.

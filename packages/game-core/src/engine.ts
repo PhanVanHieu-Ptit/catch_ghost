@@ -24,6 +24,8 @@ export interface EntityDefinition {
   readonly position: Triple;
   readonly size: Triple;
   readonly color: string;
+  readonly emissive?: string;
+  readonly artifactRules?: { readonly inspect: boolean; readonly pickup: boolean };
   readonly cargo?: CargoDefinition | undefined;
   readonly device?: { readonly battery: number; readonly useCost: number } | undefined;
 }
@@ -117,6 +119,7 @@ export class PrototypeSimulation {
     string,
     { battery: number; uses: number; readings: { id: string; durability: number }[] }
   >();
+  finishAction: ((actor: string) => boolean) | undefined;
   inspected: string | null = null;
   readonly player: Entity;
   readonly door: Entity;
@@ -158,13 +161,14 @@ export class PrototypeSimulation {
         isActive: () => entity.active,
         options: (actor) => {
           const options: InteractionOption[] = [];
-          if (def.cargo)
+          if (def.cargo && (def.artifactRules?.pickup ?? true))
             options.push({
               action: this.objects.objects.get(def.id)?.owners.size ? 'join' : 'pickup',
               priority: 50,
               disabled: this.objects.pickupReason(actor, def.id),
             });
-          if (def.cargo) options.push({ action: 'inspect', priority: 10, disabled: null });
+          if (def.cargo && (def.artifactRules?.inspect ?? true))
+            options.push({ action: 'inspect', priority: 10, disabled: null });
           if (def.kind === 'door' || def.kind === 'door-switch')
             options.push({
               action: def.kind === 'door' ? 'door' : 'switch',
@@ -225,6 +229,7 @@ export class PrototypeSimulation {
             return true;
           }
           if (action === 'finish') {
+            if (this.finishAction) return this.finishAction(actor);
             const sample = this.objects.objects.get('pickup');
             if (
               sample &&
@@ -336,7 +341,11 @@ export class PrototypeSimulation {
     else if (input.place) this.emit('place');
     if (input.inspect) {
       const id = currentHeld?.id ?? this.interaction.target;
-      if (id && this.registry.entities.get(id)?.definition.cargo) {
+      if (
+        id &&
+        this.registry.entities.get(id)?.definition.cargo &&
+        (this.registry.entities.get(id)?.definition.artifactRules?.inspect ?? true)
+      ) {
         this.inspected = id;
         this.emit('inspect');
       }

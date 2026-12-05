@@ -186,3 +186,8 @@ với design tokens; hỗ trợ vi/en, desktop/tablet/mobile và accessibility s
 
 Chỉ tham khảo ở cấp độ thể loại; sử dụng thiết kế nguyên bản và tài sản có
 nguồn gốc, quyền sử dụng rõ ràng.
+
+Artifact lab: chọn **Hồ sơ cổ vật** tại trạm hoặc mở `/#artifacts`. Có 30 mẫu,
+9 behavior, Codex local và extraction cargo; xem [contract và phạm vi](docs/ARTIFACT_SYSTEM.md).
+Cân bằng trong `packages/content/src/artifacts.default.json`, rồi chạy
+`pnpm content:artifacts:sync`; `pnpm content:artifacts:check` kiểm tra mirror/schema.
