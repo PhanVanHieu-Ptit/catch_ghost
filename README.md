@@ -21,6 +21,10 @@ seeded generation, validator, navigation và viewer 2D/3D. Mở **Kiểm định
 để tái tạo seed, xem spawn/đường đi/collider và xuất JSON. Đây là công cụ map
 blockout; loot/ghost/event/extraction chưa nối vào vòng gameplay.
 
+Đã có [Ghost AI System](docs/GHOST_AI_SYSTEM.md): sáu loài, FSM + Utility AI,
+perception/navigation/safe spawn và capture gate. Mở **Kiểm định linh thể**
+hoặc `/#ghosts` để thử solo, xem debug và 2D/3D. Chưa nối full mission/co-op.
+
 ## Cấu trúc workspace
 
 ```text

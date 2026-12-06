@@ -11,3 +11,7 @@ Khi bắt đầu nhập asset, làm theo `docs/ORIGINALITY.md`, ghi nguồn/tác
 phép/attribution/chỉnh sửa vào `assets/licenses.json`, giữ bản gốc và output có
 version; thêm converter có input/output rõ ràng và kiểm tra license trước build.
 Dependency phần mềm được khóa bằng pnpm lockfile, không đưa vào manifest media.
+
+`sync-ghost-config.mjs` sinh/kiểm tra `docs/design/config/ghosts.*` từ runtime
+catalog/schema; dùng `pnpm content:ghosts:sync` hoặc `pnpm content:ghosts:check`.
+Semantic cross-field validation chạy bằng runtime schema trước khi sinh JSON.

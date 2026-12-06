@@ -159,3 +159,15 @@ hạ tầng ga và ký ức vật chất; không nhập thiết kế, model, âm
 Tên, mô tả và hành vi mới vẫn chưa phê duyệt canon/balance playtest. Không tự
 gán giấy phép công khai cho nội dung của chủ dự án. Asset `dh-artifacts-002`
 trong manifest ghi file thực; contract tại [Artifact System](ARTIFACT_SYSTEM.md).
+
+## Ghost AI — DH-DES-GHOST-001
+
+Ngày **05/12/2026**, Codex triển khai theo yêu cầu chủ dự án sáu tên Ma Chuông,
+Kẻ Trong Gương, Ma Giả Vật, Đèn Lạc, Bóng Sương, Kẻ Đảo Giờ. Mô tả, evidence,
+cue VI/EN, recipe/counterplay, arena hai khoang/cửa dưới và presentation primitive/
+wireframe/vòng sáng viết trực tiếp trong repo. Không nhập model, texture, font,
+audio hoặc hình tượng nhận diện/IP ngoài. Tên do người dùng chỉ định; chi tiết
+nội bộ chưa phê duyệt canon/balance playtest, blockout chưa là art cuối.
+Manifest `dh-ghost-lab-001` ghi file thực; quyền nội dung thuộc chủ dự án theo
+điều khoản hiện có, không tự gán giấy phép công khai. Contract:
+[Ghost AI System](GHOST_AI_SYSTEM.md).

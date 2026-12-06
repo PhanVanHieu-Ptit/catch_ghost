@@ -230,3 +230,14 @@ physics/authority ports, không import renderer/platform; client ArtifactSession
 nối Rapier/audio và local knowledge persistence, UI vẫn nhận clock snapshot.
 Effects có expiry/dispose; echo visuals không tạo entity/evidence/loot. Chưa
 nối map debug fixtures, ghost AI, mission/capture/economy hoặc P1 gameplay.
+
+## Ghost AI runtime — 05/12/2026
+
+[Ghost AI System](GHOST_AI_SYSTEM.md) bổ sung shared ghost contracts, immutable
+validated content, FSM/Utility/perception/navigation/spawn/capture gate trong
+`game-core/src/ghosts`. `GhostWorld` inject physics/topology/light/stimuli và
+trusted equipment/notebook/capsule transaction; không phụ thuộc renderer hoặc
+transport. `GhostSession` là solo authority adapter cho arena lab, fixed clock
+và Zustand snapshot 10 Hz. `GhostDebugPanel` chỉ đọc snapshot, R3F dùng ref để
+vẽ pose. Chưa có authoritative gameplay room, mission/map session integration
+hay persistence. Không đổi dependency graph hoặc thêm dependency.

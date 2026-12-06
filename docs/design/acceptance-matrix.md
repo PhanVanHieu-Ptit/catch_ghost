@@ -158,3 +158,20 @@ không thay thế CI/PA/MP nghiệm thu nhiệm vụ, network hoặc thiết b�
 
 AS xác nhận module/lab, không thay nghiệm thu EX/DC toàn bộ mission, GA AI hoặc
 P1 persistence/network. Balance và hỗ trợ thiết bị thương mại chưa playtest.
+
+## Ghost AI runtime/lab — 05/12/2026
+
+| ID | Scenario / yêu cầu | Kiểm chứng |
+| --- | --- | --- |
+| GAI-01 | Vision/FOV/proximity cần LOS; ánh sáng đổi sight range; noise attenuation/topology | `GhostSystem.test.ts` perception |
+| GAI-02 | Hidden actor không cập nhật tọa độ/flags; stale/future/spectator/protected stimuli bị loại; retarget margin | `GhostSystem.test.ts` memory/targeting |
+| GAI-03 | Safe authored spawn, duplicate/captured ID không respawn, segment sweep và cửa đóng không warp | `GhostSystem.test.ts` spawner/navigation |
+| GAI-04 | 11 states có guard/reason; Alert/windup đủ thời gian; LOS/range/Active mất thì miss, một hit | `GhostSystem.test.ts` FSM/fairness |
+| GAI-05 | Sáu ability có warning/lease, effect cleanup, update tiers theo khoảng cách/activity | `GhostSystem.test.ts` abilities/scheduling |
+| GAI-06 | Evidence/identity/equipment/recipe/frequency và counterplay từng loài; inclusive tolerance; invalid không gain | `GhostSystem.test.ts` capture eligibility |
+| GAI-07 | Weakened→Capturable→Captured ở 30/60/120 Hz; reservation một primary, failed seal giữ world, terminal/idempotent | `GhostSystem.test.ts` capture custody |
+| GAI-08 | Đi qua doorway, scan/condition/capture cả sáu loài; pause/cleanup, VI/EN, browser capsule, 3D và touch viewport | `GhostSession.test.ts`, `ghost-system.spec.ts` |
+
+GAI là acceptance module/solo lab, không thay GA/RC/EX/DC full mission/P1.
+Lab footprint/LOS dùng arena hình học; chưa benchmark nhiều ghost, QA thiết bị
+thật, tích hợp map Ga tàu số 0, full resonance pulses/helpers hoặc network.
