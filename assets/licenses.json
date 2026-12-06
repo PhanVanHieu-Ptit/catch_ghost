@@ -118,6 +118,26 @@
       "modifications": "Original bilingual names/descriptions, primitive model parameters, synthesized audio and non-interactive echo/light effects authored directly in code. No third-party content imported.",
       "createdOrAcquiredOn": "2026-12-04",
       "provenanceNotes": "Catalog extends the earlier six internally proposed names with new descriptions and behavior definitions. Blockout art and tuning are not final canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-ghost-lab-001",
+      "paths": [
+        "packages/content/src/ghosts.default.json",
+        "apps/client/src/rendering/GhostScene.tsx",
+        "apps/client/src/app/GhostLab.tsx",
+        "apps/client/src/app/ghosts.css",
+        "apps/client/src/i18n/ghosts.ts"
+      ],
+      "kind": "original-text-procedural-model-and-interface",
+      "title": "Six requested spirits, original dossiers, warning cues and Ghost Lab primitive presentation",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#ghost-ai--dh-des-ghost-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#ghost-ai--dh-des-ghost-001",
+      "attribution": "",
+      "modifications": "User-specified names; original bilingual descriptions, evidence, counterplay and primitive arena/decoys authored directly. No imported third-party content.",
+      "createdOrAcquiredOn": "2026-12-05",
+      "provenanceNotes": "Technical solo AI lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
     }
   ]
 }

@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "contentVersion": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]*$"
+    },
+    "tuning": {
+      "type": "object",
+      "properties": {
+        "targetWeights": {
+          "type": "object",
+          "properties": {
+            "distance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "noise": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "artifact": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "resonance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "distance",
+            "noise",
+            "artifact",
+            "resonance"
+          ],
+          "additionalProperties": false
+        },
+        "utility": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stimulus": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "ability": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "patrol": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "target",
+            "stimulus",
+            "ability",
+            "patrol"
+          ],
+          "additionalProperties": false
+        },
+        "darknessSpeedBoost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxStep": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1
+        },
+        "activeLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "spawnDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spawnWarning": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alertSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "windupSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "recoverSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "idleSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "memorySeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hearingMemory": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "noiseTransmission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "retargetMargin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "attackRange": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "attackDamage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "navTimeout": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nearDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "farDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "activeInterval": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nearInterval": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "farInterval": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dormantInterval": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "captureRange": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frequencyTolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "captureGain": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "captureDecay": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "captureGrace": {
+          "type": "number",
+          "minimum": 0
+        },
+        "weakenedAt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "capturableAt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "coherenceMax": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "targetWeights",
+        "utility",
+        "darknessSpeedBoost",
+        "maxStep",
+        "activeLimit",
+        "spawnDistance",
+        "spawnWarning",
+        "alertSeconds",
+        "windupSeconds",
+        "recoverSeconds",
+        "idleSeconds",
+        "memorySeconds",
+        "hearingMemory",
+        "noiseTransmission",
+        "retargetMargin",
+        "attackRange",
+        "attackDamage",
+        "navTimeout",
+        "nearDistance",
+        "farDistance",
+        "activeInterval",
+        "nearInterval",
+        "farInterval",
+        "dormantInterval",
+        "captureRange",
+        "frequencyTolerance",
+        "captureGain",
+        "captureDecay",
+        "captureGrace",
+        "weakenedAt",
+        "capturableAt",
+        "coherenceMax"
+      ],
+      "additionalProperties": false
+    },
+    "ghosts": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "cue": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "ability": {
+            "type": "string",
+            "enum": [
+              "bell",
+              "reflection",
+              "disguise",
+              "lureLight",
+              "darkness",
+              "timeShift"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "evidence": {
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "shape",
+                    "cadence",
+                    "residue"
+                  ]
+                },
+                "code": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9.-]*$"
+                }
+              },
+              "required": [
+                "type",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "senses": {
+            "type": "object",
+            "properties": {
+              "visionRange": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fieldOfView": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 360
+              },
+              "hearingMultiplier": {
+                "type": "number",
+                "minimum": 0
+              },
+              "distanceRange": {
+                "type": "number",
+                "minimum": 0
+              },
+              "lightSensitivity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "artifactAttraction": {
+                "type": "number",
+                "minimum": 0
+              },
+              "anomalySensitivity": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "visionRange",
+              "fieldOfView",
+              "hearingMultiplier",
+              "distanceRange",
+              "lightSensitivity",
+              "artifactAttraction",
+              "anomalySensitivity"
+            ],
+            "additionalProperties": false
+          },
+          "movement": {
+            "type": "object",
+            "properties": {
+              "patrol": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "chase": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "patrol",
+              "chase"
+            ],
+            "additionalProperties": false
+          },
+          "abilityCooldown": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "effectSeconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "capture": {
+            "type": "object",
+            "properties": {
+              "recipe": {
+                "type": "string",
+                "enum": [
+                  "rolling",
+                  "held",
+                  "alternating"
+                ]
+              },
+              "frequency": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "condition": {
+                "type": "string",
+                "enum": [
+                  "quiet",
+                  "reflectionScanned",
+                  "disguiseRevealed",
+                  "lureExtinguished",
+                  "illuminated",
+                  "environmentStable"
+                ]
+              },
+              "threshold": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "recipe",
+              "frequency",
+              "condition",
+              "threshold"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "cue",
+          "ability",
+          "color",
+          "evidence",
+          "senses",
+          "movement",
+          "abilityCooldown",
+          "effectSeconds",
+          "capture"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strings": {
+      "type": "object",
+      "properties": {
+        "vi": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "en": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "tuning",
+    "ghosts",
+    "strings"
+  ],
+  "additionalProperties": false
+}

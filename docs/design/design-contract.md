@@ -173,3 +173,20 @@ hủy countdown; damage/wipe trước commit; deadline boundary và idempotency 
 contract ở trên. Lab kiểm artifact quota, chưa xác nhận capture/story/credits
 hay triển khai mission Success/P1 authority. Tuning runtime và mirror schema
 ở `config/artifacts.*`; runtime JSON là nguồn duy nhất cho artifact.
+
+## Ghost AI runtime contract — 05/12/2026
+
+Yêu cầu mới chọn sáu loài đầu và 11 state theo [Ghost AI System](../GHOST_AI_SYSTEM.md),
+thay cho danh sách/state AI proposal v0.1 trong **runtime solo lab**. FSM dùng
+Utility AI, perception chỉ nhớ facts đã cảm nhận; LOS/protection chặn hit, authored
+safe spawn có cảnh báo, không teleport để chữa path. Windup revalidate range/LOS
+và chốt target; một event một hit. Effects/decoy không tạo true evidence hoặc
+cargo, không thay đổi topology chặn extraction.
+
+Capture gate dùng ≥2 evidence type của loài thật, hypothesis/recipe/frequency
+đúng, Active/free hands/battery/capsule và anchor/range/LOS cùng condition riêng.
+Channel tăng coherence chỉ khi valid; Weakened 40, Capturable 80, seal 100 atomic,
+fail giữ world custody, Captured terminal. Không gain trong invalid grace; mất
+valid kéo dài release reservation/decay. Lab chưa hiện thực locking/pulse/helpers
+của full Resonance proposal, không cấp rewards hoặc giả co-op authority.
+Tuning nguồn `content/src/ghosts.default.json`, mirror/schema `config/ghosts.*`.

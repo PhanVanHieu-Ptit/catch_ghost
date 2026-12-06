@@ -1,104 +1,60 @@
 # Ghost AI và hành vi linh thể
 
-**Ưu tiên:** P0 hai archetype, một ghost hoạt động mỗi trận; P1 thêm hai loài;
-P2 phối hợp nhiều linh thể. Tuning: `cfg.ghost`, `content.spirits`.
-Phụ thuộc: [map](procedural-map-generation.md), [capture](resonance-capture.md).
+**Runtime cập nhật 05/12/2026 theo yêu cầu mới:** sáu loài đầu tiên là Ma Chuông,
+Kẻ Trong Gương, Ma Giả Vật, Đèn Lạc, Bóng Sương và Kẻ Đảo Giờ. FSM dùng đủ
+`Dormant`, `Idle`, `Patrol`, `Investigate`, `Alert`, `Chase`, `Interact`, `Retreat`,
+`Weakened`, `Capturable`, `Captured`, kết hợp Utility AI chọn intent.
 
-## State machine và điều kiện chuyển
+Nguồn contract/thuật toán: [Ghost AI System](../GHOST_AI_SYSTEM.md).
+Tuning và content: [ghosts.default.json](config/ghosts.default.json),
+[schema](config/ghosts.schema.json), sinh từ `packages/content/src/ghosts.default.json`.
+Acceptance module/lab: GAI-01…GAI-08 trong [matrix](acceptance-matrix.md).
+Các giá trị chưa playtest; runtime lab chưa chứng minh P0/P1 mission hoàn tất.
 
-| State | Hành vi | Chuyển trạng thái |
-| --- | --- | --- |
-| Dormant | Chưa tấn công, phát dấu ambient đã author | Người rời spawn/khởi động scan hợp lệ → Roam. |
-| Roam | Đi patrol graph, để dấu theo archetype | Stimulus hợp lệ → Investigate; gặp target rõ → Manifest. |
-| Investigate | Đi tới last known stimulus, không theo tọa độ hidden | Thấy target → Manifest; hết memory → Roam. |
-| Manifest | Hiện silhouette và cue nhận diện; chưa hit tức thì | Có target và đường đi → Pursue; mất dấu → Investigate. |
-| Pursue | Dùng nav graph và LOS; target position là last observed | Vào attack range/LOS → Windup; hết memory → Investigate. |
-| Windup | Telegraph âm/thị giác/caption, chốt hướng | Sau duration, revalidate range/LOS → Attack hoặc Recover. |
-| Attack | Một damage event trên một target hợp lệ | Luôn → Recover; không damage theo frame. |
-| Recover | Hở cửa sổ tránh/capture, attack cooldown vẫn chạy | Cooldown/recovery đủ → Roam/Pursue theo perception mới. |
-| Contested | Trong trường neo và có channel đúng, phát pulse theo lịch | Coherence đủ → Sealed; không ai channel hết grace → Investigate. |
-| Sealed | Không AI/attack/evidence mới; capsule giữ custody | Không quay về world trong cùng mission. |
+## Contract trạng thái và công bằng
 
-Không teleport xuyên cửa để sửa pathfinding. Nav failure chuyển Investigate
-tại điểm đi được sau timeout; ghost không tấn công qua vật cản. Mọi transition
-ghi reason/event ID để debug, không phụ thuộc render animation kết thúc hay FPS.
+| State | Hành vi và guard |
+| --- | --- |
+| Dormant | Phát spawn warning, ≥2 s trước wake; authored safe node ngoài LOS/radius. |
+| Idle | Nghỉ rồi tuần tra; nhận stimulus/target qua perception. |
+| Patrol | Đi graph liên tục, sweep chặn vật cản. |
+| Investigate | Đi last-perceived position, memory có expiry; không biết actor ẩn. |
+| Alert | Cảnh báo nhận diện ≥1.5 s, chưa hit. |
+| Chase | Theo path đến vị trí cảm nhận; không chase tọa độ hidden. |
+| Interact | Khóa hướng/vị trí target, windup ≥1.5 s; kiểm lại range/LOS/Active trước một hit/effect. |
+| Retreat | Recovery ≥2 s, đi về origin nếu có path, không teleport. |
+| Weakened | Coherence ≥40, không tấn công/di chuyển khi valid channel. |
+| Capturable | Coherence ≥80; chỉ seal khi đạt 100 và transaction hợp lệ. |
+| Captured | Terminal, dừng AI/effects, custody capsule; chưa extracted/rewarded. |
 
-## Senses và target scoring
+Vision/FOV/distance đều cần LOS. Hearing attenuation theo portal hops, không
+microphone. Artifact/anomaly là cue vị trí, không hidden actor tracking.
+Light sensitivity ảnh hưởng vision/stimulus và Bóng Sương. Spectator, downed,
+spawn/revive protected không thành target. Mọi transition có reason/event ID.
+Nav failure không bypass vật cản, không warp; effects không khóa route duy nhất.
+Caption/hình thay được audio, không bắt flash hoặc phản xạ nhịp.
 
-Vision: distance + cone + physics LOS từ sensor tới target, chặn bởi kiến trúc;
-không chặn bởi UI, không nhìn xuyên tường do model trong suốt. Hearing: noise
-event do simulation sinh, lọc bằng room graph attenuation: effective noise radius
-bằng source radius nhân `cfg.ghost.noiseTransmissionPerPortal` mũ số portal
-trên đường ngắn nhất; không đọc microphone.
-Mùi/cảm giác siêu nhiên không cho phép tự biết mọi vị trí người chơi.
+## Sáu profile runtime
 
-Score là weighted sum của proximity normalized, recent noise normalized,
-carried-artifact flag và đang phát resonance flag. Proximity dùng khoảng cách
-tới **last perceived position**, `1 − clamp(distance / sightRange, 0, 1)`;
-recent noise dùng `1 − clamp(noiseAge / hearingMemory, 0, 1)`. Hai flag chỉ
-được cập nhật khi sense event quan sát được, không đọc trạng thái người sau
-tường. Noise không có owner hợp lệ chỉ tạo vị trí Investigate, không target
-một người ngẫu nhiên. Chỉ xét người đã được cảm
-nhận còn trong memory. Weights từ config và tổng bằng một; đổi target chỉ khi
-score mới hơn score hiện tại quá retarget margin. Tie theo entity ID ổn định.
-Downed không phải attack target; không camping người vừa revive trong grace.
-
-Spawn bảo vệ ban đầu ngừng khi từng người rời vùng, bắt đầu scan/emit/tương tác
-gameplay hoặc hết `cfg.player.spawnGraceSec`, tùy điều kiện nào tới trước;
-extraction/supply không được hưởng bảo vệ vĩnh viễn. Sau capture có grace
-event director theo config, không xuất hiện ghost thay thế trong P0/P1.
-
-## Hai loài P0 và evidence
-
-| Loài | Ưu tiên stimulus | Chữ ký hình / nhịp / residue |
-| --- | --- | --- |
-| Bóng Khâu Giờ | Lặp cùng interaction hợp lệ trên cùng target trong cửa sổ catalog tạo stimulus | Đường chỉ song song / nhịp đều / vệt ngưng tụ khô. |
-| Người Gấp Lối | Pickup hoặc chuyển phòng của cổ vật trong attention radius | Viền gấp / nhịp lệch / sợi giấy. |
-
-Evidence là code có type và provenance, không chỉ một tiếng động có thể bỏ lỡ.
-Scan hợp lệ đủ duration ghi vào shared notebook; kênh âm luôn có visual/caption
-tương đương. Loài khác nhau phải có cặp evidence bắt buộc đủ phân biệt.
-Anomaly được gây nhiễu ambiance nhưng không thay code true evidence.
-
-Evidence guarantee: nếu player scan trong vùng evidence hợp lệ, chưa đủ kênh
-để nhận diện sau `cfg.ghost.evidenceGuaranteeSec` simulation time, phát dấu còn
-thiếu ở socket đi được. Timer tính khi có cơ hội quan sát chứ không sau loading;
-không spawn vật phẩm/mục tiêu mới hay làm lộ vị trí ghost ngoài vùng.
-
-## Archetypes P1
-
-| Loài | Hành vi ưu tiên | Evidence hình / nhịp / residue | Recipe |
+| Loài | Ưu tiên / behavior | Evidence | Counterplay capture |
 | --- | --- | --- | --- |
-| Kẻ Hứng Mưa | Điều tra noise trên tuyến sàn ẩm trong attention radius; mọi tuyến vẫn là walkable floor, không bơi | Cung rỗng / nhịp cuộn / giọt hướng vào trong | `rolling`, center theo catalog. |
-| Khách Trễ Đèn | Điều tra phòng vừa tối trong light memory; không được tự biết actor ngoài senses | Bóng trễ / nhịp giữ / sợi lạnh | `held`, center theo catalog. |
+| Ma Chuông | Noise, hearing ×2 | Đồng vòng / chuông rỗng / nhịp rung | Quiet ≥3 s |
+| Kẻ Trong Gương | Tạo ảnh vọng vô tương tác | Viền kép / đáp trễ / mặt gương | Scan reflection |
+| Ma Giả Vật | Artifact attraction ×1.8; vỏ cổ vật | Ráp ngược / gõ rỗng / vỏ ráp | Scan disguise |
+| Đèn Lạc | Nguồn sáng giả | Quầng đứt / nhịp giữ / vệt sáng | Dập lure trong 2 m/LOS |
+| Bóng Sương | Darkness zone, speed boost khi tối | Sương tầng / nhịp giảm / hơi sương | Illumination ≥0.65 |
+| Kẻ Đảo Giờ | Anomaly ×2; biến đổi ánh sáng/áp lực | Vạch ngược / gõ đôi / vệt kim | Stable ≥4 s, anomaly thấp |
 
-Cả hai dùng cùng state machine/telegraph/baseline equipment. Khác stimulus không
-cho phép skip LOS hoặc gây hit tức thời. Người chơi không bắt buộc bật/tắt đèn
-nhanh, tạo flash hoặc tắt reduced effects để dẫn ghost; noise/cargo vẫn là lure.
-Cadence preview dạng âm + pattern/caption, không cần nghe cao độ hoặc bấm theo nhịp.
+Recipe/frequency/evidence code và cue VI/EN cụ thể ở catalog runtime.
+Điều kiện riêng không thay thế notebook/identity/recipe/tuning/anchor/LOS/
+Active/free hands/battery/capsule guards. Scan decoy không tạo evidence thật.
 
-## Công bằng và edge cases
+## Quan hệ với proposal v0.1
 
-- Attack bắt buộc có windup và cooldown; target chạy khỏi range/LOS thì miss,
-  không homing hit từ windup cũ. Một pulse không được biến thành attack lặp.
-- Wrong recipe không cho AI bỏ qua telegraph. Contested có thể pulse/ngắt
-  emitter; attack cần thoát Contested qua telegraph, không cùng tick gây hai hit.
-- Hết target: last known position rồi Roam, không đứng canh extraction vĩnh viễn.
-- Không còn Active nhưng còn khả năng self-revive: AI không đánh Downed;
-  anomaly/timer tiếp tục, người dậy có grace; không tự thành Success.
-- Lỗi nav không được đẩy ghost vào anchor để tặng capture. Không tới được
-  primary zone là validation bug; timeout/log/recovery chỉ đưa tới nav node
-  hợp lệ gần nhất chưa vi phạm tầm nhìn an toàn.
-
-## Acceptance criteria
-
-- **GA-01 (P0):** tường chắn vision/attack; noise đi theo topology, ghost không
-  chase tọa độ chưa được cảm nhận. Spectator không tạo stimulus.
-- **GA-02 (P0):** telegraph đủ duration, rời range/LOS làm miss; một attack event
-  chỉ trừ HP một lần ở nhiều FPS.
-- **GA-03 (P0):** mỗi archetype thể hiện stimulus riêng và cung cấp đủ evidence
-  trong guarantee window khi người chơi thực hiện scan hợp lệ.
-- **GA-04 (P0):** target mất đường đi/hết memory quay về behavior hợp lệ; không
-  teleport sát người hoặc khóa route extraction duy nhất.
-- **GA-05 (P1):** mọi client nhận cùng ghost state/target outcome từ server;
-  reconnect không làm respawn ghost đã seal hoặc phát evidence thưởng lại.
+Roam/Manifest/Pursue/Windup/Attack/Recover/Contested/Sealed và bốn tên linh thể
+Bóng Khâu Giờ, Người Gấp Lối, Kẻ Hứng Mưa, Khách Trễ Đèn trong GDD/catalog cũ
+là proposal trước yêu cầu mới, không là sáu definition runtime. Balance cũ
+`cfg.ghost`/`content.spirits` chưa load vào lab. Khi làm full mission capture,
+giữ các invariants evidence có provenance, attack telegraph, capsule custody,
+server authority và extraction; locking/pulses/helpers/evidence guarantee vẫn
+là phần chưa triển khai. Không dùng proposal cũ để mô tả runtime đã có.

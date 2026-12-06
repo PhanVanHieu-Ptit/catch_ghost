@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "ghost-ai-1",
+  "tuning": {
+    "maxStep": 0.1,
+    "activeLimit": 6,
+    "spawnDistance": 8,
+    "spawnWarning": 2,
+    "alertSeconds": 1.5,
+    "windupSeconds": 1.5,
+    "recoverSeconds": 2,
+    "idleSeconds": 2,
+    "memorySeconds": 8,
+    "hearingMemory": 6,
+    "noiseTransmission": 0.7,
+    "retargetMargin": 0.2,
+    "attackRange": 1.5,
+    "attackDamage": 18,
+    "navTimeout": 6,
+    "nearDistance": 15,
+    "farDistance": 35,
+    "activeInterval": 0.05,
+    "nearInterval": 0.1,
+    "farInterval": 0.5,
+    "dormantInterval": 1,
+    "captureRange": 5,
+    "frequencyTolerance": 0.08,
+    "captureGain": 12.5,
+    "captureDecay": 8,
+    "captureGrace": 0.5,
+    "weakenedAt": 40,
+    "capturableAt": 80,
+    "coherenceMax": 100,
+    "targetWeights": {
+      "distance": 0.4,
+      "noise": 0.3,
+      "artifact": 0.2,
+      "resonance": 0.1
+    },
+    "utility": {
+      "target": 3,
+      "stimulus": 1,
+      "ability": 0.6,
+      "patrol": 0.1
+    },
+    "darknessSpeedBoost": 0.5
+  },
+  "ghosts": [
+    {
+      "id": "ma-chuong",
+      "name": "ghost.ma-chuong.name",
+      "description": "ghost.ma-chuong.description",
+      "cue": "ghost.ma-chuong.cue",
+      "ability": "bell",
+      "color": "#dfb87b",
+      "evidence": [
+        {
+          "type": "shape",
+          "code": "ghost.ma-chuong.shape"
+        },
+        {
+          "type": "cadence",
+          "code": "ghost.ma-chuong.cadence"
+        },
+        {
+          "type": "residue",
+          "code": "ghost.ma-chuong.residue"
+        }
+      ],
+      "senses": {
+        "visionRange": 12,
+        "fieldOfView": 100,
+        "hearingMultiplier": 2,
+        "distanceRange": 1.8,
+        "lightSensitivity": 0.15,
+        "artifactAttraction": 0.8,
+        "anomalySensitivity": 0.5
+      },
+      "movement": {
+        "patrol": 1.3,
+        "chase": 3.6
+      },
+      "abilityCooldown": 8,
+      "effectSeconds": 5,
+      "capture": {
+        "recipe": "rolling",
+        "frequency": 0.18,
+        "condition": "quiet",
+        "threshold": 3
+      }
+    },
+    {
+      "id": "ke-trong-guong",
+      "name": "ghost.ke-trong-guong.name",
+      "description": "ghost.ke-trong-guong.description",
+      "cue": "ghost.ke-trong-guong.cue",
+      "ability": "reflection",
+      "color": "#a1dbe0",
+      "evidence": [
+        {
+          "type": "shape",
+          "code": "ghost.ke-trong-guong.shape"
+        },
+        {
+          "type": "cadence",
+          "code": "ghost.ke-trong-guong.cadence"
+        },
+        {
+          "type": "residue",
+          "code": "ghost.ke-trong-guong.residue"
+        }
+      ],
+      "senses": {
+        "visionRange": 12,
+        "fieldOfView": 100,
+        "hearingMultiplier": 1,
+        "distanceRange": 1.8,
+        "lightSensitivity": 0.15,
+        "artifactAttraction": 0.8,
+        "anomalySensitivity": 0.5
+      },
+      "movement": {
+        "patrol": 1.3,
+        "chase": 3.6
+      },
+      "abilityCooldown": 8,
+      "effectSeconds": 5,
+      "capture": {
+        "recipe": "alternating",
+        "frequency": 0.32,
+        "condition": "reflectionScanned",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "ma-gia-vat",
+      "name": "ghost.ma-gia-vat.name",
+      "description": "ghost.ma-gia-vat.description",
+      "cue": "ghost.ma-gia-vat.cue",
+      "ability": "disguise",
+      "color": "#e0af82",
+      "evidence": [
+        {
+          "type": "shape",
+          "code": "ghost.ma-gia-vat.shape"
+        },
+        {
+          "type": "cadence",
+          "code": "ghost.ma-gia-vat.cadence"
+        },
+        {
+          "type": "residue",
+          "code": "ghost.ma-gia-vat.residue"
+        }
+      ],
+      "senses": {
+        "visionRange": 12,
+        "fieldOfView": 100,
+        "hearingMultiplier": 1,
+        "distanceRange": 1.8,
+        "lightSensitivity": 0.15,
+        "artifactAttraction": 1.8,
+        "anomalySensitivity": 0.5
+      },
+      "movement": {
+        "patrol": 1.3,
+        "chase": 3.6
+      },
+      "abilityCooldown": 8,
+      "effectSeconds": 5,
+      "capture": {
+        "recipe": "held",
+        "frequency": 0.46,
+        "condition": "disguiseRevealed",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "den-lac",
+      "name": "ghost.den-lac.name",
+      "description": "ghost.den-lac.description",
+      "cue": "ghost.den-lac.cue",
+      "ability": "lureLight",
+      "color": "#a6dbb5",
+      "evidence": [
+        {
+          "type": "shape",
+          "code": "ghost.den-lac.shape"
+        },
+        {
+          "type": "cadence",
+          "code": "ghost.den-lac.cadence"
+        },
+        {
+          "type": "residue",
+          "code": "ghost.den-lac.residue"
+        }
+      ],
+      "senses": {
+        "visionRange": 12,
+        "fieldOfView": 100,
+        "hearingMultiplier": 1,
+        "distanceRange": 1.8,
+        "lightSensitivity": 0.15,
+        "artifactAttraction": 0.8,
+        "anomalySensitivity": 0.5
+      },
+      "movement": {
+        "patrol": 1.3,
+        "chase": 3.6
+      },
+      "abilityCooldown": 8,
+      "effectSeconds": 5,
+      "capture": {
+        "recipe": "rolling",
+        "frequency": 0.6,
+        "condition": "lureExtinguished",
+        "threshold": 1
+      }
+    },
+    {
+      "id": "bong-suong",
+      "name": "ghost.bong-suong.name",
+      "description": "ghost.bong-suong.description",
+      "cue": "ghost.bong-suong.cue",
+      "ability": "darkness",
+      "color": "#b4a4d9",
+      "evidence": [
+        {
+          "type": "shape",
+          "code": "ghost.bong-suong.shape"
+        },
+        {
+          "type": "cadence",
+          "code": "ghost.bong-suong.cadence"
+        },
+        {
+          "type": "residue",
+          "code": "ghost.bong-suong.residue"
+        }
+      ],
+      "senses": {
+        "visionRange": 12,
+        "fieldOfView": 100,
+        "hearingMultiplier": 1,
+        "distanceRange": 1.8,
+        "lightSensitivity": 1,
+        "artifactAttraction": 0.8,
+        "anomalySensitivity": 0.5
+      },
+      "movement": {
+        "patrol": 1.3,
+        "chase": 3.6
+      },
+      "abilityCooldown": 8,
+      "effectSeconds": 5,
+      "capture": {
+        "recipe": "held",
+        "frequency": 0.74,
+        "condition": "illuminated",
+        "threshold": 0.65
+      }
+    },
+    {
+      "id": "ke-dao-gio",
+      "name": "ghost.ke-dao-gio.name",
+      "description": "ghost.ke-dao-gio.description",
+      "cue": "ghost.ke-dao-gio.cue",
+      "ability": "timeShift",
+      "color": "#d3b1bd",
+      "evidence": [
+        {
+          "type": "shape",
+          "code": "ghost.ke-dao-gio.shape"
+        },
+        {
+          "type": "cadence",
+          "code": "ghost.ke-dao-gio.cadence"
+        },
+        {
+          "type": "residue",
+          "code": "ghost.ke-dao-gio.residue"
+        }
+      ],
+      "senses": {
+        "visionRange": 12,
+        "fieldOfView": 100,
+        "hearingMultiplier": 1,
+        "distanceRange": 1.8,
+        "lightSensitivity": 0.15,
+        "artifactAttraction": 0.8,
+        "anomalySensitivity": 2
+      },
+      "movement": {
+        "patrol": 1.3,
+        "chase": 3.6
+      },
+      "abilityCooldown": 8,
+      "effectSeconds": 5,
+      "capture": {
+        "recipe": "alternating",
+        "frequency": 0.88,
+        "condition": "environmentStable",
+        "threshold": 4
+      }
+    }
+  ],
+  "strings": {
+    "vi": {
+      "ghost.ma-chuong.name": "Ma Chuông",
+      "ghost.ma-chuong.description": "Tiếng chuông rỗng, vệt đồng hình vòng; tìm tiếng động, im lặng ba giây để thu phục.",
+      "ghost.ma-chuong.cue": "Chuông rung trước khi tiến tới.",
+      "ghost.ke-trong-guong.name": "Kẻ Trong Gương",
+      "ghost.ke-trong-guong.description": "Ảnh vọng có viền kép, nhịp đáp trễ; quét ảnh giả trước khi thu phục.",
+      "ghost.ke-trong-guong.cue": "Viền gương tách đôi trước khi hiện ảnh.",
+      "ghost.ma-gia-vat.name": "Ma Giả Vật",
+      "ghost.ma-gia-vat.description": "Vỏ cổ vật có đường ráp ngược, nhịp gõ rỗng; quét lớp ngụy trang để lộ linh thể.",
+      "ghost.ma-gia-vat.cue": "Đường ráp vỏ cổ vật đang mở.",
+      "ghost.den-lac.name": "Đèn Lạc",
+      "ghost.den-lac.description": "Đèn phụ có quầng đứt, nhịp kéo dài; tới nguồn sáng giả và dập nó trước khi bắt.",
+      "ghost.den-lac.cue": "Quầng sáng phụ đang hình thành.",
+      "ghost.bong-suong.name": "Bóng Sương",
+      "ghost.bong-suong.description": "Sương xếp tầng, nhịp nhỏ dần; mạnh trong tối, giữ ánh sáng ổn định để thu phục.",
+      "ghost.bong-suong.cue": "Sương dồn lại trước khi lao tới.",
+      "ghost.ke-dao-gio.name": "Kẻ Đảo Giờ",
+      "ghost.ke-dao-gio.description": "Vạch đồng hồ ngược, tiếng gõ đôi; làm dịu dị biến và giữ môi trường ổn định bốn giây.",
+      "ghost.ke-dao-gio.cue": "Kim đồng hồ quay ngược trước khi đèn đổi."
+    },
+    "en": {
+      "ghost.ma-chuong.name": "Bell Wraith",
+      "ghost.ma-chuong.description": "Hollow chimes and copper rings; follows noise. Keep quiet for three seconds to capture.",
+      "ghost.ma-chuong.cue": "Chimes ring before approaching.",
+      "ghost.ke-trong-guong.name": "Mirror Dweller",
+      "ghost.ke-trong-guong.description": "Double edged echoes with delayed responses; scan a reflection before capture.",
+      "ghost.ke-trong-guong.cue": "Mirror edges split before an echo appears.",
+      "ghost.ma-gia-vat.name": "Relic Mimic",
+      "ghost.ma-gia-vat.description": "A relic shell with reversed seams and hollow taps; scan the disguise to reveal the spirit.",
+      "ghost.ma-gia-vat.cue": "The relic shell seam is opening.",
+      "ghost.den-lac.name": "Stray Lantern",
+      "ghost.den-lac.description": "A stray light with a broken halo and long pulses; approach and extinguish its lure before capture.",
+      "ghost.den-lac.cue": "A secondary halo is forming.",
+      "ghost.bong-suong.name": "Mist Shade",
+      "ghost.bong-suong.description": "Layered mist with fading pulses; stronger in darkness. Hold steady light for capture.",
+      "ghost.bong-suong.cue": "Mist gathers before the lunge.",
+      "ghost.ke-dao-gio.name": "Hour Reverser",
+      "ghost.ke-dao-gio.description": "Reversed clock marks and paired knocks; calm the anomaly and keep the environment stable for four seconds.",
+      "ghost.ke-dao-gio.cue": "Clock hands reverse before the lights change."
+    }
+  }
+}

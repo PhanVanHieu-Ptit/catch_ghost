@@ -74,3 +74,4 @@ export * from './interaction.js';
 export * from './objects.js';
 export * from './map/index.js';
 export * from './artifacts/index.js';
+export * from './ghosts/index.js';

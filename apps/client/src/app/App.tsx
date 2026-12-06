@@ -29,6 +29,7 @@ import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
+const GhostLab = lazy(() => import('./GhostLab'));
 const ArtifactLab = lazy(() => import('./ArtifactLab'));
 const MapDebugViewer = lazy(() => import('./MapDebugViewer'));
 
@@ -49,6 +50,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [ghostLab, setGhostLab] = useState(() => location.hash === '#ghosts');
   const [artifactLab, setArtifactLab] = useState(() => location.hash === '#artifacts');
   const [prototype, setPrototype] = useState(false);
   const [mapViewer, setMapViewer] = useState(() =>
@@ -106,7 +108,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       else if (screen === 'hud') setOverlay('pause');
       else state.back();
     },
-    !prototype && !mapViewer && !artifactLab,
+    !prototype && !mapViewer && !artifactLab && !ghostLab,
   );
 
   const check = async () => {
@@ -155,6 +157,17 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (ghostLab)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <GhostLab
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setGhostLab(false);
+          }}
+        />
+      </Suspense>
+    );
   if (artifactLab)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -286,6 +299,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
                     <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
+                    <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
                     <GameButton onClick={() => setMapViewer(true)}>{t('mapLaunch')}</GameButton>
                     <GameButton onClick={() => setArtifactLab(true)}>
                       {t('artifactLaunch')}

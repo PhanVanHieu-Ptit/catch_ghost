@@ -1,5 +1,9 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Runtime cập nhật 05/12/2026:** yêu cầu mới dùng sáu loài và FSM 11 state
+theo [Ghost AI System](GHOST_AI_SYSTEM.md). Tên/state/tuning AI proposal v0.1
+bên dưới không là catalog runtime. Lab chỉ có AI/capture gate, chưa full P0/P1.
+
 ## Game Design Document — Dạ Hành – Hồ sơ dị giới
 
 **Phiên bản:** 0.1.0. **Ngày:** 29/11/2026, Asia/Ho_Chi_Minh.

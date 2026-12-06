@@ -60,3 +60,8 @@ tiên; Bến Sương/Kênh Vắng trong proposal cũ chưa là runtime content. 
 escrow/manifest và Codex trong solo lab. Baseline/schema `config/artifacts.*`
 được sinh từ runtime content; `content.catalog.json` trước đây vẫn là proposal,
 không phải loader hoặc tuning runtime của hệ này.
+
+[Ghost AI System — runtime](../GHOST_AI_SYSTEM.md) có sáu loài theo yêu cầu mới
+05/12/2026, FSM + Utility AI, perception/navigation/spawn/capture gate và lab
+2D/3D. `config/ghosts.default.json`/`ghosts.schema.json` sinh từ runtime catalog;
+khác `cfg.ghost`/`content.spirits` proposal cũ. Chưa là full mission/co-op.

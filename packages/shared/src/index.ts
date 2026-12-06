@@ -62,3 +62,4 @@ export function createLogger(
   };
 }
 export * from './artifacts.js';
+export * from './ghosts.js';

@@ -159,3 +159,13 @@ registry/factory/weighted loot/value, 9 behavior, Codex local, artifact escrow
 và manifest extraction. Chưa hoàn thành milestone M1: còn tích hợp nhiệm vụ,
 map gameplay/AI, capture và rewards. Stimulus attraction có contract nhưng chưa
 AI consumer; P1 authority/persistence chưa được triển khai bởi thay đổi này.
+
+## Tiến độ Ghost AI — 05/12/2026
+
+Đã có [Ghost AI System](GHOST_AI_SYSTEM.md): 11-state FSM + Utility AI, sáu loài,
+perception bảy khía cạnh, authored safe spawner, dynamic navigation checks,
+distance/activity scheduling và GhostDebugPanel. Solo lab có scan/counterplay/
+channel/seal transaction, VI/EN và 2D/3D. Chưa tích hợp map mission, extraction,
+rewards, full resonance locking/pulses/helpers hoặc gameplay authoritative room;
+M1/P0/P1 vẫn chưa hoàn tất. GAI tests xác nhận module/lab, chưa đo tải nhiều AI
+hoặc kiểm tra trên mobile/tablet thật.

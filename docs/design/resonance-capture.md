@@ -97,3 +97,12 @@ coherence, trở lại Anchored với cooldown trước thử mới, không phá
   mãi; chỉ một sealed custody transition cho ghost.
 - **RC-05 (P0/P1):** capture cuối timer nhưng chưa deposit/extract không được
   tính Success hoặc cấp collection; hit/launch đồng tick tuân contract.
+
+## Runtime AI gate — 05/12/2026
+
+[Ghost Lab](../GHOST_AI_SYSTEM.md) đã có eligibility/channel/capsule transaction
+để thử sáu loài theo yêu cầu mới. Profile riêng trong `config/ghosts.*`; các state
+AI Weakened/Capturable/Captured và ngưỡng 40/80/100 là contract của lab. Full
+state machine nhận diện/Locking/pulse/helpers/extraction ở trên vẫn là proposal,
+chưa được coi đã triển khai bởi module này. Capsule lab không cấp collection,
+mission Success hoặc rewards. Xem GAI acceptance riêng.

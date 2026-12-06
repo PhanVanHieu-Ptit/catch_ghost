@@ -1,0 +1,131 @@
+.ghost-lab {
+  padding: clamp(16px, 3vw, 48px);
+  min-height: 100dvh;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+.ghost-lab header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: start;
+}
+.ghost-lab h1 {
+  margin-top: 0;
+}
+.ghost-lab p {
+  line-height: 1.6;
+}
+.ghost-lab label {
+  display: block;
+  margin-block: 12px;
+}
+.ghost-lab select,
+.ghost-lab input[type='number'] {
+  display: block;
+  padding: 10px;
+  margin-top: 6px;
+  max-width: 100%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.ghost-lab button {
+  min-height: 44px;
+  touch-action: none;
+}
+.ghost-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+.ghost-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 20px;
+}
+.ghost-stage {
+  height: 360px;
+  background: #081318;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ghost-stage svg {
+  width: 100%;
+  height: 100%;
+}
+.ghost-warning {
+  border-left: 3px solid var(--color-warning, #dfb87b);
+  padding: 14px;
+  margin-block: 12px;
+  background: var(--color-surface);
+  min-height: 70px;
+}
+.ghost-equipment,
+.ghost-diagnostics,
+.ghost-catalog article {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+.ghost-diagnostics dt {
+  color: var(--color-text-muted);
+  margin-top: 14px;
+}
+.ghost-diagnostics dd {
+  margin: 4px 0;
+}
+.ghost-diagnostics ol {
+  padding-left: 20px;
+}
+.ghost-diagnostics li {
+  margin-block: 12px;
+}
+.ghost-lab progress {
+  display: block;
+  width: 100%;
+  margin-block: 10px;
+  accent-color: #b4a4d9;
+}
+.ghost-dpad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ghost-dpad button,
+.ghost-equipment > button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 12px;
+  border-radius: 6px;
+}
+.ghost-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+@media (max-width: 1100px) {
+  .ghost-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ghost-diagnostics {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 650px) {
+  .ghost-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ghost-lab header {
+    flex-wrap: wrap;
+  }
+  .ghost-stage {
+    height: 280px;
+  }
+}
