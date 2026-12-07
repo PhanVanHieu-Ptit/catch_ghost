@@ -1,5 +1,13 @@
 # Lộ trình và hiện trạng
 
+**06/12/2026 — module Resonance Capture:** bảy bước, năm mini-game, dữ liệu
+độ khó, UI/feedback/accessibility và Colyseus room 1–4 người đã có trong
+[capture lab](RESONANCE_CAPTURE_SYSTEM.md). Core/shared/protocol, capsule atomic,
+timeout/cancel/retry/disconnect, room thật và browser flows có tests. Đây chưa
+là full M1/M2: map/AI/equipment mission/extraction/settlement/persistence chưa
+nối; không đánh dấu gate P0/P1 hoàn thành. Các ghi chú ngày trước dưới đây là
+hiện trạng lịch sử theo từng sandbox.
+
 Ngày ghi nhận brief: **29/11/2026** (Asia/Ho_Chi_Minh).
 
 ## Hiện trạng đã kiểm tra

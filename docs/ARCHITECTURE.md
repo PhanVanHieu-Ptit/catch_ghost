@@ -1,11 +1,22 @@
 # Kiến trúc mục tiêu
 
+**Cập nhật 06/12/2026:** [Resonance Capture](RESONANCE_CAPTURE_SYSTEM.md) bổ
+sung authoritative room thật cho capture lab 1–4 người. `CaptureSession` thuần
+game-core dùng `CaptureWorld` facts/custody port; `CaptureBench` là stationary
+fixture, không phải adapter mission. `CaptureRoom` tick 30 Hz/snapshot 10 Hz,
+strict intent/sequence/attempt, roster/custody do server quản lý. Client runtime
+chọn solo hoặc SDK, nhận snapshots qua Zustand và dispose socket/timer/frame.
+Server thêm workspace dependencies game-core/content; SDK client dùng cùng
+phiên bản 0.18.10 đã dùng cho test server. Các đoạn lịch sử M0 nói chưa có room
+gameplay nay chỉ còn đúng với movement/map/mission; chưa có persistence,
+reconciliation hoặc full mission co-op.
+
 **Trạng thái:** Monorepo nền tảng đã triển khai theo cấu trúc dưới đây. Runtime
 hiện có fixed-step runner, contracts, env/schema validation, logging, UI health
 probe và Colyseus diagnostics; UI có [Design System](DESIGN_SYSTEM.md), 10 màn
 hình prototype, preferences lưu cục bộ và menu input. Đã có [sandbox engine M0](ENGINE_FOUNDATION.md) với R3F/Three/Drei, Rapier adapter,
 input gameplay, runtime session và tương tác kỹ thuật. Chưa có vòng nhiệm vụ.
-Các hệ thống nhiệm vụ, persistence và co-op bên dưới vẫn là kiến trúc mục tiêu.
+Các hệ thống nhiệm vụ, persistence và co-op toàn nhiệm vụ vẫn là kiến trúc mục tiêu.
 Đã có [Map System](MAP_SYSTEM.md): shared map contracts, validated location kit
 trong content, generator/validator/navigation thuần game-core và debug viewer
 2D/3D ở client. Chưa tích hợp map vào mission session hay gameplay server.

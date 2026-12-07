@@ -138,6 +138,25 @@
       "modifications": "User-specified names; original bilingual descriptions, evidence, counterplay and primitive arena/decoys authored directly. No imported third-party content.",
       "createdOrAcquiredOn": "2026-12-05",
       "provenanceNotes": "Technical solo AI lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-resonance-capture-001",
+      "paths": [
+        "apps/client/src/app/CaptureLab.tsx",
+        "apps/client/src/app/capture.css",
+        "apps/client/src/i18n/capture.ts",
+        "packages/content/src/capture.default.json"
+      ],
+      "kind": "original-vector-interface-animation-and-text",
+      "title": "Station 13 resonance instrument, Memory Box seal, waveform traces and five challenge interfaces",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#resonance-capture--dh-des-capture-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#resonance-capture--dh-des-capture-001",
+      "attribution": "",
+      "modifications": "Original SVG linework, CSS orbit animation, geometric symbol sequence and bilingual copy authored directly. Feedback reuses the internally synthesized AudioManager cues. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-06",
+      "provenanceNotes": "Independent capture test bench, not final artwork, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
     }
   ]
 }

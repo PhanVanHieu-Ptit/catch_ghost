@@ -1,5 +1,22 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Resonance Capture lab — 06/12/2026
+
+| ID | Scenario và invariant runtime | Kiểm chứng |
+| --- | --- | --- |
+| RCS-01 | Sáu loài, bảy bước và năm khóa, baseline solo ở 30/60/120 render Hz | `ResonanceSystem.test.ts` |
+| RCS-02 | Thiếu scan/identity/điều kiện; tolerance inclusive, waveform sai; invalid grace không gain, partial lock decay | `ResonanceSystem.test.ts` |
+| RCS-03 | Symbol có hình/tên; rhythm timed đếm lỗi, assisted không đòi reflex/audio; VI/EN/reduced motion/touch | `ResonanceSystem.test.ts`, `capture-system.spec.ts` |
+| RCS-04 | Species/rarity/anomaly/equipment/party/state đều ảnh hưởng difficulty; helper bonus cap, disconnect không hạ difficulty | `ResonanceSystem.test.ts` |
+| RCS-05 | Cancel khi invalid, timeout, error budget, custody fail; cooldown retry giữ notebook, reset attempt, lệnh cũ reject | `ResonanceSystem.test.ts`, protocol tests |
+| RCS-06 | WebSocket thật: hai client hoàn thành, bốn client join, forged reward/helper seal reject; một result/box | `CaptureRoom.test.ts` |
+| RCS-07 | Helper barrier cần từng emitter đúng; helper leave tiếp tục; primary disconnect release và người khác retry | `ResonanceSystem.test.ts`, `CaptureRoom.test.ts`, `capture-system.spec.ts` |
+| RCS-08 | UI solo/co-op/touch 390 px, pause/cancel/retry; pending-extraction không cộng tài khoản | `capture-system.spec.ts` và screenshot artifacts |
+
+Phạm vi [runtime capture](../RESONANCE_CAPTURE_SYSTEM.md) là stationary lab,
+chưa nghiệm thu RC-01…05 xuyên mission AI/map/extraction/deadline hoặc
+settlement/P0/P1. WAN/thiết bị thật/screen reader/performance còn cần QA.
+
 **Trạng thái:** chưa nghiệm thu vòng gameplay P0/P1. Các scenario mission trong
 ma trận xuyên hệ thống là tiêu chí cho implementation tương lai; phần MS bên
 dưới ghi riêng phạm vi map blockout đã triển khai và bộ kiểm thử tương ứng.

@@ -10,10 +10,12 @@ package, kiểm tra kiến trúc, TypeScript strict, lint/format, tests, CI và 
 dev. Client có [Design System nguyên bản](docs/DESIGN_SYSTEM.md): tokens, 15
 component, 10 màn hình UI prototype, VI/EN, settings lưu cục bộ và input menu
 keyboard/touch/standard gamepad. Kiểm tra health vẫn dùng server thật.
-Server có `/health` cùng phòng `diagnostics` chỉ dùng ở development/test.
+Server có `/health`, phòng `diagnostics` ở development/test và room capture
+authoritative `resonance-capture`.
 Đã có [sandbox engine 3D M0](docs/ENGINE_FOUNDATION.md): phòng/hành lang, capsule
 va chạm Rapier, cửa tương tác, pickup/end, desktop/touch input và debug. Vào bằng
-nút **Vào prototype 3D** trên Bàn trực. Chưa có vòng nhiệm vụ, co-op hoặc persistence.
+nút **Vào prototype 3D** trên Bàn trực. Chưa có vòng nhiệm vụ hoặc persistence;
+co-op hiện giới hạn trong capture lab dưới đây.
 GDD v0.1 và balance/content vẫn là đề xuất chưa playtest; M0 chưa hoàn tất.
 
 Đã có [Map System — Ga tàu số 0](docs/MAP_SYSTEM.md): modular templates,
@@ -25,11 +27,19 @@ blockout; loot/ghost/event/extraction chưa nối vào vòng gameplay.
 perception/navigation/safe spawn và capture gate. Mở **Kiểm định linh thể**
 hoặc `/#ghosts` để thử solo, xem debug và 2D/3D. Chưa nối full mission/co-op.
 
+Đã có [Resonance Capture System](docs/RESONANCE_CAPTURE_SYSTEM.md): bảy bước,
+năm mini-game, độ khó data-driven, Hộp Lưu Ảnh, feedback/accessibility Việt/Anh,
+solo và phòng Colyseus thực 1–4 người. Mở **Thu phục cộng hưởng** hoặc `/#capture`;
+tạo phòng rồi nhập mã từ client khác trước khi start. Đây là buồng kiểm định
+stationary, chưa nối mission map/AI/extraction hoặc cấp tiến trình tài khoản.
+Tuning/schema tại `docs/design/config/capture.*`; `pnpm content:capture:check`
+kiểm drift so với runtime JSON.
+
 ## Cấu trúc workspace
 
 ```text
 apps/client/          React + Vite; composition root, networking, i18n, UI store
-apps/server/          Node.js + Colyseus; environment, health, diagnostic room
+apps/server/          Node.js + Colyseus; health, diagnostics, authoritative capture room
 packages/game-core/   Fixed timestep, registry, sandbox simulation; không React/DOM
 packages/shared/      Types, constants, errors và structured logger
 packages/protocol/    Versioned network messages và Zod schemas

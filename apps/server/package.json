@@ -15,7 +15,9 @@
     "@da-hanh/shared": "workspace:*",
     "@da-hanh/protocol": "workspace:*",
     "dotenv": "^17.2.3",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "@da-hanh/game-core": "workspace:*",
+    "@da-hanh/content": "workspace:*"
   },
   "devDependencies": {
     "@colyseus/sdk": "0.18.10"

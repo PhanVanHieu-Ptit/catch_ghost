@@ -1,5 +1,12 @@
 # Resonance Capture System
 
+**Runtime 06/12/2026:** [Resonance Capture System](../RESONANCE_CAPTURE_SYSTEM.md)
+có bảy bước và năm mini-game theo yêu cầu mới trong solo/Colyseus lab 1–4
+người. Tuning `config/capture.*`, không load `cfg.capture` proposal bên dưới.
+Runtime giữ khóa đã hoàn thành, decay partial lock; chưa có pulse/mission AI,
+map/extraction/settlement. Ghost Lab cũ vẫn là gate riêng; proposal v0.1 bên
+dưới không thay thế contract runtime mới.
+
 **Ưu tiên:** P0 đủ vòng nhận diện/neo/tune/seal solo; P1 trợ giúp co-op;
 P2 pattern nâng cao. Tuning: `cfg.capture`, `content.spirits`.
 Phụ thuộc: [AI](ghost-ai.md), [equipment](inventory-and-equipment.md), [contract](design-contract.md).

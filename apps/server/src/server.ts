@@ -1,8 +1,9 @@
 import { Server, createEndpoint, createRouter } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
-import { DIAGNOSTICS_ROOM, type HealthResponse } from '@da-hanh/protocol';
+import { CAPTURE_ROOM, DIAGNOSTICS_ROOM, type HealthResponse } from '@da-hanh/protocol';
 import { PROTOCOL_VERSION } from '@da-hanh/shared';
 import { DiagnosticsRoom } from './rooms/DiagnosticsRoom.js';
+import { CaptureRoom } from './rooms/CaptureRoom.js';
 
 /** A single process, in-memory Colyseus host. Persistence is not configured yet. */
 export function createGameServer(diagnosticsEnabled: boolean): Server {
@@ -27,6 +28,7 @@ export function createGameServer(diagnosticsEnabled: boolean): Server {
     { openapi: { disabled: true } },
   );
   if (diagnosticsEnabled) server.define(DIAGNOSTICS_ROOM, DiagnosticsRoom);
+  server.define(CAPTURE_ROOM, CaptureRoom);
   return server;
 }
 

@@ -1,5 +1,17 @@
 # Thiết kế nguyên bản và nguồn gốc tài sản
 
+## Resonance Capture — DH-DES-CAPTURE-001
+
+Ngày **06/12/2026**, theo yêu cầu chủ dự án, Codex viết trực tiếp UI buồng
+cộng hưởng, đồ hình SVG orbit/tam giác/linh thể dạng nét và Hộp Lưu Ảnh,
+hai waveform liền/đứt, chuỗi hình học có tên/số, CSS animation chậm và toàn bộ
+copy VI/EN. Không nhập model, texture, recording, font hoặc hình tượng từ IP
+khác. Cue dùng lại oscillator nội bộ của AudioManager (đã có provenance),
+không dùng audio bên ngoài. Tuning/mini-game là đề xuất để playtest, chưa tự
+chốt canon. Manifest `dh-resonance-capture-001` ghi các file thực; không tự
+gán giấy phép công khai cho nội dung thuộc chủ dự án. Contract:
+[Resonance Capture System](RESONANCE_CAPTURE_SYSTEM.md).
+
 ## Nguyên tắc
 
 DA HANH chỉ tham khảo ở cấp độ thể loại. Không sao chép tên, logo, thương

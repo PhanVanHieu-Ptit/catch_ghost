@@ -1,5 +1,10 @@
 # Hồ sơ thiết kế chuyên sâu
 
+[Resonance Capture runtime](../RESONANCE_CAPTURE_SYSTEM.md) đã có bảy bước,
+năm mini-game, UI Việt/Anh/accessibility và room Colyseus 1–4 người trong buồng
+kiểm định độc lập. `config/capture.*` được sinh từ runtime tuning; proposal
+`cfg.capture` không được load. Chưa nối mission map/AI/extraction/persistence.
+
 Phiên bản **0.1.0 — design proposal**, ngày **29/11/2026**.
 Điểm vào: [Game Design Document](../game-design-document.md).
 Đây là thiết kế, không phải mô tả tính năng đã được triển khai hay đã playtest.
