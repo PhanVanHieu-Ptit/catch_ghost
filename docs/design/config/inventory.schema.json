@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backpackSlots": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 64
+    },
+    "quickSlots": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "maxWeightGrams": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000
+    },
+    "reach": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5
+    },
+    "rechargeRate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "cellCharge": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "items": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]+$"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "vi": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "vi",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "description": {
+            "type": "object",
+            "properties": {
+              "vi": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "vi",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "body",
+                  "hand",
+                  "utility",
+                  "anchor",
+                  "drone",
+                  "bag"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "light",
+              "scan",
+              "image",
+              "bearing",
+              "sound",
+              "anchor",
+              "drone",
+              "bag",
+              "cell"
+            ]
+          },
+          "stackLimit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "weightGrams": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000
+          },
+          "durabilityMax": {
+            "type": "number",
+            "minimum": 0
+          },
+          "batteryMax": {
+            "type": "number",
+            "minimum": 0
+          },
+          "energyMax": {
+            "type": "number",
+            "minimum": 0
+          },
+          "batteryCost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "energyCost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "batteryDrain": {
+            "type": "number",
+            "minimum": 0
+          },
+          "energyDrain": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wear": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cooldown": {
+            "type": "number",
+            "minimum": 0
+          },
+          "capacityBonus": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "slot",
+          "effect",
+          "stackLimit",
+          "weightGrams",
+          "durabilityMax",
+          "batteryMax",
+          "energyMax",
+          "batteryCost",
+          "energyCost",
+          "batteryDrain",
+          "energyDrain",
+          "wear",
+          "cooldown",
+          "capacityBonus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "starter": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "definitionId": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "definitionId",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "backpackSlots",
+    "quickSlots",
+    "maxWeightGrams",
+    "reach",
+    "rechargeRate",
+    "cellCharge",
+    "items",
+    "starter"
+  ],
+  "additionalProperties": false
+}

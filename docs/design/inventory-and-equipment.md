@@ -1,5 +1,13 @@
 # Inventory và Equipment System
 
+**Runtime 07/12/2026:** [Inventory System](../INVENTORY_SYSTEM.md) đã triển khai
+backpack, 4 quick references, 6 equipment slots, stacking/weight/capacity,
+durability/battery/energy/cooldown, origin/custody và atomic commands trong solo
+workbench/Colyseus 1–4 client. Tám thiết bị theo yêu cầu mới có catalog/schema
+`config/inventory.*`; `cfg.inventory` aggregate nay trỏ runtime này. Proposal
+slot/capsule/mission escrow bên dưới chưa được nối; chưa hoàn thành IE/P0/P1
+toàn nhiệm vụ. Runtime contract mới ưu tiên khi khác proposal.
+
 **Ưu tiên:** P0 baseline kit/slots/pin; P1 paid consumables/upgrades/chia sẻ;
 P2 loadout presets. Tuning: `cfg.inventory`, `content.equipment`, `cfg.player`.
 Phụ thuộc: [input](controls-and-interaction.md), [economy](progression-and-economy.md).

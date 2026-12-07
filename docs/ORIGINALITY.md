@@ -192,3 +192,12 @@ SVG/CSS và nội dung viết trực tiếp trong repo, không nhập tài sản
 Đây là lab kỹ thuật, chưa là map/canon/art cuối hoặc balance đã playtest.
 Manifest `dh-anomaly-lab-001` ghi file thực; quyền nội dung theo chủ dự án,
 không tự gán giấy phép công khai. Xem [Anomaly System](ANOMALY_SYSTEM.md).
+
+## Inventory workbench — DH-DES-INVENTORY-001
+
+Ngày **07/12/2026**, Codex triển khai tám tên thiết bị theo yêu cầu chủ dự án,
+mô tả VI/EN, giao diện ba lô/ô trang bị, ký hiệu hình học và tín hiệu fixture
+viết trực tiếp trong repository. Không nhập ảnh/model/font/audio/IP ngoài.
+Cue âm tái dùng AudioManager tổng hợp nội bộ. Đây là workbench kỹ thuật, chưa
+là canon/art/balance đã playtest. Manifest `dh-inventory-workbench-001` ghi
+file thực; quyền nội dung theo chủ dự án, không tự gán giấy phép công khai.

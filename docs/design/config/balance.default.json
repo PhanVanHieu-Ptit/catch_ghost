@@ -299,21 +299,278 @@
     "rescueDownedInZone": true
   },
   "inventory": {
-    "toolSlots": 3,
-    "consumableSlots": 2,
-    "anchorSlots": 1,
-    "capsuleSlots": 1,
-    "carrySlots": 1,
-    "consumableStackLimit": 2,
-    "batteryMax": 100,
-    "emitterDrainPerSec": 1.5,
-    "flashlightDrainPerSec": 0.08,
-    "supplyRechargePerSec": 10,
-    "supplyInteractionSec": 1,
-    "scannerPassiveDrainPerSec": 0,
-    "flareDurationSec": 20,
-    "flareQuietRadiusM": 3,
-    "supplyGhostSafeRadiusM": 0
+    "version": "inventory-1",
+    "backpackSlots": 8,
+    "quickSlots": 4,
+    "maxWeightGrams": 28000,
+    "reach": 2.2,
+    "rechargeRate": 10,
+    "cellCharge": 30,
+    "items": [
+      {
+        "id": "resonance-light",
+        "name": {
+          "vi": "Đèn pha cộng hưởng",
+          "en": "Resonance headlamp"
+        },
+        "description": {
+          "vi": "Đèn gắn người; bật để chiếu sáng, không chiếm tay.",
+          "en": "Body mounted light; illuminate without occupying a hand."
+        },
+        "slot": "body",
+        "effect": "light",
+        "stackLimit": 1,
+        "weightGrams": 400,
+        "durabilityMax": 100,
+        "batteryMax": 100,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 0.08,
+        "energyDrain": 0,
+        "wear": 1,
+        "cooldown": 1,
+        "capacityBonus": 0
+      },
+      {
+        "id": "anomaly-scanner",
+        "name": {
+          "vi": "Máy quét dị thường",
+          "en": "Anomaly scanner"
+        },
+        "description": {
+          "vi": "Quét tín hiệu trong tầm; chế độ thụ động không hao pin.",
+          "en": "Read nearby signals; passive scanning consumes no battery."
+        },
+        "slot": "hand",
+        "effect": "scan",
+        "stackLimit": 1,
+        "weightGrams": 800,
+        "durabilityMax": 100,
+        "batteryMax": 100,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 0,
+        "energyDrain": 0,
+        "wear": 1,
+        "cooldown": 2,
+        "capacityBonus": 0
+      },
+      {
+        "id": "image-box",
+        "name": {
+          "vi": "Hộp lưu ảnh",
+          "en": "Memory Box"
+        },
+        "description": {
+          "vi": "Ghi ảnh tín hiệu hiện trường; không tự phong ấn linh thể.",
+          "en": "Record scene signals; sealing requires the capture system."
+        },
+        "slot": "utility",
+        "effect": "image",
+        "stackLimit": 1,
+        "weightGrams": 600,
+        "durabilityMax": 100,
+        "batteryMax": 100,
+        "energyMax": 0,
+        "batteryCost": 4,
+        "energyCost": 0,
+        "batteryDrain": 0,
+        "energyDrain": 0,
+        "wear": 1,
+        "cooldown": 3,
+        "capacityBonus": 0
+      },
+      {
+        "id": "spatial-compass",
+        "name": {
+          "vi": "La bàn không gian",
+          "en": "Spatial compass"
+        },
+        "description": {
+          "vi": "Chỉ tới tín hiệu định hướng đã được hiện trường xác nhận.",
+          "en": "Locate a direction signal verified by the scene."
+        },
+        "slot": "hand",
+        "effect": "bearing",
+        "stackLimit": 1,
+        "weightGrams": 300,
+        "durabilityMax": 100,
+        "batteryMax": 0,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 0,
+        "energyDrain": 0,
+        "wear": 0.2,
+        "cooldown": 1,
+        "capacityBonus": 0
+      },
+      {
+        "id": "audio-emitter",
+        "name": {
+          "vi": "Thiết bị phát âm thanh",
+          "en": "Audio emitter"
+        },
+        "description": {
+          "vi": "Phát tín hiệu âm thanh trong thời gian hoạt động.",
+          "en": "Emit an audible signal while active."
+        },
+        "slot": "hand",
+        "effect": "sound",
+        "stackLimit": 1,
+        "weightGrams": 1600,
+        "durabilityMax": 100,
+        "batteryMax": 100,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 1.5,
+        "energyDrain": 0,
+        "wear": 1,
+        "cooldown": 2,
+        "capacityBonus": 0
+      },
+      {
+        "id": "spatial-anchor",
+        "name": {
+          "vi": "Điểm neo không gian",
+          "en": "Spatial anchor"
+        },
+        "description": {
+          "vi": "Triển khai tại sàn hợp lệ; thu lại trước khi di chuyển vật phẩm.",
+          "en": "Deploy on valid ground; recall before moving the item."
+        },
+        "slot": "anchor",
+        "effect": "anchor",
+        "stackLimit": 1,
+        "weightGrams": 2000,
+        "durabilityMax": 100,
+        "batteryMax": 100,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 0.5,
+        "energyDrain": 0,
+        "wear": 1,
+        "cooldown": 4,
+        "capacityBonus": 0
+      },
+      {
+        "id": "explorer-drone",
+        "name": {
+          "vi": "Drone thám hiểm",
+          "en": "Explorer drone"
+        },
+        "description": {
+          "vi": "Triển khai để đọc tín hiệu thám hiểm; thu hồi trước khi chuyển tay.",
+          "en": "Deploy to read exploration signals; recall before transfer."
+        },
+        "slot": "drone",
+        "effect": "drone",
+        "stackLimit": 1,
+        "weightGrams": 1800,
+        "durabilityMax": 100,
+        "batteryMax": 100,
+        "energyMax": 60,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 1,
+        "energyDrain": 0.5,
+        "wear": 1,
+        "cooldown": 5,
+        "capacityBonus": 0
+      },
+      {
+        "id": "transport-bag",
+        "name": {
+          "vi": "Túi vận chuyển",
+          "en": "Transport bag"
+        },
+        "description": {
+          "vi": "Trang bị tăng 4 ô ba lô; không tăng giới hạn cân nặng.",
+          "en": "Equip for 4 additional backpack slots; weight limit stays fixed."
+        },
+        "slot": "bag",
+        "effect": "bag",
+        "stackLimit": 1,
+        "weightGrams": 900,
+        "durabilityMax": 100,
+        "batteryMax": 0,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 0,
+        "energyDrain": 0,
+        "wear": 0,
+        "cooldown": 0,
+        "capacityBonus": 4
+      },
+      {
+        "id": "spare-cell",
+        "name": {
+          "vi": "Pin dự phòng",
+          "en": "Spare cell"
+        },
+        "description": {
+          "vi": "Nạp 30 pin cho thiết bị; thiết bị đầy pin không tiêu pin dự phòng.",
+          "en": "Restore 30 battery; a full device does not consume a cell."
+        },
+        "slot": null,
+        "effect": "cell",
+        "stackLimit": 4,
+        "weightGrams": 300,
+        "durabilityMax": 0,
+        "batteryMax": 0,
+        "energyMax": 0,
+        "batteryCost": 0,
+        "energyCost": 0,
+        "batteryDrain": 0,
+        "energyDrain": 0,
+        "wear": 0,
+        "cooldown": 0,
+        "capacityBonus": 0
+      }
+    ],
+    "starter": [
+      {
+        "definitionId": "resonance-light",
+        "quantity": 1
+      },
+      {
+        "definitionId": "anomaly-scanner",
+        "quantity": 1
+      },
+      {
+        "definitionId": "image-box",
+        "quantity": 1
+      },
+      {
+        "definitionId": "spatial-compass",
+        "quantity": 1
+      },
+      {
+        "definitionId": "audio-emitter",
+        "quantity": 1
+      },
+      {
+        "definitionId": "spatial-anchor",
+        "quantity": 1
+      },
+      {
+        "definitionId": "explorer-drone",
+        "quantity": 1
+      },
+      {
+        "definitionId": "transport-bag",
+        "quantity": 1
+      },
+      {
+        "definitionId": "spare-cell",
+        "quantity": 4
+      }
+    ]
   },
   "missions": {
     "baseArtifactQuotaCredits": 160,

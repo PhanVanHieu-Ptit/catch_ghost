@@ -65,3 +65,4 @@ export * from './artifacts.js';
 export * from './ghosts.js';
 export * from './capture.js';
 export * from './anomaly.js';
+export * from './inventory.js';

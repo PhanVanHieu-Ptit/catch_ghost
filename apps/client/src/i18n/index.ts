@@ -257,7 +257,7 @@ const vi = {
   diagnosticsDesc:
     'Kiểm tra kết nối thật với dịch vụ nền tảng. Kết quả này không biểu thị co-op đã sẵn sàng.',
   inventoryTitle: 'Mỗi thiết bị, một công việc',
-  inventoryDesc: 'Chọn thiết bị để xem mô tả; thay đổi ô đang xem trong bộ kit mẫu.',
+  inventoryDesc: 'Quản lý ba lô, trang bị và chuyển vật phẩm qua bàn kiểm định.',
   tools: 'Thiết bị',
   artifacts: 'Cổ vật',
   scanner: 'Máy quét dấu vết',
@@ -584,8 +584,7 @@ const en: Record<MessageKey, string> = {
   diagnosticsDesc:
     'Check the real foundation service connection. This does not indicate co-op availability.',
   inventoryTitle: 'A tool for every task',
-  inventoryDesc:
-    'Select equipment to inspect it and change the highlighted slot in the sample kit.',
+  inventoryDesc: 'Manage your backpack, equipment and item transfers at the workbench.',
   tools: 'Equipment',
   artifacts: 'Artifacts',
   scanner: 'Trace scanner',

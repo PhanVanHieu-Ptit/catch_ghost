@@ -12,7 +12,6 @@ import {
   GameTabs,
   GameTooltip,
   Icon,
-  ItemCard,
   LoadingScreen,
   Notification,
   StatusIndicator,
@@ -30,6 +29,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const InventoryPanel = lazy(() => import('./InventoryPanel'));
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
 const GhostLab = lazy(() => import('./GhostLab'));
 const CaptureLab = lazy(() => import('./CaptureLab'));
@@ -67,6 +67,11 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const t = (key: MessageKey) => translate(locale, key);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [notification, setNotification] = useState<MessageKey | null>(null);
+  const [inventoryVisited, setInventoryVisited] = useState(false);
+  if (screen === 'inventory' && !inventoryVisited) setInventoryVisited(true);
+  useEffect(() => {
+    if (location.hash === '#inventory') navigate('inventory');
+  }, [navigate]);
   const [inventoryTab, setInventoryTab] = useState<'tools' | 'artifacts'>('tools');
   const [outcome, setOutcome] = useState<'success' | 'withdrawn' | 'lost'>('success');
   const [hudModule, setHudModule] = useState<{
@@ -156,7 +161,6 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     }
   };
   const profile = professions[state.character] ?? professions[0]!;
-  const item = equipment[state.equipment] ?? equipment[0]!;
   const changeScreen = (next: Screen) => {
     loadingId.current++;
     setLoadState('idle');
@@ -554,43 +558,21 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
               {screen === 'inventory' && (
                 <>
                   <GameTabs<'tools' | 'artifacts'>
-                    panelId="inventory-panel"
+                    panelId={
+                      inventoryTab === 'tools' ? 'inventory-runtime-panel' : 'inventory-panel'
+                    }
                     label={t('inventory')}
                     tabs={(['tools', 'artifacts'] as const).map((id) => ({ id, label: t(id) }))}
                     value={inventoryTab}
                     onChange={setInventoryTab}
                   />
-                  <div id="inventory-panel" role="tabpanel" aria-label={t(inventoryTab)}>
-                    {inventoryTab === 'tools' ? (
-                      <div className="inventory-layout">
-                        <div className="stack">
-                          {equipment.map((entry, index) => (
-                            <ItemCard
-                              key={entry.id}
-                              title={t(entry.name)}
-                              description={t(entry.description)}
-                              icon={entry.icon}
-                              selected={state.equipment === index}
-                              onSelect={() => state.selectEquipment(index)}
-                            />
-                          ))}
-                        </div>
-                        <GamePanel title={t('equipmentDetail')}>
-                          <p className="dh-eyebrow">{t('baselineKit')}</p>
-                          <div className="equipment-preview">
-                            <div className="equipment-orbit" />
-                            <Icon name={item.icon} size={100} />
-                          </div>
-                          <h3>{t(item.name)}</h3>
-                          <p className="muted future-copy">{t(item.description)}</p>
-                          <StatusIndicator>{t('sampleData')}</StatusIndicator>
-                          <GameButton variant="ghost" onClick={() => state.back()}>
-                            <Icon name="back" />
-                            {t('back')}
-                          </GameButton>
-                        </GamePanel>
-                      </div>
-                    ) : (
+                  <div
+                    id="inventory-panel"
+                    role="tabpanel"
+                    hidden={inventoryTab !== 'artifacts'}
+                    aria-label={t('artifacts')}
+                  >
+                    {inventoryTab === 'artifacts' && (
                       <GamePanel>
                         <EmptyState title={t('noArtifacts')} description={t('noArtifactsDesc')}>
                           <GameButton onClick={() => changeScreen('missions')}>
@@ -699,6 +681,18 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                 </>
               )}
             </>
+          )}
+          {inventoryVisited && (
+            <div
+              id="inventory-runtime-panel"
+              role="tabpanel"
+              aria-label={t('tools')}
+              hidden={screen !== 'inventory' || inventoryTab !== 'tools'}
+            >
+              <Suspense fallback={<p role="status">{t('engineLoading')}</p>}>
+                <InventoryPanel serverUrl={serverUrl} />
+              </Suspense>
+            </div>
           )}
         </main>
         <footer className="app-footer">

@@ -156,5 +156,11 @@
     "source": "../../../packages/content/src/artifacts.default.json",
     "contract": "../../ARTIFACT_SYSTEM.md",
     "legacyArtifacts": "The artifacts section above is archived design proposal; it is not runtime tuning."
+  },
+  "inventoryRuntime": {
+    "status": "implemented-independent-workbench",
+    "source": "../../../packages/content/src/inventory.default.json",
+    "contract": "../../INVENTORY_SYSTEM.md",
+    "legacyEquipment": "The equipment section above is archived proposal content; it is not runtime inventory tuning."
   }
 }

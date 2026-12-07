@@ -1,5 +1,16 @@
 # Design contract — luật dùng chung
 
+**Inventory runtime 07/12/2026:** [Inventory System](../INVENTORY_SYSTEM.md)
+là ledger workbench solo/server độc lập: 8 backpack + 4 từ bag, 4 quick
+references, body/hand/utility/anchor/drone/bag, hard cap 28 kg. Tám thiết bị mới
+đọc catalog/schema `config/inventory.*`; `cfg.inventory` aggregate đồng bộ.
+Mọi intent qua validated command, clone/validate/commit atomic, revision và
+per-actor sequence; transfer đổi custody, giữ origin/resources/cooldown.
+Expanded slots phải rỗng trước khi tháo túi; deployed neo/drone giữ slot dù
+hết pin, capture lock chặn recall. Bench dùng actor/session IDs, chưa account
+authentication, persistence, mission cargo/capsule/capture integration.
+Các rule kit/capsule/escrow v0.1 dưới đây vẫn là proposal cho mission.
+
 **Bổ sung runtime 06/12/2026:** [Capture lab](../RESONANCE_CAPTURE_SYSTEM.md)
 theo yêu cầu mới chạy solo/Colyseus 1–4 người, chưa là mission settlement.
 Bảy bước: detect → scan → identify → stabilize → tune → năm challenge → seal.
