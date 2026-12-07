@@ -79,7 +79,7 @@ chưa đổi, nav timeout 6 s chuyển Investigate/Idle, không warp về nav no
 | Ma Giả Vật     | Hiện vỏ cổ vật, attraction ×1.8                                   | Đường ráp ngược, gõ rỗng   | Quét vỏ ngụy trang thật ≥2 s             |
 | Đèn Lạc        | Tạo đèn giả có lease                                              | Quầng đứt, nhịp kéo dài    | Tới trong 2 m, có LOS và dập đèn         |
 | Bóng Sương     | Tạo vùng tối, di chuyển nhanh hơn tới ×1.5 khi tối                | Sương tầng, nhịp nhỏ dần   | Illumination tại ghost ≥0.65             |
-| Kẻ Đảo Giờ     | Anomaly sensitivity ×2; đổi ánh sáng ổn định và áp lực môi trường | Vạch ngược, gõ đôi         | Anomaly ≤0.2, ổn định ít nhất 4 s        |
+| Kẻ Đảo Giờ     | Anomaly sensitivity ×2; đổi ánh sáng ổn định và áp lực môi trường | Vạch ngược, gõ đôi         | Làm dịu môi trường cục bộ ít nhất 4 s    |
 
 Tín hiệu quan trọng luôn có chữ/cue và hình ổn định, không flash/rhythm reflex.
 Chưa có audio/model cuối cùng. Light lure/illusion không gây damage trực tiếp.
@@ -121,3 +121,7 @@ performance benchmark nhiều ghost hay QA trên mobile/tablet thật.
 `pnpm content:ghosts:sync` sinh design mirror/schema;
 `pnpm content:ghosts:check` kiểm drift (đã nối `pnpm check`). Semantic cross-field
 validation vẫn do runtime Zod thực hiện, JSON Schema chỉ biểu diễn cấu trúc.
+
+Anomaly integration 07/12/2026: điều kiện ổn định của Kẻ Đảo Giờ đo thời gian
+làm dịu cục bộ, độc lập global meter. Không yêu cầu giảm meter bằng capture
+trước khi chính capture có thể bắt đầu; giữ counterplay ở mức dị biến cao.

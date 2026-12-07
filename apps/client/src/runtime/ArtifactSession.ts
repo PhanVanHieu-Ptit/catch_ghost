@@ -1,17 +1,18 @@
-import { artifactCatalog, prototypeDefinition } from '@da-hanh/content';
+import { artifactCatalog, prototypeDefinition, anomalyTuning } from '@da-hanh/content';
 import {
   ArtifactRegistry,
   ArtifactFactory,
   ArtifactBehaviorSystem,
   ArtifactCodex,
   ArtifactExtractionSystem,
+  AnomalyDirector,
   type ArtifactEffect,
   type PrototypeDefinition,
   type PrototypeSimulation,
 } from '@da-hanh/game-core';
 import type { ArtifactInstance } from '@da-hanh/shared';
-import type { PhysicsWorld } from '../physics/PhysicsWorld';
-import type { AudioManager } from '../rendering/AudioManager';
+import type { PhysicsWorld } from '../physics/PhysicsWorld.js';
+import type { AudioManager } from '../rendering/AudioManager.js';
 
 const SAVE_KEY = 'da-hanh.artifact-codex.v1';
 export const artifactRegistry = new ArtifactRegistry(artifactCatalog);
@@ -67,7 +68,11 @@ export class ArtifactSession {
   readonly instance: ArtifactInstance;
   readonly effects = new Map<string, ArtifactEffect>();
   caption: string | null = null;
-  anomaly = 0;
+  readonly anomalyDirector: AnomalyDirector;
+  private readonly anomalyContext = { difficulty: 'standard', players: 1, progress: 0 } as const;
+  get anomaly(): number {
+    return this.anomalyDirector.level;
+  }
   saveFailed = false;
   actionRejected = false;
   private saveVersion = -1;
@@ -78,9 +83,21 @@ export class ArtifactSession {
   constructor(
     private readonly sim: PrototypeSimulation,
     private readonly physics: PhysicsWorld,
-    audio: AudioManager,
+    audio: Pick<AudioManager, 'artifact'>,
     definitionId: string,
   ) {
+    this.anomalyDirector = new AnomalyDirector(`artifact-lab/${definitionId}`, anomalyTuning, {
+      targets: () => [],
+      safe: () => false,
+      apply: () => false,
+      release: () => true,
+      endCycle: () => {
+        sim.completed = true;
+        this.pendingAction = null;
+        this.extraction.fail();
+        this.behaviors.dispose();
+      },
+    });
     this.factory = new ArtifactFactory(artifactRegistry, crypto.randomUUID());
     this.instance = this.factory.create(
       definitionId,
@@ -100,6 +117,7 @@ export class ArtifactSession {
         },
         effect: (effect, active) => {
           if (active) {
+            this.anomalyDirector.signal('environment', effect.id, this.anomalyContext);
             this.effects.set(effect.id, effect);
             this.caption = artifactRegistry.require(effect.definitionId).audio.caption;
             if (
@@ -232,17 +250,26 @@ export class ArtifactSession {
     this.pendingAction = { type, early };
   }
   step(seconds: number): void {
+    if (this.anomalyDirector.cycleEnded) return;
     const cargo = this.sim.objects.objects.get('pickup');
     if (cargo && (this.instance.custody === 'world' || this.instance.custody === 'carried')) {
       Object.assign(this.instance.position, cargo.pose.position);
       this.instance.durability = cargo.durability;
       this.instance.owners = [...cargo.owners];
       this.instance.custody = cargo.owners.size ? 'carried' : 'world';
+      if (this.instance.custody === 'carried')
+        this.anomalyDirector.signal('artifactCollected', this.instance.id, this.anomalyContext);
       if (cargo.owners.has('player') || this.sim.inspected === 'pickup')
         this.codex.discover(this.instance);
     }
     this.behaviors.step(seconds);
-    this.anomaly += this.behaviors.anomalyPerSecond() * seconds;
+    this.anomalyDirector.step(seconds, this.anomalyContext, this.behaviors.anomalyPerSecond());
+    if (this.anomalyDirector.cycleEnded) {
+      this.extraction.step(seconds, true);
+      this.behaviors.dispose();
+      this.pendingAction = null;
+      return;
+    }
     // Scanner cannot expose false evidence during an interference lease.
     if (this.behaviors.interferenceAt(this.sim.registry.require('calibrator').position) > 0)
       this.sim.devices.get('calibrator')!.readings = [];
@@ -280,6 +307,7 @@ export class ArtifactSession {
   }
   dispose(): void {
     this.behaviors.dispose();
+    this.anomalyDirector.dispose();
     this.factory.dispose();
     this.effects.clear();
     this.sim.finishAction = undefined;

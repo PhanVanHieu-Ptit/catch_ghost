@@ -62,7 +62,7 @@ Loot/ghost/events hiện là placement fixtures, chưa đáp ứng mission quota
 
 `Boarding → Active` nếu launch bị hủy, không còn người Active trong zone hoặc
 operator disconnect trước khi kết thúc. Countdown không tự đặt lại mission timer.
-Active/Boarding có thể đi thẳng Resolving vì deadline, wipe hoặc abort.
+Active/Boarding có thể đi thẳng Resolving vì deadline, wipe, kết thúc chu kỳ dị biến hoặc abort.
 
 ## Trạng thái người chơi
 
@@ -92,7 +92,7 @@ rút lui được commit; Active ngoài vùng khi tàu rời trở thành `LeftB
 | --- | --- | --- |
 | Success | Launch hoàn tất đúng hạn; số Active boarded ≥ `cfg.extraction.minimumActiveBoarded`; `V ≥ Q` và `C ≥ R` | Credits loot + contract + optional hợp lệ; research; story flags. |
 | Withdrawn | Launch hợp lệ, có Active boarded, thiếu một hay nhiều primary predicates | Credits loot thực có, research thực có; không contract/optional bonus, không story success. |
-| Lost | Không launch thành công trước deadline hoặc wipe | Không credits/capture reward; chỉ evidence research đã xác nhận có cap. |
+| Lost | Không launch thành công trước deadline, wipe hoặc dị biến đạt 100 | Không credits/capture reward; chỉ evidence research đã xác nhận có cap. |
 | Abandoned | Người chơi chọn rời; hoặc room hết thời gian chờ khi không còn kết nối | Không credits; evidence đã xác nhận có cap; baseline được cấp lại lần sau. |
 | SystemAbort | Generation/load/server infrastructure thất bại có bằng chứng | Không phạt; hoàn lại consumable đã commit khi Deploy; không tạo loot, research hay story progress. |
 
@@ -106,7 +106,10 @@ Downed trong zone được rescue nếu còn đủ Active để launch; được
 1. Nhận command theo sequence; loại lệnh hết hạn, lặp, từ session cũ.
 2. Di chuyển/physics, cập nhật zone, LOS và custody rơi vật.
 3. Cập nhật hazard/AI; áp damage, Downed, bleedout, cancel channel không hợp lệ.
-4. Hoàn tất channel revive còn hợp lệ; sau đó evidence, capture, deposit và launch.
+4. Tick anomaly/director sau hazard; nếu meter đạt 100 thì chốt Lost và bỏ
+   mọi completion/launch còn lại trong tick. Nếu chưa terminal, hoàn tất revive
+   còn hợp lệ; sau đó evidence, capture, deposit và launch. Source phát sinh
+   từ completion cũng phải kiểm tra terminal trước mọi commit launch.
    Trong cùng pha, giải quyết custody lock bằng server sequence rồi actor ID.
 5. Nếu countdown launch đã đủ, commit manifest **sau** damage/cargo của tick.
    Chỉ commit khi `simulationTime ≤ deadline` và vẫn có Active boarded.
@@ -203,3 +206,16 @@ fail giữ world custody, Captured terminal. Không gain trong invalid grace; m�
 valid kéo dài release reservation/decay. Lab chưa hiện thực locking/pulse/helpers
 của full Resonance proposal, không cấp rewards hoặc giả co-op authority.
 Tuning nguồn `content/src/ghosts.default.json`, mirror/schema `config/ghosts.*`.
+
+## Anomaly runtime — 07/12/2026
+
+[Anomaly contract](../ANOMALY_SYSTEM.md) quy định meter 0–100 và bands đúng
+25/50/75/100; 100 kết thúc chu kỳ một lần, ưu tiên terminal trước launch/reward
+trong cùng tick. Thay proposal saturation/quiet/hysteresis trước đây. Event
+không được cắt đường mục tiêu/extraction, kẹp actor/cargo, sửa evidence thật,
+hủy artifact hoặc respawn ghost captured. Telegraph + commit revalidation,
+budget/cooldown/concurrency và seeded RNG bắt buộc, kể cả cấp cao nhất.
+Pickup/wake/capture/neo chỉ ghi source sau authoritative commit và một lần
+mỗi instance/socket. Negative relief không nhân độ khó. Baseline/schema
+`config/anomaly.*` đồng bộ từ runtime, bao gồm `balance.anomaly`.
+Graph lab và meter integration hiện có chưa chứng nhận full mission/co-op 3D.

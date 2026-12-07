@@ -3,6 +3,7 @@ import { artifactRegistry } from '../runtime/ArtifactSession';
 import { useUiStore } from '../ui/store';
 import { translate } from '../i18n';
 import { GameButton } from '@da-hanh/ui';
+import { AnomalyHud } from './AnomalyHud';
 
 /** Parent's existing 4Hz snapshot drives this panel; no frame-level React state. */
 export function ArtifactPanel({ session, paused }: { session: ArtifactSession; paused: boolean }) {
@@ -13,6 +14,7 @@ export function ArtifactPanel({ session, paused }: { session: ArtifactSession; p
   const open = session.extraction.state === 'open';
   return (
     <aside className="artifact-runtime" aria-label={t('artifactCargo')}>
+      <AnomalyHud snapshot={session.anomalyDirector.snapshot()} />
       <strong>{artifactRegistry.text(d.name, locale)}</strong>
       <p>
         {t('artifactWeight')}: {a.weight.toFixed(2)} kg · {t('cargoDurability')}:{' '}

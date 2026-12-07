@@ -31,11 +31,12 @@ test('solo lab scans, identifies and captures a real spirit with warning and cap
   await page.keyboard.down('s');
   await page.clock.runFor(1250);
   await page.keyboard.up('s');
-  expect((await position(page)).z).toBeGreaterThan(3.7);
+  // HUD snapshots are coarse and React may paint them on the next frame after key release.
+  await expect.poll(async () => (await position(page)).z).toBeGreaterThan(3.7);
   await page.keyboard.down('d');
   await page.clock.runFor(3300);
   await page.keyboard.up('d');
-  expect((await position(page)).x).toBeGreaterThan(10);
+  await expect.poll(async () => (await position(page)).x).toBeGreaterThan(10);
   const scan = page.getByRole('button', { name: 'Quét (giữ)', exact: true });
   await scan.focus();
   await page.keyboard.down('Space');

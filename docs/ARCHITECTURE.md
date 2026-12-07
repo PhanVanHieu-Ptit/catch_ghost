@@ -252,3 +252,12 @@ transport. `GhostSession` là solo authority adapter cho arena lab, fixed clock
 và Zustand snapshot 10 Hz. `GhostDebugPanel` chỉ đọc snapshot, R3F dùng ref để
 vẽ pose. Chưa có authoritative gameplay room, mission/map session integration
 hay persistence. Không đổi dependency graph hoặc thêm dependency.
+
+## Anomaly runtime — 07/12/2026
+
+[Anomaly System](ANOMALY_SYSTEM.md) triển khai meter 0–100, terminal cycle,
+seeded director, tám event, budget/cooldown/concurrency, safety graph và HUD
+VI/EN. Lab `/#anomaly` cho kiểm thử topology solo; Artifact/Ghost Lab có meter
+và nguồn commit thật. Cấu hình baseline/schema đồng bộ runtime qua
+`content:anomaly:sync/check`. Chưa nối corridor collider Ga tàu số 0, full
+mission authority hoặc room anomaly online; không đánh dấu M1/M2 hoàn thành.

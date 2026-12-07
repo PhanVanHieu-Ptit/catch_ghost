@@ -177,3 +177,12 @@ channel/seal transaction, VI/EN và 2D/3D. Chưa tích hợp map mission, extrac
 rewards, full resonance locking/pulses/helpers hoặc gameplay authoritative room;
 M1/P0/P1 vẫn chưa hoàn tất. GAI tests xác nhận module/lab, chưa đo tải nhiều AI
 hoặc kiểm tra trên mobile/tablet thật.
+
+## Anomaly runtime — 07/12/2026
+
+[Anomaly System](ANOMALY_SYSTEM.md) triển khai meter 0–100, terminal cycle,
+seeded director, tám event, budget/cooldown/concurrency, safety graph và HUD
+VI/EN. Lab `/#anomaly` cho kiểm thử topology solo; Artifact/Ghost Lab có meter
+và nguồn commit thật. Cấu hình baseline/schema đồng bộ runtime qua
+`content:anomaly:sync/check`. Chưa nối corridor collider Ga tàu số 0, full
+mission authority hoặc room anomaly online; không đánh dấu M1/M2 hoàn thành.

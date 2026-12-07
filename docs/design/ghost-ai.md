@@ -43,7 +43,7 @@ Caption/hình thay được audio, không bắt flash hoặc phản xạ nhịp.
 | Ma Giả Vật | Artifact attraction ×1.8; vỏ cổ vật | Ráp ngược / gõ rỗng / vỏ ráp | Scan disguise |
 | Đèn Lạc | Nguồn sáng giả | Quầng đứt / nhịp giữ / vệt sáng | Dập lure trong 2 m/LOS |
 | Bóng Sương | Darkness zone, speed boost khi tối | Sương tầng / nhịp giảm / hơi sương | Illumination ≥0.65 |
-| Kẻ Đảo Giờ | Anomaly ×2; biến đổi ánh sáng/áp lực | Vạch ngược / gõ đôi / vệt kim | Stable ≥4 s, anomaly thấp |
+| Kẻ Đảo Giờ | Anomaly ×2; biến đổi ánh sáng/áp lực | Vạch ngược / gõ đôi / vệt kim | Môi trường cục bộ được làm dịu ≥4 s |
 
 Recipe/frequency/evidence code và cue VI/EN cụ thể ở catalog runtime.
 Điều kiện riêng không thay thế notebook/identity/recipe/tuning/anchor/LOS/
@@ -58,3 +58,7 @@ là proposal trước yêu cầu mới, không là sáu definition runtime. Bala
 giữ các invariants evidence có provenance, attack telegraph, capsule custody,
 server authority và extraction; locking/pulses/helpers/evidence guarantee vẫn
 là phần chưa triển khai. Không dùng proposal cũ để mô tả runtime đã có.
+
+Anomaly integration 07/12/2026: điều kiện ổn định của Kẻ Đảo Giờ đo thời gian
+làm dịu cục bộ, độc lập global meter. Không yêu cầu giảm meter bằng capture
+trước khi chính capture có thể bắt đầu; giữ counterplay ở mức dị biến cao.

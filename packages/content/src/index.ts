@@ -169,3 +169,4 @@ export const prototypeDefinition = prototypeSchema.parse(prototype);
 export * from './artifacts.js';
 export * from './ghosts.js';
 export * from './capture.js';
+export * from './anomaly.js';

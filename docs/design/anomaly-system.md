@@ -1,83 +1,51 @@
 # Anomaly System và môi trường động
 
-**Ưu tiên:** P0 meter/director/light/cửa vọng; P1 corridor swap; P2 event chains.
-Phụ thuộc: [AI](ghost-ai.md), [map safety](procedural-map-generation.md).
-Tuning: `cfg.anomaly`, difficulty profile của session.
+**Cập nhật 07/12/2026:** [runtime contract](../ANOMALY_SYSTEM.md) thay proposal
+quiet decay/hysteresis/saturation trước đây theo yêu cầu trực tiếp mới.
+Meter/director và graph lab đã có; corridor 3D mission/co-op chưa nối.
 
-## Meter và công thức
+## Luật meter
 
-Một meter `A` chung toàn đội, khởi tạo theo config. Positive drift/action gain
-nhân `difficulty.anomalyMultiplier`; negative relief không nhân khó khăn.
-`A_next = clamp(A + (passiveGain × dt + positiveActionSum) × difficultyMultiplier
-− quietDecay × quietDt − completedRelief, min, max)`.
+Một meter chung toàn đội, clamp 0–100. Band 0–24 Ổn định, 25–49 Nhiễu động,
+50–74 Dị thường, 75–99 Hỗn loạn, 100 Kết thúc chu kỳ không gian.
+Giá trị liên tục dùng biên 25/50/75/100, không lệch nhãn vì hysteresis.
+100 terminal một lần; không hồi phục sau terminal. Cảnh báo Hỗn loạn nêu rõ
+mốc kết thúc; không có sát thương ngầm do band.
 
-Quiet được tính khi hết quietDelay từ **noise/anomaly-positive action cuối**
-và không Pursue/Contested/capture channel đang bật; passive gain không tự reset
-quiet. Stamina regen, đọc hồ sơ và dừng đi không phát noise. Sprint continuous
-cost lấy tổng duration từng actor chia roster size, không tính như action mỗi
-render frame; walking không cộng action anomaly riêng.
+Thời gian khám phá và exposure cổ vật tăng theo simulation time; pickup,
+ghost wake, environment commit tăng theo nguồn có danh tính. Capture seal
+và kích hoạt neo thành công giảm áp lực. Positive nhân difficulty gain;
+negative relief không nhân. Pickup/wake/capture/anchor chỉ một lần mỗi
+instance/socket; environment có cooldown. Drop/redeploy không farm relief.
+Baseline/schema: [anomaly.default.json](config/anomaly.default.json),
+[anomaly.schema.json](config/anomaly.schema.json), đồng bộ `cfg.anomaly`.
 
-| Action | Nguồn | Chống spam |
-| --- | --- | --- |
-| Pickup artifact | Custody World → carry đầu tiên hoặc sau action cooldown | Theo item ID, không theo owner mới. |
-| Artifact pulse | Hành vi thực phát noise | Theo instance cooldown trong catalog, không per frame. |
-| Sprint | Thời lượng sprint hợp lệ | Tích phân simulation time, normalized theo roster. |
-| Ghost hit | Damage event hợp lệ | Event ID, không contact lặp. |
-| Wrong recipe | Emit sai liên tục quá grace | Theo ghost/capture session và action cooldown. |
-| Capture complete | Seal commit thành công | Theo ghost instance, một lần. |
-| Revive | Người nhận revive xong | Theo revive event, không lúc start/cancel. |
-| Calibration | Hold tại socket được map cung cấp | Hữu hạn số lượt toàn đội, chỉ tiêu khi hoàn tất. |
+## Director và safety
 
-Recovery/unstuck dùng cost riêng từ physics/interaction, cũng qua cùng meter.
-Calibration socket có LOS/reach, yêu cầu không Pursue, không mang hai tay;
-cancel không tiêu lượt. Không thể giữ bằng macro để tạo credits/research.
+Director dùng weight, min band/progress, difficulty và roster 1–4. RNG stream
+riêng theo seed/version. Event budget hồi hữu hạn, cooldown toàn cục và theo
+loại; cap đồng thời tính cả telegraph và deferred restoration. Pool rỗng thì
+bỏ lượt. Cảnh báo trước effect; safety check lại ngay trước apply atomic.
+Cancel không hoàn budget/cooldown hoặc reroll ngay.
 
-## Bands và hysteresis
+Tám event: mất điện, cửa tự đóng, hành lang thay đổi, nhiễu thiết bị, nguồn
+sáng giả, cổ vật thức tỉnh, thay đổi hành vi linh thể, mở khu vực bí mật.
+[Bảng hiệu lực/bảo vệ](../ANOMALY_SYSTEM.md#tám-sự-kiện-và-safety) là contract.
+Không cắt route mandatory/extraction; không kẹp hoặc đổi geometry qua người,
+cargo/anchor; không tạo evidence giả, mất artifact hoặc respawn ghost captured.
+Secret latches open; restore corridor chờ vùng trống, giữ slot concurrent.
 
-Thresholds tăng dần; ban đầu band thấp. Tăng band khi qua threshold tương ứng;
-giảm chỉ khi thấp hơn threshold trừ hysteresis. Max chỉ là saturation band,
-không có auto-kill, auto-fail hoặc damage không báo trước. Mission deadline
-không thay theo meter để người chơi luôn hiểu còn bao lâu.
+## Acceptance
 
-Meter không trực tiếp nhân thêm damage/speed AI ở v0.1; chỉ mở event pool và
-tạo stimulus đã telegraph. Tránh vừa event dày vừa AI buff ngầm gây snowball.
+- **AN-01:** cùng fixed-tick input/seed/config/context log cho cùng meter,
+  event IDs/target/timing và RNG state; 30/60/120 FPS tương đương; pause không drift.
+- **AN-02:** source commit theo instance; environment cooldown; relief đúng dấu,
+  không theo difficulty; 100 terminal duy nhất, không launch/reward sau đó.
+- **AN-03:** mọi mục tiêu/cargo/actor có route extraction, không kẹp hoặc sửa
+  true evidence; các event có lease/cleanup và warning bằng chữ.
+- **AN-04:** occupancy thay sau telegraph làm cancel; restore trì hoãn khi
+  không an toàn; secret không nhốt người; snapshot topology có version.
+- **AN-05:** budget/cooldown/concurrency chịu mọi difficulty/roster/progress;
+  không ép event khi pool rỗng; config invalid reject; VI/EN/keyboard/touch.
 
-## Director và event safety
-
-Director chỉ chọn khi cooldown xong và số concurrent dưới cap. Filter events
-theo band/content stage và safety predicate, sau đó weighted draw bằng RNG
-stream riêng. Không event hợp lệ thì bỏ lần chọn, không ép event ở vị trí sai.
-Telegraph phải hoàn tất trước effect; giảm flash chỉ thay presentation.
-
-| Event | Eligible band | Tác dụng | Điều kiện bảo vệ |
-| --- | --- | --- | --- |
-| Light Drift (P0) | Từ threshold đầu | Ánh sáng phòng lệch màu/hướng và âm vọng, không tắt flashlight | Không đổi true evidence; có icon/caption, bản reduced effects giữ độ đọc. |
-| Echo Door (P0) | Từ threshold thứ hai | Một cửa nhánh phụ khép tạm, mở lại theo duration | Không khóa primary path duy nhất, không kẹp actor/cargo; sweep phải clear. |
-| Folded Corridor (P1) | Từ threshold thứ ba | Đổi nhánh phụ sang variant đã author và validated | Khu vực rỗng, không chứa cargo/anchor/evidence bắt buộc; critical connectivity bất biến. |
-
-Eligibility thresholds là vị trí index trong `bandThresholds`, không hardcode
-giá trị meter trong component. Tại saturation chỉ dùng cùng pool/cooldown,
-không override concurrency hoặc map safety.
-
-## Edge cases và failure handling
-
-- Meter max: gain vẫn được ghi reason nhưng clamp, negative relief hoạt động.
-- Hai calibration completion tranh lượt cuối: atomic counter, một thắng; còn
-  lại không consume lượt và UI cập nhật.
-- Bước vào vùng swap sau telegraph: revalidate ngay trước commit; hủy event,
-  không teleport người để giữ kế hoạch đã chọn.
-- Event hết hạn khi room đang occupied: visual kết thúc ngay; geometry restore
-  phải chờ safe pose, trong lúc đó giữ route dự phòng đã validate, không kẹp.
-- Room/host disconnect: server timer tiếp tục; solo pause dừng meter và events.
-- Event rollback không làm hoàn toàn reset cooldown để spam reroll; ghi abort reason.
-
-## Acceptance criteria
-
-- **AN-01 (P0):** cùng action/time log cho cùng A/band; đổi FPS không đổi gain;
-  quiet có hiệu quả và passive drift không vô hiệu hóa quiet vô tình.
-- **AN-02 (P0):** pickup/drop spam không tạo pulse ngoài cooldown; calibration
-  hữu hạn, không tiêu lượt khi cancel hoặc thua custody race.
-- **AN-03 (P0/P1):** không event khóa route mandatory, kẹp actor/cargo hoặc
-  sửa true evidence. Max meter không tự kết thúc trận.
-- **AN-04 (P1):** actor bước vào nhánh ngay trước swap khiến swap cancel;
-  các client nhận cùng topology version và cue tương đương reduced effects.
+Graph acceptance không chứng nhận collider mission 3D hoặc đồng bộ nhiều client.

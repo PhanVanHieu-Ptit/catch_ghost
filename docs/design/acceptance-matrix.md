@@ -63,8 +63,9 @@ PM-02/03 đầy đủ, roster quota/evidence/capture, gameplay mission hoặc P0
 | RC-01/02 / P0 | Mỗi loài; thiếu evidence/pin/LOS/recipe → channel | Baseline đúng thì capture; sai thì không gain, reason rõ | Simulation/E2E. |
 | RC-03 / P0 | Invalid dt ngắn/dài, pulse → channel | Grace không gain miễn phí, decay/lock đúng FPS-independent | Domain timing. |
 | RC-04/05 / P1 | Hai primaries/helpers hoặc capsule đầy → seal; deadline | Một seal, cap helpers, không thưởng nếu chưa extracted | Race + boundary tests. |
-| AN-01/02 / P0 | Action log/quiet/spam/calibration → meter update | Công thức/cooldown/hysteresis đúng, counter hữu hạn | Domain. |
-| AN-03/04 / P0/P1 | Band cao, người bước vào corridor đang swap | Event cancel/safe route, không kẹp/sửa true evidence | World integration. |
+| AN-01/02 / P0 | Seed/action/time log, spam pickup/wake/neo, capture relief, mốc 100 | Exact bands, dedup/cooldown, terminal một lần; 30/60/120 FPS | `anomaly.test.ts`, `AnomalySession.test.ts`, Ghost/Artifact integration tests. |
+| AN-03/04 / P0/P1 | Telegraph → actor/cargo vào vùng swap; expiry khi occupied | Cancel/defer restore, giữ route/evidence; secret latch; 8 effect leases | `AnomalySession.test.ts` (graph); collider mission 3D còn cần integration. |
+| AN-05 / P0 | Difficulty/roster/progress, budget cạn, pool rỗng, UI VI/EN/touch | Không vượt cap/cooldown/budget, không ép event, HUD/cảnh báo rõ | `anomaly.test.ts`, `anomaly-system.spec.ts`. |
 | PM-01/02 / P0 | Seed suite, mọi roster profile → generate/validate | Graph/hash ổn định, clearance/evidence/worst-value đủ | Seed/property cases + geometry. |
 | PM-03/04 / P0/P1 | Candidate/fallback fail, stale topology intent | Fallback hợp lệ hoặc SystemAbort; stale mutation reject | Generation/replication. |
 | EX-01/02 / P0 | Đủ/thiếu quota, seal chưa deposit, escrow rồi wipe | Success/Withdrawn/Lost đúng; không auto-credit escrow | Domain/E2E. |
@@ -108,7 +109,7 @@ không đồng nghĩa đã có multiplayer client.
 Boundary cases dùng thời gian `deadline − tick`, `deadline`, `deadline + tick`;
 revive bleedout tương tự. Kiểm capsule reserve/full, load đúng soft/hard cap,
 frequency đúng/ngoài tolerance một epsilon, upgrade đúng giá/max level,
-meter threshold ± hysteresis và duplicate request ID.
+meter ngay dưới/đúng/trên 25/50/75/100 (không làm tròn sớm) và duplicate request ID.
 
 ## Bằng chứng nghiệm thu sau này
 

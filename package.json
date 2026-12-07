@@ -19,7 +19,7 @@
     "test": "pnpm build:runtime && vitest run",
     "test:watch": "pnpm build:runtime && vitest",
     "test:e2e": "pnpm build && playwright test",
-    "check": "pnpm format:check && pnpm lint && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm content:anomaly:check && pnpm typecheck && pnpm test && pnpm build",
     "clean": "node tools/clean.mjs",
     "prepare": "husky",
     "content:artifacts:sync": "pnpm build:runtime && node tools/sync-artifact-config.mjs",
@@ -27,7 +27,9 @@
     "content:ghosts:sync": "pnpm build:runtime && node tools/sync-ghost-config.mjs",
     "content:ghosts:check": "pnpm build:runtime && node tools/sync-ghost-config.mjs --check",
     "content:capture:sync": "pnpm build:runtime && node tools/sync-capture-config.mjs",
-    "content:capture:check": "pnpm build:runtime && node tools/sync-capture-config.mjs --check"
+    "content:capture:check": "pnpm build:runtime && node tools/sync-capture-config.mjs --check",
+    "content:anomaly:sync": "pnpm build:runtime && node tools/sync-anomaly-config.mjs",
+    "content:anomaly:check": "pnpm build:runtime && node tools/sync-anomaly-config.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

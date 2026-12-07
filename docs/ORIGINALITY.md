@@ -183,3 +183,12 @@ nội bộ chưa phê duyệt canon/balance playtest, blockout chưa là art cu�
 Manifest `dh-ghost-lab-001` ghi file thực; quyền nội dung thuộc chủ dự án theo
 điều khoản hiện có, không tự gán giấy phép công khai. Contract:
 [Ghost AI System](GHOST_AI_SYSTEM.md).
+
+## Anomaly instrument — DH-DES-ANOMALY-001
+
+Ngày **07/12/2026**, Codex thực hiện meter, HUD cảnh báo VI/EN, graph fixture
+sáu phòng và event captions theo yêu cầu Anomaly System của chủ dự án.
+SVG/CSS và nội dung viết trực tiếp trong repo, không nhập tài sản/IP ngoài.
+Đây là lab kỹ thuật, chưa là map/canon/art cuối hoặc balance đã playtest.
+Manifest `dh-anomaly-lab-001` ghi file thực; quyền nội dung theo chủ dự án,
+không tự gán giấy phép công khai. Xem [Anomaly System](ANOMALY_SYSTEM.md).

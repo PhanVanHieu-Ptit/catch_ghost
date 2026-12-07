@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initial": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 99
+    },
+    "thresholds": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "const": 25
+        },
+        {
+          "type": "number",
+          "const": 50
+        },
+        {
+          "type": "number",
+          "const": 75
+        },
+        {
+          "type": "number",
+          "const": 100
+        }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "explorationPerSecond": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "sourceDeltas": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "artifactCollected",
+          "ghostAwakened",
+          "environment",
+          "ghostCaptured",
+          "anchorActivated"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": -100,
+        "maximum": 100
+      },
+      "required": [
+        "artifactCollected",
+        "ghostAwakened",
+        "environment",
+        "ghostCaptured",
+        "anchorActivated"
+      ]
+    },
+    "sourceCooldown": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 120
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "outageLight": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1
+        },
+        "awakenedLoad": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1.5
+        },
+        "ghostHearing": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2
+        }
+      },
+      "required": [
+        "outageLight",
+        "awakenedLoad",
+        "ghostHearing"
+      ],
+      "additionalProperties": false
+    },
+    "director": {
+      "type": "object",
+      "properties": {
+        "interval": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60
+        },
+        "globalCooldown": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "budget": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "refillPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        },
+        "maxConcurrent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "partyPressure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "progressPressure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        }
+      },
+      "required": [
+        "interval",
+        "globalCooldown",
+        "budget",
+        "refillPerSecond",
+        "maxConcurrent",
+        "partyPressure",
+        "progressPressure"
+      ],
+      "additionalProperties": false
+    },
+    "difficulty": {
+      "type": "object",
+      "properties": {
+        "guided": {
+          "type": "object",
+          "properties": {
+            "gain": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            },
+            "pressure": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "gain",
+            "pressure"
+          ],
+          "additionalProperties": false
+        },
+        "standard": {
+          "type": "object",
+          "properties": {
+            "gain": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            },
+            "pressure": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "gain",
+            "pressure"
+          ],
+          "additionalProperties": false
+        },
+        "unstable": {
+          "type": "object",
+          "properties": {
+            "gain": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            },
+            "pressure": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "gain",
+            "pressure"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "guided",
+        "standard",
+        "unstable"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "minItems": 8,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "powerOutage",
+              "doorClose",
+              "corridorShift",
+              "deviceNoise",
+              "falseLight",
+              "artifactAwaken",
+              "ghostBehavior",
+              "secretOpen"
+            ]
+          },
+          "minValue": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "minProgress": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "cost": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cooldown": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "telegraph": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "type",
+          "minValue",
+          "minProgress",
+          "weight",
+          "cost",
+          "cooldown",
+          "telegraph",
+          "duration"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "initial",
+    "thresholds",
+    "explorationPerSecond",
+    "sourceDeltas",
+    "sourceCooldown",
+    "effects",
+    "director",
+    "difficulty",
+    "events"
+  ],
+  "additionalProperties": false
+}

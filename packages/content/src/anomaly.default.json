@@ -1,0 +1,111 @@
+{
+  "version": "anomaly-1",
+  "initial": 0,
+  "thresholds": [25, 50, 75, 100],
+  "explorationPerSecond": 0.08,
+  "sourceDeltas": {
+    "artifactCollected": 6,
+    "ghostAwakened": 10,
+    "environment": 4,
+    "ghostCaptured": -15,
+    "anchorActivated": -12
+  },
+  "sourceCooldown": 5,
+  "effects": { "outageLight": 0.35, "awakenedLoad": 1.2, "ghostHearing": 1.5 },
+  "director": {
+    "interval": 2,
+    "globalCooldown": 12,
+    "budget": 8,
+    "refillPerSecond": 0.15,
+    "maxConcurrent": 2,
+    "partyPressure": 0.12,
+    "progressPressure": 0.4
+  },
+  "difficulty": {
+    "guided": { "gain": 0.7, "pressure": 0.75 },
+    "standard": { "gain": 1, "pressure": 1 },
+    "unstable": { "gain": 1.3, "pressure": 1.25 }
+  },
+  "events": [
+    {
+      "type": "powerOutage",
+      "minValue": 25,
+      "minProgress": 0,
+      "weight": 5,
+      "cost": 2,
+      "cooldown": 35,
+      "telegraph": 3,
+      "duration": 8
+    },
+    {
+      "type": "doorClose",
+      "minValue": 25,
+      "minProgress": 0,
+      "weight": 3,
+      "cost": 2,
+      "cooldown": 30,
+      "telegraph": 3,
+      "duration": 6
+    },
+    {
+      "type": "corridorShift",
+      "minValue": 75,
+      "minProgress": 0.25,
+      "weight": 2,
+      "cost": 4,
+      "cooldown": 60,
+      "telegraph": 4,
+      "duration": 12
+    },
+    {
+      "type": "deviceNoise",
+      "minValue": 50,
+      "minProgress": 0.1,
+      "weight": 3,
+      "cost": 2,
+      "cooldown": 40,
+      "telegraph": 3,
+      "duration": 5
+    },
+    {
+      "type": "falseLight",
+      "minValue": 25,
+      "minProgress": 0,
+      "weight": 4,
+      "cost": 1,
+      "cooldown": 25,
+      "telegraph": 3,
+      "duration": 8
+    },
+    {
+      "type": "artifactAwaken",
+      "minValue": 50,
+      "minProgress": 0.1,
+      "weight": 2,
+      "cost": 3,
+      "cooldown": 45,
+      "telegraph": 3,
+      "duration": 10
+    },
+    {
+      "type": "ghostBehavior",
+      "minValue": 50,
+      "minProgress": 0.2,
+      "weight": 2,
+      "cost": 3,
+      "cooldown": 45,
+      "telegraph": 4,
+      "duration": 8
+    },
+    {
+      "type": "secretOpen",
+      "minValue": 50,
+      "minProgress": 0.25,
+      "weight": 2,
+      "cost": 2,
+      "cooldown": 60,
+      "telegraph": 3,
+      "duration": 15
+    }
+  ]
+}

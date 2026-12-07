@@ -77,3 +77,5 @@ export * from './artifacts/index.js';
 export * from './ghosts/index.js';
 export * from './resonance.js';
 export * from './capture-bench.js';
+export * from './anomaly.js';
+export * from './anomaly-environment.js';
