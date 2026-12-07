@@ -1,6 +1,12 @@
 import { createStore } from 'zustand/vanilla';
-import { ghostCatalog, defaultSimulationConfig } from '@da-hanh/content';
-import { FixedStepRunner, GhostRegistry, GhostSystem, ghostDistance } from '@da-hanh/game-core';
+import { ghostCatalog, defaultSimulationConfig, anomalyTuning } from '@da-hanh/content';
+import {
+  AnomalyDirector,
+  FixedStepRunner,
+  GhostRegistry,
+  GhostSystem,
+  ghostDistance,
+} from '@da-hanh/game-core';
 import type {
   GhostActor,
   GhostCaptureContext,
@@ -12,6 +18,9 @@ import type {
   GhostWorld,
   MapPosition,
   NavigationGraph,
+  AnomalySnapshot,
+  AnomalyEvent,
+  AnomalyContext,
 } from '@da-hanh/shared';
 
 export const ghostRegistry = new GhostRegistry(ghostCatalog);
@@ -82,6 +91,7 @@ export interface GhostLabSnapshot {
   eligibility: GhostCaptureReason | null;
   light: number;
   anomaly: number;
+  anomalyState: AnomalySnapshot;
   anchor: MapPosition | null;
   capsule: string | null;
   channeling: boolean;
@@ -121,7 +131,25 @@ export class GhostSession implements GhostWorld {
   health = 100;
   battery = 100;
   light = 1;
-  anomaly = 0;
+  readonly anomalyDirector: AnomalyDirector;
+  private readonly anomalyLeases = new Map<string, AnomalyEvent>();
+  get anomaly(): number {
+    return this.anomalyDirector.level / 100;
+  }
+  private get anomalyContext(): AnomalyContext {
+    return {
+      difficulty: 'standard',
+      players: 1,
+      progress: this.capsule
+        ? 1
+        : Math.min(
+            0.9,
+            this.notebook.size / 6 +
+              (this.anchor ? 0.25 : 0) +
+              (this.ghost.state !== 'Dormant' ? 0.1 : 0),
+          ),
+    };
+  }
   identifiedAs: string | null = null;
   recipe = 'rolling';
   frequency = 0.5;
@@ -131,6 +159,37 @@ export class GhostSession implements GhostWorld {
   private publishSeconds = 0;
   private readonly runner: FixedStepRunner;
   constructor(readonly definitionId: string) {
+    // This arena supports light, scanner and hearing effects; topology belongs to the graph lab.
+    this.anomalyDirector = new AnomalyDirector(`ghost-lab/${definitionId}`, anomalyTuning, {
+      targets: (type) =>
+        type === 'ghostBehavior'
+          ? this.ghost.state !== 'Dormant' && this.ghost.state !== 'Captured'
+            ? [this.ghost.id]
+            : []
+          : ['powerOutage', 'deviceNoise', 'falseLight'].includes(type)
+            ? ['left', 'right']
+            : [],
+      safe: (type, target) =>
+        (type !== 'ghostBehavior' ||
+          (target === this.ghost.id &&
+            this.ghost.state !== 'Captured' &&
+            this.ghost.state !== 'Dormant')) &&
+        (!this.channeling || (type !== 'deviceNoise' && type !== 'ghostBehavior')),
+      apply: (e) => {
+        this.anomalyLeases.set(e.id, { ...e });
+        return true;
+      },
+      release: (e) => {
+        this.anomalyLeases.delete(e.id);
+        return true;
+      },
+      endCycle: () => {
+        this.actor.active = false;
+        this.clearInput();
+        this.stopCapture();
+        this.publish();
+      },
+    });
     this.system = new GhostSystem(ghostRegistry, ghostArenaGraph, this);
     this.system.spawn('lab-spirit', definitionId, 'spirit');
     this.runner = new FixedStepRunner(defaultSimulationConfig, (dt) => this.step(dt));
@@ -164,7 +223,15 @@ export class GhostSession implements GhostWorld {
     const timeShift =
       !this.environmentCalmed &&
       [...this.activeEffects.values()].some((e) => e.ability === 'timeShift');
-    return this.light * (darkness ? 0.5 : 1) * (timeShift ? 0.7 : 1);
+    const outage = [...this.anomalyLeases.values()].some(
+      (e) => e.type === 'powerOutage' && e.target === this.roomAt(p),
+    );
+    return (
+      this.light *
+      (darkness ? 0.5 : 1) *
+      (timeShift ? 0.7 : 1) *
+      (outage ? anomalyTuning.effects.outageLight : 1)
+    );
   }
   captureContext(_g: GhostInstance, actorId: string): GhostCaptureContext | null {
     if (actorId !== this.actor.id) return null;
@@ -185,7 +252,8 @@ export class GhostSession implements GhostWorld {
       disguiseRevealed: this.disguiseRevealed,
       lureExtinguished: this.lureExtinguished,
       light: this.lightAt(this.ghost.position),
-      stableSeconds: this.anomaly <= 0.2 ? this.system.time - this.lastInstability : 0,
+      // Local counterplay remains possible at high team anomaly; capture itself supplies relief.
+      stableSeconds: this.environmentCalmed ? this.system.time - this.lastInstability : 0,
     };
   }
   reserveCapture(id: string, actorId: string): boolean {
@@ -199,6 +267,7 @@ export class GhostSession implements GhostWorld {
   sealCapture(id: string, actorId: string): boolean {
     if (this.reservation !== id || this.capsule || actorId !== this.actor.id) return false;
     this.capsule = id;
+    this.anomalyDirector.signal('ghostCaptured', id, this.anomalyContext);
     this.channeling = false;
     this.actor.resonance = false;
     return true;
@@ -209,7 +278,7 @@ export class GhostSession implements GhostWorld {
       if (e.ability === 'bell') this.stimulus('noise', e.position, 10, false);
       if (e.ability === 'timeShift' && !this.environmentCalmed) {
         this.lastInstability = this.system.time;
-        this.anomaly = Math.min(1, this.anomaly + 0.3);
+        this.anomalyDirector.signal('environment', e.id, this.anomalyContext);
       }
     } else this.activeEffects.delete(e.id);
   }
@@ -225,32 +294,38 @@ export class GhostSession implements GhostWorld {
     radius = 14,
     owned = true,
   ): void {
-    if (!this.actor.active || this.ghost.state === 'Captured') return;
+    if (this.paused || !this.actor.active || this.ghost.state === 'Captured') return;
     this.noises.push({
       id: `lab/${++this.serial}`,
       kind,
       position: { ...position },
       roomId: this.roomAt(position),
       at: this.system.time,
-      radius,
+      radius:
+        radius *
+        ([...this.anomalyLeases.values()].some((e) => e.type === 'ghostBehavior')
+          ? anomalyTuning.effects.ghostHearing
+          : 1),
       strength: 1,
       ...(kind === 'noise' && owned ? { ownerId: this.actor.id } : {}),
     });
     if (kind === 'noise') this.lastNoise = this.system.time;
     if (kind === 'anomaly') {
-      this.anomaly = Math.min(1, this.anomaly + 0.4);
+      this.anomalyDirector.signal('environment', 'lab-stimulus', this.anomalyContext);
       this.lastInstability = this.system.time;
       this.environmentCalmed = false;
     }
   }
   deployAnchor(): boolean {
     if (
+      this.paused ||
       !this.actor.active ||
       !this.segmentClear(this.actor.position, this.actor.position) ||
       this.channeling
     )
       return false;
     this.anchor = { ...this.actor.position };
+    this.anomalyDirector.signal('anchorActivated', 'lab-anchor', this.anomalyContext);
     return true;
   }
   extinguish(): boolean {
@@ -262,6 +337,7 @@ export class GhostSession implements GhostWorld {
     return false;
   }
   capture(): boolean {
+    if (this.paused || this.anomalyDirector.cycleEnded) return false;
     this.channeling = this.system.startCapture(this.ghost.id, this.actor.id);
     this.actor.resonance = this.channeling;
     return this.channeling;
@@ -282,6 +358,7 @@ export class GhostSession implements GhostWorld {
     if (Number.isFinite(value) && value >= 0 && value <= 1) this.light = value;
   }
   stabilize(): void {
+    if (!this.environmentCalmed) this.lastInstability = this.system.time;
     this.environmentCalmed = true;
   }
   configure(patch: Partial<Pick<GhostSession, 'identifiedAs' | 'recipe' | 'frequency'>>): void {
@@ -302,6 +379,9 @@ export class GhostSession implements GhostWorld {
     if (!this.paused && !this.disposed) this.runner.advance(seconds);
   }
   private step(dt: number): void {
+    if (this.anomalyDirector.cycleEnded) return;
+    if (this.ghost.state !== 'Dormant')
+      this.anomalyDirector.signal('ghostAwakened', this.ghost.id, this.anomalyContext);
     if (this.actor.active) {
       const length = Math.hypot(this.input.x, this.input.z),
         scale = (3.2 * dt) / Math.max(1, length);
@@ -321,7 +401,10 @@ export class GhostSession implements GhostWorld {
         this.ghost.state !== 'Captured' &&
         ghostDistance(this.actor.position, this.ghost.position) <= 5 &&
         this.lineOfSight(this.actor.position, this.ghost.position);
-      this.scanSeconds = this.input.scan && visible ? this.scanSeconds + dt : 0;
+      const interference = [...this.anomalyLeases.values()].some(
+        (e) => e.type === 'deviceNoise' && e.target === this.actor.roomId,
+      );
+      this.scanSeconds = this.input.scan && visible && !interference ? this.scanSeconds + dt : 0;
       const reflection = [...this.activeEffects.values()].some(
         (e) =>
           e.ability === 'reflection' &&
@@ -340,7 +423,7 @@ export class GhostSession implements GhostWorld {
         this.battery = Math.max(0, this.battery - dt * 1.5);
       }
     }
-    this.anomaly = Math.max(0, this.anomaly - dt * (this.environmentCalmed ? 0.25 : 0.015));
+    this.anomalyDirector.step(dt, this.anomalyContext);
     this.system.step(dt);
     if (this.channeling && (this.reservation === null || !this.actor.active)) {
       this.channeling = false;
@@ -361,7 +444,19 @@ export class GhostSession implements GhostWorld {
     return {
       ghosts: this.system.snapshot(),
       events: [...this.system.events],
-      effects: [...this.activeEffects.values()],
+      effects: [
+        ...this.activeEffects.values(),
+        ...[...this.anomalyLeases.values()]
+          .filter((e) => e.type === 'falseLight')
+          .map((e): GhostEffect => ({
+            id: e.id,
+            ghostId: this.ghost.id,
+            ability: 'lureLight',
+            decoy: true,
+            position: e.target === 'left' ? { x: 2, z: -4 } : { x: 15, z: -4 },
+            expiresAt: e.endsAt,
+          })),
+      ],
       time: this.system.time,
       actor: { ...this.actor.position },
       health: this.health,
@@ -371,6 +466,7 @@ export class GhostSession implements GhostWorld {
       eligibility: this.system.eligibility(this.ghost.id, this.actor.id),
       light: this.light,
       anomaly: this.anomaly,
+      anomalyState: this.anomalyDirector.snapshot(),
       anchor: this.anchor ? { ...this.anchor } : null,
       capsule: this.capsule,
       channeling: this.channeling,
@@ -384,8 +480,10 @@ export class GhostSession implements GhostWorld {
     if (this.disposed) return;
     this.stopCapture();
     this.system.dispose();
+    this.anomalyDirector.dispose();
     this.noises.length = 0;
     this.activeEffects.clear();
+    this.anomalyLeases.clear();
     this.clearInput();
     this.disposed = true;
   }

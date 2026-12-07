@@ -1,0 +1,110 @@
+{
+  "extraction": "entry",
+  "rooms": [
+    {
+      "id": "entry",
+      "x": 10,
+      "y": 50,
+      "mandatory": true,
+      "secret": false,
+      "anchor": true
+    },
+    {
+      "id": "hall",
+      "x": 35,
+      "y": 50,
+      "mandatory": true,
+      "secret": false,
+      "anchor": false
+    },
+    {
+      "id": "archive",
+      "x": 65,
+      "y": 50,
+      "mandatory": true,
+      "secret": false,
+      "anchor": true
+    },
+    {
+      "id": "service",
+      "x": 35,
+      "y": 18,
+      "mandatory": false,
+      "secret": false,
+      "anchor": false
+    },
+    {
+      "id": "loop",
+      "x": 65,
+      "y": 18,
+      "mandatory": false,
+      "secret": false,
+      "anchor": false
+    },
+    {
+      "id": "secret",
+      "x": 90,
+      "y": 18,
+      "mandatory": false,
+      "secret": true,
+      "anchor": false
+    }
+  ],
+  "links": [
+    {
+      "id": "entry-hall",
+      "from": "entry",
+      "to": "hall",
+      "kind": "path",
+      "alternative": null
+    },
+    {
+      "id": "primary",
+      "from": "hall",
+      "to": "archive",
+      "kind": "door",
+      "alternative": null
+    },
+    {
+      "id": "service-door",
+      "from": "hall",
+      "to": "service",
+      "kind": "door",
+      "alternative": null
+    },
+    {
+      "id": "service-loop",
+      "from": "service",
+      "to": "loop",
+      "kind": "corridor",
+      "alternative": "archive"
+    },
+    {
+      "id": "loop-archive",
+      "from": "loop",
+      "to": "archive",
+      "kind": "path",
+      "alternative": null
+    },
+    {
+      "id": "secret-door",
+      "from": "loop",
+      "to": "secret",
+      "kind": "secret",
+      "alternative": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "archive-relic",
+      "room": "archive",
+      "weight": 8
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "archive-spirit",
+      "room": "archive"
+    }
+  ]
+}

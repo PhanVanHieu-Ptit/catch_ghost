@@ -52,7 +52,8 @@ baseline solo viability là invariant: muốn đổi phải sửa design, không
    kiểu đúng schema; IDs và i18n keys ổn định. Không dùng truthy string cho boolean.
 2. Time/range/count/weights hữu hạn trong miền; stack/slot/count nguyên;
    positive rates khi hệ thống cần tiến được. Band thresholds tăng nghiêm ngặt,
-   hysteresis nhỏ hơn mọi khoảng band, nằm trong meter min/max.
+   anomaly runtime giữ exact bands 25/50/75/100, terminal 100;
+   source sign, telegraph, unique event types và event cost ≤ budget capacity.
 3. Health/revive/stamina/speed có thứ tự hợp lệ; hardLoad > softLoad; total
    baseline + heaviest artifact ≤ hardLoad; minLoadSpeedMultiplier không về zero.
 4. physics.fixedStepHzTarget = network.simulationHzTarget; snapshot không cao
@@ -170,3 +171,12 @@ Zod bổ sung cross-field validation mà JSON Schema không biểu diễn đầy
 Catalog được freeze/snapshot mỗi session; config mới chỉ áp lượt sau. Các giá
 trị là baseline chưa playtest; chi tiết đơn vị/công thức trong
 [Artifact System](../ARTIFACT_SYSTEM.md).
+
+## Anomaly runtime
+
+`packages/content/src/anomaly.default.json` là nguồn runtime đã parse bằng Zod;
+`anomaly-site.default.json` chứa topology fixture. `content:anomaly:sync` sinh
+`config/anomaly.*`, `config/anomaly-site.*` và đồng bộ `balance.anomaly`;
+`content:anomaly:check` là gate CI. Các phần còn lại của full balance vẫn proposal.
+Difficulty riêng trong anomaly runtime thay `session.difficultyProfiles.*.anomalyMultiplier`
+cho subsystem này. Bản config được giữ cho phiên; chưa có hot reload online.

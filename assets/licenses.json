@@ -157,6 +157,26 @@
       "modifications": "Original SVG linework, CSS orbit animation, geometric symbol sequence and bilingual copy authored directly. Feedback reuses the internally synthesized AudioManager cues. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-06",
       "provenanceNotes": "Independent capture test bench, not final artwork, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-anomaly-lab-001",
+      "paths": [
+        "apps/client/src/app/AnomalyLab.tsx",
+        "apps/client/src/app/AnomalyHud.tsx",
+        "apps/client/src/app/anomaly.css",
+        "apps/client/src/i18n/anomaly.ts",
+        "packages/content/src/anomaly-site.default.json"
+      ],
+      "kind": "original-vector-interface-and-text",
+      "title": "Station 13 anomaly meter, warnings and six-room topology fixture",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#anomaly-instrument--dh-des-anomaly-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#anomaly-instrument--dh-des-anomaly-001",
+      "attribution": "",
+      "modifications": "Original SVG graph, CSS meter and bilingual warning/event captions authored directly. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-07",
+      "provenanceNotes": "Technical graph lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts."
     }
   ]
 }

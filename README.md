@@ -35,6 +35,13 @@ stationary, chưa nối mission map/AI/extraction hoặc cấp tiến trình tà
 Tuning/schema tại `docs/design/config/capture.*`; `pnpm content:capture:check`
 kiểm drift so với runtime JSON.
 
+Đã có [Anomaly System](docs/ANOMALY_SYSTEM.md): meter 0–100 với 100 kết thúc
+chu kỳ, seeded director, tám event và HUD Việt/Anh. Mở **Kiểm định dị biến**
+hoặc `/#anomaly` để thử môi trường graph solo, cooldown/budget/concurrency và
+safety; meter cũng nối Artifact/Ghost Lab. Chưa nối collider map 3D hoặc room
+anomaly online. Tuning `packages/content/src/anomaly.default.json`; chạy
+`pnpm content:anomaly:sync` sau khi sửa, `pnpm content:anomaly:check` kiểm drift.
+
 ## Cấu trúc workspace
 
 ```text

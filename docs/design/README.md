@@ -70,3 +70,12 @@ không phải loader hoặc tuning runtime của hệ này.
 05/12/2026, FSM + Utility AI, perception/navigation/spawn/capture gate và lab
 2D/3D. `config/ghosts.default.json`/`ghosts.schema.json` sinh từ runtime catalog;
 khác `cfg.ghost`/`content.spirits` proposal cũ. Chưa là full mission/co-op.
+
+## Anomaly runtime — 07/12/2026
+
+[Anomaly System](../ANOMALY_SYSTEM.md) triển khai meter 0–100, terminal cycle,
+seeded director, tám event, budget/cooldown/concurrency, safety graph và HUD
+VI/EN. Lab `/#anomaly` cho kiểm thử topology solo; Artifact/Ghost Lab có meter
+và nguồn commit thật. Cấu hình baseline/schema đồng bộ runtime qua
+`content:anomaly:sync/check`. Chưa nối corridor collider Ga tàu số 0, full
+mission authority hoặc room anomaly online; không đánh dấu M1/M2 hoàn thành.

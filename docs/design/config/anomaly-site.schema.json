@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "rooms": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "mandatory": {
+            "type": "boolean"
+          },
+          "secret": {
+            "type": "boolean"
+          },
+          "anchor": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "x",
+          "y",
+          "mandatory",
+          "secret",
+          "anchor"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "path",
+              "door",
+              "corridor",
+              "secret"
+            ]
+          },
+          "alternative": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "kind",
+          "alternative"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extraction": {
+      "type": "string"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 15
+          }
+        },
+        "required": [
+          "id",
+          "room",
+          "weight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ghosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "room"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "rooms",
+    "links",
+    "extraction",
+    "artifacts",
+    "ghosts"
+  ],
+  "additionalProperties": false
+}

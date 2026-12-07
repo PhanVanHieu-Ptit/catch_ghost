@@ -15,3 +15,9 @@ Dependency phần mềm được khóa bằng pnpm lockfile, không đưa vào m
 `sync-ghost-config.mjs` sinh/kiểm tra `docs/design/config/ghosts.*` từ runtime
 catalog/schema; dùng `pnpm content:ghosts:sync` hoặc `pnpm content:ghosts:check`.
 Semantic cross-field validation chạy bằng runtime schema trước khi sinh JSON.
+
+`sync-anomaly-config.mjs` sinh/kiểm tra `docs/design/config/anomaly.*`,
+`anomaly-site.*`, đồng bộ `balance.anomaly` và schema reference từ runtime
+Zod/catalog. Dùng `pnpm content:anomaly:sync` hoặc `pnpm content:anomaly:check`;
+check chạy cùng `pnpm check` trong CI. Schema JSON không thay cross-field
+validation và graph/physics safety trong runtime.

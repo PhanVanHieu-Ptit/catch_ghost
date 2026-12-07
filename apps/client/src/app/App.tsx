@@ -21,6 +21,7 @@ import {
 import { checkServerHealth } from '@/networking/health';
 import { translate, type MessageKey } from '@/i18n';
 import { captureTranslate } from '@/i18n/capture';
+import { anomalyTranslate } from '@/i18n/anomaly';
 import { useUiStore, type Screen } from '@/ui/store';
 import { equipment, professions } from '@/ui/catalog';
 import { StationScene } from '@/ui/StationScene';
@@ -32,6 +33,7 @@ import type HudScreen from '@/ui/HudScreen';
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
 const GhostLab = lazy(() => import('./GhostLab'));
 const CaptureLab = lazy(() => import('./CaptureLab'));
+const AnomalyLab = lazy(() => import('./AnomalyLab'));
 const ArtifactLab = lazy(() => import('./ArtifactLab'));
 const MapDebugViewer = lazy(() => import('./MapDebugViewer'));
 
@@ -53,6 +55,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const [captureLab, setCaptureLab] = useState(() => location.hash === '#capture');
+  const [anomalyLab, setAnomalyLab] = useState(() => location.hash === '#anomaly');
   const [ghostLab, setGhostLab] = useState(() => location.hash === '#ghosts');
   const [artifactLab, setArtifactLab] = useState(() => location.hash === '#artifacts');
   const [prototype, setPrototype] = useState(false);
@@ -111,7 +114,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       else if (screen === 'hud') setOverlay('pause');
       else state.back();
     },
-    !prototype && !mapViewer && !artifactLab && !ghostLab && !captureLab,
+    !prototype && !mapViewer && !artifactLab && !ghostLab && !captureLab && !anomalyLab,
   );
 
   const check = async () => {
@@ -160,6 +163,17 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (anomalyLab)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <AnomalyLab
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setAnomalyLab(false);
+          }}
+        />
+      </Suspense>
+    );
   if (captureLab)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -315,6 +329,9 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <div className="hero-actions">
                     <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
                     <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
+                    <GameButton onClick={() => setAnomalyLab(true)}>
+                      {anomalyTranslate(locale, 'launch')}
+                    </GameButton>
                     <GameButton onClick={() => setCaptureLab(true)}>
                       {captureTranslate(locale, 'launch')}
                     </GameButton>

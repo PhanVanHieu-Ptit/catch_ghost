@@ -204,16 +204,17 @@ instance vào duy nhất capsule đã reserve. Seal cũng là hàng phải đưa
 
 ## 9. Anomaly System
 
-Một meter chung toàn đội, clamp trong khoảng cấu hình. Có passive drift;
-tiếng động, cổ vật, hit và sai cộng hưởng tạo thêm áp lực. Khoảng yên tĩnh
-hoặc calibration hữu hạn giảm áp lực. HUD thể hiện band, hướng biến động và
-nguyên nhân gần nhất, không cần mọi người đọc số chính xác khi chơi.
+Theo yêu cầu 07/12/2026, meter chung 0–100 có các cấp 0–24 Ổn định,
+25–49 Nhiễu động, 50–74 Dị thường, 75–99 Hỗn loạn, 100 Kết thúc chu kỳ
+không gian (terminal một lần). Time/pickup/wake/environment tăng; seal capture
+và neo đã commit giảm. Không hysteresis làm lệch nhãn cấp; thay quy tắc cũ
+meter max chỉ bão hòa. Cảnh báo Hỗn loạn nêu rõ mốc kết thúc.
 
-Director chọn event bằng weight, cooldown và safety predicates. Light Drift
-thay ánh sáng; Echo Door gây cửa vọng ngắn; Folded Corridor thay một nhánh
-phụ bằng bố cục đã validate. Hysteresis ngăn band nhấp nháy. Meter max không
-là chết tức thì; deadline mới là giới hạn cứng. Không đổi map qua người/cargo,
-không đóng lối extraction duy nhất và không tạo thông tin evidence giả.
+[Runtime Anomaly System](ANOMALY_SYSTEM.md) có director seeded RNG, cooldown,
+budget và concurrency; tám event gồm mất điện, cửa đóng, corridor shift,
+nhiễu thiết bị, ánh sáng giả, cổ vật thức tỉnh, hành vi linh thể, mở khu bí mật.
+Safety kiểm tra lại trước commit, giữ route/evidence/cargo và deferred restore.
+Lab graph và meter trong Artifact/Ghost Lab đã có; chưa là mission 3D/co-op.
 
 ## 10. Procedural Map Generation
 
@@ -373,7 +374,7 @@ chốt sau benchmark, không suy đoán trong GDD.
   đạt quota và đủ seal mục tiêu; chỉ manifest đã commit được tính.
 - **Rút lui:** launch hợp lệ nhưng thiếu primary, giữ rewards thực đã đưa ra;
   không contract bonus hoặc story success.
-- **Thua:** wipe không thể cứu hoặc deadline; không tự tính cargo escrow là an toàn.
+- **Thua:** wipe không thể cứu, deadline hoặc chu kỳ dị biến đạt 100; không tự tính cargo escrow là an toàn.
 - **Hủy kỹ thuật:** SystemAbort có journal, hoàn consumable đã commit, không
   tạo rewards. Quit/disconnect thông thường không được giả thành lỗi kỹ thuật.
 - **Edge cases bắt buộc:** cùng vật hai người nhặt, heavy carry mất người,

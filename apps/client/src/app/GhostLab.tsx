@@ -6,6 +6,7 @@ import { GhostSession, ghostRegistry } from '@/runtime/GhostSession';
 import { translate } from '@/i18n';
 import { useUiStore } from '@/ui/store';
 import { GhostDebugPanel } from './GhostDebugPanel';
+import { AnomalyHud } from './AnomalyHud';
 import './ghosts.css';
 const GhostScene = lazy(() => import('@/rendering/GhostScene'));
 
@@ -132,6 +133,7 @@ function LiveSession({ session, onExit }: { session: GhostSession; onExit(): voi
         </GameButton>
         <GameButton onClick={onExit}>{t('ghostReset')}</GameButton>
       </div>
+      <AnomalyHud snapshot={snapshot.anomalyState} />
       <section className="ghost-workspace">
         <div>
           <div className="ghost-stage">
@@ -317,9 +319,6 @@ function LiveSession({ session, onExit }: { session: GhostSession; onExit(): voi
               }
             />
           </label>
-          <p>
-            {t('ghostAnomaly')}: {snapshot.anomaly.toFixed(2)}
-          </p>
         </div>
         <section className="ghost-equipment">
           <h2>{ghostRegistry.text(definition.name, locale)}</h2>
