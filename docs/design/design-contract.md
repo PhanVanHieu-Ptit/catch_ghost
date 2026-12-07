@@ -1,5 +1,18 @@
 # Design contract — luật dùng chung
 
+**Bổ sung runtime 06/12/2026:** [Capture lab](../RESONANCE_CAPTURE_SYSTEM.md)
+theo yêu cầu mới chạy solo/Colyseus 1–4 người, chưa là mission settlement.
+Bảy bước: detect → scan → identify → stabilize → tune → năm challenge → seal.
+Mỗi khóa xong cộng 20% coherence; invalid không gain, partial lock decay sau
+grace, notebook/khóa xong giữ lại. Một primary/ghost/box reservation; seal
+atomic duy nhất. Cancel/timeout/error budget/conditions/primary disconnect
+release hộp, không spawn lại ghost và không reward; retry sau cooldown giữ
+notebook, reset khóa và attempt để từ chối lệnh cũ. Helper leave giảm bonus,
+không hạ difficulty đã chốt hoặc reset phiên. Reward luôn pending-extraction,
+không đủ predicate mission Success/unlock. Pulse/locking recipe của proposal
+v0.1 chưa triển khai; Ghost Lab gate cũ vẫn độc lập. Khi nối world, facts/custody
+phải lấy từ authority, không dùng fixture stationary của lab cho mission.
+
 **Ưu tiên:** P0; các nhánh authority/reconnect thuộc P1. **Trạng thái:** đề xuất v0.1.
 Tham số lấy từ [balance](config/balance.default.json), tiền tố `cfg`;
 content từ [catalog](config/content.catalog.json), tiền tố `content`.

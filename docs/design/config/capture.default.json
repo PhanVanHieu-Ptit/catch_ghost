@@ -1,0 +1,51 @@
+{
+  "version": "resonance-1",
+  "base": {
+    "scanSeconds": 2,
+    "stabilizeSeconds": 2,
+    "lockSeconds": 1.5,
+    "graceSeconds": 0.6,
+    "decayPerSecond": 18,
+    "timeoutSeconds": 180,
+    "retrySeconds": 2,
+    "tolerance": 0.08,
+    "maxMistakes": 5,
+    "symbolCount": 3,
+    "rhythmBeats": 3,
+    "beatSeconds": 1.6,
+    "beatWindow": 0.4,
+    "helperBonus": 0.15,
+    "helperCap": 0.3
+  },
+  "species": {
+    "bell": 0,
+    "reflection": 0.1,
+    "disguise": 0.15,
+    "lureLight": 0.2,
+    "darkness": 0.25,
+    "timeShift": 0.35
+  },
+  "rarity": {
+    "Common": 0,
+    "Uncommon": 0.1,
+    "Rare": 0.2,
+    "Epic": 0.3,
+    "Legendary": 0.4,
+    "Anomalous": 0.5
+  },
+  "equipment": {
+    "baseline": 0,
+    "calibrated": -0.15
+  },
+  "spiritState": {
+    "restless": 0.2,
+    "weakened": 0
+  },
+  "anomalyWeight": 0.4,
+  "partyWeight": 0.08,
+  "maxDifficulty": 2.5,
+  "rewards": {
+    "credits": 40,
+    "research": 20
+  }
+}

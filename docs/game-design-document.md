@@ -1,5 +1,10 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Runtime 06/12/2026:** [Resonance Capture](RESONANCE_CAPTURE_SYSTEM.md) có bảy
+bước, năm mini-game và solo/Colyseus lab 1–4 người theo yêu cầu mới. Luật khóa
+20%/partial lock decay và tuning riêng thay proposal capture trong buồng thử;
+chưa nối mission AI/map/extraction/settlement, chưa full P0/P1.
+
 **Runtime cập nhật 05/12/2026:** yêu cầu mới dùng sáu loài và FSM 11 state
 theo [Ghost AI System](GHOST_AI_SYSTEM.md). Tên/state/tuning AI proposal v0.1
 bên dưới không là catalog runtime. Lab chỉ có AI/capture gate, chưa full P0/P1.

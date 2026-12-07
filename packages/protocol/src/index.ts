@@ -1,5 +1,6 @@
 import { PROTOCOL_VERSION } from '@da-hanh/shared';
 import { z } from 'zod';
+export * from './capture.js';
 
 export const DIAGNOSTICS_ROOM = 'diagnostics';
 export const healthSchema = z.strictObject({

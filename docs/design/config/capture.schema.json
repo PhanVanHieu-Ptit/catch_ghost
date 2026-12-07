@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "scanSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        },
+        "stabilizeSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        },
+        "lockSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        },
+        "graceSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "decayPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "timeoutSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        },
+        "retrySeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 30
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.2
+        },
+        "maxMistakes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "symbolCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "rhythmBeats": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "beatSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "beatWindow": {
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 0.5
+        },
+        "helperBonus": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "helperCap": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "scanSeconds",
+        "stabilizeSeconds",
+        "lockSeconds",
+        "graceSeconds",
+        "decayPerSecond",
+        "timeoutSeconds",
+        "retrySeconds",
+        "tolerance",
+        "maxMistakes",
+        "symbolCount",
+        "rhythmBeats",
+        "beatSeconds",
+        "beatWindow",
+        "helperBonus",
+        "helperCap"
+      ],
+      "additionalProperties": false
+    },
+    "species": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "bell",
+          "reflection",
+          "disguise",
+          "lureLight",
+          "darkness",
+          "timeShift"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "required": [
+        "bell",
+        "reflection",
+        "disguise",
+        "lureLight",
+        "darkness",
+        "timeShift"
+      ]
+    },
+    "rarity": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "Common",
+          "Uncommon",
+          "Rare",
+          "Epic",
+          "Legendary",
+          "Anomalous"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "required": [
+        "Common",
+        "Uncommon",
+        "Rare",
+        "Epic",
+        "Legendary",
+        "Anomalous"
+      ]
+    },
+    "equipment": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "type": "number",
+          "const": 0
+        },
+        "calibrated": {
+          "type": "number",
+          "minimum": -0.3,
+          "maximum": 0
+        }
+      },
+      "required": [
+        "baseline",
+        "calibrated"
+      ],
+      "additionalProperties": false
+    },
+    "spiritState": {
+      "type": "object",
+      "properties": {
+        "restless": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weakened": {
+          "type": "number",
+          "const": 0
+        }
+      },
+      "required": [
+        "restless",
+        "weakened"
+      ],
+      "additionalProperties": false
+    },
+    "anomalyWeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "partyWeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "maxDifficulty": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "rewards": {
+      "type": "object",
+      "properties": {
+        "credits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "research": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "credits",
+        "research"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "base",
+    "species",
+    "rarity",
+    "equipment",
+    "spiritState",
+    "anomalyWeight",
+    "partyWeight",
+    "maxDifficulty",
+    "rewards"
+  ],
+  "additionalProperties": false
+}
