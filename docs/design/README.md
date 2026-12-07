@@ -79,3 +79,13 @@ VI/EN. Lab `/#anomaly` cho kiểm thử topology solo; Artifact/Ghost Lab có me
 và nguồn commit thật. Cấu hình baseline/schema đồng bộ runtime qua
 `content:anomaly:sync/check`. Chưa nối corridor collider Ga tàu số 0, full
 mission authority hoặc room anomaly online; không đánh dấu M1/M2 hoàn thành.
+
+## Inventory runtime — 07/12/2026
+
+[Inventory System](../INVENTORY_SYSTEM.md) bổ sung shared contracts, JSON/Zod content, pure
+transaction ledger, strict protocol, client Zustand/keyboard/touch/drag-drop UI
+và Colyseus room thật 1–4 client. Sequence/revision + draft validation bảo vệ
+stack, weight, capacity và custody; resources không reset khi transfer/drop.
+`content:inventory:sync/check` đồng bộ catalog/schema/aggregate design tuning.
+Workbench độc lập, chưa nối mission world/capture/cargo/extraction hoặc account
+persistence/reconnect. Không đánh dấu M1/M2/M3 hoàn thành.

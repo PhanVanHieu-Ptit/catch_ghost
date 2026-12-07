@@ -242,6 +242,12 @@ trong vùng, không auto-save loot từ cargo khi wipe. Cụ thể theo design c
 
 ## 12. Inventory và Equipment System
 
+**Runtime 07/12/2026:** [Inventory System](INVENTORY_SYSTEM.md) có backpack,
+equipment, quick slots, resource/stack/weight và transfer transaction thật
+trong workbench solo/Colyseus. Tám thiết bị theo yêu cầu mới dùng runtime
+catalog `config/inventory.*`. Đoạn dưới vẫn là proposal mission, chưa nối
+workbench vào cargo/capture/extraction/account persistence.
+
 Slots tách tool, consumable, anchor, capsule và carry. Body-mounted light
 không cần một tay nhưng vẫn tốn slot/pin. Starter kit miễn phí đủ để hoàn
 thành cả mission; pin scanner thụ động không hao, emitter và light dùng pin.

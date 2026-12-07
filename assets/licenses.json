@@ -177,6 +177,25 @@
       "modifications": "Original SVG graph, CSS meter and bilingual warning/event captions authored directly. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-07",
       "provenanceNotes": "Technical graph lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts."
+    },
+    {
+      "id": "dh-inventory-workbench-001",
+      "paths": [
+        "apps/client/src/app/InventoryPanel.tsx",
+        "apps/client/src/app/inventory.css",
+        "apps/client/src/i18n/inventory.ts",
+        "packages/content/src/inventory.default.json"
+      ],
+      "kind": "original-interface-and-text",
+      "title": "Station 13 equipment workbench and eight requested devices",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#inventory-workbench--dh-des-inventory-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#inventory-workbench--dh-des-inventory-001",
+      "attribution": "",
+      "modifications": "Original interface, geometric glyphs and bilingual descriptions authored directly. Reuses internally synthesized AudioManager cues.",
+      "createdOrAcquiredOn": "2026-12-07",
+      "provenanceNotes": "User-specified equipment names. Technical workbench, not final art or playtested balance. No external content imported."
     }
   ]
 }

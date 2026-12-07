@@ -193,3 +193,19 @@ P1 persistence/network. Balance và hỗ trợ thiết bị thương mại chưa
 GAI là acceptance module/solo lab, không thay GA/RC/EX/DC full mission/P1.
 Lab footprint/LOS dùng arena hình học; chưa benchmark nhiều ghost, QA thiết bị
 thật, tích hợp map Ga tàu số 0, full resonance pulses/helpers hoặc network.
+
+## Inventory runtime — 07/12/2026
+
+| ID | Điều kiện nghiệm thu module | Bằng chứng |
+| --- | --- | --- |
+| INV-01 | Backpack/equipment/quick references, khối lượng quantity/equipped đúng một lần | `inventory.test.ts` |
+| INV-02 | Bag shrink, đầy ô và hard weight cap reject giữ nguyên ledger | `inventory.test.ts` capacity/weight |
+| INV-03 | Split/merge exact quantity, cap, origin, không stack powered tools | Core/content tests |
+| INV-04 | Custody/consent/reach/LOS; transfer giữ origin/resources/cooldown | Core tests, `InventoryRoom.test.ts` |
+| INV-05 | Stale/replay/sequence không nhân item, hai client tranh pickup một winner | Core + room tests |
+| INV-06 | Wear/cooldown/drain/clamp/recharge/cell; deployed giữ slot khi cạn pin | Core + actual content integration |
+| INV-07 | Keyboard, drag/drop, tap, VI/EN, giữ inventory khi đổi menu | `inventory-system.spec.ts` |
+| INV-08 | Actor từ socket, reject forged state, disconnect drop ID cũ | Protocol + room + browser tests |
+
+Đây là workbench module, không chứng minh free kit đủ full mission IE-01/02,
+capsule seal/cargo escrow hoặc account persistence. Chưa QA thiết bị thật/WAN.

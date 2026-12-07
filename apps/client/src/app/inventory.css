@@ -1,0 +1,199 @@
+.inventory-workbench {
+  color: var(--color-text);
+  min-width: 0;
+}
+.inventory-scope,
+.inventory-help {
+  color: var(--color-muted);
+  max-width: 85ch;
+}
+.inventory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+.inventory-workbench label {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.inventory-workbench button,
+.inventory-workbench input,
+.inventory-workbench select {
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  max-width: 100%;
+}
+.inventory-workbench button:hover {
+  border-color: var(--color-teal);
+  background: var(--color-surface-hover);
+}
+.inventory-workbench button:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+}
+.inventory-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.9fr);
+  gap: var(--space-6);
+}
+.inventory-session section {
+  margin-bottom: var(--space-6);
+  min-width: 0;
+}
+.inventory-session h2 {
+  font-size: var(--text-lg);
+  color: var(--color-teal);
+  margin: var(--space-4) 0;
+}
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.inventory-grid > div {
+  position: relative;
+  min-width: 0;
+}
+.inventory-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 135px !important;
+  position: relative;
+  text-align: start;
+  overflow-wrap: anywhere;
+  height: 100%;
+}
+.inventory-slot.chosen {
+  border: 2px solid var(--color-amber);
+  background: var(--color-surface-raised);
+}
+.inventory-slot-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.inventory-slot strong {
+  font-size: var(--text-base);
+  margin-right: 20px;
+}
+.inventory-slot small {
+  color: var(--color-muted);
+}
+.inventory-item-symbol {
+  color: var(--color-violet);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.inventory-empty {
+  color: var(--color-muted);
+  padding: var(--space-4) 0;
+}
+.inventory-handle {
+  touch-action: none;
+  cursor: grab;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--color-amber);
+  user-select: none;
+  font-size: 1.5rem;
+}
+.inventory-details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  min-width: 0;
+  align-self: start;
+}
+.inventory-details dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.inventory-details dt {
+  color: var(--color-muted);
+}
+.inventory-details dd {
+  margin: 0;
+}
+.inventory-detail-symbol {
+  color: var(--color-violet);
+  font-size: 3rem;
+  margin: var(--space-2) 0;
+}
+.inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.inventory-feedback {
+  min-height: 2em;
+  color: var(--color-amber);
+}
+.inventory-effects {
+  color: var(--color-teal);
+  min-height: 3em;
+}
+.inventory-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 48px;
+}
+.inventory-toolbar output {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  color: var(--color-amber);
+}
+.is-dragging [data-inventory-destination] {
+  border-style: dashed;
+}
+@media (max-width: 700px) {
+  .inventory-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inventory-toolbar {
+    align-items: stretch;
+  }
+  .inventory-toolbar label {
+    width: 100%;
+  }
+  .inventory-grid {
+    gap: var(--space-2);
+  }
+}
+
+@media (min-width: 701px) {
+  .inventory-columns > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+  .inventory-columns > div:first-child > section:last-child {
+    grid-column: 1 / -1;
+  }
+  .inventory-columns > div:first-child > section:last-child .inventory-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .inventory-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

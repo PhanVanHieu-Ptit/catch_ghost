@@ -239,12 +239,16 @@ test.describe('touch interaction', () => {
     await page.getByRole('button', { name: /Vận tải viên/ }).tap();
     await page.getByRole('button', { name: 'Đến phòng chuẩn bị' }).tap();
     await page.getByRole('button', { name: 'Máy quét dấu vết', exact: true }).tap();
-    await page.getByRole('button', { name: /Bộ phát cộng hưởng/ }).tap();
+    await page
+      .getByRole('region', { name: 'Ba lô', exact: true })
+      .getByRole('button', { name: '5: Thiết bị phát âm thanh', exact: true })
+      .tap();
+    await page.getByRole('button', { name: 'Trang bị vật phẩm', exact: true }).tap();
     await page.getByRole('button', { name: 'Quay lại', exact: true }).first().tap();
     await page.getByRole('button', { name: 'Đánh dấu sẵn sàng', exact: true }).tap();
     await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).tap();
     await expect(
-      page.getByRole('button', { name: 'Bộ phát cộng hưởng', exact: true }),
+      page.getByRole('button', { name: 'Máy quét dấu vết', exact: true }),
     ).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Tạm dừng', exact: true }).tap();
     await page.getByRole('button', { name: 'Trở lại HUD', exact: true }).tap();
