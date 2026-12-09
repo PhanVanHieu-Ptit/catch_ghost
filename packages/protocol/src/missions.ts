@@ -1,0 +1,31 @@
+import { z } from 'zod';
+import { captureCommandSchema } from './capture.js';
+export const MISSION_ROOM = 'mission';
+const id = z.string().min(1).max(160);
+export const missionCommandSchema = z.strictObject({
+  missionId: id,
+  sequence: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+  expectedRevision: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  action: z.discriminatedUnion('type', [
+    z.strictObject({
+      type: z.enum(['prepare', 'ready', 'deploy', 'loaded', 'cancel', 'settle', 'leave', 'task']),
+    }),
+    z.strictObject({
+      type: z.literal('configure'),
+      definitionId: id,
+      difficulty: z.enum(['guided', 'standard', 'unstable']),
+    }),
+    z.strictObject({ type: z.literal('move'), nodeId: id }),
+    z.strictObject({ type: z.enum(['pickup', 'deposit', 'withdraw', 'drop']), itemId: id }),
+    z.strictObject({ type: z.literal('revive'), targetId: id }),
+    z.strictObject({
+      type: z.literal('launch'),
+      confirmedRevision: z.number().int().nonnegative().nullable(),
+    }),
+    z.strictObject({
+      type: z.literal('capture'),
+      attempt: z.number().int().positive(),
+      action: captureCommandSchema.shape.action,
+    }),
+  ]),
+});

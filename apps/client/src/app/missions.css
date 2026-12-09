@@ -1,0 +1,154 @@
+.mission-operations {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--color-text);
+}
+.mission-operations header,
+.mission-toolbar,
+.mission-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.mission-operations button,
+.mission-operations select,
+.mission-operations input:not([type='checkbox']):not([type='range']) {
+  min-height: 44px;
+  max-width: 100%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 0.65rem;
+  border-radius: 0.25rem;
+}
+.mission-operations button {
+  cursor: pointer;
+  margin: 0.25rem;
+}
+.mission-operations button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.mission-operations button:focus-visible,
+.mission-operations input:focus-visible,
+.mission-operations select:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+.mission-operations label {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.mission-operations fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.mission-card {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  margin: 1rem 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mission-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+}
+.mission-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem;
+}
+.mission-status {
+  padding: 1rem;
+  border-left: 3px solid var(--color-teal);
+  background: var(--color-surface);
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.mission-status span {
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+.mission-objectives {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mission-objectives li,
+.mission-member {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.mission-objectives span,
+.mission-member span,
+.mission-items small {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.mission-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+.mission-map button[aria-current='location'] {
+  opacity: 1;
+  border: 2px solid var(--color-teal);
+}
+.mission-map small,
+.mission-items small {
+  display: block;
+  padding: 0.5rem 0;
+}
+.mission-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.mission-items article {
+  border-left: 2px solid var(--color-amber);
+  padding: 0.5rem 1rem;
+}
+.mission-operations .mission-confirm {
+  display: flex;
+  align-items: center;
+}
+.mission-confirm input {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.mission-operations progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--color-teal);
+  margin: 0.75rem 0;
+}
+.mission-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.mission-feedback {
+  min-height: 1.5rem;
+}
+@media (max-width: 700px) {
+  .mission-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .mission-toolbar {
+    justify-content: flex-start;
+  }
+  .mission-operations h1 {
+    font-size: 1.6rem;
+  }
+}

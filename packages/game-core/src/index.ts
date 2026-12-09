@@ -81,3 +81,5 @@ export * from './anomaly.js';
 export * from './anomaly-environment.js';
 export * from './inventory.js';
 export * from './inventory-bench.js';
+export * from './missions.js';
+export * from './mission-settlement.js';

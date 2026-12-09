@@ -1620,6 +1620,9 @@
           "exclusiveMinimum": 0
         }
       }
+    },
+    "missionsRuntime": {
+      "$ref": "missions.schema.json"
     }
   }
 }

@@ -21,3 +21,8 @@ Semantic cross-field validation chạy bằng runtime schema trước khi sinh J
 Zod/catalog. Dùng `pnpm content:anomaly:sync` hoặc `pnpm content:anomaly:check`;
 check chạy cùng `pnpm check` trong CI. Schema JSON không thay cross-field
 validation và graph/physics safety trong runtime.
+
+`sync-mission-config.mjs` sinh/kiểm tra `config/missions.*`, đồng bộ
+`balance.missionsRuntime` và content runtime metadata. Dùng
+`pnpm content:missions:sync` / `pnpm content:missions:check`; check thuộc CI.
+Không ghi đè mission/extraction/economy proposal cũ bằng tuning board mới.

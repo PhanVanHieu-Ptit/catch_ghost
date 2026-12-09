@@ -196,6 +196,25 @@
       "modifications": "Original interface, geometric glyphs and bilingual descriptions authored directly. Reuses internally synthesized AudioManager cues.",
       "createdOrAcquiredOn": "2026-12-07",
       "provenanceNotes": "User-specified equipment names. Technical workbench, not final art or playtested balance. No external content imported."
+    },
+    {
+      "id": "dh-mission-operations-001",
+      "paths": [
+        "packages/content/src/missions.default.json",
+        "apps/client/src/app/MissionOperations.tsx",
+        "apps/client/src/app/missions.css",
+        "apps/client/src/i18n/missions.ts"
+      ],
+      "kind": "original-interface-and-text",
+      "title": "Station Zero mission operations board, eight contracts and bilingual briefing/results",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#mission-operations--dh-des-mission-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#mission-operations--dh-des-mission-001",
+      "attribution": "",
+      "modifications": "Original node graph, contract definitions, interface and bilingual copy. Reuses internal CaptureSession and ghost catalog. No external assets.",
+      "createdOrAcquiredOn": "2026-12-08",
+      "provenanceNotes": "Technical operations board; not final artwork, approved canon or playtested balance."
     }
   ]
 }

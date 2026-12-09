@@ -1,5 +1,22 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Mission & Extraction board — 08/12/2026
+
+| ID | Invariant runtime | Kiểm chứng |
+| --- | --- | --- |
+| MS-01 | Lifecycle đúng, ready reset, load gate không tính timer, roster đóng sau Deploy | `MissionSystem.test.ts`, `MissionRoom.test.ts` |
+| MS-02 | Tám loại contract, training, predicates từ sự kiện thật; hidden/timed/cooperative | `MissionSystem.test.ts`, content/protocol tests |
+| MS-03 | Escrow chưa an toàn; withdraw đảo ngược, carried capsule không tính; freeze một manifest | `MissionSystem.test.ts` |
+| MS-04 | Exact deadline hợp lệ; sau deadline/wipe/anomaly mất escrow; operator gục hủy | `MissionSystem.test.ts` |
+| MS-05 | Partial extraction, Downed rescue, LeftBehind, reconnect cùng entity, hết grace | `MissionSystem.test.ts`, `MissionRoom.test.ts` |
+| MS-06 | Sáu yếu tố reward, chỉ manifest authority; retry cùng key không grant lại; lỗi repository retry | `MissionSystem.test.ts`, `MissionRoom.test.ts` |
+| MS-07 | Briefing/tracker/extraction/results VI/EN, narrow viewport, hai browser | `mission-system.spec.ts` |
+
+Phạm vi [runtime](../MISSION_SYSTEM.md) là board spatial simulation và
+settlement trong bộ nhớ một process. Không thay gate full 3D M1, account/DB M3
+hoặc durable settlement PE-03/04. Balance chưa playtest; thiết bị thật chưa QA.
+
+
 ## Resonance Capture lab — 06/12/2026
 
 | ID | Scenario và invariant runtime | Kiểm chứng |

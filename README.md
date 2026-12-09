@@ -1,5 +1,11 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Cập nhật 08/12/2026:** [Mission & Extraction runtime](docs/MISSION_SYSTEM.md) đã có
+board chơi được tại `/#missions`, tám loại nhiệm vụ, năm dạng objective,
+extraction/rescue/reconnect, UI VI/EN và settlement idempotent trong bộ nhớ.
+Solo và Colyseus dùng cùng core; chưa nối thế giới 3D/physics/inventory labs
+hoặc tài khoản/DB bền vững. Đây chưa là gate hoàn tất M1/M2/M3.
+
 **Dạ Hành – Hồ sơ dị giới** là dự án game web 3D co-op horror extraction
 cho 1–4 người, mang bối cảnh Việt Nam hư cấu năm 2042. Thành viên Trạm Điều
 Tra Số 13 khám phá địa điểm dị thường, thu hồi cổ vật, thu phục linh thể bằng

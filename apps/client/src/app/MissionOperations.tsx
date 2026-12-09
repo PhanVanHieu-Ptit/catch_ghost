@@ -1,0 +1,572 @@
+import { useEffect, useState } from 'react';
+import { useStore } from 'zustand';
+import { createStore } from 'zustand/vanilla';
+import { ghostCatalog, missionCatalog } from '@da-hanh/content';
+import type { CaptureAction, CaptureSnapshot, Locale, MissionSnapshot } from '@da-hanh/shared';
+import { MissionController } from '@/runtime/MissionController';
+import { missionTranslate, type MissionCopyKey } from '@/i18n/missions';
+import { captureTranslate, type CaptureCopyKey } from '@/i18n/capture';
+import { useUiStore } from '@/ui/store';
+import './missions.css';
+
+function CaptureConsole({
+  snapshot: s,
+  locale,
+  send,
+  disabled,
+}: {
+  snapshot: CaptureSnapshot;
+  locale: Locale;
+  send(a: CaptureAction): void;
+  disabled: boolean;
+}) {
+  const t = (k: CaptureCopyKey) => captureTranslate(locale, k);
+  const [species, setSpecies] = useState(ghostCatalog.ghosts[0]!.id);
+  const [frequency, setFrequency] = useState(0.5),
+    [phase, setPhase] = useState(0);
+  const p = s.progress;
+  const stageButtons: Partial<
+    Record<
+      CaptureSnapshot['progress']['stage'],
+      { action: 'detect' | 'scan' | 'stabilize' | 'start' | 'seal'; label: CaptureCopyKey }
+    >
+  > = {
+    detect: { action: 'detect', label: 'activate' },
+    scan: { action: 'scan', label: 'beginScan' },
+    stabilize: { action: 'stabilize', label: 'anchor' },
+    tune: { action: 'start', label: 'start' },
+    seal: { action: 'seal', label: 'closeBox' },
+  };
+  const stageButton = stageButtons[p.stage];
+  return (
+    <section className="mission-card" aria-label={t('title')}>
+      <h2>{t('title')}</h2>
+      <p>
+        {t(p.challenge ?? p.stage)} · {p.coherence}%
+      </p>
+      <p role="status">{t(s.feedback)}</p>
+      <fieldset disabled={disabled || p.stage === 'ended'}>
+        {stageButton && (
+          <button onClick={() => send({ type: stageButton.action })}>{t(stageButton.label)}</button>
+        )}
+        {p.stage === 'identify' && (
+          <>
+            <label>
+              {t('species')}
+              <select value={species} onChange={(e) => setSpecies(e.target.value)}>
+                {ghostCatalog.ghosts.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {ghostCatalog.strings[locale][g.name]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button onClick={() => send({ type: 'identify', speciesId: species })}>
+              {t('confirm')}
+            </button>
+          </>
+        )}
+        {s.evidence.length > 0 && (
+          <ul>
+            {s.evidence.map((e) => (
+              <li key={e.code}>
+                {e.type} · {e.code}
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.target && (
+          <>
+            <label>
+              {t('frequencyLabel')} · {t('target')} {s.target.frequency.toFixed(2)}
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value={frequency}
+                onChange={(e) => {
+                  const f = Number(e.target.value);
+                  setFrequency(f);
+                  send({ type: 'adjust', frequency: f, phase });
+                }}
+              />
+            </label>
+            <label>
+              {t('phase')} · {t('target')} {s.target.phase.toFixed(2)}
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value={phase}
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setPhase(v);
+                  send({ type: 'adjust', frequency, phase: v });
+                }}
+              />
+            </label>
+          </>
+        )}
+        {p.challenge === 'symbols' && (
+          <>
+            <p>
+              {s.target?.symbols
+                .map((v, i) => `${i < p.symbolIndex ? '✓' : ''}${['△', '□', '◇', '○'][v]}`)
+                .join(' → ')}
+            </p>
+            {(['triangle', 'square', 'diamond', 'circle'] as const).map((name, symbol) => (
+              <button key={name} onClick={() => send({ type: 'symbol', symbol })}>
+                {t(name)}
+              </button>
+            ))}
+          </>
+        )}
+        {p.challenge === 'rhythm' && (
+          <>
+            <p>
+              {t('assisted')} · {p.beats}/{s.rules.rhythmBeats}
+            </p>
+            <button onClick={() => send({ type: 'beat' })}>{t('tap')}</button>
+          </>
+        )}
+        {p.challenge === 'cooperative' && (
+          <button onClick={() => send({ type: 'ready' })}>{t('readyAction')}</button>
+        )}
+        <progress aria-label={t('coherence')} value={p.coherence} max={100} />
+        <progress
+          aria-label={t(
+            p.stage === 'scan' ? 'scan' : p.stage === 'stabilize' ? 'stabilize' : 'lock',
+          )}
+          value={p.stage === 'scan' ? p.scan : p.stage === 'stabilize' ? p.stability : p.lock}
+          max={1}
+        />
+        <button onClick={() => send({ type: 'cancel' })}>{t('cancel')}</button>
+      </fieldset>
+      {s.result && s.result.outcome !== 'captured' && (
+        <button disabled={disabled || s.time < s.retryAt} onClick={() => send({ type: 'retry' })}>
+          {t('retry')}
+        </button>
+      )}
+    </section>
+  );
+}
+
+function Session({ controller, locale }: { controller: MissionController; locale: Locale }) {
+  const view = useStore(controller.store),
+    s = view.snapshot;
+  const t = (k: MissionCopyKey) =>
+    missionTranslate(locale, k)
+      .replace('{hazard}', String(missionCatalog.rules.hazardSeconds))
+      .replace('{hold}', String(missionCatalog.rules.launchHoldSeconds))
+      .replace('{countdown}', String(missionCatalog.rules.countdownSeconds));
+  const [confirmation, setConfirmation] = useState<number | null>(null);
+  if (!s) return <p role="status">{t(view.status)}</p>;
+  const me = s.actors.find((a) => a.id === view.actorId);
+  const busy = s.channels.some((c) => c.actorId === view.actorId);
+  const disabled = view.status !== 'active' || view.pending;
+  const send = controller.send.bind(controller);
+  const nodeName = (id: string) =>
+    missionCatalog.nodes.find((n) => n.id === id)?.name[locale] ?? id;
+  const playing = ['Exploring', 'Extraction'].includes(s.phase);
+  const missing =
+    s.objectives.some((o) => o.required && o.state !== 'Satisfied') ||
+    s.actors.some(
+      (a) => ['Active', 'Downed'].includes(a.status) && a.nodeId !== missionCatalog.extractionNode,
+    ) ||
+    s.cargo.some((c) => c.custody === 'carried');
+  const myCargo = s.cargo.find((c) => c.owner === me?.id && c.custody === 'carried');
+  const canAct = !disabled && playing && me?.status === 'Active' && !busy;
+  const reward = s.rewards.find((r) => r.playerId === view.actorId);
+  return (
+    <>
+      <div className="mission-status">
+        <strong>{t(s.phase)}</strong>
+        <span>{s.id}</span>
+        {playing && (
+          <strong>
+            {t('time')}: {Math.max(0, Math.ceil(missionCatalog.rules.deadlineSeconds - s.time))} s
+          </strong>
+        )}
+      </div>
+      <p role="status" className="mission-feedback">
+        {disabled
+          ? t(view.pending ? 'pending' : view.status)
+          : view.error
+            ? t(view.error === 'position' ? 'positionError' : view.error)
+            : '\u00a0'}
+      </p>
+      {['Created', 'Preparing', 'Loading'].includes(s.phase) && (
+        <section className="mission-card" aria-label={t('briefing')}>
+          <h2>
+            {t('briefing')} · {s.definition.name[locale]}
+          </h2>
+          <p>{t('rules')}</p>
+          {s.definition.training && <p>{t('noRewards')}</p>}
+          <fieldset disabled={disabled}>
+            {s.phase === 'Created' && (
+              <button onClick={() => send({ type: 'prepare' })}>{t('prepare')}</button>
+            )}
+            {s.phase === 'Preparing' && (
+              <>
+                <label>
+                  {t('mission')}
+                  <select
+                    value={s.definition.id}
+                    onChange={(e) =>
+                      send({
+                        type: 'configure',
+                        definitionId: e.target.value,
+                        difficulty: s.difficulty,
+                      })
+                    }
+                  >
+                    {missionCatalog.missions.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.name[locale]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t('difficulty')}
+                  <select
+                    value={s.difficulty}
+                    onChange={(e) =>
+                      send({
+                        type: 'configure',
+                        definitionId: s.definition.id,
+                        difficulty: e.target.value as MissionSnapshot['difficulty'],
+                      })
+                    }
+                  >
+                    {(['guided', 'standard', 'unstable'] as const).map((d) => (
+                      <option key={d} value={d}>
+                        {t(d)} ×{missionCatalog.rules.difficulty[d]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button onClick={() => send({ type: 'ready' })}>
+                  {t('ready')} {me?.ready ? '✓' : ''}
+                </button>
+                <button onClick={() => send({ type: 'deploy' })}>{t('deploy')}</button>
+              </>
+            )}
+            {s.phase === 'Loading' && (
+              <>
+                <p>{t('loadHint')}</p>
+                <button disabled={me?.loaded} onClick={() => send({ type: 'loaded' })}>
+                  {t('loaded')}
+                </button>
+              </>
+            )}
+          </fieldset>
+        </section>
+      )}
+      <div className="mission-columns">
+        <section className="mission-card" aria-label={t('tracker')}>
+          <h2>{t('tracker')}</h2>
+          <ul className="mission-objectives">
+            {s.objectives.map((o) => (
+              <li key={o.id}>
+                <strong>{o.label[locale]}</strong>
+                <span>
+                  {t(o.required ? 'required' : 'optional')}
+                  {o.hidden ? ` · ${t('hidden')}` : ''}
+                  {o.participants > 1 ? ` · ${t('cooperative')} ×${o.participants}` : ''}
+                  {o.withinSeconds ? ` · ${o.withinSeconds}s` : ''}
+                </span>
+                <span>
+                  {o.current}/{o.target} · {t(o.state)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="mission-card" aria-label={t('roster')}>
+          <h2>{t('roster')}</h2>
+          {s.actors.map((a) => (
+            <div key={a.id} className="mission-member">
+              <strong>{a.id === me?.id ? t('you') : a.id}</strong>
+              <span>
+                {nodeName(a.nodeId)} · {t(a.status)} ·{' '}
+                {t(a.connected ? 'connected' : 'disconnected')}
+                {a.ready && ' ✓'}
+              </span>
+              {playing && a.status === 'Downed' && (
+                <button
+                  disabled={disabled || busy || a.nodeId !== me?.nodeId}
+                  onClick={() => send({ type: 'revive', targetId: a.id })}
+                >
+                  {t('revive')}
+                </button>
+              )}
+            </div>
+          ))}
+        </section>
+      </div>
+      {playing && (
+        <>
+          <section className="mission-card" aria-label={t('map')}>
+            <h2>{t('map')}</h2>
+            <p>
+              {t('position')}: <strong>{me && nodeName(me.nodeId)}</strong>
+            </p>
+            <div className="mission-map">
+              {missionCatalog.nodes.map((n) => (
+                <button
+                  key={n.id}
+                  aria-current={me?.nodeId === n.id ? 'location' : undefined}
+                  disabled={
+                    !canAct ||
+                    !missionCatalog.nodes.find((v) => v.id === me?.nodeId)?.links.includes(n.id)
+                  }
+                  onClick={() => send({ type: 'move', nodeId: n.id })}
+                >
+                  {n.name[locale]}
+                  <small>{n.links.map(nodeName).join(' ↔ ')}</small>
+                </button>
+              ))}
+            </div>
+            {missionCatalog.nodes.find((n) => n.id === me?.nodeId)?.hazard && (
+              <p role="alert">{t('hazard')}</p>
+            )}
+            {missionCatalog.nodes.find((n) => n.id === me?.nodeId)?.task && (
+              <button disabled={!canAct} onClick={() => send({ type: 'task' })}>
+                {t('task')}
+              </button>
+            )}
+            {s.channels
+              .filter((c) => c.actorId === me?.id)
+              .map((c) => (
+                <progress
+                  key={c.type}
+                  aria-label={t('pending')}
+                  max={c.duration}
+                  value={c.elapsed}
+                />
+              ))}
+            <button disabled={disabled} onClick={() => send({ type: 'cancel' })}>
+              {t('cancel')}
+            </button>
+          </section>
+          <section className="mission-card" aria-label={t('cargo')}>
+            <h2>{t('cargo')}</h2>
+            <div className="mission-items">
+              {s.cargo
+                .filter(
+                  (c) =>
+                    c.custody === 'escrow' ||
+                    c.owner === me?.id ||
+                    (c.custody === 'world' && c.nodeId === me?.nodeId),
+                )
+                .map((c) => (
+                  <article key={c.id}>
+                    <strong>
+                      {t(c.special ? 'special' : c.kind === 'artifact' ? 'artifact' : 'spirit')} ·{' '}
+                      {c.value}
+                    </strong>
+                    <small>
+                      {c.id} · {t(c.custody)}
+                    </small>
+                    <div>
+                      {c.custody === 'world' && (
+                        <button
+                          disabled={!canAct || !!myCargo}
+                          onClick={() => send({ type: 'pickup', itemId: c.id })}
+                        >
+                          {t('pickup')}
+                        </button>
+                      )}
+                      {c.custody === 'carried' && (
+                        <>
+                          <button
+                            disabled={!canAct}
+                            onClick={() => send({ type: 'drop', itemId: c.id })}
+                          >
+                            {t('drop')}
+                          </button>
+                          <button
+                            disabled={!canAct || me?.nodeId !== missionCatalog.extractionNode}
+                            onClick={() => send({ type: 'deposit', itemId: c.id })}
+                          >
+                            {t('deposit')}
+                          </button>
+                        </>
+                      )}
+                      {c.custody === 'escrow' && (
+                        <button
+                          disabled={
+                            !canAct || !!myCargo || me?.nodeId !== missionCatalog.extractionNode
+                          }
+                          onClick={() => send({ type: 'withdraw', itemId: c.id })}
+                        >
+                          {t('withdraw')}
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </section>
+          {me?.nodeId === missionCatalog.ghostNode && (
+            <CaptureConsole
+              snapshot={s.capture}
+              locale={locale}
+              disabled={!playing || me.status !== 'Active' || busy || view.status !== 'active'}
+              send={(action) => send({ type: 'capture', attempt: s.capture.attempt, action })}
+            />
+          )}
+          <section className="mission-card" aria-label={t('extraction')}>
+            <h2>{t('extraction')}</h2>
+            <p>{t('rules')}</p>
+            {missing && (
+              <label className="mission-confirm">
+                <input
+                  type="checkbox"
+                  checked={confirmation === s.revision}
+                  onChange={(e) => setConfirmation(e.target.checked ? s.revision : null)}
+                />
+                {t('confirm')}
+              </label>
+            )}
+            <p>{t('warning')}</p>
+            <button
+              disabled={
+                !canAct ||
+                me?.nodeId !== missionCatalog.extractionNode ||
+                s.phase !== 'Exploring' ||
+                (missing && confirmation !== s.revision)
+              }
+              onClick={() => send({ type: 'launch', confirmedRevision: confirmation })}
+            >
+              {t('launch')}
+            </button>
+            {s.launch && (
+              <p role="status">
+                {t('countdown')}: {Math.max(0, s.launch.duration - s.launch.elapsed).toFixed(1)} s ·{' '}
+                {s.launch.operator}
+              </p>
+            )}
+          </section>
+          <button disabled={disabled} onClick={() => send({ type: 'leave' })}>
+            {t('leave')}
+          </button>
+        </>
+      )}
+      {s.manifest && (
+        <section className="mission-card" aria-label={t('results')}>
+          <h2>
+            {t('results')} · {t(s.manifest.outcome)}
+          </h2>
+          <p>
+            {t(s.manifest.reason === 'launch' ? 'launchReason' : s.manifest.reason)} ·{' '}
+            {s.manifest.returned}/{s.manifest.players.length}
+          </p>
+          <p>
+            {t('artifacts')}:{' '}
+            {s.manifest.cargo.filter((c) => c.kind === 'artifact').reduce((v, c) => v + c.value, 0)}{' '}
+            · {t('spirits')}: {s.manifest.cargo.filter((c) => c.kind === 'spirit').length}
+          </p>
+          <button disabled={disabled} onClick={() => send({ type: 'settle' })}>
+            {t('settle')}
+          </button>
+          {reward && (
+            <>
+              <p role="status">{t('settled')}</p>
+              <h3>
+                {reward.credits} {t('credits')} · {reward.research} {t('research')}
+              </h3>
+              <dl>
+                {(['artifacts', 'spirits', 'objectives', 'members', 'multiplier'] as const).map(
+                  (k) => (
+                    <div key={k}>
+                      <dt>{t(k)}</dt>
+                      <dd>{reward.breakdown[k]}</dd>
+                    </div>
+                  ),
+                )}
+              </dl>
+            </>
+          )}
+        </section>
+      )}
+    </>
+  );
+}
+export default function MissionOperations({
+  serverUrl,
+  onExit,
+  initialDefinitionId = 'collection',
+}: {
+  serverUrl: string;
+  initialDefinitionId?: string;
+  onExit(): void;
+}) {
+  const locale = useUiStore((s) => s.locale),
+    setLocale = useUiStore((s) => s.setLocale);
+  const t = (k: MissionCopyKey) => missionTranslate(locale, k);
+  const [roomCode, setRoomCode] = useState('');
+  const [session, setSession] = useState<{
+    mode: 'solo' | 'host' | 'join';
+    key: number;
+    roomId: string;
+  }>({
+    mode: 'solo',
+    key: 0,
+    roomId: '',
+  });
+  const [connection] = useState(() =>
+    createStore<{ controller: MissionController | null }>(() => ({ controller: null })),
+  );
+  const controller = useStore(connection, (s) => s.controller);
+  useEffect(() => {
+    const current = new MissionController();
+    connection.setState({ controller: current });
+    if (session.mode === 'solo') current.startSolo(initialDefinitionId);
+    else void current.startOnline(serverUrl, session.mode === 'join' ? session.roomId : undefined);
+    return () => current.dispose();
+  }, [session, serverUrl, connection, initialDefinitionId]);
+  const view = useStore(controller?.store ?? empty.store);
+  return (
+    <main className="mission-operations">
+      <header>
+        <h1>{t('title')}</h1>
+        <label>
+          {t('language')}
+          <select value={locale} onChange={(e) => setLocale(e.target.value === 'en' ? 'en' : 'vi')}>
+            <option value="vi">VI</option>
+            <option value="en">EN</option>
+          </select>
+        </label>
+        <button onClick={onExit}>{t('back')}</button>
+      </header>
+      <p>{t('scope')}</p>
+      <div className="mission-toolbar">
+        <button onClick={() => setSession((s) => ({ mode: 'solo', key: s.key + 1, roomId: '' }))}>
+          {t('solo')}
+        </button>
+        <button onClick={() => setSession((s) => ({ mode: 'host', key: s.key + 1, roomId: '' }))}>
+          {t('host')}
+        </button>
+        <label>
+          {t('room')}
+          <input maxLength={100} value={roomCode} onChange={(e) => setRoomCode(e.target.value)} />
+        </label>
+        <button
+          disabled={!roomCode.trim()}
+          onClick={() =>
+            setSession((s) => ({ mode: 'join', key: s.key + 1, roomId: roomCode.trim() }))
+          }
+        >
+          {t('join')}
+        </button>
+        {view.roomId && <output aria-label={t('room')}>{view.roomId}</output>}
+      </div>
+      {controller && <Session key={session.key} controller={controller} locale={locale} />}
+    </main>
+  );
+}
+const empty = new MissionController();

@@ -1,5 +1,14 @@
 # Progression và Economy System
 
+**Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
+board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
+mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,
+partial extraction/rescue/reconnect và settlement idempotent trong bộ nhớ.
+Tuning `cfg.missionsRuntime` / `config/missions.*` được snapshot riêng. Chưa
+nối mission 3D, physics/inventory labs, tài khoản hoặc PostgreSQL. Phần proposal
+v0.1 bên dưới vẫn được giữ; khác biệt runtime theo tài liệu mới.
+
+
 **Ưu tiên:** P0 local debrief/upgrade có version; P1 persistent authoritative,
 research/rank đầy đủ; P2 sidegrades/cosmetics. Tuning: `cfg.economy`, `cfg.missions`,
 `content.upgrades`. Phụ thuộc: [extraction](extraction-system.md), [care](base-building-and-ghost-care.md).
