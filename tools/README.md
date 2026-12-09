@@ -26,3 +26,7 @@ validation và graph/physics safety trong runtime.
 `balance.missionsRuntime` và content runtime metadata. Dùng
 `pnpm content:missions:sync` / `pnpm content:missions:check`; check thuộc CI.
 Không ghi đè mission/extraction/economy proposal cũ bằng tuning board mới.
+
+Character tuning: `pnpm content:characters:sync` cập nhật config/schema/aggregate;
+`pnpm content:characters:check` kiểm drift trong `pnpm check`. Nguồn và giới hạn
+tại [Character & Progression](../docs/CHARACTER_PROGRESSION_SYSTEM.md).

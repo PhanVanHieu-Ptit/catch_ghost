@@ -6,6 +6,9 @@ export interface MissionSettlementStore {
 }
 /** Atomic synchronous commits in one JS process; intentionally not a durable account database. */
 export class MemoryMissionSettlement implements MissionSettlementStore {
+  constructor(
+    private readonly savedDiscoveries: (playerId: string) => readonly string[] = () => [],
+  ) {}
   private receipts = new Map<string, MissionReward>();
   private paid = new Map<string, Set<string>>();
   private balances = new Map<string, { credits: number; research: number }>();
@@ -38,7 +41,7 @@ export class MemoryMissionSettlement implements MissionSettlementStore {
               r.optionalBonus
           : 0;
       const members = enabled && extracted ? manifest.returned * r.returnBonus : 0;
-      const codes = paid.get(player.id) ?? new Set<string>();
+      const codes = new Set([...(paid.get(player.id) ?? []), ...this.savedDiscoveries(player.id)]);
       const unpaid = [...new Set(player.discoveries)].sort().filter((code) => !codes.has(code));
       const payable = enabled
         ? unpaid.slice(

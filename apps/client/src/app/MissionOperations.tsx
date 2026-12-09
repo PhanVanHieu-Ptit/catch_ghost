@@ -1,3 +1,6 @@
+import { CharacterPanel, characterErrorCopy } from './CharacterScreen';
+import { characterCatalog } from '@da-hanh/content';
+import { characterTranslate } from '@/i18n/characters';
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
@@ -179,6 +182,20 @@ function Session({ controller, locale }: { controller: MissionController; locale
   const myCargo = s.cargo.find((c) => c.owner === me?.id && c.custody === 'carried');
   const canAct = !disabled && playing && me?.status === 'Active' && !busy;
   const reward = s.rewards.find((r) => r.playerId === view.actorId);
+  const ct = (k: Parameters<typeof characterTranslate>[1]) => characterTranslate(locale, k);
+  const profile = s.characters?.[view.actorId];
+  const role = characterCatalog.roles.find((r) => r.id === me?.character?.roleId);
+  const text = (key: string) => characterCatalog.strings[locale][key] ?? key;
+  const errorText =
+    view.error === 'locked' ||
+    view.error === 'prerequisite' ||
+    view.error === 'funds' ||
+    view.error === 'points' ||
+    view.error === 'max'
+      ? ct(characterErrorCopy(view.error))
+      : view.error
+        ? t(view.error === 'position' ? 'positionError' : view.error)
+        : '\u00a0';
   return (
     <>
       <div className="mission-status">
@@ -191,12 +208,43 @@ function Session({ controller, locale }: { controller: MissionController; locale
         )}
       </div>
       <p role="status" className="mission-feedback">
-        {disabled
-          ? t(view.pending ? 'pending' : view.status)
-          : view.error
-            ? t(view.error === 'position' ? 'positionError' : view.error)
-            : '\u00a0'}
+        {disabled ? t(view.pending ? 'pending' : view.status) : errorText}
       </p>
+      {profile && (
+        <details className="mission-card" open={s.phase === 'Created'}>
+          <summary>
+            {ct('title')} · {role && text(role.name)}
+          </summary>
+          <p>{view.roomId ? ct('onlineScope') : ct('soloScope')}</p>
+          <CharacterPanel
+            profile={profile}
+            locale={locale}
+            editable={!disabled && ['Created', 'Preparing'].includes(s.phase)}
+            onAction={(action) => send({ type: 'character', action })}
+          />
+        </details>
+      )}
+      {playing && me?.character && role && (
+        <section className="mission-card" aria-label={ct('active')}>
+          <h2>{text(role.active.name)}</h2>
+          <p>{text(role.active.description)}</p>
+          <p>
+            {ct('cooldown')}: {Math.max(0, me.character.readyAt - s.time).toFixed(1)} s ·{' '}
+            {ct('effectUntil')}: {Math.max(0, me.character.activeUntil - s.time).toFixed(1)} s
+          </p>
+          <button
+            disabled={!canAct || s.phase !== 'Exploring' || s.time < me.character.readyAt}
+            onClick={() => send({ type: 'ability' })}
+          >
+            {ct('activate')}
+          </button>
+          {me.character.trail.length > 0 && (
+            <p role="status">
+              {ct('knownTrail')}: {me.character.trail.map(nodeName).join(' → ')}
+            </p>
+          )}
+        </section>
+      )}
       {['Created', 'Preparing', 'Loading'].includes(s.phase) && (
         <section className="mission-card" aria-label={t('briefing')}>
           <h2>
@@ -476,6 +524,20 @@ function Session({ controller, locale }: { controller: MissionController; locale
           {reward && (
             <>
               <p role="status">{t('settled')}</p>
+              {profile && (
+                <details>
+                  <summary>
+                    {ct('progression')} · {profile.xp} XP
+                  </summary>
+                  <CharacterPanel
+                    profile={profile}
+                    locale={locale}
+                    editable={false}
+                    initialTab="progression"
+                    onAction={() => undefined}
+                  />
+                </details>
+              )}
               <h3>
                 {reward.credits} {t('credits')} · {reward.research} {t('research')}
               </h3>

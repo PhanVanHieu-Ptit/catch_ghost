@@ -140,3 +140,44 @@ it('unexpected socket loss resets readiness and reconnects the same entity durin
     await a.room.leave();
   }
 });
+it('owns character profiles, validates upgrades and locks edits after Deploy for real network clients', async () => {
+  const a = observe(await new Client(endpoint).create(MISSION_ROOM));
+  try {
+    await a.wait((s) => s.actors.length === 1);
+    expect(a.snapshot.characters?.[a.room.sessionId]?.xp).toBe(0);
+    a.room.send('mission-command', {
+      missionId: a.room.roomId,
+      sequence: 1,
+      expectedRevision: a.snapshot.revision,
+      action: { type: 'character', action: { type: 'selectRole', roleId: 'researcher', xp: 999 } },
+    });
+    await vi.waitFor(() => expect(a.invalid).toBe(1));
+    expect(
+      (await a.send({ type: 'character', action: { type: 'selectRole', roleId: 'researcher' } }))
+        .receipt.ok,
+    ).toBe(true);
+    await a.wait((s) => s.actors[0]?.character?.roleId === 'researcher');
+    expect(
+      (
+        await a.send({
+          type: 'character',
+          action: { type: 'upgradeSkill', skillId: 'researcher.practice' },
+        })
+      ).receipt.error,
+    ).toBe('points');
+    expect(a.snapshot.characters?.[a.room.sessionId]?.credits).toBe(0);
+    await a.send({ type: 'prepare' });
+    await a.send({ type: 'ready' });
+    await a.send({ type: 'character', action: { type: 'selectRole', roleId: 'carrier' } });
+    await a.wait((s) => s.actors[0]?.ready === false);
+    await a.send({ type: 'ready' });
+    await a.send({ type: 'deploy' });
+    expect(
+      (await a.send({ type: 'character', action: { type: 'selectRole', roleId: 'technician' } }))
+        .receipt.error,
+    ).toBe('phase');
+    expect(a.snapshot.actors[0]?.character?.roleId).toBe('carrier');
+  } finally {
+    await a.room.leave();
+  }
+});

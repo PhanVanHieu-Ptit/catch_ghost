@@ -1,3 +1,4 @@
+import { characterActionSchema } from './characters.js';
 import { z } from 'zod';
 import { captureCommandSchema } from './capture.js';
 export const MISSION_ROOM = 'mission';
@@ -8,8 +9,19 @@ export const missionCommandSchema = z.strictObject({
   expectedRevision: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   action: z.discriminatedUnion('type', [
     z.strictObject({
-      type: z.enum(['prepare', 'ready', 'deploy', 'loaded', 'cancel', 'settle', 'leave', 'task']),
+      type: z.enum([
+        'prepare',
+        'ready',
+        'deploy',
+        'loaded',
+        'cancel',
+        'settle',
+        'leave',
+        'task',
+        'ability',
+      ]),
     }),
+    z.strictObject({ type: z.literal('character'), action: characterActionSchema }),
     z.strictObject({
       type: z.literal('configure'),
       definitionId: id,

@@ -1,3 +1,9 @@
+import type {
+  CharacterAction,
+  CharacterError,
+  CharacterProfile,
+  CharacterRuntime,
+} from './characters.js';
 import type { CaptureAction, CaptureSnapshot, CaptureTuning } from './capture.js';
 import type { GhostDefinition } from './ghosts.js';
 
@@ -98,6 +104,7 @@ export interface MissionDependencies {
   readonly capture: CaptureTuning;
 }
 export interface MissionActor {
+  character?: CharacterRuntime;
   id: string;
   nodeId: string;
   status: MissionPlayerStatus;
@@ -159,6 +166,7 @@ export interface MissionReward {
   };
 }
 export interface MissionSnapshot {
+  readonly characters?: Readonly<Record<string, CharacterProfile>>;
   readonly id: string;
   readonly phase: MissionPhase;
   readonly definition: MissionDefinition;
@@ -184,6 +192,8 @@ export interface MissionSnapshot {
   readonly capture: CaptureSnapshot;
 }
 export type MissionAction =
+  | { readonly type: 'character'; readonly action: CharacterAction }
+  | { readonly type: 'ability' }
   | { readonly type: 'prepare' | 'ready' | 'deploy' | 'loaded' | 'cancel' | 'settle' | 'leave' }
   | {
       readonly type: 'configure';
@@ -203,6 +213,7 @@ export interface MissionCommand {
   readonly action: MissionAction;
 }
 export type MissionError =
+  | CharacterError
   | 'settlement'
   | 'invalid'
   | 'stale'

@@ -215,6 +215,25 @@
       "modifications": "Original node graph, contract definitions, interface and bilingual copy. Reuses internal CaptureSession and ghost catalog. No external assets.",
       "createdOrAcquiredOn": "2026-12-08",
       "provenanceNotes": "Technical operations board; not final artwork, approved canon or playtested balance."
+    },
+    {
+      "id": "dh-character-files-001",
+      "paths": [
+        "apps/client/src/app/CharacterScreen.tsx",
+        "apps/client/src/app/characters.css",
+        "apps/client/src/i18n/characters.ts",
+        "packages/content/src/characters.default.json"
+      ],
+      "kind": "original-interface-and-text",
+      "title": "Station 13 personnel files, skill trees and cosmetic insignia colors",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#character-files--dh-des-char-002",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#character-files--dh-des-char-002",
+      "attribution": "",
+      "modifications": "Original CSS personnel cards, Unicode system glyphs, bilingual role/skill/achievement text and cosmetic color variants. No external assets imported.",
+      "createdOrAcquiredOn": "2026-12-09",
+      "provenanceNotes": "UI cosmetic preview only; no 3D costume, approved canon or playtested balance."
     }
   ]
 }

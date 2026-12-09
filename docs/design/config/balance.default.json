@@ -1358,5 +1358,1024 @@
         "special": true
       }
     ]
+  },
+  "charactersRuntime": {
+    "version": "characters-1",
+    "powerCap": 0.2,
+    "levelXp": [
+      0,
+      100,
+      240,
+      430,
+      680,
+      1000,
+      1400,
+      1900,
+      2500,
+      3200
+    ],
+    "masteryXp": [
+      0,
+      150,
+      400,
+      800,
+      1400,
+      2200
+    ],
+    "researchRanks": [
+      {
+        "threshold": 0,
+        "name": "rank.0"
+      },
+      {
+        "threshold": 10,
+        "name": "rank.1"
+      },
+      {
+        "threshold": 30,
+        "name": "rank.2"
+      },
+      {
+        "threshold": 70,
+        "name": "rank.3"
+      },
+      {
+        "threshold": 140,
+        "name": "rank.4"
+      }
+    ],
+    "pointsPerLevel": 1,
+    "respec": {
+      "credits": 20,
+      "refundRatio": 1
+    },
+    "rewards": {
+      "successXp": 100,
+      "withdrawalXp": 25,
+      "optionalXp": 10,
+      "maxOptional": 2,
+      "masteryRatio": 1,
+      "maxXpPerMission": 120
+    },
+    "achievements": [
+      {
+        "id": "first-return",
+        "name": "achievement.first-return",
+        "description": "achievement.first-return.desc",
+        "metric": "extractions",
+        "target": 1
+      },
+      {
+        "id": "field-notes",
+        "name": "achievement.field-notes",
+        "description": "achievement.field-notes.desc",
+        "metric": "discoveries",
+        "target": 3
+      },
+      {
+        "id": "versatile",
+        "name": "achievement.versatile",
+        "description": "achievement.versatile.desc",
+        "metric": "roleDiversity",
+        "target": 4
+      },
+      {
+        "id": "veteran",
+        "name": "achievement.veteran",
+        "description": "achievement.veteran.desc",
+        "metric": "successes",
+        "target": 5
+      }
+    ],
+    "roles": [
+      {
+        "id": "scout",
+        "name": "role.scout",
+        "description": "role.scout.desc",
+        "stats": {
+          "batteryCapacity": 100,
+          "travelMultiplier": 1,
+          "researchMultiplier": 1,
+          "depositMultiplier": 1
+        },
+        "passive": {
+          "name": "role.scout.passive",
+          "description": "role.scout.passive.desc",
+          "effect": "travel",
+          "reduction": 0.05
+        },
+        "active": {
+          "name": "role.scout.active",
+          "description": "role.scout.active.desc",
+          "kind": "trail",
+          "durationSeconds": 8,
+          "cooldownSeconds": 45,
+          "power": 0
+        },
+        "equipment": [
+          "anomaly-scanner",
+          "resonance-light"
+        ],
+        "unlock": {
+          "level": 1,
+          "researchRank": 0,
+          "mastery": 0,
+          "achievement": null
+        },
+        "skills": [
+          {
+            "id": "scout.practice",
+            "name": "skill.scout.practice",
+            "description": "skill.scout.practice.desc",
+            "effect": "travel",
+            "values": [
+              0.025,
+              0.05,
+              0.075
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "scout.recovery",
+            "name": "skill.scout.recovery",
+            "description": "skill.scout.recovery.desc",
+            "effect": "cooldown",
+            "values": [
+              0.05,
+              0.1,
+              0.15
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "scout.specialist",
+            "name": "skill.scout.specialist",
+            "description": "skill.scout.specialist.desc",
+            "effect": "travel",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "scout.practice",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          },
+          {
+            "id": "scout.window",
+            "name": "skill.scout.window",
+            "description": "skill.scout.window.desc",
+            "effect": "cooldown",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "scout.recovery",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          }
+        ],
+        "cosmetics": [
+          {
+            "id": "scout.station",
+            "name": "cosmetic.scout.station",
+            "color": "#85c9b6",
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "scout.field",
+            "name": "cosmetic.scout.field",
+            "color": "#edb86b",
+            "unlock": {
+              "level": 2,
+              "researchRank": 0,
+              "mastery": 1,
+              "achievement": "first-return"
+            }
+          },
+          {
+            "id": "scout.veteran",
+            "name": "cosmetic.scout.veteran",
+            "color": "#bba5ec",
+            "unlock": {
+              "level": 4,
+              "researchRank": 1,
+              "mastery": 2,
+              "achievement": "veteran"
+            }
+          }
+        ]
+      },
+      {
+        "id": "technician",
+        "name": "role.technician",
+        "description": "role.technician.desc",
+        "stats": {
+          "batteryCapacity": 100,
+          "travelMultiplier": 1,
+          "researchMultiplier": 1,
+          "depositMultiplier": 1
+        },
+        "passive": {
+          "name": "role.technician.passive",
+          "description": "role.technician.passive.desc",
+          "effect": "drain",
+          "reduction": 0.1
+        },
+        "active": {
+          "name": "role.technician.active",
+          "description": "role.technician.active.desc",
+          "kind": "battery",
+          "durationSeconds": 0,
+          "cooldownSeconds": 60,
+          "power": 20
+        },
+        "equipment": [
+          "spare-cell",
+          "audio-emitter"
+        ],
+        "unlock": {
+          "level": 1,
+          "researchRank": 0,
+          "mastery": 0,
+          "achievement": null
+        },
+        "skills": [
+          {
+            "id": "technician.practice",
+            "name": "skill.technician.practice",
+            "description": "skill.technician.practice.desc",
+            "effect": "drain",
+            "values": [
+              0.025,
+              0.05,
+              0.075
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "technician.recovery",
+            "name": "skill.technician.recovery",
+            "description": "skill.technician.recovery.desc",
+            "effect": "cooldown",
+            "values": [
+              0.05,
+              0.1,
+              0.15
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "technician.specialist",
+            "name": "skill.technician.specialist",
+            "description": "skill.technician.specialist.desc",
+            "effect": "drain",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "technician.practice",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          },
+          {
+            "id": "technician.window",
+            "name": "skill.technician.window",
+            "description": "skill.technician.window.desc",
+            "effect": "cooldown",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "technician.recovery",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          }
+        ],
+        "cosmetics": [
+          {
+            "id": "technician.station",
+            "name": "cosmetic.technician.station",
+            "color": "#85c9b6",
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "technician.field",
+            "name": "cosmetic.technician.field",
+            "color": "#edb86b",
+            "unlock": {
+              "level": 2,
+              "researchRank": 0,
+              "mastery": 1,
+              "achievement": "first-return"
+            }
+          },
+          {
+            "id": "technician.veteran",
+            "name": "cosmetic.technician.veteran",
+            "color": "#bba5ec",
+            "unlock": {
+              "level": 4,
+              "researchRank": 1,
+              "mastery": 2,
+              "achievement": "veteran"
+            }
+          }
+        ]
+      },
+      {
+        "id": "researcher",
+        "name": "role.researcher",
+        "description": "role.researcher.desc",
+        "stats": {
+          "batteryCapacity": 100,
+          "travelMultiplier": 1,
+          "researchMultiplier": 1,
+          "depositMultiplier": 1
+        },
+        "passive": {
+          "name": "role.researcher.passive",
+          "description": "role.researcher.passive.desc",
+          "effect": "research",
+          "reduction": 0.1
+        },
+        "active": {
+          "name": "role.researcher.active",
+          "description": "role.researcher.active.desc",
+          "kind": "focus",
+          "durationSeconds": 6,
+          "cooldownSeconds": 55,
+          "power": 0.1
+        },
+        "equipment": [
+          "anomaly-scanner",
+          "image-box"
+        ],
+        "unlock": {
+          "level": 1,
+          "researchRank": 0,
+          "mastery": 0,
+          "achievement": null
+        },
+        "skills": [
+          {
+            "id": "researcher.practice",
+            "name": "skill.researcher.practice",
+            "description": "skill.researcher.practice.desc",
+            "effect": "research",
+            "values": [
+              0.025,
+              0.05,
+              0.075
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "researcher.recovery",
+            "name": "skill.researcher.recovery",
+            "description": "skill.researcher.recovery.desc",
+            "effect": "cooldown",
+            "values": [
+              0.05,
+              0.1,
+              0.15
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "researcher.specialist",
+            "name": "skill.researcher.specialist",
+            "description": "skill.researcher.specialist.desc",
+            "effect": "research",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "researcher.practice",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          },
+          {
+            "id": "researcher.window",
+            "name": "skill.researcher.window",
+            "description": "skill.researcher.window.desc",
+            "effect": "cooldown",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "researcher.recovery",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          }
+        ],
+        "cosmetics": [
+          {
+            "id": "researcher.station",
+            "name": "cosmetic.researcher.station",
+            "color": "#85c9b6",
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "researcher.field",
+            "name": "cosmetic.researcher.field",
+            "color": "#edb86b",
+            "unlock": {
+              "level": 2,
+              "researchRank": 0,
+              "mastery": 1,
+              "achievement": "first-return"
+            }
+          },
+          {
+            "id": "researcher.veteran",
+            "name": "cosmetic.researcher.veteran",
+            "color": "#bba5ec",
+            "unlock": {
+              "level": 4,
+              "researchRank": 1,
+              "mastery": 2,
+              "achievement": "veteran"
+            }
+          }
+        ]
+      },
+      {
+        "id": "carrier",
+        "name": "role.carrier",
+        "description": "role.carrier.desc",
+        "stats": {
+          "batteryCapacity": 100,
+          "travelMultiplier": 1,
+          "researchMultiplier": 1,
+          "depositMultiplier": 1
+        },
+        "passive": {
+          "name": "role.carrier.passive",
+          "description": "role.carrier.passive.desc",
+          "effect": "deposit",
+          "reduction": 0.1
+        },
+        "active": {
+          "name": "role.carrier.active",
+          "description": "role.carrier.active.desc",
+          "kind": "steady",
+          "durationSeconds": 6,
+          "cooldownSeconds": 50,
+          "power": 0.1
+        },
+        "equipment": [
+          "transport-bag",
+          "image-box"
+        ],
+        "unlock": {
+          "level": 1,
+          "researchRank": 0,
+          "mastery": 0,
+          "achievement": null
+        },
+        "skills": [
+          {
+            "id": "carrier.practice",
+            "name": "skill.carrier.practice",
+            "description": "skill.carrier.practice.desc",
+            "effect": "deposit",
+            "values": [
+              0.025,
+              0.05,
+              0.075
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "carrier.recovery",
+            "name": "skill.carrier.recovery",
+            "description": "skill.carrier.recovery.desc",
+            "effect": "cooldown",
+            "values": [
+              0.05,
+              0.1,
+              0.15
+            ],
+            "costs": [
+              {
+                "credits": 30,
+                "points": 1
+              },
+              {
+                "credits": 50,
+                "points": 1
+              },
+              {
+                "credits": 80,
+                "points": 1
+              }
+            ],
+            "requires": null,
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "carrier.specialist",
+            "name": "skill.carrier.specialist",
+            "description": "skill.carrier.specialist.desc",
+            "effect": "deposit",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "carrier.practice",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          },
+          {
+            "id": "carrier.window",
+            "name": "skill.carrier.window",
+            "description": "skill.carrier.window.desc",
+            "effect": "cooldown",
+            "values": [
+              0.025,
+              0.05
+            ],
+            "costs": [
+              {
+                "credits": 100,
+                "points": 1
+              },
+              {
+                "credits": 140,
+                "points": 1
+              }
+            ],
+            "requires": "carrier.recovery",
+            "unlock": {
+              "level": 3,
+              "researchRank": 1,
+              "mastery": 1,
+              "achievement": null
+            }
+          }
+        ],
+        "cosmetics": [
+          {
+            "id": "carrier.station",
+            "name": "cosmetic.carrier.station",
+            "color": "#85c9b6",
+            "unlock": {
+              "level": 1,
+              "researchRank": 0,
+              "mastery": 0,
+              "achievement": null
+            }
+          },
+          {
+            "id": "carrier.field",
+            "name": "cosmetic.carrier.field",
+            "color": "#edb86b",
+            "unlock": {
+              "level": 2,
+              "researchRank": 0,
+              "mastery": 1,
+              "achievement": "first-return"
+            }
+          },
+          {
+            "id": "carrier.veteran",
+            "name": "cosmetic.carrier.veteran",
+            "color": "#bba5ec",
+            "unlock": {
+              "level": 4,
+              "researchRank": 1,
+              "mastery": 2,
+              "achievement": "veteran"
+            }
+          }
+        ]
+      }
+    ],
+    "strings": {
+      "vi": {
+        "rank.0": "Cộng tác viên",
+        "rank.1": "Quan sát viên",
+        "rank.2": "Phân tích viên",
+        "rank.3": "Chuyên viên",
+        "rank.4": "Giám định viên",
+        "achievement.first-return": "Ca trực đầu tiên",
+        "achievement.first-return.desc": "Rút lui an toàn một lần.",
+        "achievement.field-notes": "Sổ tay có ích",
+        "achievement.field-notes.desc": "Nhận nghiên cứu từ ba khám phá mới.",
+        "achievement.versatile": "Đổi ca linh hoạt",
+        "achievement.versatile.desc": "Rút lui thành công với cả bốn vai trò.",
+        "achievement.veteran": "Năm hồ sơ khép lại",
+        "achievement.veteran.desc": "Hoàn thành năm nhiệm vụ.",
+        "role.scout": "Trinh sát",
+        "role.scout.desc": "Di chuyển và ghi nhớ lối về; không phát hiện thông tin ẩn.",
+        "role.scout.passive": "Bước quen đường",
+        "role.scout.passive.desc": "Giảm nhẹ thời gian di chuyển giữa các nút.",
+        "role.scout.active": "Vệt đường về",
+        "role.scout.active.desc": "Hiển thị đường về neo chỉ qua các nút đã đến. Tại neo hoặc không có đường: không mất hồi chiêu.",
+        "skill.scout.practice": "Thói quen nghề",
+        "skill.scout.practice.desc": "Tăng hiệu quả passive, cộng tuyến tính và có cap.",
+        "skill.scout.recovery": "Nhịp nghỉ",
+        "skill.scout.recovery.desc": "Giảm hồi chiêu chủ động, tối đa theo cap.",
+        "skill.scout.specialist": "Chuyên tâm",
+        "skill.scout.specialist.desc": "Thêm hiệu quả passive; cần Thói quen nghề.",
+        "skill.scout.window": "Cửa sổ thao tác",
+        "skill.scout.window.desc": "Giảm thêm hồi chiêu; cần Nhịp nghỉ.",
+        "cosmetic.scout.station": "Đồng phục Trạm 13",
+        "cosmetic.scout.field": "Viền hồ sơ",
+        "cosmetic.scout.veteran": "Dấu ca đêm",
+        "role.technician": "Kỹ thuật viên",
+        "role.technician.desc": "Giữ thiết bị hoạt động; mọi người vẫn dùng được toàn bộ kit.",
+        "role.technician.passive": "Mạch tiết kiệm",
+        "role.technician.passive.desc": "Giảm hao pin emitter; không tăng sức mạnh cộng hưởng.",
+        "role.technician.active": "Pin dự phòng",
+        "role.technician.active.desc": "Khôi phục pin bản thân có clamp; pin đầy không mất hồi chiêu. Không tạo vật phẩm.",
+        "skill.technician.practice": "Thói quen nghề",
+        "skill.technician.practice.desc": "Tăng hiệu quả passive, cộng tuyến tính và có cap.",
+        "skill.technician.recovery": "Nhịp nghỉ",
+        "skill.technician.recovery.desc": "Giảm hồi chiêu chủ động, tối đa theo cap.",
+        "skill.technician.specialist": "Chuyên tâm",
+        "skill.technician.specialist.desc": "Thêm hiệu quả passive; cần Thói quen nghề.",
+        "skill.technician.window": "Cửa sổ thao tác",
+        "skill.technician.window.desc": "Giảm thêm hồi chiêu; cần Nhịp nghỉ.",
+        "cosmetic.technician.station": "Đồng phục Trạm 13",
+        "cosmetic.technician.field": "Viền hồ sơ",
+        "cosmetic.technician.veteran": "Dấu ca đêm",
+        "role.researcher": "Nhà nghiên cứu",
+        "role.researcher.desc": "Đọc hồ sơ nhanh hơn; vẫn phải tự nhận diện linh thể.",
+        "role.researcher.passive": "Ghi chép gọn",
+        "role.researcher.passive.desc": "Giảm thời gian khảo sát tại nút nghiên cứu; không tăng phần thưởng.",
+        "role.researcher.active": "Tập trung hồ sơ",
+        "role.researcher.active.desc": "Tạm giảm thời gian bắt đầu khảo sát nghiên cứu. Chỉ dùng tại nút nghiên cứu chưa hoàn tất.",
+        "skill.researcher.practice": "Thói quen nghề",
+        "skill.researcher.practice.desc": "Tăng hiệu quả passive, cộng tuyến tính và có cap.",
+        "skill.researcher.recovery": "Nhịp nghỉ",
+        "skill.researcher.recovery.desc": "Giảm hồi chiêu chủ động, tối đa theo cap.",
+        "skill.researcher.specialist": "Chuyên tâm",
+        "skill.researcher.specialist.desc": "Thêm hiệu quả passive; cần Thói quen nghề.",
+        "skill.researcher.window": "Cửa sổ thao tác",
+        "skill.researcher.window.desc": "Giảm thêm hồi chiêu; cần Nhịp nghỉ.",
+        "cosmetic.researcher.station": "Đồng phục Trạm 13",
+        "cosmetic.researcher.field": "Viền hồ sơ",
+        "cosmetic.researcher.veteran": "Dấu ca đêm",
+        "role.carrier": "Người vận chuyển",
+        "role.carrier.desc": "Bàn giao cổ vật gọn hơn; không thay đổi giá trị hay sức chứa.",
+        "role.carrier.passive": "Quai đeo vừa tay",
+        "role.carrier.passive.desc": "Giảm thời gian bàn giao cargo ở neo.",
+        "role.carrier.active": "Giữ chắc tay",
+        "role.carrier.active.desc": "Tạm giảm thời gian bắt đầu bàn giao; cần đang giữ cargo. Không chống sát thương.",
+        "skill.carrier.practice": "Thói quen nghề",
+        "skill.carrier.practice.desc": "Tăng hiệu quả passive, cộng tuyến tính và có cap.",
+        "skill.carrier.recovery": "Nhịp nghỉ",
+        "skill.carrier.recovery.desc": "Giảm hồi chiêu chủ động, tối đa theo cap.",
+        "skill.carrier.specialist": "Chuyên tâm",
+        "skill.carrier.specialist.desc": "Thêm hiệu quả passive; cần Thói quen nghề.",
+        "skill.carrier.window": "Cửa sổ thao tác",
+        "skill.carrier.window.desc": "Giảm thêm hồi chiêu; cần Nhịp nghỉ.",
+        "cosmetic.carrier.station": "Đồng phục Trạm 13",
+        "cosmetic.carrier.field": "Viền hồ sơ",
+        "cosmetic.carrier.veteran": "Dấu ca đêm"
+      },
+      "en": {
+        "rank.0": "Associate",
+        "rank.1": "Observer",
+        "rank.2": "Analyst",
+        "rank.3": "Specialist",
+        "rank.4": "Examiner",
+        "achievement.first-return": "First shift",
+        "achievement.first-return.desc": "Extract safely once.",
+        "achievement.field-notes": "Useful notes",
+        "achievement.field-notes.desc": "Earn research from three new discoveries.",
+        "achievement.versatile": "Flexible shifts",
+        "achievement.versatile.desc": "Extract successfully with all four roles.",
+        "achievement.veteran": "Five closed files",
+        "achievement.veteran.desc": "Complete five missions.",
+        "role.scout": "Scout",
+        "role.scout.desc": "Move and remember the return route; never reveals hidden information.",
+        "role.scout.passive": "Familiar steps",
+        "role.scout.passive.desc": "Slightly reduces travel time between nodes.",
+        "role.scout.active": "Return trail",
+        "role.scout.active.desc": "Shows a route to the anchor using visited nodes only. At the anchor or without a known route: no cooldown.",
+        "skill.scout.practice": "Field practice",
+        "skill.scout.practice.desc": "Improves passive efficiency, additive and capped.",
+        "skill.scout.recovery": "Recovery rhythm",
+        "skill.scout.recovery.desc": "Reduces active cooldown, bounded by the cap.",
+        "skill.scout.specialist": "Specialist practice",
+        "skill.scout.specialist.desc": "Adds passive efficiency; requires Field practice.",
+        "skill.scout.window": "Working window",
+        "skill.scout.window.desc": "Further reduces cooldown; requires Recovery rhythm.",
+        "cosmetic.scout.station": "Station 13 uniform",
+        "cosmetic.scout.field": "Field trim",
+        "cosmetic.scout.veteran": "Night shift insignia",
+        "role.technician": "Technician",
+        "role.technician.desc": "Keep equipment running; everyone retains access to the full kit.",
+        "role.technician.passive": "Efficient circuit",
+        "role.technician.passive.desc": "Reduces emitter battery drain; no resonance power increase.",
+        "role.technician.active": "Reserve cell",
+        "role.technician.active.desc": "Restores your battery with a clamp; full battery costs no cooldown. Creates no item.",
+        "skill.technician.practice": "Field practice",
+        "skill.technician.practice.desc": "Improves passive efficiency, additive and capped.",
+        "skill.technician.recovery": "Recovery rhythm",
+        "skill.technician.recovery.desc": "Reduces active cooldown, bounded by the cap.",
+        "skill.technician.specialist": "Specialist practice",
+        "skill.technician.specialist.desc": "Adds passive efficiency; requires Field practice.",
+        "skill.technician.window": "Working window",
+        "skill.technician.window.desc": "Further reduces cooldown; requires Recovery rhythm.",
+        "cosmetic.technician.station": "Station 13 uniform",
+        "cosmetic.technician.field": "Field trim",
+        "cosmetic.technician.veteran": "Night shift insignia",
+        "role.researcher": "Researcher",
+        "role.researcher.desc": "Review records faster; spirit identification remains a player skill.",
+        "role.researcher.passive": "Concise notes",
+        "role.researcher.passive.desc": "Reduces survey time at research nodes; does not increase rewards.",
+        "role.researcher.active": "Focused study",
+        "role.researcher.active.desc": "Temporarily reduces research survey duration when started. Requires an unfinished research node.",
+        "skill.researcher.practice": "Field practice",
+        "skill.researcher.practice.desc": "Improves passive efficiency, additive and capped.",
+        "skill.researcher.recovery": "Recovery rhythm",
+        "skill.researcher.recovery.desc": "Reduces active cooldown, bounded by the cap.",
+        "skill.researcher.specialist": "Specialist practice",
+        "skill.researcher.specialist.desc": "Adds passive efficiency; requires Field practice.",
+        "skill.researcher.window": "Working window",
+        "skill.researcher.window.desc": "Further reduces cooldown; requires Recovery rhythm.",
+        "cosmetic.researcher.station": "Station 13 uniform",
+        "cosmetic.researcher.field": "Field trim",
+        "cosmetic.researcher.veteran": "Night shift insignia",
+        "role.carrier": "Carrier",
+        "role.carrier.desc": "Hand over cargo efficiently; does not change value or capacity.",
+        "role.carrier.passive": "Fitted straps",
+        "role.carrier.passive.desc": "Reduces cargo deposit duration at the anchor.",
+        "role.carrier.active": "Steady hands",
+        "role.carrier.active.desc": "Temporarily reduces deposit duration when started; requires carried cargo. Does not block damage.",
+        "skill.carrier.practice": "Field practice",
+        "skill.carrier.practice.desc": "Improves passive efficiency, additive and capped.",
+        "skill.carrier.recovery": "Recovery rhythm",
+        "skill.carrier.recovery.desc": "Reduces active cooldown, bounded by the cap.",
+        "skill.carrier.specialist": "Specialist practice",
+        "skill.carrier.specialist.desc": "Adds passive efficiency; requires Field practice.",
+        "skill.carrier.window": "Working window",
+        "skill.carrier.window.desc": "Further reduces cooldown; requires Recovery rhythm.",
+        "cosmetic.carrier.station": "Station 13 uniform",
+        "cosmetic.carrier.field": "Field trim",
+        "cosmetic.carrier.veteran": "Night shift insignia"
+      }
+    }
   }
 }

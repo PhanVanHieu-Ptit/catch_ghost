@@ -22,3 +22,4 @@ export type PingMessage = z.infer<typeof pingSchema>;
 export type PongMessage = z.infer<typeof pongSchema>;
 export * from './inventory.js';
 export * from './missions.js';
+export * from './characters.js';

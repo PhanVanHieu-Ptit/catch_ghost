@@ -1,5 +1,14 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Runtime 09/12/2026:** [Character & Progression System](../CHARACTER_PROGRESSION_SYSTEM.md)
+đã nối Mission Operations: Trinh sát, Kỹ thuật viên, Nhà nghiên cứu, Người vận
+chuyển; XP/level, research rank, mastery, achievement, unlock, skill upgrade và
+respec, UI VI/EN, save solo có version và server-owned room-session profiles.
+Tuning `cfg.charactersRuntime` / `config/characters.*` là nguồn runtime. Nghề,
+skill và công thức progression của proposal cũ bên dưới được lưu làm lịch sử,
+không ghi đè runtime này. Chưa account/DB hoặc nối mission 3D; chưa playtest balance.
+
+
 **Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
 board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
 mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,

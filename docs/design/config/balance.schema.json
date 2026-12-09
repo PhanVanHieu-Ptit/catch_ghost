@@ -1623,6 +1623,9 @@
     },
     "missionsRuntime": {
       "$ref": "missions.schema.json"
+    },
+    "charactersRuntime": {
+      "$ref": "characters.schema.json"
     }
   }
 }

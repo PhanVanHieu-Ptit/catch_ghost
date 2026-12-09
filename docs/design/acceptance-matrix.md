@@ -226,3 +226,19 @@ thật, tích hợp map Ga tàu số 0, full resonance pulses/helpers hoặc net
 
 Đây là workbench module, không chứng minh free kit đủ full mission IE-01/02,
 capsule seal/cargo escrow hoặc account persistence. Chưa QA thiết bị thật/WAN.
+
+## Character & Progression runtime — 09/12/2026
+
+| ID | Hành vi module | Kiểm chứng |
+| --- | --- | --- |
+| CHP-01 | Bốn nghề baseline đều hoàn thành research primary solo; duplicate roster hợp lệ | `CharacterMission.test.ts` |
+| CHP-02 | XP curve/rank/mastery đúng boundary; training/abort/failure không XP; settlement retry không grant lại | `CharacterSystem.test.ts`, `CharacterMission.test.ts` |
+| CHP-03 | Prerequisite/điểm/tiền/max/role guard atomic; additive cap 20%, cosmetic không đổi stat | `CharacterSystem.test.ts` |
+| CHP-04 | Respec hoàn đúng points/refund trừ fee, giữ nghề khác/XP/mastery, không refund lặp | `CharacterSystem.test.ts`, `character-system.spec.ts` |
+| CHP-05 | Active hữu ích mới cooldown, trail chỉ visited, down/disconnect giữ cooldown; không respec sau Deploy | `CharacterMission.test.ts`, `MissionRoom.test.ts` |
+| CHP-06 | Curve/cycle/missing refs/translations/equipment/unreachable gate/cap invalid fail preflight | `characters.test.ts`, `content:characters:check` |
+| CHP-07 | Save versioned round-trip, corrupt giữ raw, import atomic, storage fail hiển thị, paid code qua reload không trả lại | `CharacterProgression.test.ts`, `CharacterMission.test.ts` |
+| CHP-08 | Selection → mission → settlement → upgrade → respec → reload; VI/EN, keyboard tabs/dialog, viewport 390 px | `character-system.spec.ts` |
+
+CHP chỉ kiểm chứng module/graph mission hiện tại; không thay CS/PE/DC full 3D,
+P1 durable account/DB, balance playtest, screen reader hoặc thiết bị thật.

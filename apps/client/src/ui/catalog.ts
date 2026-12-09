@@ -1,11 +1,11 @@
 import type { IconName } from '@da-hanh/ui';
 import type { MessageKey } from '@/i18n';
-/** Presentation metadata only; no tuning or gameplay stats. IDs align with proposed design catalog. */
+/** Presentation metadata only; no tuning or gameplay stats. IDs align with runtime character catalog. */
 export const professions: readonly { id: string; name: MessageKey; description: MessageKey }[] = [
-  { id: 'dieu_tra_vien', name: 'investigator', description: 'investigatorDesc' },
-  { id: 'ky_thuat_vien', name: 'technician', description: 'technicianDesc' },
-  { id: 'van_tai_vien', name: 'carrier', description: 'carrierDesc' },
-  { id: 'ho_ly_linh_the', name: 'caretaker', description: 'caretakerDesc' },
+  { id: 'scout', name: 'investigator', description: 'investigatorDesc' },
+  { id: 'technician', name: 'technician', description: 'technicianDesc' },
+  { id: 'carrier', name: 'carrier', description: 'carrierDesc' },
+  { id: 'researcher', name: 'caretaker', description: 'caretakerDesc' },
 ];
 export const equipment: readonly {
   id: string;
