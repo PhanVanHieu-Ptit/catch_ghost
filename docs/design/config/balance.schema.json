@@ -1626,6 +1626,9 @@
     },
     "charactersRuntime": {
       "$ref": "characters.schema.json"
+    },
+    "baseRuntime": {
+      "$ref": "base.schema.json"
     }
   }
 }

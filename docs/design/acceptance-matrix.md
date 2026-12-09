@@ -242,3 +242,22 @@ capsule seal/cargo escrow hoặc account persistence. Chưa QA thiết bị th�
 
 CHP chỉ kiểm chứng module/graph mission hiện tại; không thay CS/PE/DC full 3D,
 P1 durable account/DB, balance playtest, screen reader hoặc thiết bị thật.
+
+## Base Hub runtime — 09/12/2026
+
+Contract: [Base Hub](../BASE_HUB_SYSTEM.md), tuning `cfg.baseRuntime` và
+`config/base.default.json` / `base.schema.json`. Bảng này chỉ là nghiệm thu
+hub solo; BC-01 guest network authority/Persistent MVP vẫn chưa hoàn tất.
+
+| ID | Scenario | Bằng chứng |
+| --- | --- | --- |
+| BH-01 | Tám quầy 3D, movement/collision motor hiện có, cửa khóa mở sau commit | BaseSession unit + base-system E2E |
+| BH-02 | Owner/phase/revision, upgrade prerequisite/funds, không trừ khi thất bại | BaseSystem unit |
+| BH-03 | Archive overflow, capture trùng, grant đúng một lần; tutorial/abort không loss/reset | BaseSystem + BaseController unit |
+| BH-04 | Offline không decay; care hữu hạn qua reload, floor/max và recovery đến threshold | BaseSystem + BaseController unit |
+| BH-05 | Research assistant, pause/resume, clue/recipe một lần, replay miễn phí | BaseSystem unit + base-system E2E |
+| BH-06 | Craft atomic, recipe lock; thiết bị thật trong kho căn cứ được lưu, chưa transfer loadout | BaseSystem unit + base-system E2E |
+| BH-07 | Decoration socket/rotate/move/store, display ownership/slots; không thu phí giả | BaseSystem unit + base-system E2E |
+| BH-08 | Save version/schema, corrupt quarantine, quota retry, tab conflict/reload | BaseController unit + base-system E2E |
+| BH-09 | Chọn nhiệm vụ thật, host room và link autojoin Colyseus; không shared base | base-system + mission-system E2E |
+| BH-10 | Practice qua mốc dùng movement; không economic reward, lưu completion | BaseSystem unit; manual playtest choreography còn cần |

@@ -14,11 +14,20 @@ export class MissionRoom extends Room {
   override maxClients = 4;
   override maxMessagesPerSecond = 30;
   private mission!: MissionSystem;
-  override onCreate(): void {
+  override onCreate(options: unknown = {}): void {
+    const definitionId =
+      typeof options === 'object' && options !== null && 'definitionId' in options
+        ? options.definitionId
+        : 'collection';
+    if (
+      typeof definitionId !== 'string' ||
+      !missionCatalog.missions.some((m) => m.id === definitionId)
+    )
+      throw new Error('Invalid mission definition');
     this.mission = new MissionSystem(
       this.roomId,
       missionCatalog,
-      { ghost: ghostCatalog.ghosts[0]!, capture: captureTuning },
+      { ghost: ghostCatalog.ghosts[0]!, capture: captureTuning, definitionId },
       settlement,
       new CharacterAuthority(characterCatalog),
     );

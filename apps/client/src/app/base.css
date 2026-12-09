@@ -1,0 +1,228 @@
+.base-hub {
+  padding: clamp(1rem, 3vw, 2.5rem);
+  max-width: 1500px;
+  margin: auto;
+  color: var(--color-text, #dce6e5);
+}
+.base-hub header,
+.base-actions,
+.base-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.base-hub header {
+  justify-content: space-between;
+}
+.base-hub h1 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0.3rem 0;
+}
+.base-hub p {
+  line-height: 1.6;
+}
+.base-hub button,
+.base-hub select,
+.base-console button,
+.base-console select {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+  background: var(--color-surface, #142c34);
+  color: inherit;
+  cursor: pointer;
+}
+.base-hub button:disabled,
+.base-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.base-hub button:focus-visible,
+.base-console button:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+}
+.base-hub label,
+.base-console label {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.base-hub select,
+.base-console select {
+  max-width: 100%;
+}
+.base-status {
+  border-block: 1px solid var(--color-border);
+  padding: 1rem 0;
+  margin-block: 1rem;
+}
+.base-status output {
+  margin-left: auto;
+  font-size: 0.85rem;
+  max-width: 35rem;
+}
+.base-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1rem;
+}
+.base-viewport {
+  height: 65vh;
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #0d1d26;
+}
+.base-viewport canvas {
+  touch-action: none;
+}
+.base-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #f2dbb0;
+  pointer-events: none;
+}
+.base-scene-hud {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  pointer-events: none;
+  background: #10252dcc;
+  padding: 0.4rem;
+  border-radius: 4px;
+}
+.base-touch {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.base-touch > * {
+  pointer-events: auto;
+}
+.base-touch .engine-joystick {
+  width: 90px;
+  height: 90px;
+  border: 1px solid #87b5ad;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  background: #183039bb;
+  flex-shrink: 0;
+}
+.base-touch .engine-joystick span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #6f9b9399;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.base-directory {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.base-directory h2 {
+  font-size: 1rem;
+}
+.base-directory p {
+  margin: 0.6rem 0;
+  font-size: 0.85rem;
+}
+.base-directory small {
+  display: block;
+  color: var(--color-muted);
+}
+.base-world-label {
+  display: block;
+  background: #102731e8;
+  color: #e1e9df;
+  border-left: 3px solid #ddc07f;
+  padding: 0.25rem 0.5rem;
+  font-size: 13px;
+}
+.base-paused {
+  position: absolute;
+  inset: 25% 20%;
+  background: #10252dee;
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+}
+.base-recovery {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+}
+.base-recovery textarea {
+  width: 100%;
+  min-height: 160px;
+  background: #102731;
+  color: inherit;
+}
+.base-console {
+  max-height: 65vh;
+  overflow: auto;
+  padding: 0.2rem;
+}
+.base-console fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.base-console article {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.base-console h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+.base-console button {
+  margin: 0.25rem;
+}
+.base-console progress {
+  display: block;
+  width: 100%;
+  accent-color: #93cfb9;
+}
+.base-console details {
+  margin-top: 1rem;
+}
+@media (max-width: 760px) {
+  .base-layout {
+    grid-template-columns: 1fr;
+  }
+  .base-directory {
+    display: none;
+  }
+  .base-viewport {
+    height: 58vh;
+    min-height: 380px;
+  }
+  .base-status output {
+    margin-left: 0;
+  }
+  .base-hub {
+    padding: 1rem;
+  }
+  .base-touch button {
+    font-size: 0.8rem;
+    max-width: 60%;
+  }
+}

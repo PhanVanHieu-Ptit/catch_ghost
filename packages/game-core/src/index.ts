@@ -84,3 +84,4 @@ export * from './inventory-bench.js';
 export * from './missions.js';
 export * from './mission-settlement.js';
 export * from './characters.js';
+export * from './base.js';

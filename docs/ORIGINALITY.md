@@ -220,3 +220,14 @@ trực tiếp; không nhập font/model/texture/audio, không dùng tên hoặc 
 IP khác. Ngoại hình hiện là preview màu phù hiệu, chưa có model 3D. Balance là
 đề xuất chưa playtest. Manifest `dh-character-files-001` ghi file thật; không tự
 gán giấy phép công khai. Contract: [Character & Progression](CHARACTER_PROGRESSION_SYSTEM.md).
+
+## Base Hub — DH-DES-BASE-001
+
+Ngày **09/12/2026**, Codex thực hiện theo yêu cầu Trạm Điều Tra Số 13 tám khu
+vực của chủ dự án. Bố cục hành lang/quầy, primitive architecture, ghế nghỉ,
+liên kết linh thể dạng cầu, cổ vật trưng bày, đèn/cây giấy/biển trang trí,
+markers tập luyện và copy VI/EN được viết trực tiếp trong mã. Không nhập
+model/texture/font/âm thanh hoặc bố cục của IP khác. Các tên loài dùng catalog
+nội bộ sẵn có. Đây là blockout chức năng, không artwork cuối hoặc canon bổ
+sung đã phê duyệt; balance chưa playtest. Manifest `dh-base-hub-001` ghi file
+thực. Thiết kế hệ thống theo [Base Hub](BASE_HUB_SYSTEM.md).

@@ -173,3 +173,4 @@ export * from './anomaly.js';
 export * from './inventory.js';
 export * from './missions.js';
 export * from './characters.js';
+export * from './base.js';

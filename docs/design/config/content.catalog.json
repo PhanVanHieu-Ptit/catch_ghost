@@ -174,5 +174,11 @@
     "source": "../../../packages/content/src/characters.default.json",
     "contract": "../../CHARACTER_PROGRESSION_SYSTEM.md",
     "legacy": "The professions/upgrades proposal is archived. Runtime uses four requested roles, local solo save and room-session online profiles. No account database or 3D mission integration."
+  },
+  "baseRuntime": {
+    "status": "implemented-solo-base",
+    "source": "../../../packages/content/src/base.default.json",
+    "contract": "../../BASE_HUB_SYSTEM.md",
+    "legacy": "Eight-area solo 3D hub with local persistence and real mission-room invitations. Base budget and storage are separate from character wallet and mission loadout; no shared online base or account database."
   }
 }

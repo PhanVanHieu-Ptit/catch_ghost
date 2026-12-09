@@ -1,0 +1,402 @@
+{
+  "version": "base-1.0.0",
+  "rules": {
+    "initialCredits": 150,
+    "initialMaterials": 12,
+    "initialCapacity": 2,
+    "maxComfort": 100,
+    "minimumComfort": 30,
+    "initialComfort": 60,
+    "careGain": 10,
+    "careActions": 2,
+    "expeditionLoss": 5,
+    "researchComfort": 50,
+    "researchCost": 10,
+    "assistantMultiplier": 1.25,
+    "materialsPerReturn": 4,
+    "displaySlots": 4
+  },
+  "areas": [
+    {
+      "id": "operations",
+      "name": "area.operations",
+      "position": [0, 0, 0],
+      "initial": true,
+      "color": "#79c8be"
+    },
+    {
+      "id": "vault",
+      "name": "area.vault",
+      "position": [-5, 0, -5],
+      "initial": true,
+      "color": "#e8bc77"
+    },
+    {
+      "id": "research",
+      "name": "area.research",
+      "position": [5, 0, -5],
+      "initial": true,
+      "color": "#85bfd7"
+    },
+    {
+      "id": "habitat",
+      "name": "area.habitat",
+      "position": [-5, 0, -11],
+      "initial": true,
+      "color": "#a7d59a"
+    },
+    {
+      "id": "workshop",
+      "name": "area.workshop",
+      "position": [5, 0, -11],
+      "initial": true,
+      "color": "#d8a475"
+    },
+    {
+      "id": "rest",
+      "name": "area.rest",
+      "position": [-5, 0, -17],
+      "initial": false,
+      "color": "#c1a0bf"
+    },
+    {
+      "id": "simulation",
+      "name": "area.simulation",
+      "position": [5, 0, -17],
+      "initial": false,
+      "color": "#89a8dd"
+    },
+    {
+      "id": "archives",
+      "name": "area.archives",
+      "position": [0, 0, -23],
+      "initial": false,
+      "color": "#ddce9b"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "open-rest",
+      "name": "upgrade.rest",
+      "area": "rest",
+      "credits": 40,
+      "researchRequired": 0,
+      "requires": null,
+      "effect": "area",
+      "value": 1
+    },
+    {
+      "id": "open-simulation",
+      "name": "upgrade.simulation",
+      "area": "simulation",
+      "credits": 40,
+      "researchRequired": 0,
+      "requires": null,
+      "effect": "area",
+      "value": 1
+    },
+    {
+      "id": "open-archives",
+      "name": "upgrade.archives",
+      "area": "archives",
+      "credits": 40,
+      "researchRequired": 0,
+      "requires": null,
+      "effect": "area",
+      "value": 1
+    },
+    {
+      "id": "habitat-capacity",
+      "name": "upgrade.capacity",
+      "area": "habitat",
+      "credits": 60,
+      "researchRequired": 5,
+      "requires": null,
+      "effect": "capacity",
+      "value": 4
+    },
+    {
+      "id": "research-tools",
+      "name": "upgrade.tools",
+      "area": "research",
+      "credits": 50,
+      "researchRequired": 5,
+      "requires": null,
+      "effect": "research",
+      "value": 1.5
+    }
+  ],
+  "projects": [
+    {
+      "id": "study-ma-chuong",
+      "name": "project.ma-chuong",
+      "speciesId": "ma-chuong",
+      "workSeconds": 12,
+      "credits": 10,
+      "reward": 5,
+      "clue": "clue.ma-chuong"
+    },
+    {
+      "id": "study-ke-trong-guong",
+      "name": "project.ke-trong-guong",
+      "speciesId": "ke-trong-guong",
+      "workSeconds": 12,
+      "credits": 10,
+      "reward": 5,
+      "clue": "clue.ke-trong-guong"
+    },
+    {
+      "id": "study-ma-gia-vat",
+      "name": "project.ma-gia-vat",
+      "speciesId": "ma-gia-vat",
+      "workSeconds": 12,
+      "credits": 10,
+      "reward": 5,
+      "clue": "clue.ma-gia-vat"
+    },
+    {
+      "id": "study-den-lac",
+      "name": "project.den-lac",
+      "speciesId": "den-lac",
+      "workSeconds": 12,
+      "credits": 10,
+      "reward": 5,
+      "clue": "clue.den-lac"
+    },
+    {
+      "id": "study-bong-suong",
+      "name": "project.bong-suong",
+      "speciesId": "bong-suong",
+      "workSeconds": 12,
+      "credits": 10,
+      "reward": 5,
+      "clue": "clue.bong-suong"
+    },
+    {
+      "id": "study-ke-dao-gio",
+      "name": "project.ke-dao-gio",
+      "speciesId": "ke-dao-gio",
+      "workSeconds": 12,
+      "credits": 10,
+      "reward": 5,
+      "clue": "clue.ke-dao-gio"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "field-cell",
+      "name": "recipe.cell",
+      "projectId": null,
+      "materials": 2,
+      "credits": 5,
+      "output": "field-cell",
+      "quantity": 1
+    },
+    {
+      "id": "coil-ma-chuong",
+      "name": "recipe.ma-chuong",
+      "projectId": "study-ma-chuong",
+      "materials": 3,
+      "credits": 10,
+      "output": "survey-coil-ma-chuong",
+      "quantity": 1
+    },
+    {
+      "id": "coil-ke-trong-guong",
+      "name": "recipe.ke-trong-guong",
+      "projectId": "study-ke-trong-guong",
+      "materials": 3,
+      "credits": 10,
+      "output": "survey-coil-ke-trong-guong",
+      "quantity": 1
+    },
+    {
+      "id": "coil-ma-gia-vat",
+      "name": "recipe.ma-gia-vat",
+      "projectId": "study-ma-gia-vat",
+      "materials": 3,
+      "credits": 10,
+      "output": "survey-coil-ma-gia-vat",
+      "quantity": 1
+    },
+    {
+      "id": "coil-den-lac",
+      "name": "recipe.den-lac",
+      "projectId": "study-den-lac",
+      "materials": 3,
+      "credits": 10,
+      "output": "survey-coil-den-lac",
+      "quantity": 1
+    },
+    {
+      "id": "coil-bong-suong",
+      "name": "recipe.bong-suong",
+      "projectId": "study-bong-suong",
+      "materials": 3,
+      "credits": 10,
+      "output": "survey-coil-bong-suong",
+      "quantity": 1
+    },
+    {
+      "id": "coil-ke-dao-gio",
+      "name": "recipe.ke-dao-gio",
+      "projectId": "study-ke-dao-gio",
+      "materials": 3,
+      "credits": 10,
+      "output": "survey-coil-ke-dao-gio",
+      "quantity": 1
+    }
+  ],
+  "decorations": [
+    {
+      "id": "lamp",
+      "name": "decoration.lamp",
+      "color": "#efc789"
+    },
+    {
+      "id": "plant",
+      "name": "decoration.plant",
+      "color": "#95cda6"
+    },
+    {
+      "id": "banner",
+      "name": "decoration.banner",
+      "color": "#82bace"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "operations.shelf",
+      "area": "operations",
+      "position": [1.7, 0.65, -1]
+    },
+    {
+      "id": "vault.shelf",
+      "area": "vault",
+      "position": [-3.3, 0.65, -6]
+    },
+    {
+      "id": "research.shelf",
+      "area": "research",
+      "position": [6.7, 0.65, -6]
+    },
+    {
+      "id": "habitat.shelf",
+      "area": "habitat",
+      "position": [-3.3, 0.65, -12]
+    },
+    {
+      "id": "workshop.shelf",
+      "area": "workshop",
+      "position": [6.7, 0.65, -12]
+    },
+    {
+      "id": "rest.shelf",
+      "area": "rest",
+      "position": [-3.3, 0.65, -18]
+    },
+    {
+      "id": "simulation.shelf",
+      "area": "simulation",
+      "position": [6.7, 0.65, -18]
+    },
+    {
+      "id": "archives.shelf",
+      "area": "archives",
+      "position": [1.7, 0.65, -24]
+    }
+  ],
+  "starterSpecies": "ma-chuong",
+  "starterArtifact": "station-sample",
+  "strings": {
+    "vi": {
+      "area.operations": "Phòng điều hành",
+      "area.vault": "Kho cổ vật",
+      "area.research": "Phòng nghiên cứu",
+      "area.habitat": "Khu sinh thái linh thể",
+      "area.workshop": "Xưởng chế tạo",
+      "area.rest": "Khu nghỉ ngơi",
+      "upgrade.rest": "Mở khu nghỉ ngơi",
+      "area.simulation": "Phòng mô phỏng",
+      "upgrade.simulation": "Mở phòng mô phỏng",
+      "area.archives": "Thư viện hồ sơ",
+      "upgrade.archives": "Mở thư viện hồ sơ",
+      "upgrade.capacity": "Mở rộng lưu trú: 4 liên kết",
+      "upgrade.tools": "Bàn phân tích: tốc độ nghiên cứu ×1,5",
+      "project.ma-chuong": "Nhịp chuông rỗng",
+      "clue.ma-chuong": "Dấu vết âm thanh lặp lại là điểm bắt đầu quan sát.",
+      "recipe.ma-chuong": "Cuộn khảo sát — Nhịp chuông rỗng",
+      "project.ke-trong-guong": "Góc gương vắng",
+      "clue.ke-trong-guong": "Kiểm tra góc nhìn trước khi kết luận hình dạng.",
+      "recipe.ke-trong-guong": "Cuộn khảo sát — Góc gương vắng",
+      "project.ma-gia-vat": "Vật nhớ hình",
+      "clue.ma-gia-vat": "Vật thể khác thường cần được quan sát khi đứng yên.",
+      "recipe.ma-gia-vat": "Cuộn khảo sát — Vật nhớ hình",
+      "project.den-lac": "Vệt sáng đi lạc",
+      "clue.den-lac": "Ghi lại đường đi của ánh sáng thay vì đuổi theo nó.",
+      "recipe.den-lac": "Cuộn khảo sát — Vệt sáng đi lạc",
+      "project.bong-suong": "Nếp sương",
+      "clue.bong-suong": "Sương che đường nhưng không xóa các mốc đã ghi.",
+      "recipe.bong-suong": "Cuộn khảo sát — Nếp sương",
+      "project.ke-dao-gio": "Gió ngược chiều",
+      "clue.ke-dao-gio": "Quan sát hướng gió ở nhiều vị trí.",
+      "recipe.ke-dao-gio": "Cuộn khảo sát — Gió ngược chiều",
+      "recipe.cell": "Pin thực địa",
+      "decoration.lamp": "Đèn ca trực",
+      "decoration.plant": "Chậu cây giấy",
+      "decoration.banner": "Biển Trạm 13",
+      "artifact.bell": "Chuông thu hồi",
+      "artifact.special-case": "Hộp vận chuyển đặc biệt"
+    },
+    "en": {
+      "area.operations": "Operations",
+      "area.vault": "Artifact vault",
+      "area.research": "Research lab",
+      "area.habitat": "Spirit habitat",
+      "area.workshop": "Workshop",
+      "area.rest": "Rest area",
+      "upgrade.rest": "Open rest area",
+      "area.simulation": "Simulation room",
+      "upgrade.simulation": "Open simulation room",
+      "area.archives": "Dossier library",
+      "upgrade.archives": "Open dossier library",
+      "upgrade.capacity": "Expand habitat: 4 links",
+      "upgrade.tools": "Analysis desk: research speed ×1.5",
+      "project.ma-chuong": "Hollow bell rhythm",
+      "clue.ma-chuong": "Repeating sound is a useful starting point for observation.",
+      "recipe.ma-chuong": "Survey coil — Hollow bell rhythm",
+      "project.ke-trong-guong": "Empty mirror angle",
+      "clue.ke-trong-guong": "Check your viewing angle before judging the shape.",
+      "recipe.ke-trong-guong": "Survey coil — Empty mirror angle",
+      "project.ma-gia-vat": "Objects remembering form",
+      "clue.ma-gia-vat": "Observe unusual objects while standing still.",
+      "recipe.ma-gia-vat": "Survey coil — Objects remembering form",
+      "project.den-lac": "Wandering light",
+      "clue.den-lac": "Record the light’s path instead of chasing it.",
+      "recipe.den-lac": "Survey coil — Wandering light",
+      "project.bong-suong": "Folded mist",
+      "clue.bong-suong": "Mist hides paths but cannot erase recorded landmarks.",
+      "recipe.bong-suong": "Survey coil — Folded mist",
+      "project.ke-dao-gio": "Countercurrent wind",
+      "clue.ke-dao-gio": "Compare wind direction at several positions.",
+      "recipe.ke-dao-gio": "Survey coil — Countercurrent wind",
+      "recipe.cell": "Field cell",
+      "decoration.lamp": "Shift lamp",
+      "decoration.plant": "Paper plant",
+      "decoration.banner": "Station 13 plaque",
+      "artifact.bell": "Recovered bell",
+      "artifact.special-case": "Special transport case"
+    }
+  },
+  "missionIds": [
+    "collection",
+    "capture",
+    "research",
+    "exploration",
+    "transport",
+    "stabilization",
+    "support",
+    "story",
+    "training"
+  ]
+}
