@@ -1,5 +1,7 @@
 # Kiến trúc mục tiêu
 
+**Runtime 09/12/2026 — Base Hub:** [Trạm Điều Tra Số 13](BASE_HUB_SYSTEM.md) có tám khu vực 3D solo, quầy tương tác dùng motor hiện có, nghiên cứu/chăm sóc không phạt offline, chế tạo/kho căn cứ, nâng cấp, trang trí và save versioned. Phòng điều hành nối nhiệm vụ và lời mời Colyseus thật. Tuning `cfg.baseRuntime` thay proposal base cũ trong phạm vi hub; chưa shared online base, ví hợp nhất, transfer loadout hoặc DB. Chưa hoàn tất gate Persistent MVP.
+
 **Runtime 09/12/2026:** [Character & Progression System](CHARACTER_PROGRESSION_SYSTEM.md)
 đã nối Mission Operations: Trinh sát, Kỹ thuật viên, Nhà nghiên cứu, Người vận
 chuyển; XP/level, research rank, mastery, achievement, unlock, skill upgrade và

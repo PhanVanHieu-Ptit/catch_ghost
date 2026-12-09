@@ -1,3 +1,4 @@
+import { localBase, baseGrantFromMission } from './BaseController';
 import { localCharacters } from './CharacterProgression';
 import { createStore } from 'zustand/vanilla';
 import { Client, type Room } from '@colyseus/sdk';
@@ -60,12 +61,14 @@ export class MissionController {
       this.publishSolo();
     }, 100);
   }
-  async startOnline(url: string, roomId?: string): Promise<void> {
+  async startOnline(url: string, roomId?: string, definitionId = 'collection'): Promise<void> {
     if (this.disposed || this.store.getState().status !== 'idle') return;
     this.store.setState({ status: 'connecting' });
     try {
       const client = new Client(url);
-      const room = roomId ? await client.joinById(roomId) : await client.create(MISSION_ROOM);
+      const room = roomId
+        ? await client.joinById(roomId)
+        : await client.create(MISSION_ROOM, { definitionId });
       if (this.disposed) {
         await room.leave();
         return;
@@ -152,6 +155,8 @@ export class MissionController {
     this.store.setState({ snapshot });
     localCharacters.lock(['Loading', 'Exploring', 'Extraction'].includes(snapshot.phase));
     localCharacters.publish();
+    const grant = baseGrantFromMission(snapshot, this.store.getState().actorId);
+    if (grant) void localBase.grant(grant);
   }
   dispose(): void {
     this.disposed = true;

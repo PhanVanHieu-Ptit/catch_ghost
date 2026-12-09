@@ -1,3 +1,4 @@
+import { baseTranslate } from '@/i18n/base';
 import { CharacterPanel, characterErrorCopy } from './CharacterScreen';
 import { characterCatalog } from '@da-hanh/content';
 import { characterTranslate } from '@/i18n/characters';
@@ -562,23 +563,27 @@ export default function MissionOperations({
   serverUrl,
   onExit,
   initialDefinitionId = 'collection',
+  initialMode = 'solo',
 }: {
   serverUrl: string;
   initialDefinitionId?: string;
+  initialMode?: 'solo' | 'host';
   onExit(): void;
 }) {
   const locale = useUiStore((s) => s.locale),
     setLocale = useUiStore((s) => s.setLocale);
   const t = (k: MissionCopyKey) => missionTranslate(locale, k);
-  const [roomCode, setRoomCode] = useState('');
+  const [roomCode, setRoomCode] = useState(
+    () => new URLSearchParams(location.hash.split('?')[1]).get('room') ?? '',
+  );
   const [session, setSession] = useState<{
     mode: 'solo' | 'host' | 'join';
     key: number;
     roomId: string;
   }>({
-    mode: 'solo',
+    mode: new URLSearchParams(location.hash.split('?')[1]).has('room') ? 'join' : initialMode,
     key: 0,
-    roomId: '',
+    roomId: new URLSearchParams(location.hash.split('?')[1]).get('room') ?? '',
   });
   const [connection] = useState(() =>
     createStore<{ controller: MissionController | null }>(() => ({ controller: null })),
@@ -588,7 +593,12 @@ export default function MissionOperations({
     const current = new MissionController();
     connection.setState({ controller: current });
     if (session.mode === 'solo') current.startSolo(initialDefinitionId);
-    else void current.startOnline(serverUrl, session.mode === 'join' ? session.roomId : undefined);
+    else
+      void current.startOnline(
+        serverUrl,
+        session.mode === 'join' ? session.roomId : undefined,
+        initialDefinitionId,
+      );
     return () => current.dispose();
   }, [session, serverUrl, connection, initialDefinitionId]);
   const view = useStore(controller?.store ?? empty.store);
@@ -625,7 +635,16 @@ export default function MissionOperations({
         >
           {t('join')}
         </button>
-        {view.roomId && <output aria-label={t('room')}>{view.roomId}</output>}
+        {view.roomId && (
+          <>
+            <output aria-label={t('room')}>{view.roomId}</output>
+            <a
+              href={`${location.pathname}${location.search}#missions?room=${encodeURIComponent(view.roomId)}`}
+            >
+              {baseTranslate(locale, 'invite')}
+            </a>
+          </>
+        )}
       </div>
       {controller && <Session key={session.key} controller={controller} locale={locale} />}
     </main>

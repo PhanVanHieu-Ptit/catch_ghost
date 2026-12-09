@@ -181,3 +181,17 @@ it('owns character profiles, validates upgrades and locks edits after Deploy for
     await a.room.leave();
   }
 });
+it('starts the actual mission selected at the base and rejects unknown room definitions', async () => {
+  const room = observe(
+    await new Client(endpoint).create(MISSION_ROOM, { definitionId: 'research' }),
+  );
+  try {
+    await room.wait((s) => s.definition.id === 'research');
+    expect(room.snapshot.definition.id).toBe('research');
+    await expect(
+      new Client(endpoint).create(MISSION_ROOM, { definitionId: 'forged' }),
+    ).rejects.toThrow();
+  } finally {
+    await room.room.leave();
+  }
+});

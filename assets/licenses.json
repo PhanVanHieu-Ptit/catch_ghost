@@ -234,6 +234,27 @@
       "modifications": "Original CSS personnel cards, Unicode system glyphs, bilingual role/skill/achievement text and cosmetic color variants. No external assets imported.",
       "createdOrAcquiredOn": "2026-12-09",
       "provenanceNotes": "UI cosmetic preview only; no 3D costume, approved canon or playtested balance."
+    },
+    {
+      "id": "dh-base-hub-001",
+      "paths": [
+        "apps/client/src/rendering/BaseScene.tsx",
+        "apps/client/src/runtime/BaseSession.ts",
+        "apps/client/src/app/BaseHub.tsx",
+        "apps/client/src/app/base.css",
+        "apps/client/src/i18n/base.ts",
+        "packages/content/src/base.default.json"
+      ],
+      "kind": "original-procedural-3d-interface-and-text",
+      "title": "Station 13 eight-area base blockout, decorations and practice markers",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#base-hub--dh-des-base-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#base-hub--dh-des-base-001",
+      "attribution": "",
+      "modifications": "Original primitive architecture, spirit links, artifact displays, decoration shapes, movement markers and bilingual copy authored directly in code. Reuses internal controller and ghost names.",
+      "createdOrAcquiredOn": "2026-12-09",
+      "provenanceNotes": "Functional solo blockout; no external models, textures, fonts, recordings or reference IP assets. Tuning has not been playtested."
     }
   ]
 }

@@ -1,3 +1,5 @@
+import { localBase } from '@/runtime/BaseController';
+import { baseTranslate } from '@/i18n/base';
 import { useStore } from 'zustand';
 import { localCharacters } from '@/runtime/CharacterProgression';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
@@ -31,6 +33,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const BaseHub = lazy(() => import('./BaseHub'));
 const CharacterScreen = lazy(() => import('./CharacterScreen'));
 const InventoryPanel = lazy(() => import('./InventoryPanel'));
 const MissionOperations = lazy(() => import('./MissionOperations'));
@@ -58,7 +61,12 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
-  const [missionOperations, setMissionOperations] = useState(() => location.hash === '#missions');
+  const [baseHub, setBaseHub] = useState(() => location.hash === '#base');
+  const [missionInvite, setMissionInvite] = useState(false);
+  const [returnToBase, setReturnToBase] = useState(false);
+  const [missionOperations, setMissionOperations] = useState(() =>
+    location.hash.startsWith('#missions'),
+  );
   const [captureLab, setCaptureLab] = useState(() => location.hash === '#capture');
   const [anomalyLab, setAnomalyLab] = useState(() => location.hash === '#anomaly');
   const [ghostLab, setGhostLab] = useState(() => location.hash === '#ghosts');
@@ -90,8 +98,9 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const loadingId = useRef(0);
   useEffect(() => {
     const syncLink = () => {
+      setBaseHub(location.hash === '#base');
       setMapViewer(new URLSearchParams(location.hash.slice(1)).has('map'));
-      setMissionOperations(location.hash === '#missions');
+      setMissionOperations(location.hash.startsWith('#missions'));
       setCaptureLab(location.hash === '#capture');
       setAnomalyLab(location.hash === '#anomaly');
       setGhostLab(location.hash === '#ghosts');
@@ -140,7 +149,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       !ghostLab &&
       !captureLab &&
       !anomalyLab &&
-      !missionOperations,
+      !missionOperations &&
+      !baseHub,
   );
 
   const check = async () => {
@@ -189,15 +199,46 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (baseHub)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <BaseHub
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setBaseHub(false);
+          }}
+          onMission={(invite) => {
+            history.replaceState(null, '', '#missions');
+            setMissionInvite(invite);
+            setReturnToBase(true);
+            setBaseHub(false);
+            setMissionOperations(true);
+          }}
+        />
+      </Suspense>
+    );
   if (missionOperations)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <MissionOperations
           serverUrl={serverUrl}
-          initialDefinitionId={state.mission === 'orientation' ? 'training' : 'collection'}
+          initialDefinitionId={
+            returnToBase
+              ? localBase.store.getState().state.selectedMission
+              : state.mission === 'orientation'
+                ? 'training'
+                : 'collection'
+          }
+          initialMode={missionInvite ? 'host' : 'solo'}
           onExit={() => {
             history.replaceState(null, '', location.pathname + location.search);
             setMissionOperations(false);
+            setMissionInvite(false);
+            if (returnToBase) {
+              history.replaceState(null, '', '#base');
+              setBaseHub(true);
+              setReturnToBase(false);
+            }
           }}
         />
       </Suspense>
@@ -366,6 +407,14 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <h2>{t('heroLine2')}</h2>
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
+                    <GameButton
+                      onClick={() => {
+                        history.replaceState(null, '', '#base');
+                        setBaseHub(true);
+                      }}
+                    >
+                      {baseTranslate(locale, 'enter')}
+                    </GameButton>
                     <GameButton onClick={() => setMissionOperations(true)}>
                       {missionTranslate(locale, 'title')}
                     </GameButton>

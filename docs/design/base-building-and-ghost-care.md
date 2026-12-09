@@ -1,5 +1,7 @@
 # Base Building và Ghost Care
 
+**Runtime 09/12/2026 — Base Hub:** [Trạm Điều Tra Số 13](../BASE_HUB_SYSTEM.md) có tám khu vực 3D solo, quầy tương tác dùng motor hiện có, nghiên cứu/chăm sóc không phạt offline, chế tạo/kho căn cứ, nâng cấp, trang trí và save versioned. Phòng điều hành nối nhiệm vụ và lời mời Colyseus thật. Tuning `cfg.baseRuntime` thay proposal base cũ trong phạm vi hub; chưa shared online base, ví hợp nhất, transfer loadout hoặc DB. Chưa hoàn tất gate Persistent MVP.
+
 **Ưu tiên:** P0 menu trạm/debrief và Harness; P1 socket modules/collection/care;
 P2 trang trí và free-form xây dựng nếu có brief riêng.
 Tuning: `cfg.base`, `cfg.economy`, `content.baseModules`.
