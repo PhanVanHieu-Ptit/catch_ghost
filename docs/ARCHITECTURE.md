@@ -1,5 +1,11 @@
 # Kiến trúc mục tiêu
 
+**Cập nhật 08/12/2026:** [Mission & Extraction runtime](MISSION_SYSTEM.md) đã có
+board chơi được tại `/#missions`, tám loại nhiệm vụ, năm dạng objective,
+extraction/rescue/reconnect, UI VI/EN và settlement idempotent trong bộ nhớ.
+Solo và Colyseus dùng cùng core; chưa nối thế giới 3D/physics/inventory labs
+hoặc tài khoản/DB bền vững. Đây chưa là gate hoàn tất M1/M2/M3.
+
 **Cập nhật 06/12/2026:** [Resonance Capture](RESONANCE_CAPTURE_SYSTEM.md) bổ
 sung authoritative room thật cho capture lab 1–4 người. `CaptureSession` thuần
 game-core dùng `CaptureWorld` facts/custody port; `CaptureBench` là stationary

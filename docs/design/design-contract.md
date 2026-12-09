@@ -1,5 +1,14 @@
 # Design contract — luật dùng chung
 
+**Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
+board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
+mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,
+partial extraction/rescue/reconnect và settlement idempotent trong bộ nhớ.
+Tuning `cfg.missionsRuntime` / `config/missions.*` được snapshot riêng. Chưa
+nối mission 3D, physics/inventory labs, tài khoản hoặc PostgreSQL. Phần proposal
+v0.1 bên dưới vẫn được giữ; khác biệt runtime theo tài liệu mới.
+
+
 **Inventory runtime 07/12/2026:** [Inventory System](../INVENTORY_SYSTEM.md)
 là ledger workbench solo/server độc lập: 8 backpack + 4 từ bag, 4 quick
 references, body/hand/utility/anchor/drone/bag, hard cap 28 kg. Tám thiết bị mới
@@ -59,7 +68,15 @@ Loot/ghost/events hiện là placement fixtures, chưa đáp ứng mission quota
 
 ## State machine nhiệm vụ
 
-`Lobby → Preparation → Deploying → Active → Boarding → Resolving → Debrief`.
+Theo yêu cầu mới, runtime dùng
+`Created → Preparing → Loading → Exploring → Extraction → Completed/Failed → Settlement`.
+`Extraction → Exploring` khi cancel hoặc operator mất điều kiện. Manifest freeze
+quyết định Completed/Failed; Settlement chỉ xử lý cùng kết quả đã đóng băng.
+Loading chưa chạy deadline; pre-load timeout hữu hạn. Xem [runtime](../MISSION_SYSTEM.md).
+
+Đối chiếu các thuật ngữ proposal cũ dưới đây: Lobby≈Created,
+Preparation≈Preparing, Deploying≈Loading, Active≈Exploring, Boarding≈Extraction,
+Resolving≈Completed/Failed, Debrief≈Settlement. Chúng không phải tên enum runtime.
 
 | Trạng thái | Điều kiện vào/ra và thao tác hợp lệ |
 | --- | --- |

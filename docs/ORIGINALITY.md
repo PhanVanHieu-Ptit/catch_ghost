@@ -201,3 +201,12 @@ viết trực tiếp trong repository. Không nhập ảnh/model/font/audio/IP n
 Cue âm tái dùng AudioManager tổng hợp nội bộ. Đây là workbench kỹ thuật, chưa
 là canon/art/balance đã playtest. Manifest `dh-inventory-workbench-001` ghi
 file thực; quyền nội dung theo chủ dự án, không tự gán giấy phép công khai.
+
+## Mission operations — DH-DES-MISSION-001
+
+Ngày 08/12/2026. Board Ga tàu số 0 gồm bảy node, hồ sơ ca trực thất lạc,
+briefing, objective/extraction/results và nội dung VI/EN được viết riêng cho
+Dạ Hành theo yêu cầu Mission/Extraction. Các template và balance là nội dung
+runtime thử nghiệm, chưa canon hoặc playtest. Reuse giao diện capture và ghost
+catalog nội bộ, không nhập tài sản bên ngoài, không sao chép bản đồ/IP khác.
+Provenance: `dh-mission-operations-001` trong `assets/licenses.json`.

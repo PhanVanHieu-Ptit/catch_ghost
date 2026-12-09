@@ -162,5 +162,11 @@
     "source": "../../../packages/content/src/inventory.default.json",
     "contract": "../../INVENTORY_SYSTEM.md",
     "legacyEquipment": "The equipment section above is archived proposal content; it is not runtime inventory tuning."
+  },
+  "missionsRuntime": {
+    "status": "implemented-operations-board",
+    "source": "../../../packages/content/src/missions.default.json",
+    "contract": "../../MISSION_SYSTEM.md",
+    "legacy": "Proposal missions/extraction/economy remain archived; this board snapshots its own rules. Not a 3D world or durable account service."
   }
 }

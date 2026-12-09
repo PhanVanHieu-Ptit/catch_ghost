@@ -1,5 +1,11 @@
 # Lộ trình và hiện trạng
 
+**Cập nhật 08/12/2026:** [Mission & Extraction runtime](MISSION_SYSTEM.md) đã có
+board chơi được tại `/#missions`, tám loại nhiệm vụ, năm dạng objective,
+extraction/rescue/reconnect, UI VI/EN và settlement idempotent trong bộ nhớ.
+Solo và Colyseus dùng cùng core; chưa nối thế giới 3D/physics/inventory labs
+hoặc tài khoản/DB bền vững. Đây chưa là gate hoàn tất M1/M2/M3.
+
 **06/12/2026 — module Resonance Capture:** bảy bước, năm mini-game, dữ liệu
 độ khó, UI/feedback/accessibility và Colyseus room 1–4 người đã có trong
 [capture lab](RESONANCE_CAPTURE_SYSTEM.md). Core/shared/protocol, capsule atomic,

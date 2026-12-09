@@ -1,5 +1,14 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
+board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
+mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,
+partial extraction/rescue/reconnect và settlement idempotent trong bộ nhớ.
+Tuning `cfg.missionsRuntime` / `config/missions.*` được snapshot riêng. Chưa
+nối mission 3D, physics/inventory labs, tài khoản hoặc PostgreSQL. Phần proposal
+v0.1 bên dưới vẫn được giữ; khác biệt runtime theo tài liệu mới.
+
+
 [Resonance Capture runtime](../RESONANCE_CAPTURE_SYSTEM.md) đã có bảy bước,
 năm mini-game, UI Việt/Anh/accessibility và room Colyseus 1–4 người trong buồng
 kiểm định độc lập. `config/capture.*` được sinh từ runtime tuning; proposal

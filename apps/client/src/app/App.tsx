@@ -21,6 +21,7 @@ import { checkServerHealth } from '@/networking/health';
 import { translate, type MessageKey } from '@/i18n';
 import { captureTranslate } from '@/i18n/capture';
 import { anomalyTranslate } from '@/i18n/anomaly';
+import { missionTranslate } from '@/i18n/missions';
 import { useUiStore, type Screen } from '@/ui/store';
 import { equipment, professions } from '@/ui/catalog';
 import { StationScene } from '@/ui/StationScene';
@@ -30,6 +31,7 @@ import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
 const InventoryPanel = lazy(() => import('./InventoryPanel'));
+const MissionOperations = lazy(() => import('./MissionOperations'));
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
 const GhostLab = lazy(() => import('./GhostLab'));
 const CaptureLab = lazy(() => import('./CaptureLab'));
@@ -54,6 +56,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [missionOperations, setMissionOperations] = useState(() => location.hash === '#missions');
   const [captureLab, setCaptureLab] = useState(() => location.hash === '#capture');
   const [anomalyLab, setAnomalyLab] = useState(() => location.hash === '#anomaly');
   const [ghostLab, setGhostLab] = useState(() => location.hash === '#ghosts');
@@ -119,7 +122,13 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       else if (screen === 'hud') setOverlay('pause');
       else state.back();
     },
-    !prototype && !mapViewer && !artifactLab && !ghostLab && !captureLab && !anomalyLab,
+    !prototype &&
+      !mapViewer &&
+      !artifactLab &&
+      !ghostLab &&
+      !captureLab &&
+      !anomalyLab &&
+      !missionOperations,
   );
 
   const check = async () => {
@@ -167,6 +176,19 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (missionOperations)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <MissionOperations
+          serverUrl={serverUrl}
+          initialDefinitionId={state.mission === 'orientation' ? 'training' : 'collection'}
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setMissionOperations(false);
+          }}
+        />
+      </Suspense>
+    );
   if (anomalyLab)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -331,6 +353,9 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <h2>{t('heroLine2')}</h2>
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
+                    <GameButton onClick={() => setMissionOperations(true)}>
+                      {missionTranslate(locale, 'title')}
+                    </GameButton>
                     <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
                     <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
                     <GameButton onClick={() => setAnomalyLab(true)}>
@@ -465,7 +490,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                 </>
               )}
               {screen === 'missions' && (
-                <MissionScreen onSelect={() => setNotification('chosen')} />
+                <MissionScreen onSelect={() => setMissionOperations(true)} />
               )}
               {screen === 'lobby' && (
                 <>

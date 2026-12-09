@@ -641,5 +641,722 @@
     "fovMaxDeg": 100,
     "lowQualityPixelRatioCap": 1,
     "highQualityPixelRatioCap": 1.75
+  },
+  "missionsRuntime": {
+    "version": "missions-1.0.0",
+    "rules": {
+      "deadlineSeconds": 600,
+      "travelSeconds": 2,
+      "taskSeconds": 3,
+      "depositSeconds": 1,
+      "launchHoldSeconds": 2,
+      "countdownSeconds": 5,
+      "disconnectGraceSeconds": 20,
+      "bleedoutSeconds": 30,
+      "reviveSeconds": 3,
+      "hazardSeconds": 12,
+      "contractBonus": 100,
+      "optionalBonus": 25,
+      "maxOptionalBonuses": 2,
+      "captureCredits": 80,
+      "captureResearch": 20,
+      "discoveryResearch": 5,
+      "failureResearchCap": 10,
+      "returnBonus": 10,
+      "difficulty": {
+        "guided": 1,
+        "standard": 1,
+        "unstable": 1.2
+      }
+    },
+    "missions": [
+      {
+        "id": "collection",
+        "type": "collection",
+        "name": {
+          "vi": "Thu hồi cổ vật",
+          "en": "Artifact collection"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "collection-primary",
+            "label": {
+              "vi": "Thu hồi cổ vật",
+              "en": "Artifact collection"
+            },
+            "metric": "artifactValue",
+            "target": 200,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "capture-primary",
+            "label": {
+              "vi": "Đưa một hộp linh thể vào cargo",
+              "en": "Deposit one sealed spirit"
+            },
+            "metric": "spirits",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "capture",
+        "type": "capture",
+        "name": {
+          "vi": "Thu phục linh thể",
+          "en": "Spirit capture"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "capture-primary",
+            "label": {
+              "vi": "Thu phục linh thể",
+              "en": "Spirit capture"
+            },
+            "metric": "spirits",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "type": "research",
+        "name": {
+          "vi": "Nghiên cứu dị thường",
+          "en": "Anomaly research"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "research-primary",
+            "label": {
+              "vi": "Nghiên cứu dị thường",
+              "en": "Anomaly research"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "exploration",
+        "type": "exploration",
+        "name": {
+          "vi": "Khám phá lối khuất",
+          "en": "Secret area exploration"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "exploration-primary",
+            "label": {
+              "vi": "Khám phá lối khuất",
+              "en": "Secret area exploration"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "transport",
+        "type": "transport",
+        "name": {
+          "vi": "Vận chuyển kiện đặc biệt",
+          "en": "Special artifact transport"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "transport-primary",
+            "label": {
+              "vi": "Vận chuyển kiện đặc biệt",
+              "en": "Special artifact transport"
+            },
+            "metric": "transport",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "stabilization",
+        "type": "stabilization",
+        "name": {
+          "vi": "Ổn định không gian",
+          "en": "Space stabilization"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "stabilization-primary",
+            "label": {
+              "vi": "Ổn định không gian",
+              "en": "Space stabilization"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "support",
+        "type": "support",
+        "name": {
+          "vi": "Hỗ trợ hồi phục",
+          "en": "Recovery support"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "support-primary",
+            "label": {
+              "vi": "Hỗ trợ hồi phục",
+              "en": "Recovery support"
+            },
+            "metric": "support",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "story",
+        "type": "story",
+        "name": {
+          "vi": "Hồ sơ ca trực thất lạc",
+          "en": "The missing shift dossier"
+        },
+        "training": false,
+        "objectives": [
+          {
+            "id": "story-primary",
+            "label": {
+              "vi": "Hồ sơ ca trực thất lạc",
+              "en": "The missing shift dossier"
+            },
+            "metric": "story",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      },
+      {
+        "id": "training",
+        "type": "research",
+        "name": {
+          "vi": "Huấn luyện — không nhận thưởng",
+          "en": "Training — no rewards"
+        },
+        "training": true,
+        "objectives": [
+          {
+            "id": "research-primary",
+            "label": {
+              "vi": "Nghiên cứu dị thường",
+              "en": "Anomaly research"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": true,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "quick-research",
+            "label": {
+              "vi": "Nghiên cứu trong 120 giây",
+              "en": "Research within 120 seconds"
+            },
+            "metric": "research",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": 120,
+            "participants": 1
+          },
+          {
+            "id": "hidden-dossier",
+            "label": {
+              "vi": "Hồ sơ trong lối khuất",
+              "en": "The hidden dossier"
+            },
+            "metric": "secret",
+            "target": 1,
+            "required": false,
+            "hidden": true,
+            "withinSeconds": null,
+            "participants": 1
+          },
+          {
+            "id": "joint-relay",
+            "label": {
+              "vi": "Hai người cùng ổn định trạm tiếp sóng",
+              "en": "Two investigators stabilize the relay together"
+            },
+            "metric": "stabilization",
+            "target": 1,
+            "required": false,
+            "hidden": false,
+            "withinSeconds": null,
+            "participants": 2
+          }
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "entry",
+        "name": {
+          "vi": "Neo rút lui",
+          "en": "Extraction anchor"
+        },
+        "links": [
+          "platform"
+        ],
+        "task": null,
+        "hazard": false
+      },
+      {
+        "id": "platform",
+        "name": {
+          "vi": "Sân ga",
+          "en": "Platform"
+        },
+        "links": [
+          "entry",
+          "archive",
+          "relay",
+          "ghost",
+          "supply"
+        ],
+        "task": null,
+        "hazard": false
+      },
+      {
+        "id": "archive",
+        "name": {
+          "vi": "Phòng lưu trữ",
+          "en": "Archive"
+        },
+        "links": [
+          "platform",
+          "secret"
+        ],
+        "task": "research",
+        "hazard": false
+      },
+      {
+        "id": "secret",
+        "name": {
+          "vi": "Lối khuất",
+          "en": "Hidden passage"
+        },
+        "links": [
+          "archive"
+        ],
+        "task": "secret",
+        "hazard": false
+      },
+      {
+        "id": "relay",
+        "name": {
+          "vi": "Trạm tiếp sóng",
+          "en": "Relay"
+        },
+        "links": [
+          "platform"
+        ],
+        "task": "stabilization",
+        "hazard": true
+      },
+      {
+        "id": "ghost",
+        "name": {
+          "vi": "Buồng cộng hưởng",
+          "en": "Resonance chamber"
+        },
+        "links": [
+          "platform"
+        ],
+        "task": "story",
+        "hazard": false
+      },
+      {
+        "id": "supply",
+        "name": {
+          "vi": "Trạm hỗ trợ",
+          "en": "Support station"
+        },
+        "links": [
+          "platform"
+        ],
+        "task": "support",
+        "hazard": false
+      }
+    ],
+    "extractionNode": "entry",
+    "ghostNode": "ghost",
+    "artifacts": [
+      {
+        "id": "bell",
+        "nodeId": "platform",
+        "value": 240,
+        "special": false
+      },
+      {
+        "id": "special-case",
+        "nodeId": "archive",
+        "value": 160,
+        "special": true
+      }
+    ]
   }
 }

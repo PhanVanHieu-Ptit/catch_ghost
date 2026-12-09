@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "deadlineSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3600
+        },
+        "travelSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "taskSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depositSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "launchHoldSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "countdownSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "disconnectGraceSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bleedoutSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reviveSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hazardSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "contractBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "optionalBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "maxOptionalBonuses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "captureCredits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "captureResearch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "discoveryResearch": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "failureResearchCap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "returnBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "difficulty": {
+          "type": "object",
+          "properties": {
+            "guided": {
+              "type": "number",
+              "const": 1
+            },
+            "standard": {
+              "type": "number",
+              "const": 1
+            },
+            "unstable": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "guided",
+            "standard",
+            "unstable"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "deadlineSeconds",
+        "travelSeconds",
+        "taskSeconds",
+        "depositSeconds",
+        "launchHoldSeconds",
+        "countdownSeconds",
+        "disconnectGraceSeconds",
+        "bleedoutSeconds",
+        "reviveSeconds",
+        "hazardSeconds",
+        "contractBonus",
+        "optionalBonus",
+        "maxOptionalBonuses",
+        "captureCredits",
+        "captureResearch",
+        "discoveryResearch",
+        "failureResearchCap",
+        "returnBonus",
+        "difficulty"
+      ],
+      "additionalProperties": false
+    },
+    "missions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "collection",
+              "capture",
+              "research",
+              "exploration",
+              "transport",
+              "stabilization",
+              "support",
+              "story"
+            ]
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "vi": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "vi",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "training": {
+            "type": "boolean"
+          },
+          "objectives": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "label": {
+                  "type": "object",
+                  "properties": {
+                    "vi": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    }
+                  },
+                  "required": [
+                    "vi",
+                    "en"
+                  ],
+                  "additionalProperties": false
+                },
+                "metric": {
+                  "type": "string",
+                  "enum": [
+                    "artifactValue",
+                    "spirits",
+                    "research",
+                    "secret",
+                    "transport",
+                    "stabilization",
+                    "support",
+                    "story"
+                  ]
+                },
+                "target": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "withinSeconds": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "participants": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "metric",
+                "target",
+                "required",
+                "hidden",
+                "withinSeconds",
+                "participants"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "training",
+          "objectives"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nodes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "vi": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "vi",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "task": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "research",
+                  "secret",
+                  "stabilization",
+                  "support",
+                  "story"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hazard": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "links",
+          "task",
+          "hazard"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extractionNode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "ghostNode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "artifacts": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "nodeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "special": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "nodeId",
+          "value",
+          "special"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "rules",
+    "missions",
+    "nodes",
+    "extractionNode",
+    "ghostNode",
+    "artifacts"
+  ],
+  "additionalProperties": false
+}

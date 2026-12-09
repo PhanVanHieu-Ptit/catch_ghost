@@ -1,5 +1,14 @@
 # Quest và Mission System
 
+**Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
+board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
+mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,
+partial extraction/rescue/reconnect và settlement idempotent trong bộ nhớ.
+Tuning `cfg.missionsRuntime` / `config/missions.*` được snapshot riêng. Chưa
+nối mission 3D, physics/inventory labs, tài khoản hoặc PostgreSQL. Phần proposal
+v0.1 bên dưới vẫn được giữ; khác biệt runtime theo tài liệu mới.
+
+
 **Ưu tiên:** P0 tutorial và recovery/capture; P1 story chapter/contract địa điểm kế;
 P2 objective templates mới, nhánh quest/contract modifiers. Tuning: `cfg.missions`, session/party profiles,
 `content.missions`, `content.storyNodes`.

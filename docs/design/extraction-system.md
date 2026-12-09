@@ -1,5 +1,14 @@
 # Extraction System
 
+**Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
+board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
+mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,
+partial extraction/rescue/reconnect và settlement idempotent trong bộ nhớ.
+Tuning `cfg.missionsRuntime` / `config/missions.*` được snapshot riêng. Chưa
+nối mission 3D, physics/inventory labs, tài khoản hoặc PostgreSQL. Phần proposal
+v0.1 bên dưới vẫn được giữ; khác biệt runtime theo tài liệu mới.
+
+
 **Ưu tiên:** P0 cargo/launch/manifest/outcomes; P1 team readiness/rescue/reconnect;
 P2 nhiều điểm rút lựa chọn. Tuning: `cfg.extraction`, `cfg.session.missionDurationSec`.
 Phụ thuộc: [contract](design-contract.md), [settlement](progression-and-economy.md).

@@ -6,7 +6,7 @@ async function openHud(page: Page) {
   await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).click();
   await expect(page.getByText('SNAPSHOT MẪU', { exact: true })).toBeVisible();
 }
-test('preparation preserves choices, guards readiness and opens the real HUD module', async ({
+test('preparation preserves choices, opens the live mission briefing and retains the HUD preview', async ({
   page,
 }) => {
   await page.goto('/');
@@ -18,6 +18,14 @@ test('preparation preserves choices, guards readiness and opens the real HUD mod
   await page.getByRole('button', { name: 'Đổi hồ sơ' }).click();
   await page.getByRole('button', { name: /Làm quen ca trực/ }).click();
   await page.getByRole('button', { name: 'Dùng hồ sơ này' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Hồ sơ triển khai · Huấn luyện — không nhận thưởng' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Chuẩn bị', exact: true }).click();
+  await expect(page.getByRole('combobox', { name: 'Loại nhiệm vụ', exact: true })).toHaveValue(
+    'training',
+  );
+  await page.getByRole('button', { name: 'Về trạm', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Làm quen ca trực' })).toBeVisible();
   await page.getByRole('button', { name: 'Đánh dấu sẵn sàng', exact: true }).click();
   await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).click();
