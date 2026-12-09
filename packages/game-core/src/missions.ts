@@ -17,6 +17,7 @@ import {
   type ObjectiveMetric,
   type ObjectiveProgress,
 } from '@da-hanh/shared';
+import { type CharacterAuthority, characterReduction } from './characters.js';
 import { CaptureSession } from './resonance.js';
 import { MemoryMissionSettlement, type MissionSettlementStore } from './mission-settlement.js';
 
@@ -59,6 +60,7 @@ export class MissionSystem {
   private readonly cargo: MissionCargo[];
   private readonly channels = new Map<string, Channel>();
   private readonly facts: Fact[] = [];
+  private readonly visited = new Map<string, Set<string>>();
   private readonly discoveries = new Map<string, Set<string>>();
   private readonly last = new Map<string, { command: string; receipt: MissionReceipt }>();
   private launch: { operator: string; elapsed: number; duration: number; revision: number } | null =
@@ -73,6 +75,7 @@ export class MissionSystem {
     catalog: MissionCatalog,
     dependencies: MissionDependencies,
     private readonly settlement: MissionSettlementStore = new MemoryMissionSettlement(),
+    private readonly characters?: CharacterAuthority,
   ) {
     this.catalog = freeze(copy(catalog));
     this.definition = (
@@ -157,7 +160,8 @@ export class MissionSystem {
       },
       drain: (actorId, dt) => {
         const a = this.actors.get(actorId);
-        if (a) a.battery = Math.max(0, a.battery - dt * 0.2);
+        if (a)
+          a.battery = Math.max(0, a.battery - dt * 0.2 * (1 - this.reduction(actorId, 'drain')));
       },
     };
     this.capture = new CaptureSession(
@@ -191,6 +195,18 @@ export class MissionSystem {
       exposure: 0,
       battery: 100,
     });
+    if (this.characters) {
+      const p = this.characters.player(id);
+      const actor = this.actors.get(id)!;
+      actor.character = {
+        roleId: p.snapshot().selectedRole,
+        activeUntil: 0,
+        readyAt: 0,
+        trail: [],
+      };
+      actor.battery = p.role().stats.batteryCapacity;
+    }
+    this.visited.set(id, new Set([this.catalog.extractionNode]));
     this.discoveries.set(id, new Set());
     this.capture.join(id);
     this.resetReady();
@@ -228,6 +244,10 @@ export class MissionSystem {
     const a = this.actors.get(id);
     if (!a || !a.connected || this.disposed || this.manifest) return;
     a.connected = false;
+    if (a.character) {
+      a.character.activeUntil = 0;
+      a.character.trail = [];
+    }
     a.disconnectedAt = this.sessionTime;
     this.drop(id);
     this.capture.leave(id);
@@ -248,6 +268,10 @@ export class MissionSystem {
     const a = this.actors.get(id);
     if (!a || a.status !== 'Active' || !this.playable() || this.manifest) return;
     a.status = 'Downed';
+    if (a.character) {
+      a.character.activeUntil = 0;
+      a.character.trail = [];
+    }
     a.downedAt = this.time;
     this.drop(id);
     this.revision++;
@@ -258,7 +282,13 @@ export class MissionSystem {
   settle(): MissionError | null {
     if (!this.manifest || this.disposed) return 'phase';
     try {
-      this.rewards = this.settlement.settle(this.manifest);
+      const rewards = this.settlement.settle(this.manifest);
+      this.characters?.settle(
+        this.manifest,
+        rewards,
+        new Map([...this.actors.values()].map((a) => [a.id, a.character?.roleId ?? 'scout'])),
+      );
+      this.rewards = rewards;
     } catch {
       return 'settlement';
     }
@@ -312,6 +342,16 @@ export class MissionSystem {
       return null;
     }
     if (!actor.connected || actor.status === 'Abandoned' || actor.status === 'Lost') return 'actor';
+    if (action.type === 'character') {
+      if (!this.characters) return 'invalid';
+      const editable = ['Created', 'Preparing'].includes(this.phase);
+      const error = this.characters.player(id).command(action.action, editable);
+      if (error) return error;
+      actor.character!.roleId = this.characters.player(id).snapshot().selectedRole;
+      actor.battery = this.characters.player(id).role().stats.batteryCapacity;
+      this.resetReady();
+      return null;
+    }
     if (action.type === 'prepare') {
       if (this.phase !== 'Created') return 'phase';
       this.phase = 'Preparing';
@@ -374,13 +414,19 @@ export class MissionSystem {
       return this.channel(id, 'revive', target.id, this.catalog.rules.reviveSeconds);
     }
     if (!this.active(id)) return 'actor';
+    if (action.type === 'ability') return this.activateAbility(id);
     if (action.type === 'move') {
       if (
         this.reserved === id ||
         !this.catalog.nodes.find((n) => n.id === actor.nodeId)?.links.includes(action.nodeId)
       )
         return 'position';
-      return this.channel(id, 'move', action.nodeId, this.catalog.rules.travelSeconds);
+      return this.channel(
+        id,
+        'move',
+        action.nodeId,
+        this.catalog.rules.travelSeconds * (1 - this.reduction(id, 'travel')),
+      );
     }
     if (action.type === 'capture') {
       if (this.phase !== 'Exploring') return 'phase';
@@ -400,11 +446,20 @@ export class MissionSystem {
       if (
         task === 'support' &&
         ![...this.actors.values()].some(
-          (a) => a.nodeId === actor.nodeId && a.status === 'Active' && a.battery < 100,
+          (a) =>
+            a.nodeId === actor.nodeId &&
+            a.status === 'Active' &&
+            a.battery < this.batteryCapacity(a.id),
         )
       )
         return 'notReady';
-      return this.channel(id, 'task', actor.nodeId, this.catalog.rules.taskSeconds);
+      return this.channel(
+        id,
+        'task',
+        actor.nodeId,
+        this.catalog.rules.taskSeconds *
+          (task === 'research' ? 1 - this.reduction(id, 'research', 'focus') : 1),
+      );
     }
     if (action.type === 'launch') {
       if (this.phase !== 'Exploring' || actor.nodeId !== this.catalog.extractionNode)
@@ -438,7 +493,12 @@ export class MissionSystem {
     if (actor.nodeId !== this.catalog.extractionNode || this.launch) return 'position';
     if (action.type === 'deposit') {
       if (item.owner !== id || item.custody !== 'carried') return 'custody';
-      return this.channel(id, 'deposit', item.id, this.catalog.rules.depositSeconds);
+      return this.channel(
+        id,
+        'deposit',
+        item.id,
+        this.catalog.rules.depositSeconds * (1 - this.reduction(id, 'deposit', 'steady')),
+      );
     }
     if (action.type === 'withdraw') {
       if (item.custody !== 'escrow' || this.carried(id)) return 'custody';
@@ -448,6 +508,74 @@ export class MissionSystem {
       return null;
     }
     return 'invalid';
+  }
+  private batteryCapacity(id: string): number {
+    return this.characters?.player(id).role().stats.batteryCapacity ?? 100;
+  }
+  private reduction(
+    id: string,
+    effect: 'travel' | 'drain' | 'research' | 'deposit',
+    activeKind?: 'focus' | 'steady',
+  ): number {
+    if (!this.characters) return 0;
+    const p = this.characters.player(id),
+      actor = this.actors.get(id)!;
+    const base = characterReduction(this.characters.catalog, p.snapshot(), effect);
+    const active =
+      activeKind &&
+      p.role().active.kind === activeKind &&
+      actor.character &&
+      actor.character.activeUntil > this.time
+        ? p.role().active.power
+        : 0;
+    return Math.min(this.characters.catalog.powerCap, base + active);
+  }
+  private activateAbility(id: string): MissionError | null {
+    const a = this.actors.get(id)!;
+    if (!this.characters || !a.character) return 'invalid';
+    if (this.phase !== 'Exploring') return 'phase';
+    if (this.channels.has(id) || this.reserved === id || this.time < a.character.readyAt)
+      return 'busy';
+    const p = this.characters.player(id),
+      c = this.characters.catalog,
+      role = p.role(),
+      active = role.active;
+    let trail: string[] = [];
+    if (active.kind === 'trail') {
+      const queue = [[a.nodeId]],
+        seen = new Set<string>();
+      while (queue.length) {
+        const path = queue.shift()!,
+          node = path[path.length - 1]!;
+        if (seen.has(node)) continue;
+        seen.add(node);
+        if (node === this.catalog.extractionNode) {
+          trail = path;
+          break;
+        }
+        for (const next of this.catalog.nodes.find((n) => n.id === node)!.links) {
+          if (this.visited.get(id)!.has(next) && !seen.has(next)) queue.push([...path, next]);
+        }
+      }
+      if (trail.length < 2) return 'notReady';
+    }
+    if (active.kind === 'battery') {
+      if (a.battery >= role.stats.batteryCapacity) return 'notReady';
+      a.battery = Math.min(role.stats.batteryCapacity, a.battery + active.power);
+    }
+    if (
+      active.kind === 'focus' &&
+      (this.catalog.nodes.find((n) => n.id === a.nodeId)?.task !== 'research' ||
+        this.facts.some((f) => f.metric === 'research' && f.key === a.nodeId))
+    )
+      return 'notReady';
+    if (active.kind === 'steady' && !this.carried(id)) return 'notReady';
+    a.character.trail = trail;
+    a.character.activeUntil =
+      this.time + active.durationSeconds * (1 + characterReduction(c, p.snapshot(), 'duration'));
+    a.character.readyAt =
+      this.time + active.cooldownSeconds * (1 - characterReduction(c, p.snapshot(), 'cooldown'));
+    return null;
   }
   private leader(): string | undefined {
     return [...this.actors.values()].find((a) => a.connected && a.status === 'Active')?.id;
@@ -550,6 +678,9 @@ export class MissionSystem {
     if (!this.playable()) return;
     this.time += dt;
     for (const a of this.actors.values()) {
+      if (a.character && this.time >= a.character.activeUntil) a.character.trail = [];
+    }
+    for (const a of this.actors.values()) {
       if (
         a.status === 'Downed' &&
         this.time - a.downedAt! + epsilon >= this.catalog.rules.bleedoutSeconds
@@ -591,6 +722,7 @@ export class MissionSystem {
       }
       if (c.type === 'move') {
         a.nodeId = c.target;
+        this.visited.get(id)!.add(c.target);
         this.channels.delete(id);
       }
       if (c.type === 'deposit') {
@@ -630,10 +762,12 @@ export class MissionSystem {
           if (task === 'support') {
             const recipients = [...this.actors.values()].filter(
               (member) =>
-                member.nodeId === c.target && member.status === 'Active' && member.battery < 100,
+                member.nodeId === c.target &&
+                member.status === 'Active' &&
+                member.battery < this.batteryCapacity(member.id),
             );
             if (recipients.length) {
-              for (const member of recipients) member.battery = 100;
+              for (const member of recipients) member.battery = this.batteryCapacity(member.id);
               this.record(task, c.target, participants);
             }
           } else this.record(task, c.target, participants);
@@ -762,6 +896,13 @@ export class MissionSystem {
   snapshot(): MissionSnapshot {
     const objectives = this.manifest?.objectives ?? this.objectives();
     return copy({
+      ...(this.characters
+        ? {
+            characters: Object.fromEntries(
+              [...this.actors.keys()].map((id) => [id, this.characters!.player(id).snapshot()]),
+            ),
+          }
+        : {}),
       id: this.id,
       phase: this.phase,
       definition: {

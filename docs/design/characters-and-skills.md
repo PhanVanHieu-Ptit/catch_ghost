@@ -1,5 +1,14 @@
 # Nhân vật, nghề nghiệp và kỹ năng
 
+**Runtime 09/12/2026:** [Character & Progression System](../CHARACTER_PROGRESSION_SYSTEM.md)
+đã nối Mission Operations: Trinh sát, Kỹ thuật viên, Nhà nghiên cứu, Người vận
+chuyển; XP/level, research rank, mastery, achievement, unlock, skill upgrade và
+respec, UI VI/EN, save solo có version và server-owned room-session profiles.
+Tuning `cfg.charactersRuntime` / `config/characters.*` là nguồn runtime. Nghề,
+skill và công thức progression của proposal cũ bên dưới được lưu làm lịch sử,
+không ghi đè runtime này. Chưa account/DB hoặc nối mission 3D; chưa playtest balance.
+
+
 **Ưu tiên:** P0 điều tra viên, movement/downed; P1 đầy đủ nghề; P2 ngoại hình mở rộng.
 Phụ thuộc: [contract](design-contract.md), [equipment](inventory-and-equipment.md).
 Tuning: `cfg.player`, `cfg.economy.upgradePowerCapRatio`, `content.professions`.

@@ -1,7 +1,8 @@
+import { useStore } from 'zustand';
+import { localCharacters } from '@/runtime/CharacterProgression';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Logger } from '@da-hanh/shared';
 import {
-  CharacterCard,
   ConfirmDialog,
   EmptyState,
   EquipmentSlot,
@@ -30,6 +31,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const CharacterScreen = lazy(() => import('./CharacterScreen'));
 const InventoryPanel = lazy(() => import('./InventoryPanel'));
 const MissionOperations = lazy(() => import('./MissionOperations'));
 const PrototypeGame = lazy(() => import('./PrototypeGame'));
@@ -74,6 +76,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   if (screen === 'inventory' && !inventoryVisited) setInventoryVisited(true);
   useEffect(() => {
     if (location.hash === '#inventory') navigate('inventory');
+    if (location.hash === '#characters') navigate('characters');
   }, [navigate]);
   const [inventoryTab, setInventoryTab] = useState<'tools' | 'artifacts'>('tools');
   const [outcome, setOutcome] = useState<'success' | 'withdrawn' | 'lost'>('success');
@@ -86,10 +89,19 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const mounted = useRef(true);
   const loadingId = useRef(0);
   useEffect(() => {
-    const syncMapLink = () => setMapViewer(new URLSearchParams(location.hash.slice(1)).has('map'));
-    window.addEventListener('hashchange', syncMapLink);
-    return () => window.removeEventListener('hashchange', syncMapLink);
-  }, []);
+    const syncLink = () => {
+      setMapViewer(new URLSearchParams(location.hash.slice(1)).has('map'));
+      setMissionOperations(location.hash === '#missions');
+      setCaptureLab(location.hash === '#capture');
+      setAnomalyLab(location.hash === '#anomaly');
+      setGhostLab(location.hash === '#ghosts');
+      setArtifactLab(location.hash === '#artifacts');
+      if (location.hash === '#characters') navigate('characters');
+      if (location.hash === '#inventory') navigate('inventory');
+    };
+    window.addEventListener('hashchange', syncLink);
+    return () => window.removeEventListener('hashchange', syncLink);
+  }, [navigate]);
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -169,7 +181,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       if (mounted.current && request === loadingId.current) setLoadState('error');
     }
   };
-  const profile = professions[state.character] ?? professions[0]!;
+  const selectedRole = useStore(localCharacters.store, (s) => s.profile.selectedRole);
+  const profile = professions.find((p) => p.id === selectedRole) ?? professions[0]!;
   const changeScreen = (next: Screen) => {
     loadingId.current++;
     setLoadState('idle');
@@ -465,19 +478,13 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
               )}
               {screen === 'characters' && (
                 <>
-                  <div className="character-grid">
-                    {professions.map((entry, index) => (
-                      <CharacterCard
-                        key={entry.id}
-                        index={index}
-                        name={t(entry.name)}
-                        role={`${t('characters')} / 0${index + 1}`}
-                        description={t(entry.description)}
-                        selected={state.character === index}
-                        onSelect={() => state.selectCharacter(index)}
-                      />
-                    ))}
-                  </div>
+                  <Suspense fallback={<p role="status">{t('engineLoading')}</p>}>
+                    <CharacterScreen
+                      embedded
+                      onExit={() => state.back()}
+                      onMission={() => setMissionOperations(true)}
+                    />
+                  </Suspense>
                   <div className="page-action-bar">
                     <p>
                       <span className="muted">{t('selectedProfile')}:</span> {t(profile.name)}

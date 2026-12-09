@@ -1,6 +1,11 @@
 import { Room, type Client } from '@colyseus/core';
-import { FixedStepRunner, MemoryMissionSettlement, MissionSystem } from '@da-hanh/game-core';
-import { captureTuning, ghostCatalog, missionCatalog } from '@da-hanh/content';
+import {
+  CharacterAuthority,
+  FixedStepRunner,
+  MemoryMissionSettlement,
+  MissionSystem,
+} from '@da-hanh/game-core';
+import { characterCatalog, captureTuning, ghostCatalog, missionCatalog } from '@da-hanh/content';
 import { missionCommandSchema } from '@da-hanh/protocol';
 
 // Shared across rooms in this process. Account authentication and durable DB storage are separate work.
@@ -15,6 +20,7 @@ export class MissionRoom extends Room {
       missionCatalog,
       { ghost: ghostCatalog.ghosts[0]!, capture: captureTuning },
       settlement,
+      new CharacterAuthority(characterCatalog),
     );
     let publish = 0;
     const runner = new FixedStepRunner({ fixedStepHz: 30, maxCatchupSteps: 10 }, (dt) => {

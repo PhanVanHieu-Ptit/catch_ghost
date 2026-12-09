@@ -168,5 +168,11 @@
     "source": "../../../packages/content/src/missions.default.json",
     "contract": "../../MISSION_SYSTEM.md",
     "legacy": "Proposal missions/extraction/economy remain archived; this board snapshots its own rules. Not a 3D world or durable account service."
+  },
+  "charactersRuntime": {
+    "status": "implemented-mission-characters",
+    "source": "../../../packages/content/src/characters.default.json",
+    "contract": "../../CHARACTER_PROGRESSION_SYSTEM.md",
+    "legacy": "The professions/upgrades proposal is archived. Runtime uses four requested roles, local solo save and room-session online profiles. No account database or 3D mission integration."
   }
 }

@@ -210,3 +210,13 @@ Dạ Hành theo yêu cầu Mission/Extraction. Các template và balance là n�
 runtime thử nghiệm, chưa canon hoặc playtest. Reuse giao diện capture và ghost
 catalog nội bộ, không nhập tài sản bên ngoài, không sao chép bản đồ/IP khác.
 Provenance: `dh-mission-operations-001` trong `assets/licenses.json`.
+
+## Character files — DH-DES-CHAR-002
+
+Ngày 09/12/2026, Codex triển khai bốn vai trò do chủ dự án chỉ định, cây kỹ năng,
+XP/rank/mastery/achievement, cosmetic color variants và giao diện hồ sơ Trạm 13.
+Typography, CSS phù hiệu và ký hiệu Unicode hệ thống, nội dung VI/EN được viết
+trực tiếp; không nhập font/model/texture/audio, không dùng tên hoặc hình tượng
+IP khác. Ngoại hình hiện là preview màu phù hiệu, chưa có model 3D. Balance là
+đề xuất chưa playtest. Manifest `dh-character-files-001` ghi file thật; không tự
+gán giấy phép công khai. Contract: [Character & Progression](CHARACTER_PROGRESSION_SYSTEM.md).

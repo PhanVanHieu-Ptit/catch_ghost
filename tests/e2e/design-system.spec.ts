@@ -244,7 +244,7 @@ test.describe('touch interaction', () => {
   }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Chuẩn bị ca trực' }).tap();
-    await page.getByRole('button', { name: /Vận tải viên/ }).tap();
+    await page.getByRole('button', { name: /Người vận chuyển/ }).tap();
     await page.getByRole('button', { name: 'Đến phòng chuẩn bị' }).tap();
     await page.getByRole('button', { name: 'Máy quét dấu vết', exact: true }).tap();
     await page
