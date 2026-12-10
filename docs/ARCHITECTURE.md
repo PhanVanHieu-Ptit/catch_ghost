@@ -1,5 +1,14 @@
 # Kiến trúc mục tiêu
 
+**Runtime 10/12/2026 — Economy & Persistence:** [Contract triển khai](ECONOMY_PERSISTENCE_SYSTEM.md)
+có bốn resource balances, Artifact Collections, Shop/Crafting/Upgrade/Collection UI,
+ledger idempotent, IndexedDB solo với migration/backup/recovery và PostgreSQL
+server-side tùy chọn qua DATABASE_URL. Guest capability do server cấp; settlement
+roster atomic, journal/retry và row locking. Tuning `economy.default.json` thay
+proposal economy trong phạm vi kho tiếp vận. Ngân sách Character/Base và loadout
+cũ vẫn độc lập; chưa persistent XP/skills online hoặc hoàn tất M3. Các ghi chú
+runtime cũ bên dưới mô tả hiện trạng tại ngày viết và được cập nhật bởi mục này.
+
 **Runtime 09/12/2026 — Base Hub:** [Trạm Điều Tra Số 13](BASE_HUB_SYSTEM.md) có tám khu vực 3D solo, quầy tương tác dùng motor hiện có, nghiên cứu/chăm sóc không phạt offline, chế tạo/kho căn cứ, nâng cấp, trang trí và save versioned. Phòng điều hành nối nhiệm vụ và lời mời Colyseus thật. Tuning `cfg.baseRuntime` thay proposal base cũ trong phạm vi hub; chưa shared online base, ví hợp nhất, transfer loadout hoặc DB. Chưa hoàn tất gate Persistent MVP.
 
 **Runtime 09/12/2026:** [Character & Progression System](CHARACTER_PROGRESSION_SYSTEM.md)

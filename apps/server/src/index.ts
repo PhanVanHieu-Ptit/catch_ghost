@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { PostgresEconomy } from './persistence/PostgresEconomy.js';
 import { createLogger, toError } from '@da-hanh/shared';
 import { parseServerEnv } from './config/env.js';
 import { createGameServer, listen } from './server.js';
@@ -12,7 +13,22 @@ try {
   const log = createLogger('server', env.LOG_LEVEL, (record) => {
     console.log(JSON.stringify({ time: new Date().toISOString(), ...record }));
   });
-  const server = createGameServer(env.NODE_ENV !== 'production');
+  const persistence = env.DATABASE_URL ? new PostgresEconomy(env.DATABASE_URL) : undefined;
+  if (persistence) {
+    try {
+      await persistence.migrate();
+    } catch (error) {
+      await persistence.close();
+      throw error;
+    }
+    await persistence.recoverPending().catch(() => log('error', 'persistence.retry_failed'));
+  }
+  const worker = persistence
+    ? setInterval(() => {
+        void persistence.recoverPending().catch(() => log('error', 'persistence.retry_failed'));
+      }, 5000)
+    : undefined;
+  const server = createGameServer(env.NODE_ENV !== 'production', persistence);
   let stopping = false;
   const shutdown = async (reason: string, failed = false) => {
     if (stopping) return;
@@ -20,7 +36,9 @@ try {
     log(failed ? 'error' : 'info', 'server.stopping', { reason });
     const deadline = setTimeout(() => process.exit(1), 10_000);
     deadline.unref();
+    if (worker) clearInterval(worker);
     await server.gracefullyShutdown(false);
+    await persistence?.close();
     clearTimeout(deadline);
     process.exitCode = failed ? 1 : 0;
   };

@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "maxBalance": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000
+    },
+    "maxStock": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999
+    },
+    "starter": {
+      "type": "object",
+      "properties": {
+        "credits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "research": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "fragments": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "materials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "credits",
+        "research",
+        "fragments",
+        "materials"
+      ],
+      "additionalProperties": false
+    },
+    "rewards": {
+      "type": "object",
+      "properties": {
+        "materialsPerArtifact": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "fragmentsPerSpirit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "materialsPerArtifact",
+        "fragmentsPerSpirit"
+      ],
+      "additionalProperties": false
+    },
+    "shop": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "cost": {
+            "type": "object",
+            "properties": {
+              "credits": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "research": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "fragments": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "materials": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              }
+            },
+            "required": [
+              "credits",
+              "research",
+              "fragments",
+              "materials"
+            ],
+            "additionalProperties": false
+          },
+          "ingredients": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            }
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cost",
+          "ingredients",
+          "output",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "cost": {
+            "type": "object",
+            "properties": {
+              "credits": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "research": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "fragments": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "materials": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000
+              }
+            },
+            "required": [
+              "credits",
+              "research",
+              "fragments",
+              "materials"
+            ],
+            "additionalProperties": false
+          },
+          "ingredients": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            }
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cost",
+          "ingredients",
+          "output",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "upgrades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "costs": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "credits": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "research": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "fragments": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "materials": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "credits",
+                "research",
+                "fragments",
+                "materials"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "costs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "cargoIds": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cargoIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strings": {
+      "type": "object",
+      "properties": {
+        "vi": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "en": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "maxBalance",
+    "maxStock",
+    "starter",
+    "rewards",
+    "shop",
+    "recipes",
+    "upgrades",
+    "collections",
+    "strings"
+  ],
+  "additionalProperties": false
+}

@@ -52,3 +52,21 @@ services:
           path: ./apps/client/package.json
         - action: rebuild
           path: ./apps/server/package.json
+  postgres:
+    image: postgres:18-alpine
+    profiles: [persistence]
+    environment:
+      POSTGRES_USER: da_hanh
+      POSTGRES_PASSWORD: da_hanh_dev
+      POSTGRES_DB: da_hanh
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - progression-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U da_hanh -d da_hanh']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  progression-postgres:

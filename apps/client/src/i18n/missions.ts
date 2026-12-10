@@ -1,10 +1,10 @@
 import type { Locale } from '@da-hanh/shared';
 const vi = {
-  settlement: 'Chưa quyết toán được. Hãy thử lại; kết quả đã chốt được giữ nguyên.',
+  settlement: 'Kết quả chưa lưu xong. Hệ thống đang thử lại; giữ trang mở để hoàn tất.',
   title: 'Điều hành nhiệm vụ',
   back: 'Về trạm',
   scope:
-    'Bản vận hành nhiệm vụ trên sơ đồ Ga tàu số 0. Simulation solo hoặc phòng server 1–4 người; chưa nối cảnh 3D, AI chiến đấu hay tài khoản bền vững. Thưởng được giữ trong bộ nhớ phiên.',
+    'Điều hành nhiệm vụ trên sơ đồ Ga tàu số 0 cho 1–4 người. Thưởng solo tự lưu vào kho tiếp vận. Thưởng online được lưu lâu dài khi máy chủ bật hỗ trợ tài khoản. Cảnh nhiệm vụ 3D và AI chiến đấu chưa được kết nối.',
   solo: 'Nhiệm vụ solo mới',
   host: 'Tạo phòng nhiệm vụ',
   join: 'Vào phòng',
@@ -116,11 +116,11 @@ const vi = {
 };
 export type MissionCopyKey = keyof typeof vi;
 const en: Record<MissionCopyKey, string> = {
-  settlement: 'Settlement failed. Retry using the saved mission result.',
+  settlement: 'Results are not saved yet. Retrying; keep this page open to finish.',
   title: 'Mission operations',
   back: 'Back to station',
   scope:
-    'Playable operations board for Station Zero. Solo simulation or a server room for 1–4 investigators; 3D scenes, combat AI and durable accounts are not connected. Rewards are held in session memory.',
+    'Station Zero operations for 1–4 investigators. Solo rewards auto-save to supply storage. Online rewards persist when the server supports accounts. Mission 3D scenes and combat AI are not connected yet.',
   solo: 'New solo mission',
   host: 'Create mission room',
   join: 'Join room',

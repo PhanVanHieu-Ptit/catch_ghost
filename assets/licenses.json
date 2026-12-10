@@ -255,6 +255,25 @@
       "modifications": "Original primitive architecture, spirit links, artifact displays, decoration shapes, movement markers and bilingual copy authored directly in code. Reuses internal controller and ghost names.",
       "createdOrAcquiredOn": "2026-12-09",
       "provenanceNotes": "Functional solo blockout; no external models, textures, fonts, recordings or reference IP assets. Tuning has not been playtested."
+    },
+    {
+      "id": "dh-economy-interface-001",
+      "paths": [
+        "apps/client/src/app/EconomyScreen.tsx",
+        "apps/client/src/app/economy.css",
+        "apps/client/src/i18n/economy.ts",
+        "packages/content/src/economy.default.json"
+      ],
+      "kind": "code-native-interface-and-vector",
+      "title": "Station 13 supply and archive cabinet interface",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#economy--archive-ui--dh-des-economy-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#economy--archive-ui--dh-des-economy-001",
+      "attribution": "",
+      "modifications": "Original CSS layout, cabinet lighting, SVG bell/case and VI/EN copy authored in the repository.",
+      "createdOrAcquiredOn": "2026-12-10",
+      "provenanceNotes": "No external image, font, model or audio assets imported. Existing project design tokens reused."
     }
   ]
 }

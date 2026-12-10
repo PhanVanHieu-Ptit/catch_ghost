@@ -1,3 +1,4 @@
+import { economyTranslate } from '@/i18n/economy';
 import { localBase } from '@/runtime/BaseController';
 import { baseTranslate } from '@/i18n/base';
 import { useStore } from 'zustand';
@@ -33,6 +34,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const EconomyScreen = lazy(() => import('./EconomyScreen'));
 const BaseHub = lazy(() => import('./BaseHub'));
 const CharacterScreen = lazy(() => import('./CharacterScreen'));
 const InventoryPanel = lazy(() => import('./InventoryPanel'));
@@ -61,6 +63,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [economy, setEconomy] = useState(() => location.hash === '#economy');
   const [baseHub, setBaseHub] = useState(() => location.hash === '#base');
   const [missionInvite, setMissionInvite] = useState(false);
   const [returnToBase, setReturnToBase] = useState(false);
@@ -150,7 +153,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       !captureLab &&
       !anomalyLab &&
       !missionOperations &&
-      !baseHub,
+      !baseHub &&
+      !economy,
   );
 
   const check = async () => {
@@ -199,6 +203,18 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (economy)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <EconomyScreen
+          serverUrl={serverUrl}
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setEconomy(false);
+          }}
+        />
+      </Suspense>
+    );
   if (baseHub)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -407,6 +423,14 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <h2>{t('heroLine2')}</h2>
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
+                    <GameButton
+                      onClick={() => {
+                        history.replaceState(null, '', '#economy');
+                        setEconomy(true);
+                      }}
+                    >
+                      {economyTranslate(locale, 'launch')}
+                    </GameButton>
                     <GameButton
                       onClick={() => {
                         history.replaceState(null, '', '#base');
