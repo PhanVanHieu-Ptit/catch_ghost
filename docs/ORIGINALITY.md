@@ -231,3 +231,11 @@ model/texture/font/âm thanh hoặc bố cục của IP khác. Các tên loài d
 nội bộ sẵn có. Đây là blockout chức năng, không artwork cuối hoặc canon bổ
 sung đã phê duyệt; balance chưa playtest. Manifest `dh-base-hub-001` ghi file
 thực. Thiết kế hệ thống theo [Base Hub](BASE_HUB_SYSTEM.md).
+
+## Economy & Archive UI — DH-DES-ECONOMY-001
+
+Ngày 10/12/2026, Codex viết trực tiếp Shop/Crafting/Collection UI, VI/EN copy,
+CSS cabinet lighting, SVG chuông/hộp hồ sơ và catalog nội bộ theo yêu cầu chủ dự án.
+Không nhập ảnh, model, font, audio hoặc nội dung của IP khác. Tái sử dụng design
+tokens hiện có. Thiết kế balance mới chưa playtest hoặc xác nhận canon.
+Manifest `dh-economy-interface-001`; contract [Economy System](ECONOMY_PERSISTENCE_SYSTEM.md).

@@ -1,0 +1,130 @@
+.economy-screen {
+  max-width: 1160px;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--color-text);
+}
+.economy-screen header,
+.economy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.economy-actions {
+  justify-content: flex-start;
+}
+.economy-screen button,
+.economy-screen select,
+.economy-screen input,
+.economy-screen textarea {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+.economy-screen button {
+  cursor: pointer;
+}
+.economy-screen button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.economy-screen :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+.economy-screen [aria-pressed='true'],
+.economy-screen [aria-current='page'] {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+.economy-wallet {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+}
+.economy-wallet > div {
+  padding: 1.2rem;
+  background: var(--color-surface);
+}
+.economy-wallet dt {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.economy-wallet dd {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.4rem 0 0;
+  color: var(--color-teal);
+}
+.economy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.economy-card {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 1.4rem;
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.economy-card h3 {
+  margin-top: 0;
+}
+.economy-card small {
+  display: block;
+  margin-top: 0.6rem;
+}
+.economy-price {
+  color: var(--color-teal);
+}
+.economy-quantity {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.economy-quantity input {
+  width: 6rem;
+}
+.economy-screen textarea {
+  display: block;
+  width: 100%;
+  margin: 1rem 0;
+  box-sizing: border-box;
+}
+.economy-cabinet {
+  text-align: center;
+  padding: 3rem 1rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.economy-cabinet > span {
+  font-size: 4rem;
+}
+.economy-cabinet.light-1 {
+  border-color: #528778;
+}
+.economy-cabinet.light-2 {
+  border: 2px solid #9fc3b1;
+  background: #19362f;
+}
+.economy-cabinet.light-3 {
+  border: 3px solid #e1c58d;
+  background: #343024;
+}
+@media (max-width: 600px) {
+  .economy-wallet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

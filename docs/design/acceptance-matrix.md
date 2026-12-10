@@ -1,5 +1,28 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Economy & Persistence runtime — 10/12/2026
+
+Contract: [Economy & Persistence](../ECONOMY_PERSISTENCE_SYSTEM.md).
+Tuning: [economy.default.json](config/economy.default.json).
+
+| ID | Acceptance runtime | Bằng chứng |
+| --- | --- | --- |
+| EP-01 | Reward theo manifest/rules authority; training/abort zero; paid evidence không lặp | EconomySystem.test.ts, MissionSystem.test.ts |
+| EP-02 | Buy/craft/upgrade thiếu currency/ingredient, invalid quantity/ID, cap và max cấp reject nguyên transaction | EconomySystem.test.ts |
+| EP-03 | Cùng transaction ID retry không grant/debit lại; ID khác với revision cũ reject | EconomySystem.test.ts, PostgresEconomy.test.ts |
+| EP-04 | Whole roster rollback khi một ví không thể nhận; SQL receipt lỗi rollback cả stock/wallet | PostgresEconomy.test.ts, cần ECONOMY_TEST_DATABASE_URL |
+| EP-05 | Schema v1→v2 giữ backup; strict validation; corruption recovery/quarantine; không reset khi cả hai lỗi | EconomySystem.test.ts, economy-system.spec.ts |
+| EP-06 | IndexedDB serialize tab; storage failure không publish saved; Settlement chờ commit | EconomySystem.test.ts, economy-system.spec.ts |
+| EP-07 | PostgreSQL row locking + unique receipt; journal retry/restart; recover latest committed state | PostgresEconomy.test.ts |
+| EP-08 | Client không gửi amount/accountId/save online; guest token được kiểm; WebSocket mission settlement bền vững | PostgresEconomy.test.ts, economy-system.spec.ts |
+| EP-09 | Shop/Craft/Collection VI/EN, ownership/display/cabinet upgrades, stock thật, reload/import/export | economy-system.spec.ts |
+| EP-10 | Giá cố định, không paid loot box/login streak/offline decay; baseline mission vẫn free | Economy contract + catalog review |
+
+Test viewport 390px chỉ chứng minh browser layout; chưa QA thiết bị thật/WAN.
+Chưa hợp nhất ví Character/Base hoặc chuyển supply stock vào mission loadout;
+không đánh dấu PE-03/04 toàn bộ escrow/story/persistence proposal hay M3 hoàn tất.
+
+
 ## Mission & Extraction board — 08/12/2026
 
 | ID | Invariant runtime | Kiểm chứng |

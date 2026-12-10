@@ -174,3 +174,4 @@ export * from './inventory.js';
 export * from './missions.js';
 export * from './characters.js';
 export * from './base.js';
+export * from './economy.js';

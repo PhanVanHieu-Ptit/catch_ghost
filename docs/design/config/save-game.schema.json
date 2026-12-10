@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 2
+    },
+    "contentVersion": {
+      "type": "string",
+      "const": "economy-1.0.0"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "economy": {
+      "type": "object",
+      "properties": {
+        "wallet": {
+          "type": "object",
+          "properties": {
+            "credits": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "research": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "fragments": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "materials": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "credits",
+            "research",
+            "fragments",
+            "materials"
+          ],
+          "additionalProperties": false
+        },
+        "stock": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          }
+        },
+        "upgrades": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          }
+        },
+        "display": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paidDiscoveries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[a-zA-Z0-9_.:/-]+$"
+          }
+        },
+        "ledger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[a-zA-Z0-9_.:-]+$"
+              },
+              "fingerprint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              "delta": {
+                "type": "object",
+                "properties": {
+                  "credits": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  },
+                  "research": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  },
+                  "fragments": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  },
+                  "materials": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  }
+                },
+                "required": [
+                  "credits",
+                  "research",
+                  "fragments",
+                  "materials"
+                ],
+                "additionalProperties": false
+              },
+              "reward": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "missionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "^[a-zA-Z0-9_.:-]+$"
+                      },
+                      "playerId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "^[a-zA-Z0-9_.:-]+$"
+                      },
+                      "credits": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "research": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "breakdown": {
+                        "type": "object",
+                        "properties": {
+                          "artifacts": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "spirits": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "objectives": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "members": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "multiplier": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 10
+                          }
+                        },
+                        "required": [
+                          "artifacts",
+                          "spirits",
+                          "objectives",
+                          "members",
+                          "multiplier"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "missionId",
+                      "playerId",
+                      "credits",
+                      "research",
+                      "breakdown"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "fingerprint",
+              "revision",
+              "delta",
+              "reward"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "wallet",
+        "stock",
+        "upgrades",
+        "collections",
+        "display",
+        "paidDiscoveries",
+        "ledger"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "revision",
+    "economy"
+  ],
+  "additionalProperties": false
+}

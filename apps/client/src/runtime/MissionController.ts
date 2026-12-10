@@ -1,15 +1,13 @@
+import { localEconomy, ACCOUNT_TOKEN_KEY } from './EconomyController';
 import { localBase, baseGrantFromMission } from './BaseController';
 import { localCharacters } from './CharacterProgression';
 import { createStore } from 'zustand/vanilla';
 import { Client, type Room } from '@colyseus/sdk';
-import { FixedStepRunner, MemoryMissionSettlement, MissionSystem } from '@da-hanh/game-core';
+import { FixedStepRunner, MissionSystem } from '@da-hanh/game-core';
 import { captureTuning, ghostCatalog, missionCatalog } from '@da-hanh/content';
 import { MISSION_ROOM, missionCommandSchema } from '@da-hanh/protocol';
 import type { MissionAction, MissionError, MissionReceipt, MissionSnapshot } from '@da-hanh/shared';
 
-const localSettlement = new MemoryMissionSettlement(
-  (id) => localCharacters.authority.player(id).snapshot().paidDiscoveries,
-);
 interface MissionView {
   snapshot: MissionSnapshot | null;
   actorId: string;
@@ -44,7 +42,15 @@ export class MissionController {
       crypto.randomUUID(),
       missionCatalog,
       { ghost: ghostCatalog.ghosts[0]!, capture: captureTuning, definitionId },
-      localSettlement,
+      {
+        settle: (m) =>
+          localEconomy.settle(m, this.store.getState().actorId, () => {
+            if (this.disposed || this.system?.id !== m.missionId) return;
+            const error = this.system.settle();
+            this.store.setState({ error });
+            this.publishSolo();
+          }),
+      },
       localCharacters.authority,
     );
     system.addActor(this.store.getState().actorId);
@@ -58,6 +64,7 @@ export class MissionController {
       const now = performance.now();
       runner.advance((now - last) / 1000);
       last = now;
+      if (system.snapshot().manifest && system.snapshot().phase !== 'Settlement') system.settle();
       this.publishSolo();
     }, 100);
   }
@@ -66,14 +73,28 @@ export class MissionController {
     this.store.setState({ status: 'connecting' });
     try {
       const client = new Client(url);
+      let accountToken: string | null = null;
+      try {
+        accountToken = localStorage.getItem(ACCOUNT_TOKEN_KEY);
+      } catch {
+        /* server can issue a new guest capability */
+      }
+      const options = { definitionId, ...(accountToken ? { accountToken } : {}) };
       const room = roomId
-        ? await client.joinById(roomId)
-        : await client.create(MISSION_ROOM, { definitionId });
+        ? await client.joinById(roomId, options)
+        : await client.create(MISSION_ROOM, options);
       if (this.disposed) {
         await room.leave();
         return;
       }
       this.room = room;
+      room.onMessage<string>('account-token', (token) => {
+        try {
+          localStorage.setItem(ACCOUNT_TOKEN_KEY, token);
+        } catch {
+          this.store.setState({ error: 'settlement' });
+        }
+      });
       this.store.setState({ actorId: room.sessionId, roomId: room.roomId, status: 'active' });
       room.onMessage<MissionSnapshot>('mission-snapshot', (snapshot) => {
         if (!this.disposed) this.store.setState({ snapshot });
@@ -155,6 +176,10 @@ export class MissionController {
     this.store.setState({ snapshot });
     localCharacters.lock(['Loading', 'Exploring', 'Extraction'].includes(snapshot.phase));
     localCharacters.publish();
+    localEconomy.lock(
+      ['Loading', 'Exploring', 'Extraction'].includes(snapshot.phase) ||
+        (!!snapshot.manifest && snapshot.phase !== 'Settlement'),
+    );
     const grant = baseGrantFromMission(snapshot, this.store.getState().actorId);
     if (grant) void localBase.grant(grant);
   }
@@ -166,6 +191,7 @@ export class MissionController {
     if (this.system) {
       localCharacters.publish();
       localCharacters.lock(false);
+      localEconomy.lock(false);
     }
     this.system?.dispose();
     this.system = null;

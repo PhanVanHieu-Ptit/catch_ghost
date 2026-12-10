@@ -1,0 +1,131 @@
+{
+  "version": "economy-1.0.0",
+  "maxBalance": 1000000000,
+  "maxStock": 999,
+  "starter": {
+    "credits": 60,
+    "research": 0,
+    "fragments": 0,
+    "materials": 6
+  },
+  "rewards": {
+    "materialsPerArtifact": 2,
+    "fragmentsPerSpirit": 1
+  },
+  "shop": [
+    {
+      "id": "field-cell",
+      "name": "item.cell",
+      "cost": {
+        "credits": 20,
+        "research": 0,
+        "fragments": 0,
+        "materials": 0
+      },
+      "ingredients": {},
+      "output": "field-cell",
+      "quantity": 1
+    },
+    {
+      "id": "material-pack",
+      "name": "item.materials",
+      "cost": {
+        "credits": 15,
+        "research": 0,
+        "fragments": 0,
+        "materials": 0
+      },
+      "ingredients": {},
+      "output": "materials",
+      "quantity": 3
+    }
+  ],
+  "recipes": [
+    {
+      "id": "field-cell",
+      "name": "recipe.cell",
+      "cost": {
+        "credits": 5,
+        "research": 0,
+        "fragments": 0,
+        "materials": 2
+      },
+      "ingredients": {},
+      "output": "field-cell",
+      "quantity": 1
+    },
+    {
+      "id": "archive-plaque",
+      "name": "recipe.plaque",
+      "cost": {
+        "credits": 10,
+        "research": 5,
+        "fragments": 1,
+        "materials": 3
+      },
+      "ingredients": {
+        "field-cell": 1
+      },
+      "output": "archive-plaque",
+      "quantity": 1
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "archive-light",
+      "name": "upgrade.light",
+      "costs": [
+        {
+          "credits": 30,
+          "research": 0,
+          "fragments": 0,
+          "materials": 2
+        },
+        {
+          "credits": 60,
+          "research": 5,
+          "fragments": 0,
+          "materials": 4
+        },
+        {
+          "credits": 120,
+          "research": 10,
+          "fragments": 2,
+          "materials": 6
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "bell",
+      "name": "collection.bell",
+      "cargoIds": ["bell"]
+    },
+    {
+      "id": "special-case",
+      "name": "collection.case",
+      "cargoIds": ["special-case"]
+    }
+  ],
+  "strings": {
+    "vi": {
+      "item.cell": "Pin thực địa",
+      "item.materials": "Gói 3 vật liệu",
+      "recipe.cell": "Chế tạo pin thực địa",
+      "recipe.plaque": "Biển hồ sơ cộng hưởng",
+      "upgrade.light": "Ánh sáng tủ trưng bày",
+      "collection.bell": "Chuông thu hồi",
+      "collection.case": "Hộp vận chuyển đặc biệt"
+    },
+    "en": {
+      "item.cell": "Field cell",
+      "item.materials": "Pack of 3 materials",
+      "recipe.cell": "Craft field cell",
+      "recipe.plaque": "Resonance archive plaque",
+      "upgrade.light": "Display cabinet lighting",
+      "collection.bell": "Recovered bell",
+      "collection.case": "Special transport case"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import type { MissionManifest, MissionReward } from '@da-hanh/shared';
+import { RewardCalculator } from './economy.js';
 
 /** Authority-only repository. A DB adapter must commit receipt + wallet + paid discoveries in one transaction. */
 export interface MissionSettlementStore {
@@ -21,49 +22,8 @@ export class MemoryMissionSettlement implements MissionSettlementStore {
       const key = JSON.stringify([manifest.missionId, player.id]);
       const previous = receipts.get(key);
       if (previous) return previous;
-      const extracted = player.status === 'Extracted';
-      const enabled = !manifest.training && manifest.outcome !== 'SystemAbort';
-      const success = manifest.outcome === 'Success';
-      const r = manifest.rules;
-      const artifacts =
-        enabled && extracted
-          ? manifest.cargo.filter((c) => c.kind === 'artifact').reduce((s, c) => s + c.value, 0)
-          : 0;
-      const spirits =
-        enabled && extracted ? manifest.cargo.filter((c) => c.kind === 'spirit').length : 0;
-      const objectives =
-        enabled && extracted && success
-          ? r.contractBonus +
-            Math.min(
-              r.maxOptionalBonuses,
-              manifest.objectives.filter((o) => !o.required && o.state === 'Committed').length,
-            ) *
-              r.optionalBonus
-          : 0;
-      const members = enabled && extracted ? manifest.returned * r.returnBonus : 0;
       const codes = new Set([...(paid.get(player.id) ?? []), ...this.savedDiscoveries(player.id)]);
-      const unpaid = [...new Set(player.discoveries)].sort().filter((code) => !codes.has(code));
-      const payable = enabled
-        ? unpaid.slice(
-            0,
-            extracted ? unpaid.length : Math.floor(r.failureResearchCap / r.discoveryResearch),
-          )
-        : [];
-      const reward: MissionReward = Object.freeze({
-        missionId: manifest.missionId,
-        playerId: player.id,
-        credits: Math.floor(
-          (artifacts + spirits * r.captureCredits + objectives + members) * manifest.difficulty,
-        ),
-        research: spirits * r.captureResearch + payable.length * r.discoveryResearch,
-        breakdown: Object.freeze({
-          artifacts,
-          spirits: spirits * r.captureCredits,
-          objectives,
-          members,
-          multiplier: manifest.difficulty,
-        }),
-      });
+      const { reward, paid: payable } = RewardCalculator.mission(manifest, player.id, [...codes]);
       for (const code of payable) codes.add(code);
       paid.set(player.id, codes);
       const balance = balances.get(player.id) ?? { credits: 0, research: 0 };

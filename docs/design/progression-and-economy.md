@@ -1,5 +1,14 @@
 # Progression và Economy System
 
+**Runtime 10/12/2026 — Economy & Persistence:** [Contract triển khai](../ECONOMY_PERSISTENCE_SYSTEM.md)
+có bốn resource balances, Artifact Collections, Shop/Crafting/Upgrade/Collection UI,
+ledger idempotent, IndexedDB solo với migration/backup/recovery và PostgreSQL
+server-side tùy chọn qua DATABASE_URL. Guest capability do server cấp; settlement
+roster atomic, journal/retry và row locking. Tuning `economy.default.json` thay
+proposal economy trong phạm vi kho tiếp vận. Ngân sách Character/Base và loadout
+cũ vẫn độc lập; chưa persistent XP/skills online hoặc hoàn tất M3. Các ghi chú
+runtime cũ bên dưới mô tả hiện trạng tại ngày viết và được cập nhật bởi mục này.
+
 **Runtime 09/12/2026:** [Character & Progression System](../CHARACTER_PROGRESSION_SYSTEM.md)
 đã nối Mission Operations: Trinh sát, Kỹ thuật viên, Nhà nghiên cứu, Người vận
 chuyển; XP/level, research rank, mastery, achievement, unlock, skill upgrade và

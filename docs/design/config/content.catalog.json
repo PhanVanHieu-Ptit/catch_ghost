@@ -180,5 +180,11 @@
     "source": "../../../packages/content/src/base.default.json",
     "contract": "../../BASE_HUB_SYSTEM.md",
     "legacy": "Eight-area solo 3D hub with local persistence and real mission-room invitations. Base budget and storage are separate from character wallet and mission loadout; no shared online base or account database."
+  },
+  "economyRuntime": {
+    "status": "implemented-solo-indexeddb-optional-postgresql",
+    "source": "../../../packages/content/src/economy.default.json",
+    "contract": "../../ECONOMY_PERSISTENCE_SYSTEM.md",
+    "scope": "Supply wallet, deterministic crafting, collection cabinet; legacy base and character budgets remain independent. DATABASE_URL enables server-owned guest economy accounts."
   }
 }

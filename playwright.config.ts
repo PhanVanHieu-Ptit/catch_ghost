@@ -20,7 +20,14 @@ export default defineConfig({
       command: 'pnpm --filter @da-hanh/server start',
       url: `http://127.0.0.1:${serverPort}/health`,
       reuseExistingServer: false,
-      env: { HOST: '127.0.0.1', PORT: serverPort, NODE_ENV: 'test' },
+      env: {
+        HOST: '127.0.0.1',
+        PORT: serverPort,
+        NODE_ENV: 'test',
+        ...(process.env.ECONOMY_E2E_DATABASE_URL
+          ? { DATABASE_URL: process.env.ECONOMY_E2E_DATABASE_URL }
+          : {}),
+      },
     },
     {
       command: `pnpm --filter @da-hanh/client preview --port ${clientPort} --strictPort`,

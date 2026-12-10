@@ -12,14 +12,16 @@
   "dependencies": {
     "@colyseus/core": "0.18.30",
     "@colyseus/ws-transport": "0.18.5",
-    "@da-hanh/shared": "workspace:*",
-    "@da-hanh/protocol": "workspace:*",
-    "dotenv": "^17.2.3",
-    "zod": "^4.3.6",
+    "@da-hanh/content": "workspace:*",
     "@da-hanh/game-core": "workspace:*",
-    "@da-hanh/content": "workspace:*"
+    "@da-hanh/protocol": "workspace:*",
+    "@da-hanh/shared": "workspace:*",
+    "dotenv": "^17.2.3",
+    "pg": "8.23.1",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@colyseus/sdk": "0.18.10"
+    "@colyseus/sdk": "0.18.10",
+    "@types/pg": "8.23.1"
   }
 }
