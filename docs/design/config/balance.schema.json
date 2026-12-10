@@ -1629,6 +1629,9 @@
     },
     "baseRuntime": {
       "$ref": "base.schema.json"
+    },
+    "multiplayerRuntime": {
+      "$ref": "multiplayer.schema.json"
     }
   }
 }

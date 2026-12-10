@@ -1,0 +1,398 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { Client, type Room } from '@colyseus/sdk';
+import { multiplayerTuning } from '@da-hanh/content';
+import {
+  MULTIPLAYER_ROOM,
+  MULTIPLAYER_VERSION,
+  type LobbyAction,
+  type LobbyReceipt,
+  type PlayerSession,
+} from '@da-hanh/protocol';
+import {
+  PROTOCOL_VERSION,
+  type MatchState,
+  type MissionAction,
+  type MissionReceipt,
+} from '@da-hanh/shared';
+import { createGameServer, listen } from '../server.js';
+
+const server = createGameServer(false, undefined, {
+  ...multiplayerTuning,
+  readyCountdownSeconds: 0.25,
+  reconnectSeconds: 1,
+  abandonedRoomSeconds: 1.5,
+  idleRoomSeconds: 4,
+  resultsSeconds: 1.5,
+});
+let endpoint: string;
+beforeAll(async () => {
+  await listen(server, 0, '127.0.0.1');
+  const address = server.transport.server!.address();
+  if (!address || typeof address === 'string') throw new Error('Missing listener');
+  endpoint = `http://127.0.0.1:${address.port}`;
+});
+afterAll(async () => {
+  await server.gracefullyShutdown(false);
+});
+const version = { protocolVersion: PROTOCOL_VERSION, multiplayerVersion: MULTIPLAYER_VERSION };
+async function session(name = 'Investigator'): Promise<PlayerSession> {
+  const response = await fetch(`${endpoint}/multiplayer/session`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ...version, name }),
+  });
+  expect(response.status).toBe(200);
+  return response.json() as Promise<PlayerSession>;
+}
+async function list(): Promise<{ rooms: { id: string; code?: string; players: number }[] }> {
+  return (await fetch(`${endpoint}/multiplayer/rooms`)).json();
+}
+function observe(room: Room) {
+  room.reconnection.enabled = false;
+  let state: MatchState | null = null,
+    sequence = 0,
+    invalid = 0;
+  const lobby: LobbyReceipt[] = [],
+    match: MissionReceipt[] = [];
+  room.onMessage<MatchState>('room-snapshot', (s) => {
+    state = s;
+  });
+  room.onMessage<LobbyReceipt>('lobby-receipt', (r) => lobby.push(r));
+  room.onMessage<MissionReceipt>('match-receipt', (r) => match.push(r));
+  room.onMessage('network-invalid', () => {
+    invalid++;
+  });
+  return {
+    room,
+    get state() {
+      if (!state) throw new Error('No state');
+      return state;
+    },
+    get invalid() {
+      return invalid;
+    },
+    async wait(predicate: (s: MatchState) => boolean, timeout = 3000) {
+      await vi.waitFor(() => expect(state && predicate(state)).toBe(true), {
+        interval: 10,
+        timeout,
+      });
+    },
+    async send(action: LobbyAction) {
+      const n = ++sequence;
+      room.send('lobby-command', {
+        roomId: room.roomId,
+        sequence: n,
+        expectedRevision: state!.revision,
+        action,
+      });
+      await vi.waitFor(() => expect(lobby.some((r) => r.sequence === n)).toBe(true), {
+        interval: 10,
+      });
+      return lobby.find((r) => r.sequence === n)!;
+    },
+    async act(action: MissionAction) {
+      const n = ++sequence;
+      room.send('match-command', {
+        missionId: room.roomId,
+        sequence: n,
+        expectedRevision: state!.mission!.revision,
+        action,
+      });
+      await vi.waitFor(() => expect(match.some((r) => r.sequence === n)).toBe(true), {
+        interval: 10,
+      });
+      return match.find((r) => r.sequence === n)!;
+    },
+  };
+}
+async function host(
+  visibility: 'private' | 'public' = 'private',
+  capacity = 4,
+  identity?: PlayerSession,
+) {
+  const auth = identity ?? (await session());
+  const peer = observe(
+    await new Client(endpoint).create(MULTIPLAYER_ROOM, {
+      ...version,
+      token: auth.token,
+      visibility,
+      capacity,
+    }),
+  );
+  await peer.wait((s) => s.players.length === 1);
+  return Object.assign(peer, { auth });
+}
+async function join(roomId: string, code?: string, identity?: PlayerSession) {
+  const auth = identity ?? (await session('Teammate'));
+  return observe(
+    await new Client(endpoint).joinById(roomId, {
+      ...version,
+      token: auth.token,
+      ...(code ? { code } : {}),
+    }),
+  );
+}
+async function soloStart(a: Awaited<ReturnType<typeof host>>) {
+  expect((await a.send({ type: 'prepare' })).ok).toBe(true);
+  expect((await a.send({ type: 'ready', ready: true })).ok).toBe(true);
+  expect((await a.send({ type: 'start' })).ok).toBe(true);
+  await a.wait((s) => s.phase === 'Loading');
+  expect((await a.act({ type: 'loaded' })).ok).toBe(true);
+  await a.wait((s) => s.phase === 'Playing');
+}
+
+it('authenticates signed guest sessions, rejects forgery, incompatible versions and duplicate active identity', async () => {
+  const auth = await session();
+  const a = await host('public', 4, auth);
+  try {
+    const response = await fetch(`${endpoint}/multiplayer/session`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...version, name: 'Changed', token: auth.token }),
+    });
+    expect(await response.json()).toEqual(auth);
+    await expect(join(a.room.roomId, undefined, auth)).rejects.toThrow();
+    await expect(
+      new Client(endpoint).joinById(a.room.roomId, { ...version, token: `${auth.token}x` }),
+    ).rejects.toThrow();
+    await expect(
+      new Client(endpoint).joinById(a.room.roomId, {
+        ...version,
+        multiplayerVersion: 999,
+        token: (await session()).token,
+      }),
+    ).rejects.toThrow();
+    expect(a.state.players).toHaveLength(1);
+  } finally {
+    await a.room.leave();
+  }
+});
+it('lists only public rooms, hides private codes and enforces private invites even for direct room IDs', async () => {
+  const a = await host('private');
+  let b: ReturnType<typeof observe> | undefined;
+  try {
+    expect((await list()).rooms.some((r) => r.id === a.room.roomId)).toBe(false);
+    await expect(join(a.room.roomId)).rejects.toThrow();
+    const code = a.state.code;
+    const response = await fetch(`${endpoint}/multiplayer/join`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token: (await session()).token, code }),
+    });
+    expect(await response.json()).toEqual({ roomId: a.room.roomId });
+    b = await join(a.room.roomId, code);
+    await a.wait((s) => s.players.length === 2);
+    await b.wait((s) => s.players.length === 2);
+    expect((await b.send({ type: 'visibility', visibility: 'public' })).error).toBe('host');
+    expect((await a.send({ type: 'visibility', visibility: 'public' })).ok).toBe(true);
+    const entry = (await list()).rooms.find((r) => r.id === a.room.roomId)!;
+    expect(entry.players).toBe(2);
+    expect(entry.code).toBeUndefined();
+  } finally {
+    await b?.room.leave();
+    await a.room.leave();
+  }
+});
+it('caps concurrent reservations at four and also respects solo room capacity', async () => {
+  const a = await host('public');
+  const peers: ReturnType<typeof observe>[] = [];
+  try {
+    const attempts = await Promise.allSettled(Array.from({ length: 5 }, () => join(a.room.roomId)));
+    for (const result of attempts) if (result.status === 'fulfilled') peers.push(result.value);
+    expect(peers).toHaveLength(3);
+    await a.wait((s) => s.players.length === 4);
+    expect((await list()).rooms.some((r) => r.id === a.room.roomId)).toBe(false);
+  } finally {
+    await Promise.all(peers.map((p) => p.room.leave()));
+    await a.room.leave();
+  }
+  const solo = await host('public', 1);
+  await expect(join(solo.room.roomId)).rejects.toThrow();
+  await solo.room.leave();
+});
+it('requires every player ready, resets readiness on preparation changes, cancels countdown and freezes roster', async () => {
+  const a = await host('public'),
+    b = await join(a.room.roomId);
+  try {
+    await a.wait((s) => s.players.length === 2);
+    await b.wait((s) => s.players.length === 2);
+    await a.send({ type: 'prepare' });
+    await b.wait((s) => s.phase === 'Preparing');
+    expect((await a.send({ type: 'start' })).error).toBe('notReady');
+    await a.send({ type: 'ready', ready: true });
+    await b.wait((s) => s.players[0]!.ready);
+    await b.send({ type: 'character', character: 'researcher' });
+    await a.wait((s) => !s.players[0]!.ready);
+    expect((await a.send({ type: 'equipment', equipment: ['forged'] })).error).toBe('equipment');
+    await a.send({ type: 'ready', ready: true });
+    await b.wait((s) => s.players[0]!.ready);
+    await b.send({ type: 'ready', ready: true });
+    await a.wait((s) => s.players.every((p) => p.ready));
+    await a.send({ type: 'start' });
+    await b.wait((s) => s.startIn !== null);
+    await b.send({ type: 'ready', ready: false });
+    await a.wait((s) => s.startIn === null);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(a.state.phase).toBe('Preparing');
+    await b.send({ type: 'ready', ready: true });
+    await a.wait((s) => s.players.every((p) => p.ready));
+    await a.send({ type: 'start' });
+    await a.wait((s) => s.phase === 'Loading');
+    await b.wait((s) => s.phase === 'Loading');
+    await expect(join(a.room.roomId)).rejects.toThrow();
+    expect((await a.send({ type: 'character', character: 'carrier' })).error).toBe('phase');
+    expect(a.state.mission!.actors[1]!.character!.roleId).toBe('researcher');
+    await a.act({ type: 'loaded' });
+    await b.wait((s) => s.mission!.actors[0]!.loaded);
+    expect(a.state.phase).toBe('Loading');
+    await b.act({ type: 'loaded' });
+    await a.wait((s) => s.phase === 'Playing');
+  } finally {
+    await b.room.leave();
+    await a.room.leave();
+  }
+});
+it('rejects forged state and replayed messages without granting authority', async () => {
+  const a = await host();
+  try {
+    a.room.send('lobby-command', {
+      roomId: a.room.roomId,
+      sequence: 1,
+      expectedRevision: a.state.revision,
+      action: { type: 'ready', ready: true },
+      credits: 999,
+    });
+    await vi.waitFor(() => expect(a.invalid).toBe(1));
+    await soloStart(a);
+    a.room.send('match-command', {
+      missionId: a.room.roomId,
+      sequence: 999,
+      expectedRevision: a.state.mission!.revision,
+      action: { type: 'move', nodeId: 'archive' },
+      position: [99, 99, 99],
+    });
+    await vi.waitFor(() => expect(a.invalid).toBe(2));
+    expect((await a.act({ type: 'move', nodeId: 'archive' })).error).toBe('position');
+    expect(a.state.mission!.actors[0]!.nodeId).toBe('entry');
+    const command = {
+      missionId: a.room.roomId,
+      sequence: 10000,
+      expectedRevision: a.state.mission!.revision,
+      action: { type: 'cancel' },
+    };
+    a.room.send('match-command', command);
+    await a.wait((s) => s.mission!.revision > command.expectedRevision);
+    const revision = a.state.mission!.revision;
+    a.room.send('match-command', command);
+    await vi.waitFor(() => expect(a.invalid).toBe(3));
+    expect(a.state.mission!.revision).toBe(revision);
+  } finally {
+    await a.room.leave();
+  }
+});
+it('reconnects the same authoritative entity and equipment, reserving capacity while disconnected', async () => {
+  const a = await host('public', 2),
+    b = await join(a.room.roomId);
+  let resumed: ReturnType<typeof observe> | undefined;
+  try {
+    await a.wait((s) => s.players.length === 2);
+    const id = b.room.sessionId,
+      token = b.room.reconnectionToken;
+    b.room.connection.close();
+    await a.wait((s) => s.players.find((p) => p.id === id)?.connected === false);
+    await expect(join(a.room.roomId)).rejects.toThrow();
+    resumed = observe(await new Client(endpoint).reconnect(token));
+    await a.wait((s) => s.players.find((p) => p.id === id)?.connected === true);
+    expect(resumed.room.sessionId).toBe(id);
+    expect(a.state.players).toHaveLength(2);
+    expect(a.state.players.find((p) => p.id === id)!.equipment).toEqual(
+      multiplayerTuning.defaultEquipment,
+    );
+  } finally {
+    await resumed?.room.leave();
+    await a.room.leave();
+  }
+});
+it('migrates lobby host on drop, releases expired sessions and removes empty rooms', async () => {
+  const a = await host('public'),
+    b = await join(a.room.roomId);
+  await b.wait((s) => s.players.length === 2);
+  a.room.connection.close();
+  await b.wait((s) => s.hostId === b.room.sessionId);
+  await b.wait((s) => s.players.length === 1);
+  await expect(new Client(endpoint).reconnect(a.room.reconnectionToken)).rejects.toThrow();
+  const next = await host('private', 1, a.auth);
+  await next.room.leave();
+  await b.room.leave();
+  await vi.waitFor(async () =>
+    expect((await list()).rooms.some((r) => r.id === a.room.roomId)).toBe(false),
+  );
+  await expect(join(a.room.roomId)).rejects.toThrow();
+});
+it('continues the mission across all-client drop and reconnect without resetting actor state', async () => {
+  const a = await host();
+  await soloStart(a);
+  const before = a.state.mission!.actors[0]!;
+  const token = a.room.reconnectionToken;
+  a.room.connection.close();
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  const resumed = observe(await new Client(endpoint).reconnect(token));
+  try {
+    await resumed.wait((s) => s.phase === 'Playing');
+    expect(resumed.state.mission!.actors[0]).toMatchObject({
+      id: before.id,
+      nodeId: before.nodeId,
+      tokens: before.tokens,
+      battery: before.battery,
+    });
+  } finally {
+    await resumed.room.leave();
+  }
+});
+it('runs Loading → Playing → Extracting → Results → Closed with server-owned, single settlement', async () => {
+  const a = await host('public');
+  await soloStart(a);
+  expect((await a.act({ type: 'launch', confirmedRevision: a.state.mission!.revision })).ok).toBe(
+    true,
+  );
+  await a.wait((s) => s.phase === 'Extracting', 5000);
+  await a.wait((s) => s.phase === 'Results', 8000);
+  expect(a.state.mission!.manifest).toMatchObject({ outcome: 'Withdrawn', returned: 1 });
+  expect(a.state.mission!.rewards).toHaveLength(1);
+  expect((await a.act({ type: 'task' })).error).toBe('phase');
+  await a.wait((s) => s.phase === 'Closed');
+  await expect(join(a.room.roomId)).rejects.toThrow();
+}, 15000);
+it('aborts stuck loading, then expires the results room instead of leaking it', async () => {
+  const a = await host();
+  await a.send({ type: 'prepare' });
+  await a.send({ type: 'ready', ready: true });
+  await a.send({ type: 'start' });
+  await a.wait((s) => s.phase === 'Loading');
+  await a.wait((s) => s.phase === 'Results');
+  expect(a.state.mission!.manifest!.outcome).toBe('SystemAbort');
+  await a.wait((s) => s.phase === 'Closed');
+});
+
+it('expires an idle occupied lobby and removes its invite and identity binding', async () => {
+  const a = await host('public');
+  await a.wait((s) => s.phase === 'Closed', 5500);
+  expect((await list()).rooms.some((r) => r.id === a.room.roomId)).toBe(false);
+  await expect(join(a.room.roomId)).rejects.toThrow();
+  const next = await host('private', 1, a.auth);
+  await next.room.leave();
+});
+it('cleans up after every socket drops and the reconnection grace expires', async () => {
+  const a = await host('public');
+  const id = a.room.roomId,
+    token = a.room.reconnectionToken;
+  a.room.connection.close();
+  await vi.waitFor(async () => expect((await list()).rooms.some((r) => r.id === id)).toBe(false), {
+    timeout: 3000,
+    interval: 30,
+  });
+  await expect(join(id)).rejects.toThrow();
+  await expect(new Client(endpoint).reconnect(token)).rejects.toThrow();
+  const next = await host('private', 1, a.auth);
+  await next.room.leave();
+});

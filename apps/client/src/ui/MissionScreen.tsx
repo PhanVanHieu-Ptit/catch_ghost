@@ -4,7 +4,7 @@ import { translate } from '@/i18n';
 import { useUiStore } from './store';
 import { StationScene } from './StationScene';
 export function MissionScreen({ onSelect }: { onSelect(): void }) {
-  const { locale, mission, selectMission, navigate } = useUiStore();
+  const { locale, mission, selectMission } = useUiStore();
   const [selected, setSelected] = useState(mission);
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   return (
@@ -51,7 +51,6 @@ export function MissionScreen({ onSelect }: { onSelect(): void }) {
             onClick={() => {
               selectMission(selected);
               onSelect();
-              navigate('lobby');
             }}
           >
             {t('selectMission')}

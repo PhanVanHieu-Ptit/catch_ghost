@@ -1,5 +1,14 @@
 # Design contract — luật dùng chung
 
+**Runtime 10/12/2026 — Multiplayer rooms:** [Contract triển khai](../MULTIPLAYER_SYSTEM.md)
+đã có guest authentication, room/session 1–4 người, public/private, mã mời,
+ready/role/equipment, countdown, reconnect và lifecycle Waiting → Preparing →
+Loading → Playing → Extracting → Results → Closed. UI `/#lobby` dùng server
+Colyseus thật và MissionSystem trên bản đồ node. Tuning `multiplayerRuntime`
+thay proposal lobby/network trong phạm vi này; chưa mission 3D/Rapier co-op,
+account login, Redis multi-process hoặc durable settlement cho room mới.
+Không đánh dấu M1/M2/M3 hoàn tất.
+
 **Runtime 10/12/2026 — Economy & Persistence:** [Contract triển khai](../ECONOMY_PERSISTENCE_SYSTEM.md)
 có bốn resource balances, Artifact Collections, Shop/Crafting/Upgrade/Collection UI,
 ledger idempotent, IndexedDB solo với migration/backup/recovery và PostgreSQL

@@ -274,6 +274,25 @@
       "modifications": "Original CSS layout, cabinet lighting, SVG bell/case and VI/EN copy authored in the repository.",
       "createdOrAcquiredOn": "2026-12-10",
       "provenanceNotes": "No external image, font, model or audio assets imported. Existing project design tokens reused."
+    },
+    {
+      "id": "dh-multiplayer-lobby-001",
+      "paths": [
+        "apps/client/src/app/MultiplayerLobby.tsx",
+        "apps/client/src/app/multiplayer.css",
+        "apps/client/src/i18n/multiplayer.ts",
+        "packages/content/src/multiplayer.default.json"
+      ],
+      "kind": "code-native-interface",
+      "title": "Station 13 multiplayer dispatch lobby",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#multiplayer-lobby--dh-des-network-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#multiplayer-lobby--dh-des-network-001",
+      "attribution": "",
+      "modifications": "Original CSS layout and VI/EN copy, reusing internal design tokens and mission UI.",
+      "createdOrAcquiredOn": "2026-12-10",
+      "provenanceNotes": "No external image, model, font or audio assets imported."
     }
   ]
 }

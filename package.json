@@ -19,7 +19,7 @@
     "test": "pnpm build:runtime && vitest run",
     "test:watch": "pnpm build:runtime && vitest",
     "test:e2e": "pnpm build && playwright test",
-    "check": "pnpm format:check && pnpm lint && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm content:anomaly:check && pnpm content:inventory:check && pnpm content:missions:check && pnpm content:characters:check && pnpm content:base:check && pnpm content:economy:check && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm content:anomaly:check && pnpm content:inventory:check && pnpm content:missions:check && pnpm content:characters:check && pnpm content:base:check && pnpm content:economy:check && pnpm content:multiplayer:check && pnpm typecheck && pnpm test && pnpm build",
     "clean": "node tools/clean.mjs",
     "prepare": "husky",
     "content:artifacts:sync": "pnpm build:runtime && node tools/sync-artifact-config.mjs",
@@ -39,7 +39,9 @@
     "content:base:sync": "pnpm build:runtime && node tools/sync-base-config.mjs",
     "content:base:check": "pnpm build:runtime && node tools/sync-base-config.mjs --check",
     "content:economy:sync": "pnpm build:runtime && node tools/sync-economy-config.mjs",
-    "content:economy:check": "pnpm build:runtime && node tools/sync-economy-config.mjs --check"
+    "content:economy:check": "pnpm build:runtime && node tools/sync-economy-config.mjs --check",
+    "content:multiplayer:sync": "pnpm build:runtime && node tools/sync-multiplayer-config.mjs",
+    "content:multiplayer:check": "pnpm build:runtime && node tools/sync-multiplayer-config.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

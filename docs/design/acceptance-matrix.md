@@ -1,5 +1,24 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Multiplayer rooms runtime — 10/12/2026
+
+Contract: [Multiplayer System](../MULTIPLAYER_SYSTEM.md),
+[tuning](config/multiplayer.default.json), [schema](config/multiplayer.schema.json).
+Phạm vi là room `nightshift` + MissionSystem node-map, không thay MP-01–06 full
+3D/network fault/persistent settlement proposal phía dưới.
+
+| ID | Acceptance runtime | Bằng chứng |
+| --- | --- | --- |
+| NR-01 | Server-issued guest token, tamper/expiry/version reject, duplicate identity không chiếm hai ghế | SessionManager.test.ts, MultiplayerRoom.test.ts |
+| NR-02 | Public listing không lộ private/code; join private bằng roomId vẫn cần mã | MultiplayerRoom.test.ts, multiplayer.spec.ts |
+| NR-03 | Concurrent reservations không vượt 4 hoặc capacity 1; roster khóa sau Loading | MultiplayerRoom.test.ts |
+| NR-04 | Host-only start/config; mọi người connected + ready; edit/drop/leave hủy countdown | MultiplayerRoom.test.ts |
+| NR-05 | Role/kit có validation, không giả actor/transform/reward, sequence lặp không mutate | MultiplayerRoom.test.ts |
+| NR-06 | Grace giữ entity/slot/kit, host chuyển, expiry nhả identity; all-drop vẫn resume cùng state | MultiplayerRoom.test.ts, multiplayer.spec.ts |
+| NR-07 | Full lifecycle, server settlement một lần; stuck loading abort; last leave/results/idle cleanup | MultiplayerRoom.test.ts |
+| NR-08 | VI/EN, readiness/connection bằng chữ, public browser/invite, reload, touch viewport | multiplayer.spec.ts |
+
+
 ## Economy & Persistence runtime — 10/12/2026
 
 Contract: [Economy & Persistence](../ECONOMY_PERSISTENCE_SYSTEM.md).

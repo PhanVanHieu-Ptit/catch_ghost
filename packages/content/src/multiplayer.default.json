@@ -1,0 +1,21 @@
+{
+  "version": "multiplayer-1",
+  "fixedStepHz": 30,
+  "snapshotHz": 10,
+  "reconnectSeconds": 30,
+  "abandonedRoomSeconds": 35,
+  "idleRoomSeconds": 900,
+  "maximumRoomSeconds": 7200,
+  "resultsSeconds": 120,
+  "readyCountdownSeconds": 3,
+  "sessionTtlSeconds": 86400,
+  "maxEquipment": 5,
+  "defaultEquipment": [
+    "resonance-light",
+    "anomaly-scanner",
+    "image-box",
+    "audio-emitter",
+    "spatial-anchor"
+  ],
+  "requiredEquipment": ["resonance-light", "anomaly-scanner", "image-box"]
+}

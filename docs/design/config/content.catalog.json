@@ -186,5 +186,11 @@
     "source": "../../../packages/content/src/economy.default.json",
     "contract": "../../ECONOMY_PERSISTENCE_SYSTEM.md",
     "scope": "Supply wallet, deterministic crafting, collection cabinet; legacy base and character budgets remain independent. DATABASE_URL enables server-owned guest economy accounts."
+  },
+  "multiplayerRuntime": {
+    "status": "implemented-node-map-multiplayer",
+    "source": "../../../packages/content/src/multiplayer.default.json",
+    "contract": "../../MULTIPLAYER_SYSTEM.md",
+    "legacy": "Public/private guest rooms are implemented on a single process. No 3D/Rapier mission replication, Redis directory or durable room settlement."
   }
 }

@@ -6,8 +6,14 @@ import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 import { ghostCatalog, missionCatalog } from '@da-hanh/content';
-import type { CaptureAction, CaptureSnapshot, Locale, MissionSnapshot } from '@da-hanh/shared';
-import { MissionController } from '@/runtime/MissionController';
+import type {
+  CaptureAction,
+  CaptureSnapshot,
+  Locale,
+  MissionAction,
+  MissionSnapshot,
+} from '@da-hanh/shared';
+import { MissionController, type MissionView } from '@/runtime/MissionController';
 import { missionTranslate, type MissionCopyKey } from '@/i18n/missions';
 import { captureTranslate, type CaptureCopyKey } from '@/i18n/capture';
 import { useUiStore } from '@/ui/store';
@@ -158,8 +164,22 @@ function CaptureConsole({
 }
 
 function Session({ controller, locale }: { controller: MissionController; locale: Locale }) {
-  const view = useStore(controller.store),
-    s = view.snapshot;
+  const view = useStore(controller.store);
+  return <MissionSessionView view={view} send={controller.send.bind(controller)} locale={locale} />;
+}
+
+export function MissionSessionView({
+  view,
+  send,
+  locale,
+  serverManaged = false,
+}: {
+  view: MissionView;
+  send(action: MissionAction): void;
+  locale: Locale;
+  serverManaged?: boolean;
+}) {
+  const s = view.snapshot;
   const t = (k: MissionCopyKey) =>
     missionTranslate(locale, k)
       .replace('{hazard}', String(missionCatalog.rules.hazardSeconds))
@@ -170,7 +190,6 @@ function Session({ controller, locale }: { controller: MissionController; locale
   const me = s.actors.find((a) => a.id === view.actorId);
   const busy = s.channels.some((c) => c.actorId === view.actorId);
   const disabled = view.status !== 'active' || view.pending;
-  const send = controller.send.bind(controller);
   const nodeName = (id: string) =>
     missionCatalog.nodes.find((n) => n.id === id)?.name[locale] ?? id;
   const playing = ['Exploring', 'Extraction'].includes(s.phase);
@@ -500,9 +519,11 @@ function Session({ controller, locale }: { controller: MissionController; locale
               </p>
             )}
           </section>
-          <button disabled={disabled} onClick={() => send({ type: 'leave' })}>
-            {t('leave')}
-          </button>
+          {!serverManaged && (
+            <button disabled={disabled} onClick={() => send({ type: 'leave' })}>
+              {t('leave')}
+            </button>
+          )}
         </>
       )}
       {s.manifest && (
@@ -519,9 +540,11 @@ function Session({ controller, locale }: { controller: MissionController; locale
             {s.manifest.cargo.filter((c) => c.kind === 'artifact').reduce((v, c) => v + c.value, 0)}{' '}
             · {t('spirits')}: {s.manifest.cargo.filter((c) => c.kind === 'spirit').length}
           </p>
-          <button disabled={disabled} onClick={() => send({ type: 'settle' })}>
-            {t('settle')}
-          </button>
+          {!serverManaged && (
+            <button disabled={disabled} onClick={() => send({ type: 'settle' })}>
+              {t('settle')}
+            </button>
+          )}
           {reward && (
             <>
               <p role="status">{t('settled')}</p>

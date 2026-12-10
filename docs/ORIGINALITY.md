@@ -239,3 +239,10 @@ CSS cabinet lighting, SVG chuông/hộp hồ sơ và catalog nội bộ theo yê
 Không nhập ảnh, model, font, audio hoặc nội dung của IP khác. Tái sử dụng design
 tokens hiện có. Thiết kế balance mới chưa playtest hoặc xác nhận canon.
 Manifest `dh-economy-interface-001`; contract [Economy System](ECONOMY_PERSISTENCE_SYSTEM.md).
+
+## Multiplayer Lobby — DH-DES-NETWORK-001
+
+Ngày **10/12/2026**, Codex viết UI điều phối ca trực, danh sách phòng, mã mời,
+roster, thiết bị và copy VI/EN trực tiếp trong repository theo yêu cầu chủ dự
+án. Dùng lại design tokens nội bộ; không nhập hình ảnh, model, font hoặc âm
+thanh ngoài. Manifest `dh-multiplayer-lobby-001` ghi nhận các file nội dung.

@@ -8,7 +8,6 @@ import type { Logger } from '@da-hanh/shared';
 import {
   ConfirmDialog,
   EmptyState,
-  EquipmentSlot,
   ErrorState,
   GameButton,
   GameModal,
@@ -27,13 +26,14 @@ import { captureTranslate } from '@/i18n/capture';
 import { anomalyTranslate } from '@/i18n/anomaly';
 import { missionTranslate } from '@/i18n/missions';
 import { useUiStore, type Screen } from '@/ui/store';
-import { equipment, professions } from '@/ui/catalog';
+import { professions } from '@/ui/catalog';
 import { StationScene } from '@/ui/StationScene';
 import { SettingsScreen } from '@/ui/SettingsScreen';
 import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const MultiplayerLobby = lazy(() => import('./MultiplayerLobby'));
 const EconomyScreen = lazy(() => import('./EconomyScreen'));
 const BaseHub = lazy(() => import('./BaseHub'));
 const CharacterScreen = lazy(() => import('./CharacterScreen'));
@@ -49,6 +49,7 @@ const MapDebugViewer = lazy(() => import('./MapDebugViewer'));
 type Overlay = 'help' | 'pause' | 'leave' | 'reset' | null;
 const navigation: readonly { screen: Screen; label: MessageKey; icon: IconName }[] = [
   { screen: 'main', label: 'main', icon: 'station' },
+  { screen: 'lobby', label: 'lobby', icon: 'person' },
   { screen: 'characters', label: 'characters', icon: 'person' },
   { screen: 'missions', label: 'missions', icon: 'mission' },
   { screen: 'inventory', label: 'inventory', icon: 'bag' },
@@ -86,6 +87,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const [inventoryVisited, setInventoryVisited] = useState(false);
   if (screen === 'inventory' && !inventoryVisited) setInventoryVisited(true);
   useEffect(() => {
+    if (location.hash === '#lobby') navigate('lobby');
     if (location.hash === '#inventory') navigate('inventory');
     if (location.hash === '#characters') navigate('characters');
   }, [navigate]);
@@ -108,6 +110,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       setAnomalyLab(location.hash === '#anomaly');
       setGhostLab(location.hash === '#ghosts');
       setArtifactLab(location.hash === '#artifacts');
+      if (location.hash === '#lobby') navigate('lobby');
       if (location.hash === '#characters') navigate('characters');
       if (location.hash === '#inventory') navigate('inventory');
     };
@@ -154,7 +157,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       !anomalyLab &&
       !missionOperations &&
       !baseHub &&
-      !economy,
+      !economy &&
+      screen !== 'lobby',
   );
 
   const check = async () => {
@@ -198,6 +202,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const selectedRole = useStore(localCharacters.store, (s) => s.profile.selectedRole);
   const profile = professions.find((p) => p.id === selectedRole) ?? professions[0]!;
   const changeScreen = (next: Screen) => {
+    if (next === 'lobby') history.replaceState(null, '', '#lobby');
     loadingId.current++;
     setLoadState('idle');
     navigate(next);
@@ -311,6 +316,19 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
         <PrototypeGame onExit={() => setPrototype(false)} />
       </Suspense>
     );
+  if (screen === 'lobby')
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <MultiplayerLobby
+          serverUrl={serverUrl}
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            navigate('main');
+          }}
+        />
+      </Suspense>
+    );
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
@@ -571,86 +589,6 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
               )}
               {screen === 'missions' && (
                 <MissionScreen onSelect={() => setMissionOperations(true)} />
-              )}
-              {screen === 'lobby' && (
-                <>
-                  <div className="lobby-grid">
-                    <GamePanel title={t('roster')} eyebrow="01 / SOLO">
-                      <div className="roster-person">
-                        <span className="roster-avatar">
-                          <Icon name="person" size={42} />
-                        </span>
-                        <div>
-                          <strong>{t('you')}</strong>
-                          <p>{t(profile.name)}</p>
-                          <StatusIndicator>{t('localProfile')}</StatusIndicator>
-                        </div>
-                      </div>
-                      <p className="muted coop-note">{t('coopUnavailable')}</p>
-                      <GameButton variant="ghost" onClick={() => changeScreen('characters')}>
-                        {t('characters')}
-                        <Icon name="arrow" />
-                      </GameButton>
-                    </GamePanel>
-                    <GamePanel title={t('mission')} eyebrow={t('missionCode')}>
-                      <div className="lobby-mission-image">
-                        <StationScene variant="field" />
-                      </div>
-                      <h3>{state.mission === 'recovery' ? t('missionName') : t('tutorial')}</h3>
-                      <p className="muted future-copy">
-                        {state.mission === 'recovery' ? t('missionDesc') : t('tutorialDesc')}
-                      </p>
-                      <GameButton variant="ghost" onClick={() => changeScreen('missions')}>
-                        {t('changeMission')}
-                        <Icon name="arrow" />
-                      </GameButton>
-                    </GamePanel>
-                  </div>
-                  <GamePanel title={t('kit')}>
-                    <div className="equipment-slots">
-                      {equipment.map((entry, index) => (
-                        <EquipmentSlot
-                          key={entry.id}
-                          label={t(entry.name)}
-                          index={index + 1}
-                          active={state.equipment === index}
-                          onSelect={() => {
-                            state.selectEquipment(index);
-                            changeScreen('inventory');
-                          }}
-                        >
-                          <Icon name={entry.icon} size={30} />
-                        </EquipmentSlot>
-                      ))}
-                    </div>
-                  </GamePanel>
-                  <div className="page-action-bar">
-                    <div>
-                      <StatusIndicator tone={state.ready ? 'teal' : 'amber'}>
-                        {state.ready ? t('readyStatus') : t('notReady')}
-                      </StatusIndicator>
-                      <p className="muted small-copy">{t('previewExplanation')}</p>
-                    </div>
-                    <div className="dh-actions">
-                      <GameButton
-                        aria-pressed={state.ready}
-                        onClick={() => state.setReady(!state.ready)}
-                      >
-                        {state.ready ? t('ready') : t('notReady')}
-                      </GameButton>
-                      <GameButton
-                        variant="primary"
-                        disabled={!state.ready}
-                        onClick={() => {
-                          void openHud();
-                        }}
-                      >
-                        {t('launchPreview')}
-                        <Icon name="arrow" />
-                      </GameButton>
-                    </div>
-                  </div>
-                </>
               )}
               {screen === 'settings' && (
                 <SettingsScreen
