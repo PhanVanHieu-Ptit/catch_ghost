@@ -1,0 +1,56 @@
+import type { Locale } from '@da-hanh/shared';
+const vi = {
+  title: 'Thế giới đồng bộ',
+  instructions:
+    'Chọn khung nhìn để điều khiển: WASD / phím mũi tên di chuyển, Q/E xoay, Shift chạy, C cúi. Kéo chuột để nhìn. Di chuyển giữa buồng và tương tác qua bảng nhiệm vụ bên dưới.',
+  view: 'Thế giới multiplayer 3D',
+  forward: 'Tiến',
+  back: 'Lùi',
+  left: 'Trái',
+  right: 'Phải',
+  turnLeft: 'Xoay trái',
+  turnRight: 'Xoay phải',
+  open: 'Mở cửa',
+  close: 'Đóng cửa',
+  anomaly: 'Mức dị biến',
+  debug: 'Chẩn đoán mạng',
+  rtt: 'RTT',
+  jitter: 'Jitter RTT',
+  rate: 'Thông điệp/giây ↓ / ↑',
+  bandwidth: 'Payload ước tính KiB/giây ↓ / ↑',
+  corrections: 'Lần hiệu chỉnh',
+  pending: 'Input chờ xác nhận',
+  resyncs: 'Lần yêu cầu đồng bộ lại',
+  stale: 'Mất cập nhật — đang đồng bộ lại',
+  healthy: 'Đang nhận cập nhật',
+  pose: 'Vị trí máy chủ',
+};
+export type NetworkCopyKey = keyof typeof vi;
+const en: Record<NetworkCopyKey, string> = {
+  title: 'Replicated world',
+  instructions:
+    'Focus the view: WASD / arrows move, Q/E turn, Shift runs, C crouches. Drag to look. Travel between chambers and interact using the mission board below.',
+  view: '3D multiplayer world',
+  forward: 'Forward',
+  back: 'Backward',
+  left: 'Left',
+  right: 'Right',
+  turnLeft: 'Turn left',
+  turnRight: 'Turn right',
+  open: 'Open door',
+  close: 'Close door',
+  anomaly: 'Anomaly Level',
+  debug: 'Network Debug Overlay',
+  rtt: 'RTT',
+  jitter: 'RTT jitter',
+  rate: 'Messages/s ↓ / ↑',
+  bandwidth: 'Estimated payload KiB/s ↓ / ↑',
+  corrections: 'Reconciliations',
+  pending: 'Unacknowledged inputs',
+  resyncs: 'Resync requests',
+  stale: 'Updates stalled — resynchronizing',
+  healthy: 'Receiving updates',
+  pose: 'Server position',
+};
+export const networkTranslate = (locale: Locale, key: NetworkCopyKey) =>
+  (locale === 'vi' ? vi : en)[key];

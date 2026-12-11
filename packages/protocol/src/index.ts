@@ -24,3 +24,5 @@ export * from './inventory.js';
 export * from './missions.js';
 export * from './characters.js';
 export * from './economy.js';
+export * from './multiplayer.js';
+export * from './network.js';

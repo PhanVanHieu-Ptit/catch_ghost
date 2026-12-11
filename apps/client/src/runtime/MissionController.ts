@@ -8,7 +8,7 @@ import { captureTuning, ghostCatalog, missionCatalog } from '@da-hanh/content';
 import { MISSION_ROOM, missionCommandSchema } from '@da-hanh/protocol';
 import type { MissionAction, MissionError, MissionReceipt, MissionSnapshot } from '@da-hanh/shared';
 
-interface MissionView {
+export interface MissionView {
   snapshot: MissionSnapshot | null;
   actorId: string;
   roomId: string | null;

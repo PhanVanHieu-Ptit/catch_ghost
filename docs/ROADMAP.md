@@ -1,5 +1,22 @@
 # Lộ trình và hiện trạng
 
+**Runtime 11/12/2026 — Network synchronization:** [Contract](MULTIPLAYER_SYSTEM.md)
+bổ sung movement/rotation/animation trong buồng 3D theo node nhiệm vụ, Ghost AI,
+Anomaly và world replication authoritative. Có prediction/reconciliation, input sequence
+và pose epoch, delta/keyframe/resync, interpolation, interest radius và Debug Overlay.
+Kiểm thử mạng seeded với 4 peers, RTT tới 400 ms và application loss tới 10%.
+Chưa ghép map Ga tàu số 0/Rapier sandbox hoặc durable settlement; không hoàn tất
+M1/M2/M3. Các ghi chú runtime cũ bên dưới là lịch sử trước bổ sung này.
+
+**Runtime 10/12/2026 — Multiplayer rooms:** [Contract triển khai](MULTIPLAYER_SYSTEM.md)
+đã có guest authentication, room/session 1–4 người, public/private, mã mời,
+ready/role/equipment, countdown, reconnect và lifecycle Waiting → Preparing →
+Loading → Playing → Extracting → Results → Closed. UI `/#lobby` dùng server
+Colyseus thật và MissionSystem trên bản đồ node. Tuning `multiplayerRuntime`
+thay proposal lobby/network trong phạm vi này; chưa mission 3D/Rapier co-op,
+account login, Redis multi-process hoặc durable settlement cho room mới.
+Không đánh dấu M1/M2/M3 hoàn tất.
+
 **Runtime 10/12/2026 — Economy & Persistence:** [Contract triển khai](ECONOMY_PERSISTENCE_SYSTEM.md)
 có bốn resource balances, Artifact Collections, Shop/Crafting/Upgrade/Collection UI,
 ledger idempotent, IndexedDB solo với migration/backup/recovery và PostgreSQL

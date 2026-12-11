@@ -1,0 +1,140 @@
+.multiplayer-shell {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(16px, 4vw, 48px);
+  color: var(--color-text);
+}
+.multiplayer-shell * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.multiplayer-header,
+.multiplayer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+}
+.multiplayer-shell h1 {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  margin: 8px 0;
+}
+.multiplayer-scope {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+.multiplayer-card {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: clamp(16px, 3vw, 28px);
+  margin: 20px 0;
+  border-radius: 12px;
+}
+.multiplayer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+.multiplayer-shell label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.multiplayer-shell input,
+.multiplayer-shell select,
+.multiplayer-shell button {
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.multiplayer-shell button {
+  cursor: pointer;
+}
+.multiplayer-shell button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.multiplayer-shell :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+.multiplayer-shell [role='alert'] {
+  color: var(--color-danger);
+}
+.multiplayer-code {
+  font-family: monospace;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+}
+.multiplayer-roster,
+.multiplayer-rooms {
+  list-style: none;
+  padding: 0;
+}
+.multiplayer-roster li,
+.multiplayer-rooms li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+.multiplayer-equipment {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.multiplayer-equipment label {
+  flex-direction: row;
+  align-items: center;
+}
+.multiplayer-equipment input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  accent-color: var(--color-teal);
+}
+.multiplayer-shell fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.multiplayer-shell .mission-shell {
+  padding: 0;
+}
+
+.multiplayer-world {
+  height: clamp(260px, 45vw, 440px);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;
+}
+.network-debug {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.network-debug dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  font-variant-numeric: tabular-nums;
+}
+.network-debug dd {
+  margin: 0;
+}
+.multiplayer-actions button {
+  touch-action: none;
+}

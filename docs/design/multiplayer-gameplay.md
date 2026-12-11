@@ -1,5 +1,14 @@
 # Multiplayer gameplay và authority
 
+**Runtime 10/12/2026 — Multiplayer rooms:** [Contract triển khai](../MULTIPLAYER_SYSTEM.md)
+đã có guest authentication, room/session 1–4 người, public/private, mã mời,
+ready/role/equipment, countdown, reconnect và lifecycle Waiting → Preparing →
+Loading → Playing → Extracting → Results → Closed. UI `/#lobby` dùng server
+Colyseus thật và MissionSystem trên bản đồ node. Tuning `multiplayerRuntime`
+thay proposal lobby/network trong phạm vi này; chưa mission 3D/Rapier co-op,
+account login, Redis multi-process hoặc durable settlement cho room mới.
+Không đánh dấu M1/M2/M3 hoàn tất.
+
 **Ưu tiên:** P1 MVP; P0 chạy cùng simulation contract qua local adapter; P2 voice,
 public matchmaking và advanced replication. Tuning: `cfg.network`, session/party profiles.
 Phụ thuộc: [contract](design-contract.md), [custody](physics-and-artifacts.md),

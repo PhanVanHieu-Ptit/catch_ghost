@@ -1,21 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 async function openHud(page: Page) {
-  await page.getByRole('button', { name: 'Chuẩn bị ca trực' }).click();
-  await page.getByRole('button', { name: 'Đến phòng chuẩn bị' }).click();
-  await page.getByRole('button', { name: 'Đánh dấu sẵn sàng', exact: true }).click();
+  await page.getByRole('button', { name: 'Màn hình tải', exact: true }).click();
   await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).click();
   await expect(page.getByText('SNAPSHOT MẪU', { exact: true })).toBeVisible();
 }
-test('preparation preserves choices, opens the live mission briefing and retains the HUD preview', async ({
+test('character choices and mission briefing remain available alongside the separate HUD preview', async ({
   page,
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Chuẩn bị ca trực' }).click();
   await page.getByRole('button', { name: /Kỹ thuật viên/ }).click();
-  await page.getByRole('button', { name: 'Đến phòng chuẩn bị' }).click();
-  await expect(page.getByText('Kỹ thuật viên', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Mở bản mẫu HUD' })).toBeDisabled();
-  await page.getByRole('button', { name: 'Đổi hồ sơ' }).click();
+  await page.getByRole('button', { name: 'Hồ sơ nhiệm vụ', exact: true }).click();
   await page.getByRole('button', { name: /Làm quen ca trực/ }).click();
   await page.getByRole('button', { name: 'Dùng hồ sơ này' }).click();
   await expect(
@@ -26,9 +21,7 @@ test('preparation preserves choices, opens the live mission briefing and retains
     'training',
   );
   await page.getByRole('button', { name: 'Về trạm', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Làm quen ca trực' })).toBeVisible();
-  await page.getByRole('button', { name: 'Đánh dấu sẵn sàng', exact: true }).click();
-  await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).click();
+  await openHud(page);
   await expect(page.getByRole('progressbar', { name: 'Thể trạng' })).toHaveAttribute(
     'aria-valuenow',
     '82',
@@ -245,19 +238,16 @@ test.describe('touch interaction', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Chuẩn bị ca trực' }).tap();
     await page.getByRole('button', { name: /Người vận chuyển/ }).tap();
-    await page.getByRole('button', { name: 'Đến phòng chuẩn bị' }).tap();
-    await page.getByRole('button', { name: 'Máy quét dấu vết', exact: true }).tap();
+    await page.getByRole('button', { name: 'Trang thiết bị', exact: true }).tap();
     await page
       .getByRole('region', { name: 'Ba lô', exact: true })
       .getByRole('button', { name: '5: Thiết bị phát âm thanh', exact: true })
       .tap();
     await page.getByRole('button', { name: 'Trang bị vật phẩm', exact: true }).tap();
     await page.getByRole('button', { name: 'Quay lại', exact: true }).first().tap();
-    await page.getByRole('button', { name: 'Đánh dấu sẵn sàng', exact: true }).tap();
+    await page.getByRole('button', { name: 'Màn hình tải', exact: true }).tap();
     await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).tap();
-    await expect(
-      page.getByRole('button', { name: 'Máy quét dấu vết', exact: true }),
-    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText('SNAPSHOT MẪU', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Tạm dừng', exact: true }).tap();
     await page.getByRole('button', { name: 'Trở lại HUD', exact: true }).tap();
     await expect(page.getByRole('dialog')).not.toBeVisible();
