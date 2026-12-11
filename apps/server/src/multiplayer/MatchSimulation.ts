@@ -12,11 +12,15 @@ import type {
   MissionReceipt,
   MissionSnapshot,
   PlayerState,
+  InputBatch,
+  DoorCommand,
 } from '@da-hanh/shared';
+import { WorldSimulation } from './WorldSimulation.js';
 
 /** Transport-free adapter around the existing authoritative mission rules. */
 export class MatchSimulation {
   private readonly mission: MissionSystem;
+  readonly world: WorldSimulation;
   private readonly sequences = new Map<string, number>();
   private readonly equipment = new Map<string, readonly string[]>();
   constructor(
@@ -46,6 +50,7 @@ export class MatchSimulation {
     this.apply(host, { type: 'configure', definitionId, difficulty });
     for (const p of players) this.apply(p.id, { type: 'ready' });
     if (!this.apply(host, { type: 'deploy' }).ok) throw new Error('Unable to initialize match');
+    this.world = new WorldSimulation(this.mission, players, tuning);
   }
   private apply(
     actor: string,
@@ -76,6 +81,9 @@ export class MatchSimulation {
     )
       return fail('phase');
     const kit = this.equipment.get(actor) ?? [];
+    if (!this.world.canInteract(actor, command.action)) return fail('position');
+    if (command.action.type === 'move' && !this.world.canTravel(actor, command.action.nodeId))
+      return fail('position');
     if (command.action.type === 'capture') {
       const type = command.action.action.type;
       if (
@@ -84,17 +92,23 @@ export class MatchSimulation {
       )
         return fail('invalid');
     }
-    return {
+    const result = {
       ...this.apply(actor, command.action, command.expectedRevision),
       sequence: command.sequence,
     };
+    this.world.sync();
+    return result;
   }
   step(dt: number): void {
+    this.world.step(dt);
     this.mission.step(dt);
+    this.world.sync();
     if (this.snapshot().manifest && this.snapshot().phase !== 'Settlement') this.mission.settle();
   }
   disconnect(actor: string): void {
+    this.world.disconnect(actor);
     this.mission.disconnect(actor);
+    this.world.sync();
   }
   reconnect(actor: string): boolean {
     // A resolved mission is read-only, but its roster can still reconnect to read results.
@@ -102,12 +116,21 @@ export class MatchSimulation {
     return this.mission.reconnect(actor);
   }
   leave(actor: string): void {
+    this.world.disconnect(actor);
     this.apply(actor, { type: 'leave' });
+    this.world.sync();
+  }
+  input(actor: string, batch: InputBatch): boolean {
+    return this.world.input(actor, batch);
+  }
+  door(actor: string, command: DoorCommand): boolean {
+    return this.world.door(actor, command);
   }
   snapshot(): MissionSnapshot {
     return this.mission.snapshot();
   }
   dispose(): void {
+    this.world.dispose();
     this.mission.dispose();
     this.sequences.clear();
     this.equipment.clear();

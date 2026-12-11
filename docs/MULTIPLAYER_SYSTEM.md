@@ -1,4 +1,4 @@
-# Multiplayer rooms — 10/12/2026
+# Multiplayer synchronization — 11/12/2026
 
 Runtime `nightshift` là Colyseus room thật, TypeScript strict, 1–4 client. Mở
 **Phòng chuẩn bị** hoặc `/#lobby`, nhập tên, tạo phòng hoặc nhập mã mời tám ký tự.
@@ -15,20 +15,79 @@ thiết bị và ready. Host khởi hành sau countdown ổn định. Mỗi clie
 - `RoomController`: host, roster, ready, role/loadout, state machine, countdown,
   timeout; không phụ thuộc transport/renderer.
 - `MessageValidator`: Zod strict, sequence tăng riêng lobby/match theo actor,
-  không nhận actorId/position/reward do client khai. 30 messages/s/connection,
+  không nhận actorId/position/reward do client khai. 90 messages/s/connection (configurable),
   WebSocket max payload 4096 byte. Lệnh cũ/lặp bị reject, không replay mutation.
 - `MatchSimulation`: adapter `MissionSystem` đã có; 30 Hz fixed step, snapshot
   10 Hz. Node travel, hazard, task, custody, capture, extraction và settlement
   được quyết định trên server. Mission revisions và lobby revisions độc lập.
 - `PlayerState`, `EntityState`, `MatchState`: shared contracts. Protocol có typed
-  client/server message maps và phiên bản riêng `MULTIPLAYER_VERSION = 1`.
+  client/server message maps và phiên bản riêng `MULTIPLAYER_VERSION = 2`.
 - `LobbyConnection`: sở hữu SDK, sessionStorage theo tab/endpoint, reconnect
   token, request cancellation, pending timeout, listeners và cleanup; Zustand
   cung cấp snapshot cho React. VI/EN, keyboard/touch, status bằng chữ.
 
 Room mới không thay `mission`, `resonance-capture`, `inventory` hoặc economy rooms.
-Đây là co-op trên **bản đồ node**, chưa phải mission 3D/Rapier, interpolation,
-client prediction hoặc world replication của sandbox 3D. Chưa hoàn tất M1/M2.
+Đây là co-op với **buồng 3D tương ứng node nhiệm vụ**: movement liên tục trong
+buồng, board travel có thời gian đổi buồng trên server. Chưa ghép map Ga tàu số 0,
+Rapier rigid bodies/motor sandbox, toàn bộ inventory workbench hoặc durable economy.
+Không đánh dấu các gate M1/M2/M3 hoàn tất.
+
+## World authority và replication v2
+
+- `WorldSimulation` sở hữu fixed-tick poses, yaw/pitch, input đã xử lý, animation,
+  cửa có version, vị trí cargo và custody version, kit/battery/revive token, AI và Anomaly.
+  `MissionSystem` tiếp tục sở hữu objectives, capture sessions, extraction, manifest/rewards.
+  Không có message nhận position, inventory, capture result hoặc rewards do client khai.
+- Movement dùng chung `predictMovement` ở server/client; một input tối đa mỗi server tick,
+  normalize diagonal, clamp buồng 8×8 m và sweep partition cửa đóng. Walk 3.2 m/s,
+  sprint ×1.5, crouch ×0.5; đây là motor buồng phẳng, chưa phải stamina/jump/Rapier motor.
+  Khi có cargo server chọn Carrying; channel/capture khóa movement; Downed/terminal
+  chọn Incapacitated. Animation được suy ra từ facts, không nhận tên state từ client.
+- Board travel chỉ đi link hợp lệ, cửa phải mở. Travel hoàn tất tăng pose epoch và
+  xóa input queue. Pickup/revive/station interaction kiểm khoảng cách 2.5 m;
+  capture kiểm range/LOS tới ghost thực. Cửa đóng kiểm occupancy của actor/ghost,
+  expectedVersion và command sequence. Không tự đóng cửa trên actor.
+- `GhostSystem` thật chạy trên server ở graph buồng cộng hưởng, replicate pose/FSM,
+  coherence, leased effects và event IDs. Reservation của CaptureSession giữ AI tại
+  anchor; capsule commit làm ghost Captured terminal. Damage tích lũy 100 thì Downed.
+  Không chạy AI authoritative thứ hai trên client. Anomaly chạy trước mission commit,
+  scale /100 vào capture; level 100 ưu tiên kết thúc Lost trước launch. Chỉ bật các
+  event không đổi topology: powerOutage/deviceNoise/falseLight; effects là lease hiển thị.
+- `movement-input`: `{roomId,epoch,serverTick,inputs[1..8]}`. Mỗi input có sequence,
+  axes, yaw/pitch và sprint/crouch; không có client dt. Queue tối đa 90, sequence
+  chỉ được dẫn ack tối đa 90. Duplicate được bỏ qua; input cũ theo ack/epoch,
+  future tick hoặc tuổi quá 2000 ms bị loại. Thiếu input thì neutral, không giữ
+  phím chạy cũ. Client gửi lại tối đa tám input chưa ack gần nhất ở 20 Hz.
+- Server chạy 30 Hz, snapshot định kỳ 10 Hz; receipt của lobby/match có thể phát
+  snapshot ngay. Tuning/rates/bounds nằm trong `content/src/multiplayer.default.json`
+  và được mirror/schema bằng `content:multiplayer:sync`.
+- Mỗi connection có `ReplicationStream`: `room-keyframe {sequence,state}` hoặc
+  `room-delta {roomId,sequence,base,patches}`. Diff từng field/dictionary, arrays
+  atomic; full mỗi 2 giây hoặc nếu delta lớn hơn full. Client chỉ áp delta đúng
+  baseline, bỏ sequence cũ/lặp; gap yêu cầu resync, throttle 500 ms. Reconnect
+  reset baseline và nhận keyframe. Payload patch chặn prototype traversal.
+- Interest radius 22 m lọc spatial artifacts/doors/ghosts/effects, gồm removal khi
+  ra vùng và full entity khi vào lại. Party players, inventory/custody/objectives,
+  capture/extraction và rewards vẫn global cho co-op; đây không phải cơ chế che
+  thông tin bí mật. Global cargo trên mission board vẫn có nodeId.
+- `NetworkSynchronization` giữ prediction + input history ngoài React. Mỗi ack
+  đặt lại pose authoritative rồi replay input còn chờ. Correction >2 cm được đếm;
+  visual offset <1 m giảm trong 100 ms, epoch/teleport snap. Remote player/ghost
+  có buffer 32 snapshots, interpolation 150 ms và shortest-arc yaw; không extrapolate
+  qua missing snapshots. Silence >max(1000 ms, 4×inputTimeoutMs) dừng input/resync.
+  Pending input đầy cũng dừng prediction và yêu cầu resync.
+- Drop xóa queue, tăng epoch, neutral input, thả cargo tại authoritative pose;
+  giữ kit/battery/token/cooldown. Keyframe mới không phát lại input trước drop.
+  Dispose hủy timer, SDK listeners, replication baselines, queues, AI và Anomaly.
+
+Mở `/#lobby`, start/load mission để thấy world. WASD/arrows di chuyển, Q/E hoặc
+kéo chuột xoay, Shift chạy, C cúi; nút hướng hỗ trợ pointer/touch. Board bên dưới
+cho travel/task/capture/deposit/launch thật. VI/EN và reduced-motion được áp dụng.
+Network Debug Overlay hiển thị RTT echo, jitter RTT, message/s hai chiều,
+payload UTF-8 KiB/s ước tính, reconciliation count, pending input và resync count.
+Băng thông chưa gồm framing Colyseus/WebSocket/TLS; metrics xuất UI mỗi giây,
+poses/rendering dùng refs, không set React state theo frame. Chưa benchmark WAN
+hoặc chứng nhận thiết bị mobile/tablet thật.
 
 ## Lifecycle và luật
 
@@ -103,10 +162,26 @@ journal cho room mới này; không tuyên bố durable co-op persistence.
   graceful leave và Chromium touch emulation 390×844, VI/EN.
 - `content:multiplayer:check`: so khớp runtime tuning, design JSON/schema.
 
-Các tests này không đo WAN/RTT/jitter/loss, tải nhiều process hoặc thiết bị
-tablet/mobile thật. Baseline chưa playtest balance.
+- `tests/network/synchronization.test.ts`: transport-free nhưng ghép server controller,
+  replication stream và client predictor thật; bốn peers, seeded RTT 0/100/200/400 ms,
+  jitter 0/20/50/100 ms, loss 0/2/2/10%, duplicate 0/2/5/10% hai chiều. Kiểm hội tụ,
+  queue bounds, resync khi mất delta, custody race, stale/epoch/version, AI/Anomaly,
+  full capture→extraction→immutable settlement và patch round-trip.
+- `multiplayer.spec.ts` thêm movement xuyên hai browser, RTT overlay, door replication;
+  socket integration thêm movement/rotation/duplicate/forgery/resync.
 
-Kết quả kiểm tra ngày 10/12/2026: `pnpm check` thành công (385 tests pass,
+Chạy `pnpm test`, `pnpm test:network`, `pnpm exec playwright test tests/e2e/multiplayer.spec.ts`.
+Loss simulator cố ý drop/reorder **application messages** để stress recovery; WebSocket/TCP
+thực retransmit và gây head-of-line delay. Không suy ra chất lượng WAN từ stress test.
+Baseline chưa playtest balance; chưa test nhiều process hoặc thiết bị thật.
+
+Kiểm tra ngày 11/12/2026: `pnpm check` thành công — 398 tests pass,
+7 PostgreSQL tests skip vì không có database test. Bộ network mới có 12 tests,
+bao gồm bốn profile/4 peers và race door/travel; room integration có 13 tests.
+`pnpm exec playwright test tests/e2e/multiplayer.spec.ts`: 3/3 pass; đã xem ảnh
+world/overlay desktop. Build còn cảnh báo chunk lớn và annotation Zod hiện có.
+
+Lịch sử kiểm tra trước thay đổi synchronization, ngày 10/12/2026: `pnpm check` thành công (385 tests pass,
 7 PostgreSQL tests skip vì không có database test); 12 integration tests room
 mới và 2 tests SessionManager nằm trong tổng này. Nhóm Playwright multiplayer,
 design-system, mission-system và foundation: 20/20 pass, gồm 3 test Lobby mới.

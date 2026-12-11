@@ -1,5 +1,6 @@
 export const PROTOCOL_VERSION = 1;
 export * from './multiplayer.js';
+export * from './network.js';
 export * from './map.js';
 export type Locale = 'vi' | 'en';
 

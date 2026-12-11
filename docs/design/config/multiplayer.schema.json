@@ -16,6 +16,61 @@
       "minimum": 1,
       "maximum": 20
     },
+    "inputHz": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 30
+    },
+    "interpolationMs": {
+      "type": "number",
+      "minimum": 50,
+      "maximum": 500
+    },
+    "keyframeSeconds": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10
+    },
+    "interestRadius": {
+      "type": "number",
+      "minimum": 8,
+      "maximum": 200
+    },
+    "maxPendingInputs": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 180
+    },
+    "maxInputAgeMs": {
+      "type": "number",
+      "minimum": 500,
+      "maximum": 5000
+    },
+    "inputTimeoutMs": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 1000
+    },
+    "maxMessagesPerSecond": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 180
+    },
+    "movementSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 8
+    },
+    "sprintMultiplier": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "crouchMultiplier": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
     "reconnectSeconds": {
       "type": "number",
       "exclusiveMinimum": 0,
@@ -77,6 +132,17 @@
     "version",
     "fixedStepHz",
     "snapshotHz",
+    "inputHz",
+    "interpolationMs",
+    "keyframeSeconds",
+    "interestRadius",
+    "maxPendingInputs",
+    "maxInputAgeMs",
+    "inputTimeoutMs",
+    "maxMessagesPerSecond",
+    "movementSpeed",
+    "sprintMultiplier",
+    "crouchMultiplier",
     "reconnectSeconds",
     "abandonedRoomSeconds",
     "idleRoomSeconds",

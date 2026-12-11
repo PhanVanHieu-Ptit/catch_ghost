@@ -38,6 +38,28 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
     await page.getByRole('button', { name: 'Map loaded', exact: true }).click();
     await second.getByRole('button', { name: 'Map loaded', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Operations map', exact: true })).toBeVisible();
+    await expect(page.getByTestId('network-debug')).toBeVisible();
+    await expect(page.getByTestId('network-rtt')).toContainText('ms');
+    const view = page.locator('.multiplayer-world');
+    await view.focus();
+    await page.keyboard.down('KeyD');
+    await expect
+      .poll(async () =>
+        Number((await page.getByTestId('network-pose').textContent())!.split(',')[0]),
+      )
+      .toBeGreaterThan(0.5);
+    await page.keyboard.up('KeyD');
+    await expect
+      .poll(async () => {
+        const pose = await page.getByTestId('network-pose').textContent();
+        return (await second.getByTestId('network-party-poses').textContent())!.includes(
+          `Lan: ${pose}`,
+        );
+      })
+      .toBe(true);
+    await page.getByRole('button', { name: 'Close door', exact: true }).click();
+    await expect(second.getByRole('button', { name: 'Open door', exact: true })).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath('network-world.png'), fullPage: true });
     await second.reload();
     await expect(second.getByTestId('connection-status')).toHaveText('● Connected');
     await expect(second.getByTestId('invite-code')).toHaveText((await code.textContent())!);

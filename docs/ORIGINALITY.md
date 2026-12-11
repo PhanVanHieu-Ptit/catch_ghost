@@ -246,3 +246,12 @@ Ngày **10/12/2026**, Codex viết UI điều phối ca trực, danh sách phòn
 roster, thiết bị và copy VI/EN trực tiếp trong repository theo yêu cầu chủ dự
 án. Dùng lại design tokens nội bộ; không nhập hình ảnh, model, font hoặc âm
 thanh ngoài. Manifest `dh-multiplayer-lobby-001` ghi nhận các file nội dung.
+
+## Multiplayer chambers — DH-DES-NETWORK-001
+
+Ngày **11/12/2026**, Codex tạo blockout buồng multiplayer và Network Debug Overlay
+cho yêu cầu đồng bộ của chủ dự án. Capsule investigator, sphere/cone spirit,
+box cargo, partition cửa, floor/wall và animation chân là primitive procedural
+viết trực tiếp trong `MultiplayerScene.tsx`; copy VI/EN viết cho dự án.
+Không nhập model, texture, font, âm thanh hoặc tài sản IP bên ngoài. Đây là
+blockout kiểm chứng mạng, chưa là thiết kế map/nhân vật final hoặc canon mới.

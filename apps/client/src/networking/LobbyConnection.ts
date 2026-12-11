@@ -1,3 +1,4 @@
+import { NetworkSynchronization } from './NetworkSynchronization';
 import { Client, type Room } from '@colyseus/sdk';
 import { createStore } from 'zustand/vanilla';
 import {
@@ -38,6 +39,11 @@ export class LobbyConnection {
     pending: false,
     error: null,
   }));
+  readonly network = new NetworkSynchronization();
+  private pumpTimer: ReturnType<typeof setInterval> | null = null;
+  private pingSequence = 0;
+  private pingAt = 0;
+  private pingPending: { sequence: number; at: number } | null = null;
   private room: Room | null = null;
   private readonly client: Client;
   private disposed = false;
@@ -159,19 +165,52 @@ export class LobbyConnection {
     }
     this.room = room;
     this.write('reconnect', room.reconnectionToken);
+    this.network.playerId = room.sessionId;
     this.store.setState({ status: 'connected', playerId: room.sessionId, error: null });
     const on = <K extends keyof MultiplayerServerMessages>(
       type: K,
       callback: (message: MultiplayerServerMessages[K]) => void,
-    ) => room.onMessage(type, callback);
-    on('room-snapshot', (snapshot) => {
-      const previous = this.store.getState().snapshot;
-      if (previous?.id === snapshot.id && previous.revision > snapshot.revision) return;
-      this.store.setState({
-        snapshot,
-        ...(snapshot.phase === 'Closed' ? { status: 'closed' as const } : {}),
+    ) =>
+      room.onMessage(type, (payload: MultiplayerServerMessages[K]) => {
+        if (this.disposed || this.room !== room) return;
+        this.network.measure('rx', type, payload);
+        callback(payload);
       });
+    const publish = () => {
+      const snapshot = this.network.state;
+      if (snapshot)
+        this.store.setState({
+          snapshot,
+          ...(snapshot.phase === 'Closed' ? { status: 'closed' as const } : {}),
+        });
+    };
+    on('room-keyframe', (frame) => {
+      if (this.network.keyframe(frame)) publish();
     });
+    on('room-delta', (delta) => {
+      if (this.network.delta(delta, () => this.resync())) publish();
+    });
+    on('network-pong', ({ sequence }) => {
+      if (this.pingPending?.sequence !== sequence) return;
+      this.network.pong(performance.now() - this.pingPending.at);
+      this.pingPending = null;
+    });
+    on('door-receipt', (r) => {
+      if (!r.ok) this.store.setState({ error: 'actionError' });
+    });
+    this.pumpTimer = setInterval(() => {
+      if (this.store.getState().status !== 'connected') return;
+      this.network.pump(
+        (batch) => this.transmit('movement-input', batch),
+        () => this.resync(),
+      );
+      const now = performance.now();
+      if (now - this.pingAt >= 1000) {
+        this.pingAt = now;
+        this.pingPending = { sequence: ++this.pingSequence, at: now };
+        this.transmit('network-ping', { sequence: this.pingSequence });
+      }
+    }, 16);
     const receipt = (
       r: MultiplayerServerMessages['lobby-receipt'] | MultiplayerServerMessages['match-receipt'],
     ) => {
@@ -187,16 +226,19 @@ export class LobbyConnection {
     });
     room.onDrop(() => {
       this.clearPending();
+      this.network.suspend();
       this.store.setState({ status: 'reconnecting' });
     });
     room.onReconnect(() => {
       this.write('reconnect', room.reconnectionToken);
       this.store.setState({ status: 'connected', error: null });
+      this.resync();
     });
     room.onLeave(() => {
       this.clearPending();
       this.write('reconnect', null);
       this.room = null;
+      this.stopNetwork();
       this.store.setState({
         status: this.store.getState().snapshot?.phase === 'Closed' ? 'closed' : 'disconnected',
       });
@@ -206,7 +248,7 @@ export class LobbyConnection {
       this.store.setState({ error: 'connection' });
     });
   }
-  private send<K extends keyof MultiplayerClientMessages>(
+  private send<K extends 'lobby-command' | 'match-command'>(
     type: K,
     message: MultiplayerClientMessages[K],
   ): void {
@@ -223,7 +265,37 @@ export class LobbyConnection {
       this.clearPending();
       this.store.setState({ error: 'timeout' });
     }, 5000);
+    this.transmit(type, message);
+  }
+  private transmit<K extends keyof MultiplayerClientMessages>(
+    type: K,
+    message: MultiplayerClientMessages[K],
+  ): void {
+    if (!this.room || this.disposed || this.store.getState().status !== 'connected') return;
+    this.network.measure('tx', type, message);
     this.room.send(type, message);
+  }
+  private resync(): void {
+    const roomId = this.room?.roomId;
+    if (roomId) this.transmit('network-resync', { roomId });
+  }
+  door(doorId: string, open: boolean): void {
+    const s = this.network.state,
+      d = s?.world?.doors[doorId];
+    if (s && d)
+      this.transmit('door-command', {
+        roomId: s.id,
+        sequence: ++this.sequence,
+        doorId,
+        expectedVersion: d.version,
+        open,
+      });
+  }
+  private stopNetwork(): void {
+    if (this.pumpTimer) clearInterval(this.pumpTimer);
+    this.pumpTimer = null;
+    this.pingPending = null;
+    this.network.reset();
   }
   lobby(action: LobbyAction): void {
     const s = this.store.getState().snapshot;
@@ -252,6 +324,7 @@ export class LobbyConnection {
     this.store.setState({ pending: false });
   }
   leave(): void {
+    this.stopNetwork();
     this.write('reconnect', null);
     this.clearPending();
     const room = this.room;
@@ -266,6 +339,9 @@ export class LobbyConnection {
     this.disposed = true;
     this.abort.abort();
     if (this.room) this.leave();
-    else this.clearPending();
+    else {
+      this.clearPending();
+      this.stopNetwork();
+    }
   }
 }

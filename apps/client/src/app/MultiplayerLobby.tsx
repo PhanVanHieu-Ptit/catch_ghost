@@ -12,6 +12,7 @@ import { LobbyConnection } from '@/networking/LobbyConnection';
 import { useUiStore } from '@/ui/store';
 import { multiplayerTranslate, type MultiplayerCopyKey } from '@/i18n/multiplayer';
 import { MissionSessionView } from './MissionOperations';
+import { MultiplayerWorld } from './MultiplayerWorld';
 import './multiplayer.css';
 
 export default function MultiplayerLobby({
@@ -399,6 +400,7 @@ function LobbySession({ connection, onExit }: { connection: LobbyConnection; onE
               )}
             </div>
           </section>
+          {s.world && <MultiplayerWorld connection={connection} state={s} locale={locale} />}
           {s.mission && (
             <div className="mission-shell">
               <MissionSessionView

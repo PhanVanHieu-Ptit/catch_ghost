@@ -6,6 +6,8 @@ import type {
   MissionReceipt,
   PlayerState,
   RoomPhase,
+  InputBatch,
+  DoorCommand,
 } from '@da-hanh/shared';
 import { MatchSimulation } from './MatchSimulation.js';
 
@@ -169,6 +171,12 @@ export class RoomController {
       if (p) p.loaded = a.loaded;
     }
   }
+  input(id: string, batch: InputBatch): boolean {
+    return !!this.players.get(id)?.connected && !!this.simulation?.input(id, batch);
+  }
+  door(id: string, command: DoorCommand): boolean {
+    return !!this.players.get(id)?.connected && !!this.simulation?.door(id, command);
+  }
   disconnect(id: string): void {
     const p = this.players.get(id);
     if (!p) return;
@@ -270,6 +278,8 @@ export class RoomController {
           owner,
         })) ?? [],
       mission,
+      network: this.tuning,
+      world: this.simulation?.world.snapshot() ?? null,
     };
   }
   dispose(): void {

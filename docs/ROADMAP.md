@@ -1,5 +1,13 @@
 # Lộ trình và hiện trạng
 
+**Runtime 11/12/2026 — Network synchronization:** [Contract](MULTIPLAYER_SYSTEM.md)
+bổ sung movement/rotation/animation trong buồng 3D theo node nhiệm vụ, Ghost AI,
+Anomaly và world replication authoritative. Có prediction/reconciliation, input sequence
+và pose epoch, delta/keyframe/resync, interpolation, interest radius và Debug Overlay.
+Kiểm thử mạng seeded với 4 peers, RTT tới 400 ms và application loss tới 10%.
+Chưa ghép map Ga tàu số 0/Rapier sandbox hoặc durable settlement; không hoàn tất
+M1/M2/M3. Các ghi chú runtime cũ bên dưới là lịch sử trước bổ sung này.
+
 **Runtime 10/12/2026 — Multiplayer rooms:** [Contract triển khai](MULTIPLAYER_SYSTEM.md)
 đã có guest authentication, room/session 1–4 người, public/private, mã mời,
 ready/role/equipment, countdown, reconnect và lifecycle Waiting → Preparing →

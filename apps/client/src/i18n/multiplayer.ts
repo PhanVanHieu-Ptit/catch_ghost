@@ -2,7 +2,7 @@ import type { Locale } from '@da-hanh/shared';
 const vi = {
   title: 'Điều phối ca trực',
   scope:
-    'Co-op 1–4 người · Nhiệm vụ trên bản đồ node · Phiên guest và phần thưởng trong bộ nhớ máy chủ.',
+    'Co-op 1–4 người · Di chuyển 3D trong buồng và bảng nhiệm vụ · Phiên guest và phần thưởng trong bộ nhớ máy chủ.',
   name: 'Tên điều tra viên',
   create: 'Tạo phòng',
   join: 'Vào phòng',
@@ -65,7 +65,8 @@ const vi = {
 export type MultiplayerCopyKey = keyof typeof vi;
 const en: Record<MultiplayerCopyKey, string> = {
   title: 'Nightshift dispatch',
-  scope: 'Co-op for 1–4 · Node-map missions · Guest sessions and rewards held in server memory.',
+  scope:
+    'Co-op for 1–4 · 3D chamber movement and mission board · Guest sessions and rewards held in server memory.',
   name: 'Investigator name',
   create: 'Create room',
   join: 'Join room',

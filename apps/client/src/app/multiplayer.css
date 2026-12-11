@@ -111,3 +111,30 @@
 .multiplayer-shell .mission-shell {
   padding: 0;
 }
+
+.multiplayer-world {
+  height: clamp(260px, 45vw, 440px);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;
+}
+.network-debug {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.network-debug dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  font-variant-numeric: tabular-nums;
+}
+.network-debug dd {
+  margin: 0;
+}
+.multiplayer-actions button {
+  touch-action: none;
+}

@@ -1,5 +1,13 @@
 # Design contract — luật dùng chung
 
+**Runtime 11/12/2026 — Network synchronization:** [Contract](../MULTIPLAYER_SYSTEM.md)
+bổ sung movement/rotation/animation trong buồng 3D theo node nhiệm vụ, Ghost AI,
+Anomaly và world replication authoritative. Có prediction/reconciliation, input sequence
+và pose epoch, delta/keyframe/resync, interpolation, interest radius và Debug Overlay.
+Kiểm thử mạng seeded với 4 peers, RTT tới 400 ms và application loss tới 10%.
+Chưa ghép map Ga tàu số 0/Rapier sandbox hoặc durable settlement; không hoàn tất
+M1/M2/M3. Các ghi chú runtime cũ bên dưới là lịch sử trước bổ sung này.
+
 **Runtime 10/12/2026 — Multiplayer rooms:** [Contract triển khai](../MULTIPLAYER_SYSTEM.md)
 đã có guest authentication, room/session 1–4 người, public/private, mã mời,
 ready/role/equipment, countdown, reconnect và lifecycle Waiting → Preparing →
@@ -276,3 +284,15 @@ Pickup/wake/capture/neo chỉ ghi source sau authoritative commit và một lầ
 mỗi instance/socket. Negative relief không nhân độ khó. Baseline/schema
 `config/anomaly.*` đồng bộ từ runtime, bao gồm `balance.anomaly`.
 Graph lab và meter integration hiện có chưa chứng nhận full mission/co-op 3D.
+
+## Network synchronization runtime — 11/12/2026
+
+Trong phạm vi buồng multiplayer, [contract mạng](../MULTIPLAYER_SYSTEM.md) và
+`config/multiplayer.*` sở hữu movement/rates/sequence/epoch/interest/recovery.
+Pickup/revive/station kiểm reach 2.5 m, cửa versioned kiểm occupancy, board travel
+kiểm link/cửa và chốt pose epoch; client chỉ khai intent. GhostSystem và Anomaly
+ở server; CaptureSession/MissionSystem chốt capture/cargo/extraction/rewards.
+Anomaly 0–100 chuyển /100 vào capture 0–1, terminal trước reward. Remote visuals
+interpolate, client prediction không thay quyền authority. Kit/cargo inventory
+trong room độc lập với workbench/persistent economy. Chamber geometry/motor không
+thay contract Ga tàu số 0/Rapier/solo motor và chưa là full 3D mission gate.

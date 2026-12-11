@@ -69,6 +69,12 @@ export class MissionSystem {
   private rewards: readonly MissionReward[] = [];
   private reserved: string | null = null;
   private readonly capture: CaptureSession;
+  private spatialCapture: { inRange(actor: string): boolean; anomaly(): number } | null = null;
+
+  /** Authority adapter only; never exposed as a network command. */
+  setSpatialCapture(adapter: { inRange(actor: string): boolean; anomaly(): number }): void {
+    this.spatialCapture = adapter;
+  }
 
   constructor(
     readonly id: string,
@@ -103,13 +109,16 @@ export class MissionSystem {
               active: a.status === 'Active' && this.phase === 'Exploring',
               freeHands: !this.carried(actorId),
               battery: a.battery,
-              inRange: a.nodeId === this.catalog.ghostNode && !this.channels.has(actorId),
-              lineOfSight: a.nodeId === this.catalog.ghostNode,
+              inRange:
+                (this.spatialCapture?.inRange(actorId) ?? a.nodeId === this.catalog.ghostNode) &&
+                !this.channels.has(actorId),
+              lineOfSight:
+                this.spatialCapture?.inRange(actorId) ?? a.nodeId === this.catalog.ghostNode,
             }
           : null;
       },
       environment: () => ({
-        anomaly: 0,
+        anomaly: this.spatialCapture?.anomaly() ?? 0,
         rarity: 'Common',
         equipment: 'baseline',
         spiritState: 'weakened',

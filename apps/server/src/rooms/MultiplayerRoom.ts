@@ -3,9 +3,14 @@ import { FixedStepRunner } from '@da-hanh/game-core';
 import { multiplayerTuning, type MultiplayerTuning } from '@da-hanh/content';
 import {
   roomOptionsSchema,
+  inputBatchSchema,
+  doorCommandSchema,
+  networkPingSchema,
+  networkResyncSchema,
   type PlayerSession,
   type MultiplayerServerMessages,
 } from '@da-hanh/protocol';
+import { ReplicationStream } from '../multiplayer/Replication.js';
 import { RoomController } from '../multiplayer/RoomController.js';
 import { MessageValidator } from '../multiplayer/MessageValidator.js';
 import type { SessionManager } from '../multiplayer/SessionManager.js';
@@ -17,7 +22,9 @@ export function multiplayerRoom(
   tuning: MultiplayerTuning = multiplayerTuning,
 ): new () => Room {
   return class MultiplayerRoom extends Room {
-    override maxMessagesPerSecond = 30;
+    override maxMessagesPerSecond = tuning.maxMessagesPerSecond;
+    private readonly streams = new Map<string, ReplicationStream>();
+    private readonly resyncAt = new Map<string, number>();
     private controller!: RoomController;
     private readonly validator = new MessageValidator();
     private readonly identities = new Map<string, string>();
@@ -71,6 +78,39 @@ export function multiplayerRoom(
         this.sendTyped(client, 'match-receipt', this.controller.match(client.sessionId, c));
         this.publish();
       });
+      this.onMessage<unknown>('movement-input', (client, payload) => {
+        const parsed = inputBatchSchema.safeParse(payload);
+        if (!parsed.success) this.sendTyped(client, 'network-invalid', { code: 'invalid' });
+        else this.controller.input(client.sessionId, parsed.data); // Stale epochs are normal during travel/reconnect.
+      });
+      this.onMessage<unknown>('door-command', (client, payload) => {
+        const parsed = doorCommandSchema.safeParse(payload);
+        if (!parsed.success) {
+          this.sendTyped(client, 'network-invalid', { code: 'invalid' });
+          return;
+        }
+        this.sendTyped(client, 'door-receipt', {
+          sequence: parsed.data.sequence,
+          ok: this.controller.door(client.sessionId, parsed.data),
+        });
+      });
+      this.onMessage<unknown>('network-ping', (client, payload) => {
+        const parsed = networkPingSchema.safeParse(payload);
+        if (parsed.success) this.sendTyped(client, 'network-pong', parsed.data);
+      });
+      this.onMessage<unknown>('network-resync', (client, payload) => {
+        const parsed = networkResyncSchema.safeParse(payload);
+        const now = this.clock.elapsedTime;
+        if (
+          !parsed.success ||
+          parsed.data.roomId !== this.roomId ||
+          now - (this.resyncAt.get(client.sessionId) ?? -Infinity) < 500
+        )
+          return;
+        this.resyncAt.set(client.sessionId, now);
+        this.streams.get(client.sessionId)?.reset();
+        this.publish();
+      });
       this.onMessage('*', (client) =>
         this.sendTyped(client, 'network-invalid', { code: 'invalid' }),
       );
@@ -103,6 +143,7 @@ export function multiplayerRoom(
         throw error;
       }
       this.identities.set(client.sessionId, auth.id);
+      this.streams.set(client.sessionId, new ReplicationStream());
       this.publish();
     }
     override async onDrop(client: Client): Promise<void> {
@@ -115,6 +156,7 @@ export function multiplayerRoom(
       }
     }
     override onReconnect(client: Client): void {
+      this.streams.get(client.sessionId)?.reset();
       if (!this.controller.reconnect(client.sessionId)) {
         client.leave();
         return;
@@ -126,6 +168,8 @@ export function multiplayerRoom(
       if (!identity) return;
       sessions.release(identity, this.roomId, client.sessionId);
       this.identities.delete(client.sessionId);
+      this.streams.delete(client.sessionId);
+      this.resyncAt.delete(client.sessionId);
       this.validator.forget(client.sessionId);
       this.controller.leave(client.sessionId);
       if (this.identities.size === 0) this.controller.close();
@@ -134,7 +178,12 @@ export function multiplayerRoom(
     private publish(): void {
       if (this.stopping || !this.controller) return;
       const state = this.controller.snapshot();
-      this.broadcast('room-snapshot', state satisfies MultiplayerServerMessages['room-snapshot']);
+      for (const client of this.clients) {
+        const stream = this.streams.get(client.sessionId);
+        if (!stream) continue;
+        const message = stream.next(state, client.sessionId, this.clock.elapsedTime / 1000);
+        client.send(message.type, message.payload);
+      }
       if (!['Waiting', 'Preparing'].includes(state.phase) && !this.locked) void this.lock();
       if (state.phase === 'Closed') {
         this.stopping = true;
@@ -148,6 +197,8 @@ export function multiplayerRoom(
       for (const [player, identity] of this.identities)
         sessions.release(identity, this.roomId, player);
       this.identities.clear();
+      this.streams.clear();
+      this.resyncAt.clear();
       this.validator.clear();
       this.controller.dispose();
     }

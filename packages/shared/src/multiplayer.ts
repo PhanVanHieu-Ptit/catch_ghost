@@ -1,5 +1,6 @@
 import type { CharacterRoleId } from './characters.js';
 import type { MissionCargo, MissionSnapshot } from './missions.js';
+import type { NetworkSettings, NetworkWorld } from './network.js';
 
 export const roomPhases = [
   'Waiting',
@@ -42,6 +43,8 @@ export interface MatchState {
   readonly players: readonly PlayerState[];
   readonly entities: readonly EntityState[];
   readonly mission: MissionSnapshot | null;
+  readonly network: NetworkSettings;
+  readonly world: NetworkWorld | null;
 }
 export interface PublicRoom {
   readonly id: string;

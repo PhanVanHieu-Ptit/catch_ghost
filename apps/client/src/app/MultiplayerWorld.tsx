@@ -1,0 +1,242 @@
+import { useEffect, useRef } from 'react';
+import { useStore } from 'zustand';
+import { missionCatalog } from '@da-hanh/content';
+import type { Locale, MatchState, MovementInput } from '@da-hanh/shared';
+import { neutralInput } from '@da-hanh/game-core';
+import type { LobbyConnection } from '@/networking/LobbyConnection';
+import { MultiplayerScene } from '@/rendering/MultiplayerScene';
+import { networkTranslate } from '@/i18n/network';
+import { useUiStore } from '@/ui/store';
+
+export function MultiplayerWorld({
+  connection,
+  state,
+  locale,
+}: {
+  connection: LobbyConnection;
+  state: MatchState;
+  locale: Locale;
+}) {
+  const surface = useRef<HTMLDivElement>(null);
+  const controls =
+    useRef<{ -readonly [K in keyof MovementInput]: MovementInput[K] }>(neutralInput());
+  const reducedMotion = useUiStore((s) => s.reducedMotion);
+  const t = (key: Parameters<typeof networkTranslate>[1]) => networkTranslate(locale, key);
+  const metrics = useStore(connection.network.metrics);
+  const playerId = connection.network.playerId,
+    world = state.world,
+    me = world?.players[playerId];
+  useEffect(() => {
+    const element = surface.current;
+    if (!element) return;
+    connection.network.enable(true);
+    const reset = () => {
+      controls.current = {
+        ...neutralInput(),
+        yaw: controls.current.yaw,
+        pitch: controls.current.pitch,
+      };
+      connection.network.setControls(controls.current);
+    };
+    const keys = new Set<string>();
+    const update = () => {
+      const input = controls.current;
+      input.moveX =
+        Number(keys.has('KeyD') || keys.has('ArrowRight')) -
+        Number(keys.has('KeyA') || keys.has('ArrowLeft'));
+      input.moveZ =
+        Number(keys.has('KeyS') || keys.has('ArrowDown')) -
+        Number(keys.has('KeyW') || keys.has('ArrowUp'));
+      input.sprint = keys.has('ShiftLeft') || keys.has('ShiftRight');
+      input.crouch = keys.has('KeyC');
+      if (keys.has('KeyQ')) input.yaw += 0.15;
+      if (keys.has('KeyE')) input.yaw -= 0.15;
+      input.yaw = Math.atan2(Math.sin(input.yaw), Math.cos(input.yaw));
+      connection.network.setControls(input);
+    };
+    const down = (event: KeyboardEvent) => {
+      if (
+        ![
+          'KeyW',
+          'KeyA',
+          'KeyS',
+          'KeyD',
+          'KeyQ',
+          'KeyE',
+          'KeyC',
+          'ShiftLeft',
+          'ShiftRight',
+          'ArrowUp',
+          'ArrowDown',
+          'ArrowLeft',
+          'ArrowRight',
+        ].includes(event.code)
+      )
+        return;
+      event.preventDefault();
+      keys.add(event.code);
+      update();
+    };
+    const up = (event: KeyboardEvent) => {
+      keys.delete(event.code);
+      update();
+    };
+    const blur = () => {
+      keys.clear();
+      reset();
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || event.buttons !== 1) return;
+      controls.current.yaw = Math.atan2(
+        Math.sin(controls.current.yaw - event.movementX * 0.006),
+        Math.cos(controls.current.yaw - event.movementX * 0.006),
+      );
+      controls.current.pitch = Math.max(
+        -Math.PI / 2,
+        Math.min(Math.PI / 2, controls.current.pitch - event.movementY * 0.006),
+      );
+      connection.network.setControls(controls.current);
+    };
+    element.addEventListener('keydown', down);
+    element.addEventListener('keyup', up);
+    element.addEventListener('blur', blur);
+    element.addEventListener('pointermove', move);
+    window.addEventListener('blur', blur);
+    document.addEventListener('visibilitychange', blur);
+    return () => {
+      connection.network.enable(false);
+      reset();
+      element.removeEventListener('keydown', down);
+      element.removeEventListener('keyup', up);
+      element.removeEventListener('blur', blur);
+      element.removeEventListener('pointermove', move);
+      window.removeEventListener('blur', blur);
+      document.removeEventListener('visibilitychange', blur);
+    };
+  }, [connection]);
+  if (!world || !me) return null;
+  const door = world.doors[me.nodeId];
+  return (
+    <section className="multiplayer-card">
+      <h2>{t('title')}</h2>
+      <p id="network-controls">{t('instructions')}</p>
+      <div
+        className="multiplayer-world"
+        ref={surface}
+        tabIndex={0}
+        aria-label={t('view')}
+        aria-describedby="network-controls"
+        onPointerDown={(event) => event.currentTarget.focus()}
+      >
+        <MultiplayerScene
+          world={world}
+          nodes={missionCatalog.nodes}
+          playerId={playerId}
+          port={connection.network}
+          reducedMotion={reducedMotion}
+          label={t('view')}
+        />
+      </div>
+      <div className="multiplayer-actions">
+        {(
+          [
+            ['forward', 0, -1],
+            ['back', 0, 1],
+            ['left', -1, 0],
+            ['right', 1, 0],
+            ['turnLeft', 0, 0],
+            ['turnRight', 0, 0],
+          ] as const
+        ).map(([key, x, z]) => (
+          <button
+            key={key}
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              controls.current = {
+                ...controls.current,
+                moveX: x,
+                moveZ: z,
+                yaw: Math.atan2(
+                  Math.sin(
+                    controls.current.yaw +
+                      (key === 'turnLeft' ? 0.3 : key === 'turnRight' ? -0.3 : 0),
+                  ),
+                  Math.cos(
+                    controls.current.yaw +
+                      (key === 'turnLeft' ? 0.3 : key === 'turnRight' ? -0.3 : 0),
+                  ),
+                ),
+              };
+              connection.network.setControls(controls.current);
+            }}
+            onPointerUp={() => {
+              controls.current = { ...controls.current, moveX: 0, moveZ: 0 };
+              connection.network.setControls(controls.current);
+            }}
+            onPointerCancel={() => {
+              controls.current = {
+                ...neutralInput(),
+                yaw: controls.current.yaw,
+                pitch: controls.current.pitch,
+              };
+              connection.network.setControls(controls.current);
+            }}
+          >
+            {t(key)}
+          </button>
+        ))}
+        {door && (
+          <button
+            disabled={!['Playing', 'Extracting'].includes(state.phase)}
+            onClick={() => connection.door(door.id, !door.open)}
+          >
+            {t(door.open ? 'close' : 'open')}
+          </button>
+        )}
+      </div>
+      <p>
+        {t('anomaly')}:{' '}
+        <strong data-testid="network-anomaly">{world.anomaly.value.toFixed(1)}</strong> ·{' '}
+        {t('pose')}:{' '}
+        <output data-testid="network-pose">
+          {me.position.x.toFixed(2)}, {me.position.z.toFixed(2)}
+        </output>
+      </p>
+      <details className="network-debug" open>
+        <summary>{t('debug')}</summary>
+        <dl data-testid="network-debug">
+          <dt>{t('rtt')}</dt>
+          <dd data-testid="network-rtt">
+            {metrics.rtt === null ? '—' : `${Math.round(metrics.rtt)} ms`}
+          </dd>
+          <dt>{t('jitter')}</dt>
+          <dd>{Math.round(metrics.jitter)} ms</dd>
+          <dt>{t('rate')}</dt>
+          <dd>
+            {metrics.incomingRate.toFixed(1)} / {metrics.outgoingRate.toFixed(1)}
+          </dd>
+          <dt>{t('bandwidth')}</dt>
+          <dd>
+            {(metrics.incomingBytes / 1024).toFixed(2)} /{' '}
+            {(metrics.outgoingBytes / 1024).toFixed(2)}
+          </dd>
+          <dt>{t('corrections')}</dt>
+          <dd>{metrics.reconciliations}</dd>
+          <dt>{t('pending')}</dt>
+          <dd>{metrics.pendingInputs}</dd>
+          <dt>{t('resyncs')}</dt>
+          <dd>{metrics.resyncs}</dd>
+        </dl>
+        <ul data-testid="network-party-poses">
+          {Object.values(world.players).map((p) => (
+            <li key={p.id}>
+              {state.players.find((a) => a.id === p.id)?.name}: {p.position.x.toFixed(2)},{' '}
+              {p.position.z.toFixed(2)} · {p.animation}
+            </li>
+          ))}
+        </ul>
+        <p role="status">{t(metrics.stale ? 'stale' : 'healthy')}</p>
+      </details>
+    </section>
+  );
+}

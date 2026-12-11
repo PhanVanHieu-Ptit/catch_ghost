@@ -19,11 +19,11 @@ const content = JSON.parse(await readFile(new URL('content.catalog.json', root),
 balance.multiplayerRuntime = tuning;
 schema.properties.multiplayerRuntime = { $ref: 'multiplayer.schema.json' };
 content.multiplayerRuntime = {
-  status: 'implemented-node-map-multiplayer',
+  status: 'implemented-chamber-world-replication',
   source: '../../../packages/content/src/multiplayer.default.json',
   contract: '../../MULTIPLAYER_SYSTEM.md',
   legacy:
-    'Public/private guest rooms are implemented on a single process. No 3D/Rapier mission replication, Redis directory or durable room settlement.',
+    'Single-process authoritative chamber movement, mission board, AI, delta/interest replication and prediction. Station Zero/Rapier world, Redis directory and durable room settlement remain separate.',
 };
 for (const [name, value] of [
   ['multiplayer.default.json', tuning],

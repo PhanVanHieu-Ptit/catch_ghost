@@ -41,7 +41,8 @@
     "content:economy:sync": "pnpm build:runtime && node tools/sync-economy-config.mjs",
     "content:economy:check": "pnpm build:runtime && node tools/sync-economy-config.mjs --check",
     "content:multiplayer:sync": "pnpm build:runtime && node tools/sync-multiplayer-config.mjs",
-    "content:multiplayer:check": "pnpm build:runtime && node tools/sync-multiplayer-config.mjs --check"
+    "content:multiplayer:check": "pnpm build:runtime && node tools/sync-multiplayer-config.mjs --check",
+    "test:network": "pnpm build:runtime && vitest run tests/network"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -2,14 +2,17 @@ import { z } from 'zod';
 import {
   characterRoles,
   PROTOCOL_VERSION,
-  type MatchState,
   type PublicRoom,
   type MissionReceipt,
+  type InputBatch,
+  type DoorCommand,
+  type RoomDelta,
+  type RoomKeyframe,
 } from '@da-hanh/shared';
 import type { missionCommandSchema } from './missions.js';
 
 export const MULTIPLAYER_ROOM = 'nightshift';
-export const MULTIPLAYER_VERSION = 1;
+export const MULTIPLAYER_VERSION = 2;
 export const roomCodeSchema = z.string().regex(/^[A-HJ-NP-Z2-9]{8}$/);
 export const sessionRequestSchema = z.strictObject({
   protocolVersion: z.literal(PROTOCOL_VERSION),
@@ -69,11 +72,18 @@ export interface LobbyReceipt {
 }
 /** These maps are the shared message contract; identity never comes from a message payload. */
 export interface MultiplayerClientMessages {
+  'movement-input': InputBatch;
+  'door-command': DoorCommand;
+  'network-ping': { sequence: number };
+  'network-resync': { roomId: string };
   'lobby-command': LobbyCommand;
   'match-command': z.infer<typeof missionCommandSchema>;
 }
 export interface MultiplayerServerMessages {
-  'room-snapshot': MatchState;
+  'room-keyframe': RoomKeyframe;
+  'room-delta': RoomDelta;
+  'network-pong': { sequence: number };
+  'door-receipt': { sequence: number; ok: boolean };
   'lobby-receipt': LobbyReceipt;
   'match-receipt': MissionReceipt;
   'network-invalid': { code: 'invalid' };

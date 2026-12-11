@@ -14,6 +14,8 @@ import {
   type MissionAction,
   type MissionReceipt,
 } from '@da-hanh/shared';
+import { applyStatePatches } from '@da-hanh/game-core';
+import type { RoomKeyframe, RoomDelta } from '@da-hanh/shared';
 import { createGameServer, listen } from '../server.js';
 
 const server = createGameServer(false, undefined, {
@@ -54,9 +56,19 @@ function observe(room: Room) {
     invalid = 0;
   const lobby: LobbyReceipt[] = [],
     match: MissionReceipt[] = [];
-  room.onMessage<MatchState>('room-snapshot', (s) => {
-    state = s;
+  let snapshotSequence = 0;
+  room.onMessage<RoomKeyframe>('room-keyframe', (s) => {
+    state = s.state;
+    snapshotSequence = s.sequence;
   });
+  room.onMessage<RoomDelta>('room-delta', (d) => {
+    if (state && d.base === snapshotSequence) {
+      state = applyStatePatches(state, d.patches);
+      snapshotSequence = d.sequence;
+    }
+  });
+  room.onMessage('network-pong', () => {});
+  room.onMessage('door-receipt', () => {});
   room.onMessage<LobbyReceipt>('lobby-receipt', (r) => lobby.push(r));
   room.onMessage<MissionReceipt>('match-receipt', (r) => match.push(r));
   room.onMessage('network-invalid', () => {
@@ -395,4 +407,57 @@ it('cleans up after every socket drops and the reconnection grace expires', asyn
   await expect(new Client(endpoint).reconnect(token)).rejects.toThrow();
   const next = await host('private', 1, a.auth);
   await next.room.leave();
+});
+
+it('replicates authoritative movement, rotation, animation and door versions over the real socket', async () => {
+  const a = await host('public', 1);
+  try {
+    await soloStart(a);
+    const id = a.room.sessionId;
+    a.room.send('movement-input', {
+      roomId: a.room.roomId,
+      epoch: a.state.world!.players[id]!.epoch,
+      serverTick: a.state.world!.tick,
+      inputs: [
+        { sequence: 1, moveX: 1, moveZ: 0, yaw: 0.6, pitch: 0.2, sprint: false, crouch: false },
+      ],
+    });
+    await a.wait((s) => s.world!.players[id]!.acknowledgedInput === 1);
+    expect(a.state.world!.players[id]!.yaw).toBeCloseTo(0.6);
+    expect(a.state.world!.players[id]!.pitch).toBeCloseTo(0.2);
+    expect(a.state.world!.players[id]!.position.x).toBeGreaterThan(0);
+    const before = a.state.world!.players[id]!.position;
+    a.room.send('movement-input', {
+      roomId: a.room.roomId,
+      epoch: a.state.world!.players[id]!.epoch,
+      serverTick: a.state.world!.tick,
+      inputs: [{ sequence: 1, moveX: 1, moveZ: 0, yaw: 0, pitch: 0, sprint: true, crouch: false }],
+    });
+    a.room.send('door-command', {
+      roomId: a.room.roomId,
+      sequence: 1,
+      doorId: 'entry',
+      expectedVersion: 0,
+      open: false,
+    });
+    await a.wait((s) => s.world!.doors.entry!.version === 1);
+    expect(a.state.world!.players[id]!.position).toEqual(before);
+    expect(a.state.world!.doors.entry!.open).toBe(false);
+    const invalid = a.invalid;
+    a.room.send('movement-input', {
+      roomId: a.room.roomId,
+      epoch: 0,
+      serverTick: 0,
+      inventory: ['forged'],
+      inputs: [],
+    });
+    await vi.waitFor(() => expect(a.invalid).toBeGreaterThan(invalid));
+    a.room.send('network-ping', { sequence: 42 });
+    const tick = a.state.world!.tick;
+    a.room.send('network-resync', { roomId: a.room.roomId });
+    await a.wait((s) => s.world!.tick > tick);
+    expect(a.state.world!.inventories[id]!.equipment).toEqual(multiplayerTuning.defaultEquipment);
+  } finally {
+    await a.room.leave();
+  }
 });

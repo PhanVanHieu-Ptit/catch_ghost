@@ -17,5 +17,16 @@
     "audio-emitter",
     "spatial-anchor"
   ],
-  "requiredEquipment": ["resonance-light", "anomaly-scanner", "image-box"]
+  "requiredEquipment": ["resonance-light", "anomaly-scanner", "image-box"],
+  "inputHz": 20,
+  "interpolationMs": 150,
+  "keyframeSeconds": 2,
+  "interestRadius": 22,
+  "maxPendingInputs": 90,
+  "inputTimeoutMs": 250,
+  "maxMessagesPerSecond": 90,
+  "movementSpeed": 3.2,
+  "sprintMultiplier": 1.5,
+  "crouchMultiplier": 0.5,
+  "maxInputAgeMs": 2000
 }
