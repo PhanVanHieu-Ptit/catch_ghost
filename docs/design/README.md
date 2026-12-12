@@ -1,5 +1,13 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Runtime 12/12/2026 — Cooperative gameplay:** [Contract](../COOPERATIVE_GAMEPLAY_SYSTEM.md)
+đã nối ping/quick chat ưu tiên, shared objectives, mang đôi có lời mời, cộng
+hưởng/cứu hộ, shared extraction, HUD đội, spectator, bốn kỹ năng hỗ trợ và
+hiệu ứng hài có TTL vào room `nightshift` 1–4 người. Có AFK/disconnect và luật
+chống cản trở; không voice hoặc giả giọng người chơi. Protocol v3, tuning
+`multiplayer.cooperation`. Phạm vi buồng 3D theo node; chưa full map Rapier,
+durable account settlement hoặc nghiệm thu M1/M2/M3.
+
 **Runtime 11/12/2026 — Network synchronization:** [Contract](../MULTIPLAYER_SYSTEM.md)
 bổ sung movement/rotation/animation trong buồng 3D theo node nhiệm vụ, Ghost AI,
 Anomaly và world replication authoritative. Có prediction/reconciliation, input sequence

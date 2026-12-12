@@ -38,6 +38,23 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
     await page.getByRole('button', { name: 'Map loaded', exact: true }).click();
     await second.getByRole('button', { name: 'Map loaded', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Operations map', exact: true })).toBeVisible();
+    const crew = page.getByRole('region', { name: 'Crew coordination', exact: true });
+    const otherCrew = second.getByRole('region', { name: 'Crew coordination', exact: true });
+    await crew
+      .getByRole('group', { name: 'Team pings', exact: true })
+      .getByRole('button', { name: 'Danger', exact: true })
+      .click();
+    await expect(second.getByTestId('team-feed')).toContainText('Lan · Danger');
+    await otherCrew
+      .getByRole('group', { name: 'Quick chat', exact: true })
+      .getByRole('button', { name: 'Follow me', exact: true })
+      .click();
+    await expect(page.getByTestId('team-feed')).toContainText('Minh · Follow me');
+    await crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }).check();
+    await expect(page.getByTestId('team-feed')).not.toContainText('Minh · Follow me');
+    await crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }).uncheck();
+    await expect(page.getByTestId('team-feed')).toContainText('Minh · Follow me');
+    await expect(page.getByTestId('team-status')).toContainText('Battery');
     await expect(page.getByTestId('network-debug')).toBeVisible();
     await expect(page.getByTestId('network-rtt')).toContainText('ms');
     const view = page.locator('.multiplayer-world');
@@ -125,6 +142,21 @@ test.describe('mobile lobby', () => {
       true,
     );
     await page.screenshot({ path: testInfo.outputPath('lobby-touch.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Khởi hành', exact: true }).tap();
+    await page.getByRole('button', { name: 'Đã tải sơ đồ', exact: true }).tap();
+    const crew = page.getByRole('region', { name: 'Phối hợp tổ điều tra', exact: true });
+    await crew
+      .getByRole('group', { name: 'Đánh dấu đội', exact: true })
+      .getByRole('button', { name: 'Ở đây', exact: true })
+      .tap();
+    await expect(page.getByTestId('team-feed')).toContainText('Ở đây');
+    await expect(
+      crew.getByRole('button', { name: 'Cần giúp đỡ', exact: true }).first(),
+    ).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.screenshot({ path: testInfo.outputPath('crew-touch.png'), fullPage: true });
     await page.getByRole('button', { name: 'Rời phòng', exact: true }).tap();
   });
 });

@@ -1,5 +1,7 @@
 import {
   AppError,
+  type CooperativeTuning,
+  type CharacterRoleId,
   type CaptureWorld,
   type MissionAction,
   type MissionActor,
@@ -27,6 +29,7 @@ interface Channel {
   elapsed: number;
   duration: number;
   revision: number;
+  teamSupported?: boolean;
 }
 interface Fact {
   metric: ObjectiveMetric;
@@ -69,6 +72,7 @@ export class MissionSystem {
   private rewards: readonly MissionReward[] = [];
   private reserved: string | null = null;
   private readonly capture: CaptureSession;
+  private teamFocus: { actor: string; until: number; bonus: number } | null = null;
   private spatialCapture: { inRange(actor: string): boolean; anomaly(): number } | null = null;
 
   /** Authority adapter only; never exposed as a network command. */
@@ -101,6 +105,18 @@ export class MissionSystem {
       contributors: [],
     }));
     const world: CaptureWorld = {
+      supportBonus: () => {
+        const f = this.teamFocus;
+        return f &&
+          f.until > this.time &&
+          world.facts(f.actor)?.active &&
+          world.facts(f.actor)?.connected &&
+          world.facts(f.actor)?.inRange &&
+          world.facts(f.actor)?.freeHands &&
+          (world.facts(f.actor)?.battery ?? 0) > 0
+          ? f.bonus
+          : 0;
+      },
       facts: (actorId) => {
         const a = this.actors.get(actorId);
         return a
@@ -226,7 +242,9 @@ export class MissionSystem {
     for (const a of this.actors.values()) a.ready = false;
   }
   private carried(id: string): MissionCargo | undefined {
-    return this.cargo.find((c) => c.custody === 'carried' && c.owner === id);
+    return this.cargo.find(
+      (c) => c.custody === 'carried' && (c.owner === id || c.partnerId === id),
+    );
   }
   private playable(): boolean {
     return this.phase === 'Exploring' || this.phase === 'Extraction';
@@ -239,9 +257,13 @@ export class MissionSystem {
     const c = this.carried(id),
       a = this.actors.get(id);
     if (c && a) {
+      if (c.owner) this.channels.delete(c.owner);
       c.custody = 'world';
       c.owner = null;
       c.nodeId = a.nodeId;
+      if (c.partnerId) this.channels.delete(c.partnerId);
+      c.partnerId = null;
+      c.carryOffered = false;
     }
     this.channels.delete(id);
     if (this.launch?.operator === id) {
@@ -282,8 +304,86 @@ export class MissionSystem {
       a.character.trail = [];
     }
     a.downedAt = this.time;
+    this.capture.leave(id);
     this.drop(id);
     this.revision++;
+  }
+  /** Authority-only hooks used by the cooperative adapter. */
+  releaseInteractions(id: string): void {
+    if (this.manifest) return;
+    this.drop(id);
+    this.capture.leave(id);
+    this.revision++;
+  }
+  releaseCaptureHelpers(id: string): boolean {
+    const s = this.capture.snapshot();
+    if (
+      s.primary !== id ||
+      s.result ||
+      this.manifest ||
+      this.phase !== 'Exploring' ||
+      s.actors.length < 2 ||
+      !this.active(id)
+    )
+      return false;
+    for (const other of this.actors.keys()) if (other !== id) this.capture.leave(other);
+    this.revision++;
+    return true;
+  }
+  teamSupport(
+    id: string,
+    targetId: string,
+    role: CharacterRoleId,
+    tuning: CooperativeTuning,
+  ): boolean {
+    const a = this.active(id),
+      target = this.active(targetId);
+    if (
+      !a ||
+      !target ||
+      a.nodeId !== target.nodeId ||
+      this.phase !== 'Exploring' ||
+      this.manifest ||
+      a.character?.roleId !== role ||
+      this.channels.has(id) ||
+      this.carried(id)
+    )
+      return false;
+    if (role === 'scout') return this.activateAbility(id) === null;
+    if (role === 'technician') {
+      if (id === targetId) return false;
+      const amount = Math.min(
+        tuning.batteryTransfer,
+        a.battery,
+        this.batteryCapacity(targetId) - target.battery,
+      );
+      if (amount <= 0) return false;
+      a.battery -= amount;
+      target.battery += amount;
+    } else if (role === 'researcher') {
+      const s = this.capture.snapshot();
+      if (
+        !s.primary ||
+        s.primary === id ||
+        s.primary !== targetId ||
+        s.result ||
+        !this.spatialCapture?.inRange(id)
+      )
+        return false;
+      this.teamFocus = {
+        actor: id,
+        until: this.time + tuning.abilitySeconds,
+        bonus: tuning.supportBonus,
+      };
+    } else {
+      const c = this.channels.get(targetId);
+      if (id === targetId || !c || c.teamSupported || !['revive', 'deposit'].includes(c.type))
+        return false;
+      c.duration = Math.max(c.elapsed, c.duration * (1 - tuning.supportBonus));
+      c.teamSupported = true;
+    }
+    this.revision++;
+    return true;
   }
   abort(): void {
     if (!this.manifest && !this.disposed) this.finish('SystemAbort', 'abort');
@@ -397,6 +497,7 @@ export class MissionSystem {
     }
     if (!this.playable()) return 'phase';
     if (action.type === 'cancel') {
+      if (this.carried(id)?.partnerId) this.drop(id);
       this.channels.delete(id);
       if (
         this.launch &&
@@ -408,6 +509,8 @@ export class MissionSystem {
       }
       return null;
     }
+    if (this.carried(id)?.partnerId && !['drop', 'move', 'deposit'].includes(action.type))
+      return 'busy';
     if (action.type === 'revive') {
       const target = this.actors.get(action.targetId);
       if (
@@ -426,6 +529,7 @@ export class MissionSystem {
     if (action.type === 'ability') return this.activateAbility(id);
     if (action.type === 'move') {
       if (
+        this.carried(id)?.partnerId === id ||
         this.reserved === id ||
         !this.catalog.nodes.find((n) => n.id === actor.nodeId)?.links.includes(action.nodeId)
       )
@@ -439,6 +543,7 @@ export class MissionSystem {
     }
     if (action.type === 'capture') {
       if (this.phase !== 'Exploring') return 'phase';
+      this.capture.join(id);
       return this.capture.command(id, {
         sessionId: `${this.id}/capture`,
         sequence,
@@ -447,6 +552,13 @@ export class MissionSystem {
       })
         ? null
         : 'invalid';
+    }
+    if (action.type === 'drop') {
+      const item = this.cargo.find((c) => c.id === action.itemId);
+      if (!item || (item.owner !== id && item.partnerId !== id) || item.custody !== 'carried')
+        return 'custody';
+      this.drop(id);
+      return null;
     }
     if (this.channels.has(id) || this.reserved === id) return 'busy';
     if (action.type === 'task') {
@@ -486,17 +598,42 @@ export class MissionSystem {
     if (!('itemId' in action)) return 'invalid';
     const item = this.cargo.find((c) => c.id === action.itemId);
     if (!item) return 'custody';
+    if (action.type === 'carryOffer') {
+      if (
+        item.owner !== id ||
+        item.custody !== 'carried' ||
+        item.partnerId ||
+        item.kind !== 'artifact'
+      )
+        return 'custody';
+      item.carryOffered = !item.carryOffered;
+      return null;
+    }
+    if (action.type === 'carryJoin') {
+      const owner = item.owner && this.active(item.owner);
+      if (
+        item.kind !== 'artifact' ||
+        item.custody !== 'carried' ||
+        !owner ||
+        item.partnerId ||
+        !item.carryOffered ||
+        item.owner === id ||
+        this.carried(id) ||
+        this.channels.has(owner.id)
+      )
+        return 'custody';
+      if (owner.nodeId !== actor.nodeId) return 'position';
+      item.partnerId = id;
+      item.carryOffered = false;
+      if (!item.contributors.includes(id)) item.contributors.push(id);
+      return null;
+    }
     if (action.type === 'pickup') {
       if (this.carried(id) || item.custody !== 'world') return 'custody';
       if (item.nodeId !== actor.nodeId) return 'position';
       item.custody = 'carried';
       item.owner = id;
       item.contributors = [id];
-      return null;
-    }
-    if (action.type === 'drop') {
-      if (item.owner !== id || item.custody !== 'carried') return 'custody';
-      this.drop(id);
       return null;
     }
     if (actor.nodeId !== this.catalog.extractionNode || this.launch) return 'position';
@@ -730,6 +867,13 @@ export class MissionSystem {
         continue;
       }
       if (c.type === 'move') {
+        const cargo = this.carried(id);
+        if (cargo) cargo.nodeId = c.target;
+        const partner = cargo?.partnerId && this.active(cargo.partnerId);
+        if (partner && cargo?.owner === id) {
+          partner.nodeId = c.target;
+          this.visited.get(partner.id)!.add(c.target);
+        }
         a.nodeId = c.target;
         this.visited.get(id)!.add(c.target);
         this.channels.delete(id);
@@ -739,6 +883,8 @@ export class MissionSystem {
         if (item?.id === c.target && a.nodeId === this.catalog.extractionNode && !this.launch) {
           item.custody = 'escrow';
           item.owner = null;
+          item.partnerId = null;
+          item.carryOffered = false;
           item.nodeId = a.nodeId;
           item.deliveredAt = this.time;
         }
@@ -788,6 +934,7 @@ export class MissionSystem {
         if (target?.status === 'Downed' && target.tokens > 0 && target.nodeId === a.nodeId) {
           target.tokens--;
           target.status = 'Active';
+          this.capture.join(target.id);
           target.downedAt = null;
           target.exposure = 0;
           this.record('support', `revive/${target.id}`, [id]);

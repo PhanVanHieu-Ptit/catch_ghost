@@ -1,4 +1,4 @@
-import { CharacterAuthority, MissionSystem } from '@da-hanh/game-core';
+import { CharacterAuthority, CooperativeSystem, MissionSystem } from '@da-hanh/game-core';
 import {
   captureTuning,
   characterCatalog,
@@ -14,6 +14,8 @@ import type {
   PlayerState,
   InputBatch,
   DoorCommand,
+  TeamCommand,
+  TeamReceipt,
 } from '@da-hanh/shared';
 import { WorldSimulation } from './WorldSimulation.js';
 
@@ -21,6 +23,9 @@ import { WorldSimulation } from './WorldSimulation.js';
 export class MatchSimulation {
   private readonly mission: MissionSystem;
   readonly world: WorldSimulation;
+  readonly cooperation: CooperativeSystem;
+  private readonly cancelled = new Set<string>();
+  private readonly launchRetry = new Map<string, number>();
   private readonly sequences = new Map<string, number>();
   private readonly equipment = new Map<string, readonly string[]>();
   constructor(
@@ -28,7 +33,7 @@ export class MatchSimulation {
     players: readonly PlayerState[],
     definitionId: string,
     difficulty: MissionSnapshot['difficulty'],
-    tuning: MultiplayerTuning,
+    private readonly tuning: MultiplayerTuning,
   ) {
     this.mission = new MissionSystem(
       id,
@@ -51,6 +56,7 @@ export class MatchSimulation {
     for (const p of players) this.apply(p.id, { type: 'ready' });
     if (!this.apply(host, { type: 'deploy' }).ok) throw new Error('Unable to initialize match');
     this.world = new WorldSimulation(this.mission, players, tuning);
+    this.cooperation = new CooperativeSystem(this.mission, players, tuning.cooperation, this.world);
   }
   private apply(
     actor: string,
@@ -80,6 +86,42 @@ export class MatchSimulation {
       )
     )
       return fail('phase');
+    // Cargo already committed to the team cannot be removed to sabotage extraction.
+    if (command.action.type === 'withdraw') return fail('custody');
+    const snapshot = this.snapshot();
+    const launchOperator =
+      snapshot.launch?.operator ?? snapshot.channels.find((c) => c.type === 'launch')?.actorId;
+    if (command.action.type === 'launch' && snapshot.time < (this.launchRetry.get(actor) ?? 0))
+      return fail('busy');
+    const teamCancel =
+      command.action.type === 'cancel' && launchOperator && launchOperator !== actor;
+    // During a departure request, teammates may board, deposit, release cargo or rescue.
+    // Movement can only approach the anchor, so repeatedly leaving cannot invalidate consent forever.
+    if (launchOperator && launchOperator !== actor) {
+      const action = command.action;
+      if (!['cancel', 'move', 'revive', 'deposit', 'drop'].includes(action.type))
+        return fail('busy');
+      if (action.type === 'move') {
+        const distance = (from: string): number => {
+          let frontier = [missionCatalog.extractionNode];
+          const seen = new Set(frontier);
+          for (let d = 0; frontier.length; d++) {
+            if (frontier.includes(from)) return d;
+            frontier = frontier
+              .flatMap((id) => missionCatalog.nodes.find((n) => n.id === id)!.links)
+              .filter((id) => {
+                if (seen.has(id)) return false;
+                seen.add(id);
+                return true;
+              });
+          }
+          return Infinity;
+        };
+        const node = snapshot.actors.find((a) => a.id === actor)?.nodeId;
+        if (!node || distance(action.nodeId) >= distance(node)) return fail('position');
+      }
+    }
+    if (teamCancel && this.cancelled.has(actor)) return fail('busy');
     const kit = this.equipment.get(actor) ?? [];
     if (!this.world.canInteract(actor, command.action)) return fail('position');
     if (command.action.type === 'move' && !this.world.canTravel(actor, command.action.nodeId))
@@ -96,12 +138,19 @@ export class MatchSimulation {
       ...this.apply(actor, command.action, command.expectedRevision),
       sequence: command.sequence,
     };
+    if (result.ok) {
+      this.cooperation.activity(actor);
+      if (teamCancel) this.cancelled.add(actor);
+      if (command.action.type === 'cancel' && launchOperator === actor)
+        this.launchRetry.set(actor, snapshot.time + this.tuning.cooperation.launchRetrySeconds);
+    }
     this.world.sync();
     return result;
   }
   step(dt: number): void {
     this.world.step(dt);
     this.mission.step(dt);
+    this.cooperation.step(dt);
     this.world.sync();
     if (this.snapshot().manifest && this.snapshot().phase !== 'Settlement') this.mission.settle();
   }
@@ -113,7 +162,9 @@ export class MatchSimulation {
   reconnect(actor: string): boolean {
     // A resolved mission is read-only, but its roster can still reconnect to read results.
     if (this.snapshot().manifest) return this.snapshot().actors.some((a) => a.id === actor);
-    return this.mission.reconnect(actor);
+    const ok = this.mission.reconnect(actor);
+    if (ok) this.cooperation.activity(actor);
+    return ok;
   }
   leave(actor: string): void {
     this.world.disconnect(actor);
@@ -121,15 +172,21 @@ export class MatchSimulation {
     this.world.sync();
   }
   input(actor: string, batch: InputBatch): boolean {
-    return this.world.input(actor, batch);
+    return this.world.input(actor, batch, () => this.cooperation.activity(actor));
   }
   door(actor: string, command: DoorCommand): boolean {
-    return this.world.door(actor, command);
+    const ok = this.world.door(actor, command);
+    if (ok) this.cooperation.activity(actor);
+    return ok;
+  }
+  team(actor: string, command: TeamCommand): TeamReceipt {
+    return this.cooperation.command(actor, command);
   }
   snapshot(): MissionSnapshot {
     return this.mission.snapshot();
   }
   dispose(): void {
+    this.cooperation.dispose();
     this.world.dispose();
     this.mission.dispose();
     this.sequences.clear();

@@ -1,5 +1,13 @@
 # Multiplayer synchronization — 11/12/2026
 
+**Runtime 12/12/2026 — Cooperative gameplay:** [Contract](COOPERATIVE_GAMEPLAY_SYSTEM.md)
+đã nối ping/quick chat ưu tiên, shared objectives, mang đôi có lời mời, cộng
+hưởng/cứu hộ, shared extraction, HUD đội, spectator, bốn kỹ năng hỗ trợ và
+hiệu ứng hài có TTL vào room `nightshift` 1–4 người. Có AFK/disconnect và luật
+chống cản trở; không voice hoặc giả giọng người chơi. Protocol v3, tuning
+`multiplayer.cooperation`. Phạm vi buồng 3D theo node; chưa full map Rapier,
+durable account settlement hoặc nghiệm thu M1/M2/M3.
+
 Runtime `nightshift` là Colyseus room thật, TypeScript strict, 1–4 client. Mở
 **Phòng chuẩn bị** hoặc `/#lobby`, nhập tên, tạo phòng hoặc nhập mã mời tám ký tự.
 `pnpm dev` chạy cả client/server; `VITE_SERVER_URL` chỉ đến host Colyseus.
@@ -14,14 +22,14 @@ thiết bị và ready. Host khởi hành sau countdown ổn định. Mỗi clie
 - `RoomDirectory`: mã ngẫu nhiên mật mã, chống trùng, public list không lộ mã private.
 - `RoomController`: host, roster, ready, role/loadout, state machine, countdown,
   timeout; không phụ thuộc transport/renderer.
-- `MessageValidator`: Zod strict, sequence tăng riêng lobby/match theo actor,
+- `MessageValidator`: Zod strict, sequence tăng riêng lobby/match/team theo actor,
   không nhận actorId/position/reward do client khai. 90 messages/s/connection (configurable),
   WebSocket max payload 4096 byte. Lệnh cũ/lặp bị reject, không replay mutation.
 - `MatchSimulation`: adapter `MissionSystem` đã có; 30 Hz fixed step, snapshot
   10 Hz. Node travel, hazard, task, custody, capture, extraction và settlement
   được quyết định trên server. Mission revisions và lobby revisions độc lập.
 - `PlayerState`, `EntityState`, `MatchState`: shared contracts. Protocol có typed
-  client/server message maps và phiên bản riêng `MULTIPLAYER_VERSION = 2`.
+  client/server message maps và phiên bản riêng `MULTIPLAYER_VERSION = 3`.
 - `LobbyConnection`: sở hữu SDK, sessionStorage theo tab/endpoint, reconnect
   token, request cancellation, pending timeout, listeners và cleanup; Zustand
   cung cấp snapshot cho React. VI/EN, keyboard/touch, status bằng chữ.

@@ -6,6 +6,110 @@
       "type": "string",
       "const": "multiplayer-1"
     },
+    "cooperation": {
+      "type": "object",
+      "properties": {
+        "doorLeaseSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "doorReopenGrace": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "launchRetrySeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "signalCooldown": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10
+        },
+        "signalSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 20
+        },
+        "maxSignals": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 64
+        },
+        "afkSeconds": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 300
+        },
+        "abilityCooldown": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 120
+        },
+        "abilitySeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "batteryTransfer": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 25
+        },
+        "supportBonus": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.2
+        },
+        "surpriseSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "surpriseInterval": {
+          "type": "number",
+          "minimum": 12,
+          "maximum": 120
+        },
+        "wanderingRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "wanderingSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "soloCarryMultiplier": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "doorLeaseSeconds",
+        "doorReopenGrace",
+        "launchRetrySeconds",
+        "signalCooldown",
+        "signalSeconds",
+        "maxSignals",
+        "afkSeconds",
+        "abilityCooldown",
+        "abilitySeconds",
+        "batteryTransfer",
+        "supportBonus",
+        "surpriseSeconds",
+        "surpriseInterval",
+        "wanderingRadius",
+        "wanderingSpeed",
+        "soloCarryMultiplier"
+      ],
+      "additionalProperties": false
+    },
     "fixedStepHz": {
       "type": "integer",
       "minimum": 10,
@@ -130,6 +234,7 @@
   },
   "required": [
     "version",
+    "cooperation",
     "fixedStepHz",
     "snapshotHz",
     "inputHz",

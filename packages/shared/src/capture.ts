@@ -75,6 +75,7 @@ export interface CaptureActorFacts {
   readonly lineOfSight: boolean;
 }
 export interface CaptureWorld {
+  supportBonus?(): number;
   facts(actorId: string): CaptureActorFacts | null;
   environment(): CaptureEnvironment;
   reserve(ghostId: string, actorId: string): boolean;

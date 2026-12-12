@@ -4,7 +4,7 @@ import type { MatchState, RoomDelta, RoomKeyframe } from '@da-hanh/shared';
 /** Party objectives/custody remain global; high-frequency spatial entities have distance interest. */
 export function interestedState(state: MatchState, actor: string): MatchState {
   const world = state.world,
-    me = world?.players[actor];
+    me = world?.players[state.cooperation?.members[actor]?.spectating ?? actor];
   if (!world || !me) return state;
   const visible = (p: { x: number; z: number }) =>
     Math.hypot(p.x - me.position.x, p.z - me.position.z) <= state.network.interestRadius;

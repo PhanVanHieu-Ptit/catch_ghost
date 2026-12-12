@@ -318,3 +318,13 @@ hub solo; BC-01 guest network authority/Persistent MVP vẫn chưa hoàn tất.
 | BH-08 | Save version/schema, corrupt quarantine, quota retry, tab conflict/reload | BaseController unit + base-system E2E |
 | BH-09 | Chọn nhiệm vụ thật, host room và link autojoin Colyseus; không shared base | base-system + mission-system E2E |
 | BH-10 | Practice qua mốc dùng movement; không economic reward, lưu completion | BaseSystem unit; manual playtest choreography còn cần |
+
+## Cooperative gameplay runtime — 12/12/2026
+
+[COOP-01…13](../COOPERATIVE_GAMEPLAY_SYSTEM.md#cấu-hình-và-kiểm-thử) là bộ acceptance
+cho room buồng 3D `nightshift`: ping/chat/emote; objectives, carry/capture/rescue;
+role abilities, extraction, spectator, AFK/disconnect/grief và surprises có TTL.
+31 integration cases trong `apps/server/src/multiplayer/CooperativeInteractions.test.ts`,
+socket thật trong `MultiplayerRoom.test.ts`, browser VI/EN/mute và touch 390 px
+trong `tests/e2e/multiplayer.spec.ts`. Không thay gate full map Rapier, durable
+settlement/PostgreSQL, WAN/thiết bị thật hoặc balance playtest.

@@ -188,9 +188,9 @@
     "scope": "Supply wallet, deterministic crafting, collection cabinet; legacy base and character budgets remain independent. DATABASE_URL enables server-owned guest economy accounts."
   },
   "multiplayerRuntime": {
-    "status": "implemented-chamber-world-replication",
+    "status": "implemented-chamber-cooperative-gameplay",
     "source": "../../../packages/content/src/multiplayer.default.json",
     "contract": "../../MULTIPLAYER_SYSTEM.md",
-    "legacy": "Single-process authoritative chamber movement, mission board, AI, delta/interest replication and prediction. Station Zero/Rapier world, Redis directory and durable room settlement remain separate."
+    "legacy": "Single-process authoritative chamber movement, mission board, AI, delta/interest replication, team communications, pair carrying and cooperative abilities. Station Zero/Rapier world, Redis directory and durable room settlement remain separate."
   }
 }

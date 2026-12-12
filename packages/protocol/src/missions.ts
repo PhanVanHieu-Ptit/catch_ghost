@@ -28,7 +28,10 @@ export const missionCommandSchema = z.strictObject({
       difficulty: z.enum(['guided', 'standard', 'unstable']),
     }),
     z.strictObject({ type: z.literal('move'), nodeId: id }),
-    z.strictObject({ type: z.enum(['pickup', 'deposit', 'withdraw', 'drop']), itemId: id }),
+    z.strictObject({
+      type: z.enum(['pickup', 'deposit', 'withdraw', 'drop', 'carryOffer', 'carryJoin']),
+      itemId: id,
+    }),
     z.strictObject({ type: z.literal('revive'), targetId: id }),
     z.strictObject({
       type: z.literal('launch'),

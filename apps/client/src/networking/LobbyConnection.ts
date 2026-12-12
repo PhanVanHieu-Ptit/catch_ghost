@@ -6,6 +6,8 @@ import {
   type MatchState,
   type MissionAction,
   type PublicRoom,
+  type TeamAction,
+  type TeamReceipt,
 } from '@da-hanh/shared';
 import {
   MULTIPLAYER_ROOM,
@@ -22,6 +24,7 @@ import {
 type Status =
   'idle' | 'connecting' | 'connected' | 'reconnecting' | 'disconnected' | 'closed' | 'error';
 interface LobbyView {
+  teamError: TeamReceipt['error'];
   status: Status;
   snapshot: MatchState | null;
   playerId: string;
@@ -32,6 +35,7 @@ interface LobbyView {
 /** Owns transport, timers and per-tab capabilities. React only consumes snapshots. */
 export class LobbyConnection {
   readonly store = createStore<LobbyView>(() => ({
+    teamError: null,
     status: 'idle',
     snapshot: null,
     playerId: '',
@@ -195,6 +199,7 @@ export class LobbyConnection {
       this.network.pong(performance.now() - this.pingPending.at);
       this.pingPending = null;
     });
+    on('team-receipt', (r) => this.store.setState({ teamError: r.error }));
     on('door-receipt', (r) => {
       if (!r.ok) this.store.setState({ error: 'actionError' });
     });
@@ -290,6 +295,10 @@ export class LobbyConnection {
         expectedVersion: d.version,
         open,
       });
+  }
+  team(action: TeamAction): void {
+    const s = this.store.getState().snapshot;
+    if (s) this.transmit('team-command', { roomId: s.id, sequence: ++this.sequence, action });
   }
   private stopNetwork(): void {
     if (this.pumpTimer) clearInterval(this.pumpTimer);

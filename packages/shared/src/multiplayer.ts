@@ -1,3 +1,4 @@
+import type { CooperativeSnapshot } from './cooperation.js';
 import type { CharacterRoleId } from './characters.js';
 import type { MissionCargo, MissionSnapshot } from './missions.js';
 import type { NetworkSettings, NetworkWorld } from './network.js';
@@ -30,6 +31,7 @@ export interface EntityState {
   readonly owner: string | null;
 }
 export interface MatchState {
+  readonly cooperation?: CooperativeSnapshot | null;
   readonly id: string;
   readonly code: string;
   readonly phase: RoomPhase;

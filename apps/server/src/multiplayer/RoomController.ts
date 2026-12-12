@@ -8,6 +8,8 @@ import type {
   RoomPhase,
   InputBatch,
   DoorCommand,
+  TeamCommand,
+  TeamReceipt,
 } from '@da-hanh/shared';
 import { MatchSimulation } from './MatchSimulation.js';
 
@@ -171,6 +173,15 @@ export class RoomController {
       if (p) p.loaded = a.loaded;
     }
   }
+  team(id: string, command: TeamCommand): TeamReceipt {
+    if (
+      !this.players.get(id)?.connected ||
+      !this.simulation ||
+      !['Playing', 'Extracting'].includes(this.phase)
+    )
+      return { sequence: command.sequence, ok: false, error: 'phase' };
+    return this.simulation.team(id, command);
+  }
   input(id: string, batch: InputBatch): boolean {
     return !!this.players.get(id)?.connected && !!this.simulation?.input(id, batch);
   }
@@ -278,6 +289,7 @@ export class RoomController {
           owner,
         })) ?? [],
       mission,
+      cooperation: this.simulation?.cooperation.snapshot() ?? null,
       network: this.tuning,
       world: this.simulation?.world.snapshot() ?? null,
     };

@@ -1,6 +1,7 @@
 import type { Vector3 } from './index.js';
 import type { AnomalySnapshot, AnomalyEvent } from './anomaly.js';
 import type { GhostState, GhostEffect, GhostEvent } from './ghosts.js';
+import type { CooperativeTuning } from './cooperation.js';
 import type { MatchState } from './multiplayer.js';
 
 export interface MovementInput {
@@ -70,6 +71,7 @@ export interface NetworkWorld {
   readonly ghostEvents: readonly GhostEvent[];
 }
 export interface NetworkSettings {
+  readonly cooperation?: CooperativeTuning;
   readonly fixedStepHz: number;
   readonly snapshotHz: number;
   readonly inputHz: number;
