@@ -145,10 +145,18 @@ export class NetworkSynchronization {
     if (this.samples.length > 32) this.samples.shift();
   }
   private predict(player: ReplicatedPlayer, input: MovementInput): ReplicatedPlayer {
+    const settings = this.state!.network;
+    const cargo = this.state!.mission?.cargo.find(
+      (c) => c.custody === 'carried' && (c.owner === player.id || c.partnerId === player.id),
+    );
+    const speed =
+      cargo && !cargo.partnerId
+        ? settings.movementSpeed * (settings.cooperation?.soloCarryMultiplier ?? 1)
+        : settings.movementSpeed;
     return predictMovement(
       player,
-      input,
-      this.state!.network,
+      cargo?.partnerId === player.id ? { ...input, moveX: 0, moveZ: 0 } : input,
+      { ...settings, movementSpeed: speed },
       chamberOrigin(player.nodeId, missionCatalog.nodes),
       this.state!.world?.doors[player.nodeId],
     );

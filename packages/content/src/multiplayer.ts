@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import defaults from './multiplayer.default.json' with { type: 'json' };
+import { cooperativeTuningSchema } from './cooperation.js';
 import { inventoryCatalog } from './inventory.js';
 export const multiplayerTuningSchema = z
   .strictObject({
     version: z.literal('multiplayer-1'),
+    cooperation: cooperativeTuningSchema,
     fixedStepHz: z.number().int().min(10).max(60),
     snapshotHz: z.number().int().min(1).max(20),
     inputHz: z.number().int().min(5).max(30),

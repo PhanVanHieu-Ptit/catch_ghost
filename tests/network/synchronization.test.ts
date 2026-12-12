@@ -402,3 +402,48 @@ it('keeps travel and door changes consistent, including the destination partitio
   expect(command('p0', { type: 'move', nodeId: 'entry' }).ok).toBe(false);
   controller.dispose();
 });
+
+it('predicts the solo carry penalty and normal pair speed with the same authority rules', () => {
+  const { controller, command } = match(2);
+  for (const id of ['p0', 'p1'])
+    expect(command(id, { type: 'move', nodeId: 'platform' }).ok).toBe(true);
+  for (let i = 0; i < 65; i++) controller.step(1 / 30);
+  expect(command('p0', { type: 'pickup', itemId: 'bell' }).ok).toBe(true);
+  let now = 1;
+  const client = new NetworkSynchronization(() => now);
+  client.playerId = 'p0';
+  client.enable(true);
+  client.keyframe({ sequence: 1, state: controller.snapshot() });
+  const move = (sequence: number) => {
+    const w = controller.snapshot().world!,
+      p = w.players.p0!;
+    client.setControls({ ...neutralInput(), moveX: 1 });
+    now += 34;
+    client.pump(
+      () => {},
+      () => {},
+    );
+    expect(
+      controller.input('p0', {
+        roomId: 'test',
+        epoch: p.epoch,
+        serverTick: w.tick,
+        inputs: [{ ...neutralInput(sequence), moveX: 1 }],
+      }),
+    ).toBe(true);
+    controller.step(1 / 30);
+    const authority = controller.snapshot().world!.players.p0!;
+    expect(client.localPose()!.position.x).toBeCloseTo(authority.position.x, 8);
+    return authority.position.x - p.position.x;
+  };
+  expect(move(1)).toBeCloseTo(
+    (multiplayerTuning.movementSpeed * multiplayerTuning.cooperation.soloCarryMultiplier) / 30,
+  );
+  expect(command('p0', { type: 'carryOffer', itemId: 'bell' }).ok).toBe(true);
+  expect(command('p1', { type: 'carryJoin', itemId: 'bell' }).ok).toBe(true);
+  client.keyframe({ sequence: 2, state: controller.snapshot() });
+  expect(move(2)).toBeCloseTo(multiplayerTuning.movementSpeed / 30);
+  const world = controller.snapshot().world!;
+  expect(world.players.p1!.position.x - world.players.p0!.position.x).toBeCloseTo(0.7);
+  controller.dispose();
+});

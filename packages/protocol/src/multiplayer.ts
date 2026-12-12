@@ -3,6 +3,8 @@ import {
   characterRoles,
   PROTOCOL_VERSION,
   type PublicRoom,
+  type TeamCommand,
+  type TeamReceipt,
   type MissionReceipt,
   type InputBatch,
   type DoorCommand,
@@ -12,7 +14,7 @@ import {
 import type { missionCommandSchema } from './missions.js';
 
 export const MULTIPLAYER_ROOM = 'nightshift';
-export const MULTIPLAYER_VERSION = 2;
+export const MULTIPLAYER_VERSION = 3;
 export const roomCodeSchema = z.string().regex(/^[A-HJ-NP-Z2-9]{8}$/);
 export const sessionRequestSchema = z.strictObject({
   protocolVersion: z.literal(PROTOCOL_VERSION),
@@ -72,6 +74,7 @@ export interface LobbyReceipt {
 }
 /** These maps are the shared message contract; identity never comes from a message payload. */
 export interface MultiplayerClientMessages {
+  'team-command': TeamCommand;
   'movement-input': InputBatch;
   'door-command': DoorCommand;
   'network-ping': { sequence: number };
@@ -80,6 +83,7 @@ export interface MultiplayerClientMessages {
   'match-command': z.infer<typeof missionCommandSchema>;
 }
 export interface MultiplayerServerMessages {
+  'team-receipt': TeamReceipt;
   'room-keyframe': RoomKeyframe;
   'room-delta': RoomDelta;
   'network-pong': { sequence: number };

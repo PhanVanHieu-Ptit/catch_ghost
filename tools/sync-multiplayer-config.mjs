@@ -19,11 +19,11 @@ const content = JSON.parse(await readFile(new URL('content.catalog.json', root),
 balance.multiplayerRuntime = tuning;
 schema.properties.multiplayerRuntime = { $ref: 'multiplayer.schema.json' };
 content.multiplayerRuntime = {
-  status: 'implemented-chamber-world-replication',
+  status: 'implemented-chamber-cooperative-gameplay',
   source: '../../../packages/content/src/multiplayer.default.json',
   contract: '../../MULTIPLAYER_SYSTEM.md',
   legacy:
-    'Single-process authoritative chamber movement, mission board, AI, delta/interest replication and prediction. Station Zero/Rapier world, Redis directory and durable room settlement remain separate.',
+    'Single-process authoritative chamber movement, mission board, AI, delta/interest replication, team communications, pair carrying and cooperative abilities. Station Zero/Rapier world, Redis directory and durable room settlement remain separate.',
 };
 for (const [name, value] of [
   ['multiplayer.default.json', tuning],

@@ -1627,3 +1627,57 @@ kbd {
     padding-inline: var(--space-2);
   }
 }
+
+.team-panel {
+  margin-block: var(--space-4, 1rem);
+  padding: var(--space-4, 1rem);
+  border: 1px solid var(--color-border, #60777a);
+  border-radius: var(--radius-md, 0.5rem);
+}
+.team-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--space-3, 0.75rem);
+  padding: 0;
+  list-style: none;
+}
+.team-status li {
+  padding: var(--space-3, 0.75rem);
+  background: var(--color-surface, #152b32);
+  border-radius: var(--radius-md, 0.5rem);
+}
+.team-status label {
+  display: block;
+}
+.team-panel fieldset {
+  margin-block: var(--space-3, 0.75rem);
+  min-width: 0;
+}
+.team-panel select {
+  max-width: 100%;
+}
+.team-feed {
+  max-height: 12rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.team-panel button {
+  min-height: 44px;
+}
+.team-panel label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+.team-panel input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: 0;
+  margin: 0;
+}
+.team-panel fieldset .multiplayer-actions {
+  justify-content: flex-start;
+  gap: var(--space-2);
+}

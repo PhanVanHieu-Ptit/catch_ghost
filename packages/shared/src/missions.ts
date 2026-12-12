@@ -128,6 +128,8 @@ export interface MissionCargo {
   owner: string | null;
   deliveredAt: number | null;
   contributors: string[];
+  partnerId?: string | null;
+  carryOffered?: boolean;
 }
 export interface ObjectiveProgress extends MissionObjective {
   readonly current: number;
@@ -201,7 +203,10 @@ export type MissionAction =
       readonly difficulty: 'guided' | 'standard' | 'unstable';
     }
   | { readonly type: 'move'; readonly nodeId: string }
-  | { readonly type: 'pickup' | 'deposit' | 'withdraw' | 'drop'; readonly itemId: string }
+  | {
+      readonly type: 'pickup' | 'deposit' | 'withdraw' | 'drop' | 'carryOffer' | 'carryJoin';
+      readonly itemId: string;
+    }
   | { readonly type: 'task' }
   | { readonly type: 'revive'; readonly targetId: string }
   | { readonly type: 'launch'; readonly confirmedRevision: number | null }

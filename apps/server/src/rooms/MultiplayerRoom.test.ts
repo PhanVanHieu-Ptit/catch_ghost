@@ -13,6 +13,8 @@ import {
   type MatchState,
   type MissionAction,
   type MissionReceipt,
+  type TeamAction,
+  type TeamReceipt,
 } from '@da-hanh/shared';
 import { applyStatePatches } from '@da-hanh/game-core';
 import type { RoomKeyframe, RoomDelta } from '@da-hanh/shared';
@@ -55,7 +57,8 @@ function observe(room: Room) {
     sequence = 0,
     invalid = 0;
   const lobby: LobbyReceipt[] = [],
-    match: MissionReceipt[] = [];
+    match: MissionReceipt[] = [],
+    team: TeamReceipt[] = [];
   let snapshotSequence = 0;
   room.onMessage<RoomKeyframe>('room-keyframe', (s) => {
     state = s.state;
@@ -67,6 +70,7 @@ function observe(room: Room) {
       snapshotSequence = d.sequence;
     }
   });
+  room.onMessage<TeamReceipt>('team-receipt', (r) => team.push(r));
   room.onMessage('network-pong', () => {});
   room.onMessage('door-receipt', () => {});
   room.onMessage<LobbyReceipt>('lobby-receipt', (r) => lobby.push(r));
@@ -101,6 +105,14 @@ function observe(room: Room) {
         interval: 10,
       });
       return lobby.find((r) => r.sequence === n)!;
+    },
+    async team(action: TeamAction) {
+      const n = ++sequence;
+      room.send('team-command', { roomId: room.roomId, sequence: n, action });
+      await vi.waitFor(() => expect(team.some((r) => r.sequence === n)).toBe(true), {
+        interval: 10,
+      });
+      return team.find((r) => r.sequence === n)!;
     },
     async act(action: MissionAction) {
       const n = ++sequence;
@@ -461,3 +473,72 @@ it('replicates authoritative movement, rotation, animation and door versions ove
     await a.room.leave();
   }
 });
+
+it('replicates safe team communication and consensual pair custody over real sockets, including disconnect recovery', async () => {
+  const a = await host();
+  const b = await join(a.room.roomId, a.state.code);
+  try {
+    await a.wait((s) => s.players.length === 2);
+    await b.wait((s) => s.players.length === 2);
+    expect((await a.send({ type: 'prepare' })).ok).toBe(true);
+    await b.wait((s) => s.phase === 'Preparing');
+    expect((await a.send({ type: 'ready', ready: true })).ok).toBe(true);
+    await b.wait((s) => s.players.find((p) => p.id === a.room.sessionId)!.ready);
+    expect((await b.send({ type: 'ready', ready: true })).ok).toBe(true);
+    await a.wait((s) => s.players.every((p) => p.ready));
+    expect((await a.send({ type: 'start' })).ok).toBe(true);
+    await a.wait((s) => s.phase === 'Loading');
+    await b.wait((s) => s.phase === 'Loading');
+    expect((await a.act({ type: 'loaded' })).ok).toBe(true);
+    await b.wait((s) => s.players.find((p) => p.id === a.room.sessionId)!.loaded);
+    expect((await b.act({ type: 'loaded' })).ok).toBe(true);
+    await a.wait((s) => s.phase === 'Playing');
+    await b.wait((s) => s.phase === 'Playing');
+    const revision = a.state.mission!.revision;
+    expect((await a.team({ type: 'ping', kind: 'danger' })).ok).toBe(true);
+    await b.wait((s) =>
+      s.cooperation!.signals.some((p) => p.actorId === a.room.sessionId && p.key === 'danger'),
+    );
+    expect(b.state.cooperation!.signals[0]!.position).toEqual(
+      a.state.world!.players[a.room.sessionId]!.position,
+    );
+    expect(b.state.mission!.revision).toBe(revision);
+    expect((await a.team({ type: 'chat', message: 'thanks' })).error).toBe('cooldown');
+    expect((await b.team({ type: 'chat', message: 'ready' })).ok).toBe(true);
+    await a.wait((s) =>
+      s.cooperation!.signals.some((p) => p.actorId === b.room.sessionId && p.key === 'ready'),
+    );
+    b.room.send('team-command', {
+      roomId: b.room.roomId,
+      sequence: 999999,
+      actorId: a.room.sessionId,
+      action: { type: 'ping', kind: 'help', position: { x: 999, y: 999, z: 999 } },
+    });
+    await vi.waitFor(() => expect(b.invalid).toBe(1));
+    expect(a.state.cooperation!.signals).toHaveLength(2);
+    expect((await a.act({ type: 'move', nodeId: 'platform' })).ok).toBe(true);
+    await b.wait((s) => s.mission!.channels.some((c) => c.actorId === a.room.sessionId));
+    expect((await b.act({ type: 'move', nodeId: 'platform' })).ok).toBe(true);
+    await a.wait((s) => s.mission!.actors.every((p) => p.nodeId === 'platform'));
+    await b.wait((s) => s.mission!.actors.every((p) => p.nodeId === 'platform'));
+    expect((await a.act({ type: 'pickup', itemId: 'bell' })).ok).toBe(true);
+    await b.wait((s) => s.mission!.cargo[0]!.owner === a.room.sessionId);
+    expect((await b.act({ type: 'carryJoin', itemId: 'bell' })).ok).toBe(false);
+    expect((await a.act({ type: 'carryOffer', itemId: 'bell' })).ok).toBe(true);
+    await b.wait((s) => s.mission!.cargo[0]!.carryOffered === true);
+    expect((await b.act({ type: 'carryJoin', itemId: 'bell' })).ok).toBe(true);
+    await a.wait((s) => s.mission!.cargo[0]!.partnerId === b.room.sessionId);
+    expect(a.state.mission!.objectives).toEqual(b.state.mission!.objectives);
+    b.room.connection.close();
+    await a.wait((s) => s.mission!.cargo[0]!.custody === 'world');
+    expect(a.state.mission!.cargo[0]).toMatchObject({ owner: null, partnerId: null });
+    const resumed = observe(await new Client(endpoint).reconnect(b.room.reconnectionToken));
+    await resumed.wait((s) => s.players.find((p) => p.id === b.room.sessionId)!.connected);
+    expect(resumed.state.mission!.cargo.filter((c) => c.id === 'bell')).toHaveLength(1);
+    expect(resumed.state.mission!.cargo[0]!.custody).toBe('world');
+    await resumed.room.leave();
+  } finally {
+    await a.room.leave();
+    if (b.room.connection.isOpen) await b.room.leave();
+  }
+}, 20000);

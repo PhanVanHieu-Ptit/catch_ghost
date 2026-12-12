@@ -421,7 +421,12 @@ export class CaptureSession {
           1,
           p.lock +
             (seconds / this.rules.lockSeconds) *
-              (1 + Math.min(this.rules.helperCap, helpers.length * this.rules.helperBonus)),
+              (1 +
+                Math.min(
+                  this.rules.helperCap,
+                  helpers.length * this.rules.helperBonus +
+                    Math.max(0, Math.min(0.2, this.world.supportBonus?.() ?? 0)),
+                )),
         );
         if (p.lock >= 1 - 1e-9) this.nextChallenge();
       } else {

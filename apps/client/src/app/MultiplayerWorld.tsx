@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { missionCatalog } from '@da-hanh/content';
 import type { Locale, MatchState, MovementInput } from '@da-hanh/shared';
@@ -6,6 +6,7 @@ import { neutralInput } from '@da-hanh/game-core';
 import type { LobbyConnection } from '@/networking/LobbyConnection';
 import { MultiplayerScene } from '@/rendering/MultiplayerScene';
 import { networkTranslate } from '@/i18n/network';
+import { TeamPanel } from './TeamPanel';
 import { useUiStore } from '@/ui/store';
 
 export function MultiplayerWorld({
@@ -17,6 +18,8 @@ export function MultiplayerWorld({
   state: MatchState;
   locale: Locale;
 }) {
+  const [receive, setReceive] = useState(true);
+  const [muted, setMuted] = useState<readonly string[]>([]);
   const surface = useRef<HTMLDivElement>(null);
   const controls =
     useRef<{ -readonly [K in keyof MovementInput]: MovementInput[K] }>(neutralInput());
@@ -26,10 +29,17 @@ export function MultiplayerWorld({
   const playerId = connection.network.playerId,
     world = state.world,
     me = world?.players[playerId];
+  const actor = state.mission?.actors.find((a) => a.id === playerId);
+  const canMove =
+    actor?.status === 'Active' &&
+    actor.connected &&
+    !state.mission?.manifest &&
+    !state.mission?.cargo.some((c) => c.partnerId === playerId && c.custody === 'carried');
+  const spectatorId = state.cooperation?.members[playerId]?.spectating ?? null;
   useEffect(() => {
     const element = surface.current;
     if (!element) return;
-    connection.network.enable(true);
+    connection.network.enable(!!canMove);
     const reset = () => {
       controls.current = {
         ...neutralInput(),
@@ -55,6 +65,12 @@ export function MultiplayerWorld({
       connection.network.setControls(input);
     };
     const down = (event: KeyboardEvent) => {
+      if ((event.code === 'KeyP' || event.code === 'KeyH') && !event.repeat) {
+        event.preventDefault();
+        connection.team({ type: 'ping', kind: event.code === 'KeyP' ? 'here' : 'help' });
+        return;
+      }
+      if (!canMove) return;
       if (
         ![
           'KeyW',
@@ -113,7 +129,7 @@ export function MultiplayerWorld({
       window.removeEventListener('blur', blur);
       document.removeEventListener('visibilitychange', blur);
     };
-  }, [connection]);
+  }, [connection, canMove]);
   if (!world || !me) return null;
   const door = world.doors[me.nodeId];
   return (
@@ -129,6 +145,10 @@ export function MultiplayerWorld({
         onPointerDown={(event) => event.currentTarget.focus()}
       >
         <MultiplayerScene
+          cooperation={state.cooperation ?? null}
+          spectatorId={spectatorId}
+          receiveSignals={receive}
+          muted={muted}
           world={world}
           nodes={missionCatalog.nodes}
           playerId={playerId}
@@ -150,6 +170,7 @@ export function MultiplayerWorld({
         ).map(([key, x, z]) => (
           <button
             key={key}
+            disabled={!canMove}
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId);
               controls.current = {
@@ -186,14 +207,20 @@ export function MultiplayerWorld({
           </button>
         ))}
         {door && (
-          <button
-            disabled={!['Playing', 'Extracting'].includes(state.phase)}
-            onClick={() => connection.door(door.id, !door.open)}
-          >
+          <button disabled={!canMove} onClick={() => connection.door(door.id, !door.open)}>
             {t(door.open ? 'close' : 'open')}
           </button>
         )}
       </div>
+      <TeamPanel
+        connection={connection}
+        state={state}
+        locale={locale}
+        receive={receive}
+        setReceive={setReceive}
+        muted={muted}
+        setMuted={setMuted}
+      />
       <p>
         {t('anomaly')}:{' '}
         <strong data-testid="network-anomaly">{world.anomaly.value.toFixed(1)}</strong> ·{' '}

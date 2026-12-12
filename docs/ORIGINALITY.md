@@ -255,3 +255,12 @@ box cargo, partition cửa, floor/wall và animation chân là primitive procedu
 viết trực tiếp trong `MultiplayerScene.tsx`; copy VI/EN viết cho dự án.
 Không nhập model, texture, font, âm thanh hoặc tài sản IP bên ngoài. Đây là
 blockout kiểm chứng mạng, chưa là thiết kế map/nhân vật final hoặc canon mới.
+
+## Cooperative crew — DH-DES-COOP-001
+
+Ngày **12/12/2026**, Codex tạo ping rings/diamond, emote poses, mũ lệch pha,
+ảnh giả vòng/tinh thể và đèn lồng cúi chào trực tiếp bằng primitive trong
+MultiplayerScene; UI phối hợp/copy VI/EN viết riêng cho dự án theo yêu cầu chủ
+sở hữu. Không nhập model, texture, font, audio hoặc IP khác; không dùng giọng
+thật, không clone/giả giọng đồng đội. Đây là blockout kỹ thuật có TTL, chưa là
+art final hoặc canon bổ sung. Manifest `dh-cooperative-crew-001` ghi các file thật.

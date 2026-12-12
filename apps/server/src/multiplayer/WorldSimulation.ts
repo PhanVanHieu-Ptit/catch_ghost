@@ -35,7 +35,9 @@ export class WorldSimulation {
   private readonly players = new Map<string, ReplicatedPlayer>();
   private readonly queues = new Map<string, Map<number, MovementInput>>();
   private readonly doors = new Map<string, ReplicatedDoor>();
+  private readonly resting = new Map<string, MapPosition & { since: number }>();
   private readonly artifacts = new Map<string, ReplicatedArtifact>();
+  private readonly doorLeases = new Map<string, { opensAt: number; nextCloseAt: number }>();
   private readonly lastDoor = new Map<string, number>();
   private readonly damage = new Map<string, number>();
   private readonly kits = new Map<string, readonly string[]>();
@@ -165,7 +167,7 @@ export class WorldSimulation {
     });
     this.sync();
   }
-  input(id: string, batch: InputBatch): boolean {
+  input(id: string, batch: InputBatch, activity?: () => void): boolean {
     const p = this.players.get(id),
       snapshot = this.mission.snapshot();
     if (
@@ -174,12 +176,14 @@ export class WorldSimulation {
         this.tuning.maxInputAgeMs ||
       batch.roomId !== this.mission.id ||
       !p?.connected ||
+      !snapshot.actors.some((a) => a.id === id && a.status === 'Active') ||
       p.epoch !== batch.epoch ||
       !['Exploring', 'Extraction'].includes(snapshot.phase) ||
       snapshot.manifest
     )
       return false;
     const queue = this.queues.get(id)!;
+    let accepted = false;
     for (const input of batch.inputs) {
       if (
         input.sequence <= p.acknowledgedInput ||
@@ -187,9 +191,19 @@ export class WorldSimulation {
         queue.has(input.sequence)
       )
         continue;
-      if (queue.size < this.tuning.maxPendingInputs) queue.set(input.sequence, input);
+      if (queue.size < this.tuning.maxPendingInputs) {
+        queue.set(input.sequence, input);
+        accepted = true;
+        if (
+          input.moveX !== 0 ||
+          input.moveZ !== 0 ||
+          input.yaw !== p.yaw ||
+          input.pitch !== p.pitch
+        )
+          activity?.();
+      }
     }
-    return true;
+    return accepted;
   }
   door(id: string, c: DoorCommand): boolean {
     if (c.sequence <= (this.lastDoor.get(id) ?? 0)) return false;
@@ -205,6 +219,8 @@ export class WorldSimulation {
       s.manifest ||
       !['Exploring', 'Extraction'].includes(s.phase) ||
       !s.actors.some((a) => a.id === id && a.status === 'Active') ||
+      d.open === c.open ||
+      (!c.open && this.time < (this.doorLeases.get(d.id)?.nextCloseAt ?? 0)) ||
       d.version !== c.expectedVersion ||
       Math.hypot(p.position.x - d.position.x, p.position.z) > 2.5
     )
@@ -229,6 +245,14 @@ export class WorldSimulation {
       )
     )
       return false;
+    if (!c.open)
+      this.doorLeases.set(d.id, {
+        opensAt: this.time + this.tuning.cooperation.doorLeaseSeconds,
+        nextCloseAt:
+          this.time +
+          this.tuning.cooperation.doorLeaseSeconds +
+          this.tuning.cooperation.doorReopenGrace,
+      });
     this.doors.set(d.id, { ...d, open: c.open, version: d.version + 1 });
     return true;
   }
@@ -237,7 +261,7 @@ export class WorldSimulation {
     if (!p) return false;
     const nearby = (position: { x: number; z: number }) =>
       Math.hypot(p.position.x - position.x, p.position.z - position.z) <= 2.5;
-    if (action.type === 'pickup') {
+    if (action.type === 'pickup' || action.type === 'carryJoin') {
       const item = this.artifacts.get(action.itemId);
       return !!item && nearby(item.position);
     }
@@ -252,6 +276,19 @@ export class WorldSimulation {
   canTravel(id: string, destination: string): boolean {
     const p = this.players.get(id);
     return !!p && this.doors.get(p.nodeId)!.open && !!this.doors.get(destination)?.open;
+  }
+  pose(id: string) {
+    return this.players.get(id) ?? null;
+  }
+  nearby(a: string, b: string): boolean {
+    const p = this.players.get(a),
+      q = this.players.get(b);
+    return (
+      !!p &&
+      !!q &&
+      p.nodeId === q.nodeId &&
+      Math.hypot(p.position.x - q.position.x, p.position.z - q.position.z) <= 2.5
+    );
   }
   disconnect(id: string): void {
     this.queues.get(id)?.clear();
@@ -268,6 +305,16 @@ export class WorldSimulation {
   /** Called after every ledger mutation as well as every fixed step. */
   sync(): void {
     const s = this.mission.snapshot();
+    if (!s.manifest)
+      for (const [id, door] of this.doors) {
+        if (
+          !door.open &&
+          (this.time + 1e-8 >= (this.doorLeases.get(id)?.opensAt ?? Infinity) ||
+            !s.actors.some((a) => a.nodeId === id && a.connected && a.status === 'Active'))
+        ) {
+          this.doors.set(id, { ...door, open: true, version: door.version + 1 });
+        }
+      }
     for (const a of s.actors) {
       let p = this.players.get(a.id)!;
       if (p.nodeId !== a.nodeId) {
@@ -281,7 +328,9 @@ export class WorldSimulation {
         };
         this.queues.get(a.id)!.clear();
       }
-      const carrying = s.cargo.some((c) => c.owner === a.id && c.custody === 'carried');
+      const carrying = s.cargo.some(
+        (c) => (c.owner === a.id || c.partnerId === a.id) && c.custody === 'carried',
+      );
       const animation =
         a.status !== 'Active'
           ? 'Incapacitated'
@@ -295,18 +344,45 @@ export class WorldSimulation {
       this.players.set(a.id, { ...p, connected: a.connected, animation });
     }
     for (const cargo of s.cargo) {
+      if (cargo.partnerId && cargo.owner && cargo.custody === 'carried') {
+        const leader = this.players.get(cargo.owner),
+          partner = this.players.get(cargo.partnerId);
+        if (leader && partner) {
+          const origin = chamberOrigin(leader.nodeId, missionCatalog.nodes);
+          this.players.set(partner.id, {
+            ...partner,
+            position: { ...leader.position, x: Math.min(origin.x + 3.6, leader.position.x + 0.7) },
+            animation: 'Carrying',
+          });
+        }
+      }
       const previous = this.artifacts.get(cargo.id),
         owner = cargo.owner && this.players.get(cargo.owner);
       const origin = chamberOrigin(cargo.nodeId, missionCatalog.nodes);
       // Dropped cargo keeps the authoritative owner's last pose, including disconnect drops.
       const dropped = previous?.owner && !cargo.owner && cargo.custody === 'world';
-      const position = owner
+      let position = owner
         ? { ...owner.position, y: 0.9 }
         : dropped
           ? { ...previous.position, y: 0 }
           : previous && previous.custody === 'world' && cargo.custody === 'world'
             ? previous.position
             : { ...origin, z: 1 };
+      if (cargo.custody === 'world') {
+        if (!this.resting.has(cargo.id) || dropped)
+          this.resting.set(cargo.id, { x: position.x, z: position.z, since: this.time });
+        const base = this.resting.get(cargo.id)!;
+        const radius = this.tuning.cooperation.wanderingRadius;
+        const phase = (this.time - base.since) * this.tuning.cooperation.wanderingSpeed;
+        position = {
+          x: Math.max(origin.x - 3.5, Math.min(origin.x + 3.5, base.x + Math.sin(phase) * radius)),
+          y: 0,
+          z:
+            base.z >= 0
+              ? Math.max(0.4, Math.min(3.5, base.z + (Math.cos(phase) - 1) * radius * 0.5))
+              : Math.min(-0.4, Math.max(-3.5, base.z + (Math.cos(phase) - 1) * radius * 0.5)),
+        };
+      } else this.resting.delete(cargo.id);
       const version = previous
         ? previous.version +
           Number(previous.owner !== cargo.owner || previous.custody !== cargo.custody)
@@ -336,10 +412,19 @@ export class WorldSimulation {
         yaw: player.yaw,
         pitch: player.pitch,
       };
+      const cargo = s.cargo.find(
+        (c) => c.custody === 'carried' && (c.owner === id || c.partnerId === id),
+      );
+      const movingInput =
+        cargo?.partnerId === id || !player.connected ? { ...command, moveX: 0, moveZ: 0 } : command;
+      const speed =
+        cargo && !cargo.partnerId
+          ? this.tuning.movementSpeed * this.tuning.cooperation.soloCarryMultiplier
+          : this.tuning.movementSpeed;
       const moved = predictMovement(
         player,
-        command,
-        this.tuning,
+        movingInput,
+        { ...this.tuning, movementSpeed: speed },
         chamberOrigin(player.nodeId, missionCatalog.nodes),
         this.doors.get(player.nodeId),
       );
@@ -396,7 +481,7 @@ export class WorldSimulation {
           {
             equipment: this.kits.get(a.id) ?? [],
             cargo: s.cargo
-              .filter((c) => c.owner === a.id && c.custody === 'carried')
+              .filter((c) => (c.owner === a.id || c.partnerId === a.id) && c.custody === 'carried')
               .map((c) => c.id),
             battery: a.battery,
             tokens: a.tokens,
@@ -419,7 +504,9 @@ export class WorldSimulation {
     this.queues.clear();
     this.doors.clear();
     this.artifacts.clear();
+    this.resting.clear();
     this.lastDoor.clear();
+    this.doorLeases.clear();
     this.damage.clear();
     this.kits.clear();
   }

@@ -78,6 +78,15 @@ export function multiplayerRoom(
         this.sendTyped(client, 'match-receipt', this.controller.match(client.sessionId, c));
         this.publish();
       });
+      this.onMessage<unknown>('team-command', (client, payload) => {
+        const c = this.validator.team(client.sessionId, payload);
+        if (!c) {
+          this.sendTyped(client, 'network-invalid', { code: 'invalid' });
+          return;
+        }
+        this.sendTyped(client, 'team-receipt', this.controller.team(client.sessionId, c));
+        this.publish();
+      });
       this.onMessage<unknown>('movement-input', (client, payload) => {
         const parsed = inputBatchSchema.safeParse(payload);
         if (!parsed.success) this.sendTyped(client, 'network-invalid', { code: 'invalid' });

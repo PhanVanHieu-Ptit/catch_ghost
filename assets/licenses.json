@@ -311,6 +311,24 @@
       "modifications": "Original primitive geometry, movement presentation and localized interface; no imported assets.",
       "createdOrAcquiredOn": "2026-12-11",
       "provenanceNotes": "Technical network blockout; no external model, texture, font, audio or reference-game asset. Software dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-cooperative-crew-001",
+      "paths": [
+        "apps/client/src/rendering/MultiplayerScene.tsx",
+        "apps/client/src/app/TeamPanel.tsx",
+        "apps/client/src/i18n/cooperation.ts"
+      ],
+      "kind": "procedural-3d-interface-and-text",
+      "title": "Crew pings, emotes, phase hat, spirit decoy and bowing lanterns",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#cooperative-crew--dh-des-coop-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#cooperative-crew--dh-des-coop-001",
+      "attribution": "",
+      "modifications": "Original code-native geometry, simple poses and VI/EN copy. No external artwork, recordings or player voice cloning.",
+      "createdOrAcquiredOn": "2026-12-12",
+      "provenanceNotes": "Functional chamber blockout for cooperative gameplay, not final artwork or new approved canon. Dependencies retain their own licenses."
     }
   ]
 }
