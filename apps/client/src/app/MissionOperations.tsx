@@ -1,3 +1,4 @@
+import { gameModeHazardSeconds } from '@da-hanh/game-core';
 import { baseTranslate } from '@/i18n/base';
 import { CharacterPanel, characterErrorCopy } from './CharacterScreen';
 import { characterCatalog } from '@da-hanh/content';
@@ -10,6 +11,7 @@ import type {
   CaptureAction,
   CaptureSnapshot,
   Locale,
+  MissionCatalog,
   MissionAction,
   MissionSnapshot,
 } from '@da-hanh/shared';
@@ -173,30 +175,39 @@ export function MissionSessionView({
   send,
   locale,
   serverManaged = false,
+  catalog: providedCatalog = missionCatalog,
 }: {
   view: MissionView;
   send(action: MissionAction): void;
   locale: Locale;
   serverManaged?: boolean;
+  catalog?: MissionCatalog;
 }) {
   const s = view.snapshot;
+  const catalog = view.catalog ?? providedCatalog;
   const t = (k: MissionCopyKey) =>
     missionTranslate(locale, k)
-      .replace('{hazard}', String(missionCatalog.rules.hazardSeconds))
-      .replace('{hold}', String(missionCatalog.rules.launchHoldSeconds))
-      .replace('{countdown}', String(missionCatalog.rules.countdownSeconds));
+      .replace(
+        '{hazard}',
+        String(
+          Math.round(
+            gameModeHazardSeconds(catalog.rules, s?.gameMode?.definition, s?.time ?? 0) * 100,
+          ) / 100,
+        ),
+      )
+      .replace('{hold}', String(catalog.rules.launchHoldSeconds))
+      .replace('{countdown}', String(catalog.rules.countdownSeconds));
   const [confirmation, setConfirmation] = useState<number | null>(null);
   if (!s) return <p role="status">{t(view.status)}</p>;
   const me = s.actors.find((a) => a.id === view.actorId);
   const busy = s.channels.some((c) => c.actorId === view.actorId);
   const disabled = view.status !== 'active' || view.pending;
-  const nodeName = (id: string) =>
-    missionCatalog.nodes.find((n) => n.id === id)?.name[locale] ?? id;
+  const nodeName = (id: string) => catalog.nodes.find((n) => n.id === id)?.name[locale] ?? id;
   const playing = ['Exploring', 'Extraction'].includes(s.phase);
   const missing =
     s.objectives.some((o) => o.required && o.state !== 'Satisfied') ||
     s.actors.some(
-      (a) => ['Active', 'Downed'].includes(a.status) && a.nodeId !== missionCatalog.extractionNode,
+      (a) => ['Active', 'Downed'].includes(a.status) && a.nodeId !== catalog.extractionNode,
     ) ||
     s.cargo.some((c) => c.custody === 'carried');
   const myCargo = s.cargo.find((c) => c.owner === me?.id && c.custody === 'carried');
@@ -223,7 +234,13 @@ export function MissionSessionView({
         <span>{s.id}</span>
         {playing && (
           <strong>
-            {t('time')}: {Math.max(0, Math.ceil(missionCatalog.rules.deadlineSeconds - s.time))} s
+            {t('time')}:{' '}
+            {s.gameMode?.definition.gameplay.deadlineSeconds === null
+              ? '∞'
+              : Math.max(0, Math.ceil(catalog.rules.deadlineSeconds - s.time))}{' '}
+            s
+            {s.gameMode?.definition.gameplay.waveSeconds &&
+              ` · ${Math.floor(s.time / s.gameMode.definition.gameplay.waveSeconds)}`}
           </strong>
         )}
       </div>
@@ -270,7 +287,9 @@ export function MissionSessionView({
           <h2>
             {t('briefing')} · {s.definition.name[locale]}
           </h2>
-          <p>{t('rules')}</p>
+          <p>
+            {t(s.gameMode?.definition.gameplay.deadlineSeconds === null ? 'rulesUntimed' : 'rules')}
+          </p>
           {s.definition.training && <p>{t('noRewards')}</p>}
           <fieldset disabled={disabled}>
             {s.phase === 'Created' && (
@@ -290,7 +309,7 @@ export function MissionSessionView({
                       })
                     }
                   >
-                    {missionCatalog.missions.map((m) => (
+                    {catalog.missions.map((m) => (
                       <option key={m.id} value={m.id}>
                         {m.name[locale]}
                       </option>
@@ -301,6 +320,7 @@ export function MissionSessionView({
                   {t('difficulty')}
                   <select
                     value={s.difficulty}
+                    disabled={!!s.gameMode}
                     onChange={(e) =>
                       send({
                         type: 'configure',
@@ -311,7 +331,7 @@ export function MissionSessionView({
                   >
                     {(['guided', 'standard', 'unstable'] as const).map((d) => (
                       <option key={d} value={d}>
-                        {t(d)} ×{missionCatalog.rules.difficulty[d]}
+                        {t(d)} ×{catalog.rules.difficulty[d]}
                       </option>
                     ))}
                   </select>
@@ -383,13 +403,12 @@ export function MissionSessionView({
               {t('position')}: <strong>{me && nodeName(me.nodeId)}</strong>
             </p>
             <div className="mission-map">
-              {missionCatalog.nodes.map((n) => (
+              {catalog.nodes.map((n) => (
                 <button
                   key={n.id}
                   aria-current={me?.nodeId === n.id ? 'location' : undefined}
                   disabled={
-                    !canAct ||
-                    !missionCatalog.nodes.find((v) => v.id === me?.nodeId)?.links.includes(n.id)
+                    !canAct || !catalog.nodes.find((v) => v.id === me?.nodeId)?.links.includes(n.id)
                   }
                   onClick={() => send({ type: 'move', nodeId: n.id })}
                 >
@@ -398,10 +417,10 @@ export function MissionSessionView({
                 </button>
               ))}
             </div>
-            {missionCatalog.nodes.find((n) => n.id === me?.nodeId)?.hazard && (
+            {catalog.nodes.find((n) => n.id === me?.nodeId)?.hazard && (
               <p role="alert">{t('hazard')}</p>
             )}
-            {missionCatalog.nodes.find((n) => n.id === me?.nodeId)?.task && (
+            {catalog.nodes.find((n) => n.id === me?.nodeId)?.task && (
               <button disabled={!canAct} onClick={() => send({ type: 'task' })}>
                 {t('task')}
               </button>
@@ -457,7 +476,7 @@ export function MissionSessionView({
                             {t('drop')}
                           </button>
                           <button
-                            disabled={!canAct || me?.nodeId !== missionCatalog.extractionNode}
+                            disabled={!canAct || me?.nodeId !== catalog.extractionNode}
                             onClick={() => send({ type: 'deposit', itemId: c.id })}
                           >
                             {t('deposit')}
@@ -466,9 +485,7 @@ export function MissionSessionView({
                       )}
                       {c.custody === 'escrow' && (
                         <button
-                          disabled={
-                            !canAct || !!myCargo || me?.nodeId !== missionCatalog.extractionNode
-                          }
+                          disabled={!canAct || !!myCargo || me?.nodeId !== catalog.extractionNode}
                           onClick={() => send({ type: 'withdraw', itemId: c.id })}
                         >
                           {t('withdraw')}
@@ -479,7 +496,7 @@ export function MissionSessionView({
                 ))}
             </div>
           </section>
-          {me?.nodeId === missionCatalog.ghostNode && (
+          {me?.nodeId === catalog.ghostNode && (
             <CaptureConsole
               snapshot={s.capture}
               locale={locale}
@@ -489,7 +506,11 @@ export function MissionSessionView({
           )}
           <section className="mission-card" aria-label={t('extraction')}>
             <h2>{t('extraction')}</h2>
-            <p>{t('rules')}</p>
+            <p>
+              {t(
+                s.gameMode?.definition.gameplay.deadlineSeconds === null ? 'rulesUntimed' : 'rules',
+              )}
+            </p>
             {missing && (
               <label className="mission-confirm">
                 <input
@@ -504,7 +525,7 @@ export function MissionSessionView({
             <button
               disabled={
                 !canAct ||
-                me?.nodeId !== missionCatalog.extractionNode ||
+                me?.nodeId !== catalog.extractionNode ||
                 s.phase !== 'Exploring' ||
                 (missing && confirmation !== s.revision)
               }

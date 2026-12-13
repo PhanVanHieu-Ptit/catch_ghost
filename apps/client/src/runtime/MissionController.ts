@@ -1,3 +1,5 @@
+import { gameModes, localStory } from './StoryController';
+import type { CustomRoomRules, GameModeId } from '@da-hanh/shared';
 import { localEconomy, ACCOUNT_TOKEN_KEY } from './EconomyController';
 import { localBase, baseGrantFromMission } from './BaseController';
 import { localCharacters } from './CharacterProgression';
@@ -9,6 +11,7 @@ import { MISSION_ROOM, missionCommandSchema } from '@da-hanh/protocol';
 import type { MissionAction, MissionError, MissionReceipt, MissionSnapshot } from '@da-hanh/shared';
 
 export interface MissionView {
+  catalog?: typeof missionCatalog;
   snapshot: MissionSnapshot | null;
   actorId: string;
   roomId: string | null;
@@ -25,6 +28,16 @@ export class MissionController {
     error: null,
     pending: false,
   }));
+  readonly catalog: typeof missionCatalog;
+  private readonly mode: ReturnType<typeof gameModes.get> | undefined;
+  constructor(options?: { modeId: GameModeId; storyMissionId?: string; custom?: CustomRoomRules }) {
+    const run = options
+      ? gameModes.createMission(missionCatalog, options.modeId, options)
+      : undefined;
+    this.catalog = run?.catalog ?? missionCatalog;
+    this.mode = run?.mode;
+    this.store.setState({ catalog: this.catalog });
+  }
   private system: MissionSystem | null = null;
   private room: Room | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -34,14 +47,24 @@ export class MissionController {
   private adjustmentTimer: ReturnType<typeof setTimeout> | null = null;
   startSolo(definitionId = 'collection'): void {
     if (this.disposed || this.store.getState().status !== 'idle') return;
+    if (this.mode) definitionId = this.catalog.missions[0]!.id;
+    if (this.mode?.id === 'story' && !localStory.begin(definitionId)) {
+      this.store.setState({ status: 'error', error: 'locked' });
+      return;
+    }
     if (localCharacters.store.getState().corrupt) {
       this.store.setState({ status: 'error' });
       return;
     }
     const system = new MissionSystem(
       crypto.randomUUID(),
-      missionCatalog,
-      { ghost: ghostCatalog.ghosts[0]!, capture: captureTuning, definitionId },
+      this.catalog,
+      {
+        ghost: ghostCatalog.ghosts[0]!,
+        capture: captureTuning,
+        definitionId,
+        ...(this.mode ? { gameMode: this.mode } : {}),
+      },
       {
         settle: (m) =>
           localEconomy.settle(m, this.store.getState().actorId, () => {
@@ -70,6 +93,10 @@ export class MissionController {
   }
   async startOnline(url: string, roomId?: string, definitionId = 'collection'): Promise<void> {
     if (this.disposed || this.store.getState().status !== 'idle') return;
+    if (this.mode?.id === 'story') {
+      this.store.setState({ status: 'error', error: 'invalid' });
+      return;
+    }
     this.store.setState({ status: 'connecting' });
     try {
       const client = new Client(url);
@@ -79,7 +106,20 @@ export class MissionController {
       } catch {
         /* server can issue a new guest capability */
       }
-      const options = { definitionId, ...(accountToken ? { accountToken } : {}) };
+      const options = {
+        definitionId,
+        ...(accountToken ? { accountToken } : {}),
+        ...(this.mode ? { modeId: this.mode.id } : {}),
+        ...(this.mode?.id === 'custom'
+          ? {
+              custom: {
+                missionId: this.mode.missionId,
+                deadlineSeconds: this.mode.gameplay.deadlineSeconds,
+                hazards: this.mode.gameplay.hazards,
+              },
+            }
+          : {}),
+      };
       const room = roomId
         ? await client.joinById(roomId, options)
         : await client.create(MISSION_ROOM, options);
@@ -97,7 +137,26 @@ export class MissionController {
       });
       this.store.setState({ actorId: room.sessionId, roomId: room.roomId, status: 'active' });
       room.onMessage<MissionSnapshot>('mission-snapshot', (snapshot) => {
-        if (!this.disposed) this.store.setState({ snapshot });
+        if (!this.disposed) {
+          const mode = snapshot.gameMode?.definition;
+          const catalog = mode
+            ? {
+                ...missionCatalog,
+                missions: [snapshot.definition],
+                rules: {
+                  ...missionCatalog.rules,
+                  ...mode.rewards,
+                  deadlineSeconds: mode.gameplay.deadlineSeconds ?? 1800,
+                  hazardSeconds: mode.gameplay.hazardSeconds,
+                },
+                nodes: missionCatalog.nodes.map((n) => ({
+                  ...n,
+                  hazard: mode.gameplay.hazards && n.hazard,
+                })),
+              }
+            : missionCatalog;
+          this.store.setState({ snapshot, catalog });
+        }
       });
       room.onMessage<MissionReceipt>('mission-receipt', (r) => {
         if (!this.disposed) {
@@ -180,6 +239,8 @@ export class MissionController {
       ['Loading', 'Exploring', 'Extraction'].includes(snapshot.phase) ||
         (!!snapshot.manifest && snapshot.phase !== 'Settlement'),
     );
+    if (snapshot.phase === 'Settlement' && snapshot.manifest && this.mode?.id === 'story')
+      localStory.settle(snapshot.manifest, this.store.getState().actorId);
     const grant = baseGrantFromMission(snapshot, this.store.getState().actorId);
     if (grant) void localBase.grant(grant);
   }

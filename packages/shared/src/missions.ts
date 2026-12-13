@@ -1,3 +1,4 @@
+import type { GameModeDefinition, ModeMissionState } from './story.js';
 import type {
   CharacterAction,
   CharacterError,
@@ -99,6 +100,7 @@ export interface MissionCatalog {
   }[];
 }
 export interface MissionDependencies {
+  readonly gameMode?: GameModeDefinition;
   readonly definitionId?: string;
   readonly ghost: GhostDefinition;
   readonly capture: CaptureTuning;
@@ -136,6 +138,7 @@ export interface ObjectiveProgress extends MissionObjective {
   readonly state: 'Pending' | 'Satisfied' | 'Committed' | 'Impossible';
 }
 export interface MissionManifest {
+  readonly gameMode?: ModeMissionState;
   readonly missionId: string;
   readonly definitionId: string;
   readonly contentVersion: string;
@@ -168,6 +171,7 @@ export interface MissionReward {
   };
 }
 export interface MissionSnapshot {
+  readonly gameMode?: ModeMissionState;
   readonly characters?: Readonly<Record<string, CharacterProfile>>;
   readonly id: string;
   readonly phase: MissionPhase;

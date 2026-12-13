@@ -1,5 +1,14 @@
 # Design contract — luật dùng chung
 
+**Runtime 13/12/2026 — Story & Game Modes:** [Contract](../STORY_GAME_MODES_SYSTEM.md)
+triển khai sáu chương/12 mission, 36 hồ sơ và 18 câu thoại VI/EN; skip/replay,
+archive search và save/cursor solo có version. `GameModeRegistry` snapshot bảy
+mode với gameplay/reward gates riêng; sáu mode ngoài Story hỗ trợ room
+`mission` Colyseus 1–4 người, gồm Custom Room thật. Gameplay dùng map node;
+chưa campaign sáu map 3D hoặc Story account/co-op persistence. Không nghiệm thu
+M1/M2/M3. Tuning runtime `story.default.json`, gate `content:story:check`.
+
+
 **Runtime 12/12/2026 — Cooperative gameplay:** [Contract](../COOPERATIVE_GAMEPLAY_SYSTEM.md)
 đã nối ping/quick chat ưu tiên, shared objectives, mang đôi có lời mời, cộng
 hưởng/cứu hộ, shared extraction, HUD đội, spectator, bốn kỹ năng hỗ trợ và
@@ -318,3 +327,15 @@ có cooldown, số cơ hội hữu hạn và lease TTL; dispose hủy warning/le
 Decoy/echo/waypoint không cấp evidence, reward, custody hoặc sửa collision.
 100 cổ vật/20 thiết bị/50 trang trí là tổng định nghĩa bao gồm identity cũ;
 không đếm thêm pin dự phòng hoặc tutorial vào mục tiêu sản phẩm.
+
+## Story/mode invariants — 13/12/2026
+
+- Chapter progression chỉ từ settled Story Success + cá nhân Extracted + primary
+  Committed + đủ prefix mission; không queue success vượt prerequisite.
+- Dialogue skip/read/replay không phải objective, không unlock/reward chương.
+- Mode snapshot không đổi giữa run; custom không chuyển thành rewarded mode.
+- Economy, character và base đều kiểm reward policy. Custom/Training/Relaxed
+  không cấp bất kỳ progression hoặc salvage bền vững nào.
+- Endless cần ổn định trong đợt và sống qua hết đợt; idle không có wave reward.
+  Tiền wave chỉ trả khi Success/Extracted, cap theo contract runtime.
+- Story save solo không trở thành input progression authoritative cho server.

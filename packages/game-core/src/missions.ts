@@ -3,6 +3,7 @@ import {
   type CooperativeTuning,
   type CharacterRoleId,
   type CaptureWorld,
+  type GameModeDefinition,
   type MissionAction,
   type MissionActor,
   type MissionCargo,
@@ -21,6 +22,7 @@ import {
 } from '@da-hanh/shared';
 import { type CharacterAuthority, characterReduction } from './characters.js';
 import { CaptureSession } from './resonance.js';
+import { gameModeHazardSeconds } from './story.js';
 import { MemoryMissionSettlement, type MissionSettlementStore } from './mission-settlement.js';
 
 interface Channel {
@@ -51,6 +53,34 @@ function freeze<T>(value: T): T {
 /** Fixed-step authority. Commands are intents; item values, task facts, custody and positions belong here. */
 export class MissionSystem {
   private readonly catalog: MissionCatalog;
+  private readonly gameMode: GameModeDefinition | undefined;
+  private deadline(): number {
+    return this.gameMode?.gameplay.deadlineSeconds === null
+      ? Infinity
+      : this.catalog.rules.deadlineSeconds;
+  }
+  private waves(): number {
+    return this.gameMode?.gameplay.waveSeconds
+      ? Math.floor((this.time + epsilon) / this.gameMode.gameplay.waveSeconds)
+      : 0;
+  }
+  private completedWaves(): number {
+    return this.gameMode?.id === 'endless'
+      ? new Set(
+          this.facts
+            .filter(
+              (f) =>
+                f.metric === 'stabilization' && Number(f.key.split('/wave/')[1]) < this.waves(),
+            )
+            .map((f) => f.key.split('/wave/')[1]),
+        ).size
+      : 0;
+  }
+  private modeState() {
+    return this.gameMode
+      ? { gameMode: { definition: this.gameMode, waves: this.completedWaves() } }
+      : {};
+  }
   private definition: MissionDefinition;
   private difficulty: MissionSnapshot['difficulty'] = 'standard';
   private phase: MissionPhase = 'Created';
@@ -88,6 +118,7 @@ export class MissionSystem {
     private readonly characters?: CharacterAuthority,
   ) {
     this.catalog = freeze(copy(catalog));
+    this.gameMode = dependencies.gameMode ? freeze(copy(dependencies.gameMode)) : undefined;
     this.definition = (
       dependencies.definitionId
         ? this.catalog.missions.find((m) => m.id === dependencies.definitionId)
@@ -297,7 +328,14 @@ export class MissionSystem {
   /** Called only by the authority's hazard phase, never exposed as a client command. */
   down(id: string): void {
     const a = this.actors.get(id);
-    if (!a || a.status !== 'Active' || !this.playable() || this.manifest) return;
+    if (
+      !a ||
+      a.status !== 'Active' ||
+      !this.playable() ||
+      this.manifest ||
+      this.gameMode?.gameplay.hazards === false
+    )
+      return;
     a.status = 'Downed';
     if (a.character) {
       a.character.activeUntil = 0;
@@ -467,6 +505,11 @@ export class MissionSystem {
       return null;
     }
     if (action.type === 'configure') {
+      if (
+        this.gameMode &&
+        (action.definitionId !== this.definition.id || action.difficulty !== 'standard')
+      )
+        return 'invalid';
       if (this.phase !== 'Preparing' || id !== this.leader()) return 'phase';
       const definition = this.catalog.missions.find((m) => m.id === action.definitionId);
       if (!definition || !Object.hasOwn(this.catalog.rules.difficulty, action.difficulty))
@@ -737,6 +780,8 @@ export class MissionSystem {
     return null;
   }
   private record(metric: ObjectiveMetric, key: string, participants: string[]): void {
+    if (this.gameMode?.id === 'endless' && metric === 'stabilization')
+      key = `${key}/wave/${this.waves()}`;
     if (
       this.facts.some(
         (f) => f.metric === metric && f.key === key && f.participants.length >= participants.length,
@@ -835,15 +880,20 @@ export class MissionSystem {
         this.drop(a.id);
         this.revision++;
       }
-      if (a.status === 'Active' && this.catalog.nodes.find((n) => n.id === a.nodeId)?.hazard) {
+      const hazardous = this.catalog.nodes.find((n) => n.id === a.nodeId)?.hazard;
+      if (this.gameMode?.id === 'endless' && !hazardous) a.exposure = 0;
+      if (a.status === 'Active' && this.gameMode?.gameplay.hazards !== false && hazardous) {
         a.exposure += dt;
-        if (a.exposure + epsilon >= this.catalog.rules.hazardSeconds) {
+        if (
+          a.exposure + epsilon >=
+          gameModeHazardSeconds(this.catalog.rules, this.gameMode, this.time)
+        ) {
           a.exposure = 0;
           this.down(a.id);
         }
       }
     }
-    if (this.time > this.catalog.rules.deadlineSeconds + epsilon) {
+    if (this.time > this.deadline() + epsilon) {
       this.finish('Lost', 'deadline');
       return;
     }
@@ -975,7 +1025,7 @@ export class MissionSystem {
           a.tokens > 0 &&
           this.time - a.downedAt! + this.catalog.rules.reviveSeconds <
             this.catalog.rules.bleedoutSeconds &&
-          this.time + this.catalog.rules.reviveSeconds <= this.catalog.rules.deadlineSeconds),
+          this.time + this.catalog.rules.reviveSeconds <= this.deadline()),
     );
     if (!viable)
       this.finish(
@@ -985,7 +1035,7 @@ export class MissionSystem {
     else if (
       this.launch &&
       this.launch.elapsed + epsilon >= this.launch.duration &&
-      this.time <= this.catalog.rules.deadlineSeconds + epsilon
+      this.time <= this.deadline() + epsilon
     )
       this.finish(
         this.objectives()
@@ -995,8 +1045,7 @@ export class MissionSystem {
           : 'Withdrawn',
         'launch',
       );
-    else if (this.time + epsilon >= this.catalog.rules.deadlineSeconds)
-      this.finish('Lost', 'deadline');
+    else if (this.time + epsilon >= this.deadline()) this.finish('Lost', 'deadline');
   }
   private finish(outcome: MissionManifest['outcome'], reason: MissionManifest['reason']): void {
     if (this.manifest) return;
@@ -1021,6 +1070,7 @@ export class MissionSystem {
       : [];
     this.manifest = freeze(
       copy({
+        ...this.modeState(),
         missionId: this.id,
         definitionId: this.definition.id,
         contentVersion: this.catalog.version,
@@ -1059,6 +1109,7 @@ export class MissionSystem {
             ),
           }
         : {}),
+      ...this.modeState(),
       id: this.id,
       phase: this.phase,
       definition: {

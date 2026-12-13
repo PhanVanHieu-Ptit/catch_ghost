@@ -1,5 +1,14 @@
 # Quest và Mission System
 
+**Runtime 13/12/2026 — Story & Game Modes:** [Contract](../STORY_GAME_MODES_SYSTEM.md)
+triển khai sáu chương/12 mission, 36 hồ sơ và 18 câu thoại VI/EN; skip/replay,
+archive search và save/cursor solo có version. `GameModeRegistry` snapshot bảy
+mode với gameplay/reward gates riêng; sáu mode ngoài Story hỗ trợ room
+`mission` Colyseus 1–4 người, gồm Custom Room thật. Gameplay dùng map node;
+chưa campaign sáu map 3D hoặc Story account/co-op persistence. Không nghiệm thu
+M1/M2/M3. Tuning runtime `story.default.json`, gate `content:story:check`.
+
+
 **Runtime 08/12/2026:** [Mission & Extraction System](../MISSION_SYSTEM.md) có
 board nhiệm vụ chơi được, tám loại contract + training, lifecycle theo yêu cầu
 mới, required/optional/hidden/timed/cooperative objectives, capture-to-cargo,

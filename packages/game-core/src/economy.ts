@@ -67,16 +67,26 @@ export class RewardCalculator {
   static mission(m: MissionManifest, playerId: string, previouslyPaid: readonly string[] = []) {
     const p = m.players.find((p) => p.id === playerId);
     if (!p) throw new EconomyFailure('invalid');
-    const enabled = !m.training && m.outcome !== 'SystemAbort';
+    const enabled =
+      !m.training &&
+      m.outcome !== 'SystemAbort' &&
+      m.gameMode?.definition.rewards.economy !== false;
     const extracted = enabled && p.status === 'Extracted';
     const r = m.rules;
     const artifacts = extracted
-      ? m.cargo.filter((c) => c.kind === 'artifact').reduce((s, c) => s + c.value, 0)
+      ? m.cargo.filter((c) => c.kind === 'artifact').reduce((s, c) => s + c.value, 0) *
+        (m.gameMode?.definition.rewards.artifactFactor ?? 1)
       : 0;
     const spirits = extracted ? m.cargo.filter((c) => c.kind === 'spirit').length : 0;
     const objectives =
       extracted && m.outcome === 'Success'
         ? r.contractBonus +
+          (m.gameMode
+            ? Math.min(
+                m.gameMode.definition.rewards.waveCreditCap,
+                m.gameMode.waves * m.gameMode.definition.rewards.waveCredits,
+              )
+            : 0) +
           Math.min(
             r.maxOptionalBonuses,
             m.objectives.filter((o) => !o.required && o.state === 'Committed').length,
@@ -223,7 +233,7 @@ export class ResourceTransactions {
       credits: result.reward.credits,
       research: result.reward.research,
     };
-    if (result.extracted) {
+    if (result.extracted && m.gameMode?.definition.rewards.salvage !== false) {
       const artifacts = m.cargo.filter((c) => c.kind === 'artifact');
       delta.materials = artifacts.length * this.catalog.rewards.materialsPerArtifact;
       delta.fragments = result.spirits * this.catalog.rewards.fragmentsPerSpirit;

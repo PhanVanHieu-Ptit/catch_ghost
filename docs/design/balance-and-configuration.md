@@ -180,3 +180,12 @@ trị là baseline chưa playtest; chi tiết đơn vị/công thức trong
 `content:anomaly:check` là gate CI. Các phần còn lại của full balance vẫn proposal.
 Difficulty riêng trong anomaly runtime thay `session.difficultyProfiles.*.anomalyMultiplier`
 cho subsystem này. Bản config được giữ cho phiên; chưa có hot reload online.
+
+## Story và modes runtime
+
+`packages/content/src/story.default.json` là nguồn riêng cho sáu chương, 36 entry,
+localization và bảy mode. [Contract](../STORY_GAME_MODES_SYSTEM.md) quy định rates,
+source unlock và wave banking. `pnpm content:story:sync/check` đồng bộ baseline
+`config/story.default.json`, `story.schema.json` và `story-save.schema.json`.
+Không sửa proposal `cfg.missions` để điều khiển hệ này; MissionSystem nhận bản
+clone catalog đã snapshot từ GameModeRegistry. Chưa playtest balance.

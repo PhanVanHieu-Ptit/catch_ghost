@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "chapters": {
+      "minItems": 6,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "recap": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "prerequisite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missions": {
+            "minItems": 2,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "objectives": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "label": {
+                        "type": "object",
+                        "properties": {
+                          "vi": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "en": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "vi",
+                          "en"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "metric": {
+                        "type": "string",
+                        "enum": [
+                          "story",
+                          "research",
+                          "artifactValue",
+                          "secret"
+                        ]
+                      },
+                      "target": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "hidden": {
+                        "type": "boolean",
+                        "const": false
+                      },
+                      "withinSeconds": {
+                        "type": "null"
+                      },
+                      "participants": {
+                        "type": "number",
+                        "const": 1
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "metric",
+                      "target",
+                      "required",
+                      "hidden",
+                      "withinSeconds",
+                      "participants"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "objectives"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "name",
+          "recap",
+          "prerequisite",
+          "missions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries": {
+      "minItems": 36,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "briefing",
+              "researchLog",
+              "artifactMemory",
+              "environmentalClue",
+              "dialogue",
+              "archive"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "unlock": {
+            "type": "string",
+            "enum": [
+              "start",
+              "story",
+              "research",
+              "secret",
+              "artifact",
+              "complete"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "speaker",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "chapterId",
+          "channel",
+          "title",
+          "body",
+          "source",
+          "unlock",
+          "lines"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "modes": {
+      "minItems": 7,
+      "maxItems": 7,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "story",
+              "standard",
+              "research",
+              "endless",
+              "custom",
+              "training",
+              "relaxed"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "missionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "gameplay": {
+            "type": "object",
+            "properties": {
+              "deadlineSeconds": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 120,
+                    "maximum": 1800
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "hazards": {
+                "type": "boolean"
+              },
+              "hazardSeconds": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 120
+              },
+              "minimumHazardSeconds": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 120
+              },
+              "waveSeconds": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 10
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "wavePressure": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "deadlineSeconds",
+              "hazards",
+              "hazardSeconds",
+              "minimumHazardSeconds",
+              "waveSeconds",
+              "wavePressure"
+            ],
+            "additionalProperties": false
+          },
+          "rewards": {
+            "type": "object",
+            "properties": {
+              "economy": {
+                "type": "boolean"
+              },
+              "progression": {
+                "type": "boolean"
+              },
+              "salvage": {
+                "type": "boolean"
+              },
+              "artifactFactor": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "waveCredits": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "waveCreditCap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "contractBonus": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "optionalBonus": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "captureCredits": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "captureResearch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "discoveryResearch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "failureResearchCap": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "returnBonus": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "economy",
+              "progression",
+              "salvage",
+              "artifactFactor",
+              "waveCredits",
+              "waveCreditCap",
+              "contractBonus",
+              "optionalBonus",
+              "captureCredits",
+              "captureResearch",
+              "discoveryResearch",
+              "failureResearchCap",
+              "returnBonus"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "missionId",
+          "gameplay",
+          "rewards"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "strings": {
+      "type": "object",
+      "properties": {
+        "vi": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "en": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "chapters",
+    "entries",
+    "modes",
+    "strings"
+  ],
+  "additionalProperties": false
+}

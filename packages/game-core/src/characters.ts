@@ -316,7 +316,7 @@ export class CharacterAuthority {
         actor.status === 'Extracted' ? manifest.cargo.filter((c) => c.kind === 'spirit').length : 0;
       draft.grant({
         missionId: manifest.missionId,
-        training: manifest.training,
+        training: manifest.training || manifest.gameMode?.definition.rewards.progression === false,
         outcome: manifest.outcome,
         status: actor.status,
         optionalCount: manifest.objectives.filter((o) => !o.required && o.state === 'Committed')

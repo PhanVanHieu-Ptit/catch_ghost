@@ -345,3 +345,22 @@ headless và blockout; chưa nghiệm thu gameplay sáu map/world adapter/art.
 | CP-07 | Event warning trước effect, recheck/cancel, cooldown/cap, TTL/dispose; fact forged/out-of-range fail | rule runtime unit + every-pack rule execution |
 | CP-08 | Tất cả khóa hiển thị VI/EN, stale schema snapshot chặn CI | loader + `content:packs:check --schema` |
 | CP-09 | Pack mới chỉ được thêm sau checkpoint trước pass; readiness không bị gọi là world playable | rollout record trong contract; future promotion cần E2E/playtest |
+
+## Story & game modes — runtime 13/12/2026
+
+Chi tiết: [Story & Game Modes](../STORY_GAME_MODES_SYSTEM.md).
+
+| ID | Scenario | Điều kiện đạt |
+| --- | --- | --- |
+| ST-01 | Chạy sáu chương với 12 chuyến đi thật | Chỉ mission kế được mở; Success/Extracted/Committed mới chốt; đủ 36 entry qua các nguồn. |
+| ST-02 | Skip, replay, next, search và reload hội thoại | Cursor giữ nguyên sau reload, replay từ đầu, transcript vẫn đọc được; không tự hoàn tất mission/thưởng. |
+| ST-03 | Lost/Withdrawn/LeftBehind/training hoặc vượt chương | Không story completion; không bank success thiếu prerequisite. |
+| ST-04 | Settlement lại, reload, replay entry | Không nhân mission receipt/reward hoặc completion flags. |
+| ST-05 | Bản lưu lỗi/version lạ hoặc storage đầy | Giữ raw cũ, báo lỗi, import hợp lệ/retry có tác dụng; không âm thầm reset. |
+| GM-01 | Chọn đủ bảy mode | Catalog riêng, objective/rules đúng snapshot; đổi mode yêu cầu run mới. |
+| GM-02 | Custom/Training/Relaxed thu cargo + research + extraction | Không wallet/research/materials/fragments/collection/XP/mastery/achievement/base/story grants. |
+| GM-03 | Research hoàn tất contract | Chỉ research và character progression; không credits/salvage/base grant. |
+| GM-04 | Endless nhiều đợt, task lặp, idle, extraction hoặc loss | Task mỗi đợt không nhân reward; chỉ đợt đã ổn định/sống hết mới tích; idle không tích; Success/Extracted mới nhận tiền; loss không wave bonus. |
+| GM-05 | Custom Room hai client và options giả | Server bounds-check options; joiner nhận mode host; không đổi sang rewarded contract hoặc gửi reward policy. |
+| GM-06 | Standard deadline và Relaxed/Training quá 1800s | Standard chốt deadline; mode không hạn giờ tiếp tục, không bị hazard/downing. |
+| ST-06 | Chuyển VI/EN, viewport cảm ứng 390×844 | Nội dung/controls dịch đủ; reader và relaxed UI không tràn ngang. Không suy diễn thành chứng nhận mọi mobile. |

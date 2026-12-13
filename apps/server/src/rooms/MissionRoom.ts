@@ -1,14 +1,21 @@
 import { Room, type Client } from '@colyseus/core';
 import {
   CharacterAuthority,
+  GameModeRegistry,
   FixedStepRunner,
   MemoryMissionSettlement,
   MissionSystem,
 } from '@da-hanh/game-core';
-import { characterCatalog, captureTuning, ghostCatalog, missionCatalog } from '@da-hanh/content';
+import {
+  characterCatalog,
+  captureTuning,
+  ghostCatalog,
+  missionCatalog,
+  storyCatalog,
+} from '@da-hanh/content';
 import type { MissionManifest, MissionReward } from '@da-hanh/shared';
 import type { PostgresEconomy } from '../persistence/PostgresEconomy.js';
-import { missionCommandSchema } from '@da-hanh/protocol';
+import { missionCommandSchema, missionRoomOptionsSchema } from '@da-hanh/protocol';
 
 // Explicit ephemeral fallback when DATABASE_URL is absent.
 const settlement = new MemoryMissionSettlement();
@@ -48,19 +55,27 @@ export class MissionRoom extends Room {
     throw new Error('Settlement pending');
   }
   override onCreate(options: unknown = {}): void {
-    const definitionId =
-      typeof options === 'object' && options !== null && 'definitionId' in options
-        ? options.definitionId
-        : 'collection';
-    if (
-      typeof definitionId !== 'string' ||
-      !missionCatalog.missions.some((m) => m.id === definitionId)
-    )
+    const parsed = missionRoomOptionsSchema.parse(options);
+    const run = parsed.modeId
+      ? new GameModeRegistry(storyCatalog).createMission(
+          missionCatalog,
+          parsed.modeId,
+          parsed.custom ? { custom: parsed.custom } : {},
+        )
+      : undefined;
+    const catalog = run?.catalog ?? missionCatalog;
+    const definitionId = run ? catalog.missions[0]!.id : parsed.definitionId;
+    if (!catalog.missions.some((m) => m.id === definitionId))
       throw new Error('Invalid mission definition');
     this.mission = new MissionSystem(
       this.roomId,
-      missionCatalog,
-      { ghost: ghostCatalog.ghosts[0]!, capture: captureTuning, definitionId },
+      catalog,
+      {
+        ghost: ghostCatalog.ghosts[0]!,
+        capture: captureTuning,
+        definitionId,
+        ...(run ? { gameMode: run.mode } : {}),
+      },
       this.persistence ? { settle: (m) => this.durableSettle(m) } : settlement,
       new CharacterAuthority(characterCatalog),
     );
