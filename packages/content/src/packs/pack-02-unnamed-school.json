@@ -1,0 +1,3336 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-02-unnamed-school",
+  "version": "v1.0.0",
+  "requires": ["pack-01-station-zero"],
+  "status": "simulation-validated-blockout",
+  "facts": [
+    {
+      "id": "fact.attendance-complete",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.attendance-complete.description"
+    },
+    {
+      "id": "fact.reflection-matches",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.reflection-matches.description"
+    },
+    {
+      "id": "fact.disguise-exposed",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.disguise-exposed.description"
+    },
+    {
+      "id": "fact.seats-marked",
+      "min": 0,
+      "max": 8,
+      "source": "world",
+      "description": "fact.seats-marked.description"
+    },
+    {
+      "id": "fact.chalk-trail-complete",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.chalk-trail-complete.description"
+    }
+  ],
+  "maps": [
+    {
+      "id": "unnamed-school",
+      "name": "unnamed-school.name",
+      "description": "unnamed-school.description",
+      "assetId": "asset.unnamed-school",
+      "runtimeId": null,
+      "visual": {
+        "palette": ["#233a3c", "#d3c9a2", "#8b4841"],
+        "materials": "unnamed-school.materials",
+        "landmarks": ["unnamed-school.landmark.0", "unnamed-school.landmark.1"]
+      },
+      "storytelling": [
+        {
+          "areaId": "classroom",
+          "clue": "unnamed-school.clue.0"
+        },
+        {
+          "areaId": "staffroom",
+          "clue": "unnamed-school.clue.1"
+        },
+        {
+          "areaId": "library",
+          "clue": "unnamed-school.clue.2"
+        }
+      ],
+      "mechanics": [
+        {
+          "description": "unnamed-school.mechanic",
+          "rule": {
+            "id": "rule.unnamed-school-mechanic",
+            "when": [
+              {
+                "fact": "fact.attendance-complete",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "fact": "fact.nearby",
+                "op": "gte",
+                "value": 1
+              }
+            ],
+            "effects": [
+              {
+                "kind": "echo",
+                "target": "room",
+                "amount": 1,
+                "seconds": 4
+              }
+            ],
+            "cooldownSeconds": 16,
+            "maxActivations": 12,
+            "warningSeconds": 0
+          }
+        }
+      ],
+      "ecology": [
+        {
+          "ghostId": "ke-trong-guong",
+          "habitat": "classroom",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": ["ban-truc-nhat"]
+        },
+        {
+          "ghostId": "ma-gia-vat",
+          "habitat": "staffroom",
+          "role": "migrant",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "nguoi-diem-danh",
+          "habitat": "library",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "ban-truc-nhat",
+          "habitat": "infirmary",
+          "role": "apex",
+          "preyIds": ["ma-gia-vat"],
+          "avoidsIds": []
+        }
+      ],
+      "loot": [
+        {
+          "artifactId": "hop_thu_nguoc",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "kim_do_vang",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "cuon_chi_nguoc",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "muoi_can_suong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "nut_ong_dem",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "phan_viet_bong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "thuoc_ke_cong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "so_dau_bai_ngu",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hop_but_cho",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "qua_cau_san_vang",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chuong_ra_choi",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "lo_muc_kho",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "the_thu_vien_trang",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ban_lau_bang",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "compa_khep",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "khan_quang_ghe",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ong_nghiem_suong",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "guided",
+          "maxActiveGhosts": 1,
+          "eventBudget": 1,
+          "lootRolls": 5,
+          "pressurePerMinute": 1.3,
+          "unlockAfter": null
+        },
+        {
+          "id": "standard",
+          "maxActiveGhosts": 2,
+          "eventBudget": 2,
+          "lootRolls": 7,
+          "pressurePerMinute": 2.3,
+          "unlockAfter": "school-chalk"
+        },
+        {
+          "id": "unstable",
+          "maxActiveGhosts": 3,
+          "eventBudget": 3,
+          "lootRolls": 9,
+          "pressurePerMinute": 3.3,
+          "unlockAfter": "story-school-debt"
+        }
+      ],
+      "eventIds": [
+        "event.chalk-rain",
+        "event.recess-echo",
+        "event.desk-shadows",
+        "event.library-night",
+        "event.bell-skip"
+      ],
+      "extractions": [
+        {
+          "id": "unnamed-school.fallback",
+          "name": "unnamed-school.fallback.name",
+          "areaId": "extraction",
+          "when": [],
+          "holdSeconds": 8,
+          "fallback": true
+        },
+        {
+          "id": "unnamed-school.special",
+          "name": "unnamed-school.special.name",
+          "areaId": "yard",
+          "when": [
+            {
+              "fact": "fact.attendance-complete",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "holdSeconds": 5,
+          "fallback": false
+        }
+      ],
+      "kit": {
+        "id": "unnamed-school-expansion",
+        "version": "v1.0.0",
+        "labelKey": "unnamed-school.name",
+        "cellSize": 12,
+        "wallHeight": 3.2,
+        "wallThickness": 0.2,
+        "requiredAreas": [
+          "foyer",
+          "classroom",
+          "staffroom",
+          "library",
+          "infirmary",
+          "yard",
+          "stairs",
+          "attic",
+          "extraction"
+        ],
+        "entryArea": "foyer",
+        "extractionArea": "extraction",
+        "rooms": [
+          {
+            "id": "foyer-expansion",
+            "area": "foyer",
+            "labelKey": "unnamed-school.area.foyer",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "classroom-expansion",
+            "area": "classroom",
+            "labelKey": "unnamed-school.area.classroom",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "staffroom-expansion",
+            "area": "staffroom",
+            "labelKey": "unnamed-school.area.staffroom",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "library-expansion",
+            "area": "library",
+            "labelKey": "unnamed-school.area.library",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "infirmary-expansion",
+            "area": "infirmary",
+            "labelKey": "unnamed-school.area.infirmary",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "yard-expansion",
+            "area": "yard",
+            "labelKey": "unnamed-school.area.yard",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "stairs-expansion",
+            "area": "stairs",
+            "labelKey": "unnamed-school.area.stairs",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "attic-expansion",
+            "area": "attic",
+            "labelKey": "unnamed-school.area.attic",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "extraction-expansion",
+            "area": "extraction",
+            "labelKey": "unnamed-school.area.extraction",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.85,
+                  "z": 1.4
+                }
+              }
+            ]
+          }
+        ],
+        "lootTable": [
+          "hop_thu_nguoc",
+          "kim_do_vang",
+          "cuon_chi_nguoc",
+          "muoi_can_suong",
+          "nut_ong_dem",
+          "phan_viet_bong",
+          "thuoc_ke_cong",
+          "so_dau_bai_ngu",
+          "hop_but_cho",
+          "qua_cau_san_vang",
+          "chuong_ra_choi",
+          "lo_muc_kho",
+          "the_thu_vien_trang",
+          "ban_lau_bang",
+          "compa_khep",
+          "khan_quang_ghe",
+          "ong_nghiem_suong"
+        ],
+        "ghostTable": ["ke-trong-guong", "ma-gia-vat", "nguoi-diem-danh", "ban-truc-nhat"],
+        "eventTable": [
+          "event.chalk-rain",
+          "event.recess-echo",
+          "event.desk-shadows",
+          "event.library-night",
+          "event.bell-skip"
+        ],
+        "tuning": {
+          "maxAttempts": 20,
+          "minimumLoops": 1,
+          "minimumExtractionHops": 3,
+          "agentRadius": 0.35,
+          "agentHeight": 1.8,
+          "cargoWidth": 1.4,
+          "clearance": 0.1,
+          "spawnSafeRadius": 8,
+          "lootMin": 5,
+          "lootMax": 9,
+          "ghostCount": 2,
+          "eventCount": 2,
+          "eventStartSeconds": 15,
+          "eventEndSeconds": 120
+        }
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "ke-trong-guong",
+      "name": "ke-trong-guong.name",
+      "description": "ke-trong-guong.description",
+      "assetId": "asset.ke-trong-guong",
+      "runtimeId": "ke-trong-guong",
+      "mapId": "unnamed-school",
+      "evidence": [
+        {
+          "id": "ke-trong-guong.shape",
+          "channel": "shape",
+          "description": "ke-trong-guong.evidence.shape"
+        },
+        {
+          "id": "ke-trong-guong.cadence",
+          "channel": "cadence",
+          "description": "ke-trong-guong.evidence.cadence"
+        },
+        {
+          "id": "ke-trong-guong.residue",
+          "channel": "residue",
+          "description": "ke-trong-guong.evidence.residue"
+        }
+      ],
+      "behavior": "ke-trong-guong.behavior",
+      "counterplay": "ke-trong-guong.counterplay",
+      "rules": [
+        {
+          "id": "rule.ke-trong-guong",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ke-trong-guong.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.reflection-matches",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 4
+      }
+    },
+    {
+      "id": "ma-gia-vat",
+      "name": "ma-gia-vat.name",
+      "description": "ma-gia-vat.description",
+      "assetId": "asset.ma-gia-vat",
+      "runtimeId": "ma-gia-vat",
+      "mapId": "unnamed-school",
+      "evidence": [
+        {
+          "id": "ma-gia-vat.shape",
+          "channel": "shape",
+          "description": "ma-gia-vat.evidence.shape"
+        },
+        {
+          "id": "ma-gia-vat.cadence",
+          "channel": "cadence",
+          "description": "ma-gia-vat.evidence.cadence"
+        },
+        {
+          "id": "ma-gia-vat.residue",
+          "channel": "residue",
+          "description": "ma-gia-vat.evidence.residue"
+        }
+      ],
+      "behavior": "ma-gia-vat.behavior",
+      "counterplay": "ma-gia-vat.counterplay",
+      "rules": [
+        {
+          "id": "rule.ma-gia-vat",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ma-gia-vat.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.disguise-exposed",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 5
+      }
+    },
+    {
+      "id": "nguoi-diem-danh",
+      "name": "nguoi-diem-danh.name",
+      "description": "nguoi-diem-danh.description",
+      "assetId": "asset.nguoi-diem-danh",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "evidence": [
+        {
+          "id": "nguoi-diem-danh.shape",
+          "channel": "shape",
+          "description": "nguoi-diem-danh.evidence.shape"
+        },
+        {
+          "id": "nguoi-diem-danh.cadence",
+          "channel": "cadence",
+          "description": "nguoi-diem-danh.evidence.cadence"
+        },
+        {
+          "id": "nguoi-diem-danh.residue",
+          "channel": "residue",
+          "description": "nguoi-diem-danh.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-diem-danh.behavior",
+      "counterplay": "nguoi-diem-danh.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-diem-danh",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-diem-danh.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.seats-marked",
+            "op": "gte",
+            "value": 4
+          }
+        ],
+        "holdSeconds": 6
+      }
+    },
+    {
+      "id": "ban-truc-nhat",
+      "name": "ban-truc-nhat.name",
+      "description": "ban-truc-nhat.description",
+      "assetId": "asset.ban-truc-nhat",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "evidence": [
+        {
+          "id": "ban-truc-nhat.shape",
+          "channel": "shape",
+          "description": "ban-truc-nhat.evidence.shape"
+        },
+        {
+          "id": "ban-truc-nhat.cadence",
+          "channel": "cadence",
+          "description": "ban-truc-nhat.evidence.cadence"
+        },
+        {
+          "id": "ban-truc-nhat.residue",
+          "channel": "residue",
+          "description": "ban-truc-nhat.evidence.residue"
+        }
+      ],
+      "behavior": "ban-truc-nhat.behavior",
+      "counterplay": "ban-truc-nhat.counterplay",
+      "rules": [
+        {
+          "id": "rule.ban-truc-nhat",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ban-truc-nhat.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.chalk-trail-complete",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 7
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "hop_thu_nguoc",
+      "name": "hop_thu_nguoc.name",
+      "description": "hop_thu_nguoc.description",
+      "assetId": "asset.hop_thu_nguoc",
+      "runtimeId": "hop_thu_nguoc",
+      "mapId": "unnamed-school",
+      "value": 90,
+      "weightKg": 1.9,
+      "rarity": "Uncommon",
+      "handling": "hop_thu_nguoc.handling",
+      "rules": [
+        {
+          "id": "rule.hop_thu_nguoc",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "kim_do_vang",
+      "name": "kim_do_vang.name",
+      "description": "kim_do_vang.description",
+      "assetId": "asset.kim_do_vang",
+      "runtimeId": "kim_do_vang",
+      "mapId": "unnamed-school",
+      "value": 101,
+      "weightKg": 2.25,
+      "rarity": "Uncommon",
+      "handling": "kim_do_vang.handling",
+      "rules": [
+        {
+          "id": "rule.kim_do_vang",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "cuon_chi_nguoc",
+      "name": "cuon_chi_nguoc.name",
+      "description": "cuon_chi_nguoc.description",
+      "assetId": "asset.cuon_chi_nguoc",
+      "runtimeId": "cuon_chi_nguoc",
+      "mapId": "unnamed-school",
+      "value": 112,
+      "weightKg": 2.6,
+      "rarity": "Uncommon",
+      "handling": "cuon_chi_nguoc.handling",
+      "rules": [
+        {
+          "id": "rule.cuon_chi_nguoc",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "muoi_can_suong",
+      "name": "muoi_can_suong.name",
+      "description": "muoi_can_suong.description",
+      "assetId": "asset.muoi_can_suong",
+      "runtimeId": "muoi_can_suong",
+      "mapId": "unnamed-school",
+      "value": 123,
+      "weightKg": 2.95,
+      "rarity": "Uncommon",
+      "handling": "muoi_can_suong.handling",
+      "rules": [
+        {
+          "id": "rule.muoi_can_suong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "nut_ong_dem",
+      "name": "nut_ong_dem.name",
+      "description": "nut_ong_dem.description",
+      "assetId": "asset.nut_ong_dem",
+      "runtimeId": "nut_ong_dem",
+      "mapId": "unnamed-school",
+      "value": 134,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "nut_ong_dem.handling",
+      "rules": [
+        {
+          "id": "rule.nut_ong_dem",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "phan_viet_bong",
+      "name": "phan_viet_bong.name",
+      "description": "phan_viet_bong.description",
+      "assetId": "asset.phan_viet_bong",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 70,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "phan_viet_bong.handling",
+      "rules": [
+        {
+          "id": "rule.phan_viet_bong",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 10,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "thuoc_ke_cong",
+      "name": "thuoc_ke_cong.name",
+      "description": "thuoc_ke_cong.description",
+      "assetId": "asset.thuoc_ke_cong",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 78,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "thuoc_ke_cong.handling",
+      "rules": [
+        {
+          "id": "rule.thuoc_ke_cong",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 11,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "so_dau_bai_ngu",
+      "name": "so_dau_bai_ngu.name",
+      "description": "so_dau_bai_ngu.description",
+      "assetId": "asset.so_dau_bai_ngu",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 86,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "so_dau_bai_ngu.handling",
+      "rules": [
+        {
+          "id": "rule.so_dau_bai_ngu",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hop_but_cho",
+      "name": "hop_but_cho.name",
+      "description": "hop_but_cho.description",
+      "assetId": "asset.hop_but_cho",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 94,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "hop_but_cho.handling",
+      "rules": [
+        {
+          "id": "rule.hop_but_cho",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "qua_cau_san_vang",
+      "name": "qua_cau_san_vang.name",
+      "description": "qua_cau_san_vang.description",
+      "assetId": "asset.qua_cau_san_vang",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 102,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "qua_cau_san_vang.handling",
+      "rules": [
+        {
+          "id": "rule.qua_cau_san_vang",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chuong_ra_choi",
+      "name": "chuong_ra_choi.name",
+      "description": "chuong_ra_choi.description",
+      "assetId": "asset.chuong_ra_choi",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 110,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "chuong_ra_choi.handling",
+      "rules": [
+        {
+          "id": "rule.chuong_ra_choi",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "lo_muc_kho",
+      "name": "lo_muc_kho.name",
+      "description": "lo_muc_kho.description",
+      "assetId": "asset.lo_muc_kho",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 118,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "lo_muc_kho.handling",
+      "rules": [
+        {
+          "id": "rule.lo_muc_kho",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 16,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "the_thu_vien_trang",
+      "name": "the_thu_vien_trang.name",
+      "description": "the_thu_vien_trang.description",
+      "assetId": "asset.the_thu_vien_trang",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 126,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "the_thu_vien_trang.handling",
+      "rules": [
+        {
+          "id": "rule.the_thu_vien_trang",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 17,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ban_lau_bang",
+      "name": "ban_lau_bang.name",
+      "description": "ban_lau_bang.description",
+      "assetId": "asset.ban_lau_bang",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 134,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "ban_lau_bang.handling",
+      "rules": [
+        {
+          "id": "rule.ban_lau_bang",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 18,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "compa_khep",
+      "name": "compa_khep.name",
+      "description": "compa_khep.description",
+      "assetId": "asset.compa_khep",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 142,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "compa_khep.handling",
+      "rules": [
+        {
+          "id": "rule.compa_khep",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 19,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "khan_quang_ghe",
+      "name": "khan_quang_ghe.name",
+      "description": "khan_quang_ghe.description",
+      "assetId": "asset.khan_quang_ghe",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 150,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "khan_quang_ghe.handling",
+      "rules": [
+        {
+          "id": "rule.khan_quang_ghe",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 20,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ong_nghiem_suong",
+      "name": "ong_nghiem_suong.name",
+      "description": "ong_nghiem_suong.description",
+      "assetId": "asset.ong_nghiem_suong",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "value": 158,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "ong_nghiem_suong.handling",
+      "rules": [
+        {
+          "id": "rule.ong_nghiem_suong",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 21,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "chalk-line",
+      "name": "chalk-line.name",
+      "description": "chalk-line.description",
+      "assetId": "asset.chalk-line",
+      "runtimeId": null,
+      "purpose": "chalk-line.purpose",
+      "limitation": "chalk-line.limitation",
+      "charges": 6,
+      "rules": [
+        {
+          "id": "rule.chalk-line",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "quiet-mat",
+      "name": "quiet-mat.name",
+      "description": "quiet-mat.description",
+      "assetId": "asset.quiet-mat",
+      "runtimeId": null,
+      "purpose": "quiet-mat.purpose",
+      "limitation": "quiet-mat.limitation",
+      "charges": 3,
+      "rules": [
+        {
+          "id": "rule.quiet-mat",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "mirror-tab",
+      "name": "mirror-tab.name",
+      "description": "mirror-tab.description",
+      "assetId": "asset.mirror-tab",
+      "runtimeId": null,
+      "purpose": "mirror-tab.purpose",
+      "limitation": "mirror-tab.limitation",
+      "charges": 4,
+      "rules": [
+        {
+          "id": "rule.mirror-tab",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "missions": [
+    {
+      "id": "school-chalk",
+      "name": "school-chalk.name",
+      "description": "school-chalk.description",
+      "assetId": "asset.school-chalk",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-chalk.briefing",
+      "resolution": "school-chalk.resolution",
+      "objectives": [
+        {
+          "id": "school-chalk.primary",
+          "description": "school-chalk.objective",
+          "kind": "recover",
+          "targetId": "phan_viet_bong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-chalk.extract",
+          "description": "school-chalk.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 100,
+        "research": 5
+      }
+    },
+    {
+      "id": "school-reflection",
+      "name": "school-reflection.name",
+      "description": "school-reflection.description",
+      "assetId": "asset.school-reflection",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-reflection.briefing",
+      "resolution": "school-reflection.resolution",
+      "objectives": [
+        {
+          "id": "school-reflection.primary",
+          "description": "school-reflection.objective",
+          "kind": "identify",
+          "targetId": "ke-trong-guong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-reflection.extract",
+          "description": "school-reflection.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 110,
+        "research": 10
+      }
+    },
+    {
+      "id": "school-monitor",
+      "name": "school-monitor.name",
+      "description": "school-monitor.description",
+      "assetId": "asset.school-monitor",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-monitor.briefing",
+      "resolution": "school-monitor.resolution",
+      "objectives": [
+        {
+          "id": "school-monitor.primary",
+          "description": "school-monitor.objective",
+          "kind": "capture",
+          "targetId": "ban-truc-nhat",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-monitor.extract",
+          "description": "school-monitor.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 120,
+        "research": 10
+      }
+    },
+    {
+      "id": "school-library",
+      "name": "school-library.name",
+      "description": "school-library.description",
+      "assetId": "asset.school-library",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-library.briefing",
+      "resolution": "school-library.resolution",
+      "objectives": [
+        {
+          "id": "school-library.primary",
+          "description": "school-library.objective",
+          "kind": "survey",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-library.extract",
+          "description": "school-library.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 130,
+        "research": 10
+      }
+    },
+    {
+      "id": "school-rollcall",
+      "name": "school-rollcall.name",
+      "description": "school-rollcall.description",
+      "assetId": "asset.school-rollcall",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-rollcall.briefing",
+      "resolution": "school-rollcall.resolution",
+      "objectives": [
+        {
+          "id": "school-rollcall.primary",
+          "description": "school-rollcall.objective",
+          "kind": "stabilize",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-rollcall.extract",
+          "description": "school-rollcall.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 140,
+        "research": 5
+      }
+    },
+    {
+      "id": "school-mimic",
+      "name": "school-mimic.name",
+      "description": "school-mimic.description",
+      "assetId": "asset.school-mimic",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-mimic.briefing",
+      "resolution": "school-mimic.resolution",
+      "objectives": [
+        {
+          "id": "school-mimic.primary",
+          "description": "school-mimic.objective",
+          "kind": "capture",
+          "targetId": "ma-gia-vat",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-mimic.extract",
+          "description": "school-mimic.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 150,
+        "research": 10
+      }
+    },
+    {
+      "id": "school-lesson",
+      "name": "school-lesson.name",
+      "description": "school-lesson.description",
+      "assetId": "asset.school-lesson",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "school-lesson.briefing",
+      "resolution": "school-lesson.resolution",
+      "objectives": [
+        {
+          "id": "school-lesson.primary",
+          "description": "school-lesson.objective",
+          "kind": "recover",
+          "targetId": "so_dau_bai_ngu",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "school-lesson.extract",
+          "description": "school-lesson.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 160,
+        "research": 5
+      }
+    },
+    {
+      "id": "story-school-seat",
+      "name": "story-school-seat.name",
+      "description": "story-school-seat.description",
+      "assetId": "asset.story-school-seat",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-station-stub"],
+      "briefing": "story-school-seat.briefing",
+      "resolution": "story-school-seat.resolution",
+      "objectives": [
+        {
+          "id": "story-school-seat.survey",
+          "description": "story-school-seat.survey.label",
+          "kind": "survey",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-school-seat.recover",
+          "description": "story-school-seat.recover.label",
+          "kind": "recover",
+          "targetId": "hop_thu_nguoc",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-school-seat.extract",
+          "description": "story-school-seat.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    },
+    {
+      "id": "story-school-debt",
+      "name": "story-school-debt.name",
+      "description": "story-school-debt.description",
+      "assetId": "asset.story-school-debt",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-school-seat"],
+      "briefing": "story-school-debt.briefing",
+      "resolution": "story-school-debt.resolution",
+      "objectives": [
+        {
+          "id": "story-school-debt.survey",
+          "description": "story-school-debt.survey.label",
+          "kind": "survey",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-school-debt.recover",
+          "description": "story-school-debt.recover.label",
+          "kind": "recover",
+          "targetId": "kim_do_vang",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-school-debt.extract",
+          "description": "story-school-debt.extract.label",
+          "kind": "extract",
+          "targetId": "unnamed-school",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event.chalk-rain",
+      "name": "event.chalk-rain.name",
+      "description": "event.chalk-rain.description",
+      "assetId": "asset.event.chalk-rain",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "warning": "event.chalk-rain.warning",
+      "response": "event.chalk-rain.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.chalk-rain",
+        "when": [
+          {
+            "fact": "fact.moving",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "suppress",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.recess-echo",
+      "name": "event.recess-echo.name",
+      "description": "event.recess-echo.description",
+      "assetId": "asset.event.recess-echo",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "warning": "event.recess-echo.warning",
+      "response": "event.recess-echo.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.recess-echo",
+        "when": [
+          {
+            "fact": "fact.noise",
+            "op": "gte",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "kind": "echo",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.desk-shadows",
+      "name": "event.desk-shadows.name",
+      "description": "event.desk-shadows.description",
+      "assetId": "asset.event.desk-shadows",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "warning": "event.desk-shadows.warning",
+      "response": "event.desk-shadows.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.desk-shadows",
+        "when": [
+          {
+            "fact": "fact.inspected",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "decoy",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.library-night",
+      "name": "event.library-night.name",
+      "description": "event.library-night.description",
+      "assetId": "asset.event.library-night",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "warning": "event.library-night.warning",
+      "response": "event.library-night.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.library-night",
+        "when": [
+          {
+            "fact": "fact.light",
+            "op": "gte",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "kind": "dim",
+            "target": "room",
+            "amount": 0.35,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.bell-skip",
+      "name": "event.bell-skip.name",
+      "description": "event.bell-skip.description",
+      "assetId": "asset.event.bell-skip",
+      "runtimeId": null,
+      "mapId": "unnamed-school",
+      "warning": "event.bell-skip.warning",
+      "response": "event.bell-skip.response",
+      "minimumWarningSeconds": 3,
+      "tier": "unstable",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.bell-skip",
+        "when": [
+          {
+            "fact": "fact.timer",
+            "op": "gte",
+            "value": 15
+          }
+        ],
+        "effects": [
+          {
+            "kind": "interference",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor.chalk-mural",
+      "name": "decor.chalk-mural.name",
+      "description": "decor.chalk-mural.description",
+      "assetId": "asset.decor.chalk-mural",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "wall",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.desk-clock-school",
+      "name": "decor.desk-clock-school.name",
+      "description": "decor.desk-clock-school.description",
+      "assetId": "asset.decor.desk-clock-school",
+      "runtimeId": null,
+      "area": "operations",
+      "placement": "table",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.book-step",
+      "name": "decor.book-step.name",
+      "description": "decor.book-step.description",
+      "assetId": "asset.decor.book-step",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "floor",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.attendance-board",
+      "name": "decor.attendance-board.name",
+      "description": "decor.attendance-board.description",
+      "assetId": "asset.decor.attendance-board",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "wall",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.paper-crane-mobile",
+      "name": "decor.paper-crane-mobile.name",
+      "description": "decor.paper-crane-mobile.description",
+      "assetId": "asset.decor.paper-crane-mobile",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "wall",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.slate-coaster",
+      "name": "decor.slate-coaster.name",
+      "description": "decor.slate-coaster.description",
+      "assetId": "asset.decor.slate-coaster",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "table",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.window-shelf",
+      "name": "decor.window-shelf.name",
+      "description": "decor.window-shelf.description",
+      "assetId": "asset.decor.window-shelf",
+      "runtimeId": null,
+      "area": "research",
+      "placement": "wall",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.ruler-sculpture",
+      "name": "decor.ruler-sculpture.name",
+      "description": "decor.ruler-sculpture.description",
+      "assetId": "asset.decor.ruler-sculpture",
+      "runtimeId": null,
+      "area": "simulation",
+      "placement": "floor",
+      "unlockMissionId": "story-school-seat"
+    },
+    {
+      "id": "decor.pencil-vase",
+      "name": "decor.pencil-vase.name",
+      "description": "decor.pencil-vase.description",
+      "assetId": "asset.decor.pencil-vase",
+      "runtimeId": null,
+      "area": "workshop",
+      "placement": "table",
+      "unlockMissionId": "story-school-seat"
+    }
+  ],
+  "strings": {
+    "vi": {
+      "fact.attendance-complete.description": "Điền ký hiệu ghế trống thay cho tên người; gọi sai tạo tiếng trả lời kéo linh thể tới lớp.",
+      "unnamed-school.name": "Trường học không tên",
+      "unnamed-school.description": "Điền ký hiệu ghế trống thay cho tên người; gọi sai tạo tiếng trả lời kéo linh thể tới lớp.",
+      "unnamed-school.materials": "Vôi xanh bong, phấn trắng, gỗ bàn nhẵn tay; số phòng bị chùi sạch.",
+      "unnamed-school.landmark.0": "Sân cờ có bóng cột nhưng không có cột",
+      "unnamed-school.landmark.1": "Bảng điểm danh chỉ còn dấu phẩy",
+      "unnamed-school.clue.0": "Bài tập của nhiều khóa học có cùng một lỗi gạch xóa.",
+      "unnamed-school.clue.1": "Giáo án ghi chỗ ngồi cho một lớp chưa từng mở.",
+      "unnamed-school.clue.2": "Thẻ mượn sách được trả trước ngày mượn.",
+      "unnamed-school.mechanic": "Điền ký hiệu ghế trống thay cho tên người; gọi sai tạo tiếng trả lời kéo linh thể tới lớp.",
+      "unnamed-school.fallback.name": "Tuyến rút dự phòng có cọc cố định",
+      "unnamed-school.special.name": "Cổng sân trường sau hồi chuông đủ nhịp",
+      "fact.reflection-matches.description": "Quét gương thật cùng góc bóng để đối chiếu một lần.",
+      "ke-trong-guong.name": "Kẻ Trong Gương",
+      "ke-trong-guong.description": "Đi giữa các bề mặt phản chiếu, để lại bóng chậm một động tác.",
+      "ke-trong-guong.behavior": "Đi giữa các bề mặt phản chiếu, để lại bóng chậm một động tác.",
+      "ke-trong-guong.counterplay": "Quét gương thật cùng góc bóng để đối chiếu một lần.",
+      "ke-trong-guong.capture": "Quét gương thật cùng góc bóng để đối chiếu một lần.",
+      "ke-trong-guong.evidence.shape": "Bóng tay chậm hơn tay thật",
+      "ke-trong-guong.evidence.cadence": "Tiếng chạm kính tới từ phía đối diện",
+      "ke-trong-guong.evidence.residue": "Hơi nước đọng thành khung kép",
+      "fact.disguise-exposed.description": "Kiểm tra hai mặt vật rồi đánh dấu hình dạng sai.",
+      "ma-gia-vat.name": "Ma Giả Vật",
+      "ma-gia-vat.description": "Chọn đồ chưa kiểm tra để giả dạng, lộ khớp sai khi người chơi dừng nhìn.",
+      "ma-gia-vat.behavior": "Chọn đồ chưa kiểm tra để giả dạng, lộ khớp sai khi người chơi dừng nhìn.",
+      "ma-gia-vat.counterplay": "Kiểm tra hai mặt vật rồi đánh dấu hình dạng sai.",
+      "ma-gia-vat.capture": "Kiểm tra hai mặt vật rồi đánh dấu hình dạng sai.",
+      "ma-gia-vat.evidence.shape": "Khớp vật nghiêng về phía người nhìn",
+      "ma-gia-vat.evidence.cadence": "Tiếng cọ gỗ xuất hiện khi quay lưng",
+      "ma-gia-vat.evidence.residue": "Bụi sạch thành mép chân giả",
+      "fact.seats-marked.description": "Đánh dấu bốn ghế đúng sơ đồ, không dùng tên thật.",
+      "nguoi-diem-danh.name": "Người Điểm Danh",
+      "nguoi-diem-danh.description": "Gọi ký hiệu ghế trống, đổi hướng theo tiếng trả lời từ máy phát.",
+      "nguoi-diem-danh.behavior": "Gọi ký hiệu ghế trống, đổi hướng theo tiếng trả lời từ máy phát.",
+      "nguoi-diem-danh.counterplay": "Đánh dấu bốn ghế đúng sơ đồ, không dùng tên thật.",
+      "nguoi-diem-danh.capture": "Đánh dấu bốn ghế đúng sơ đồ, không dùng tên thật.",
+      "nguoi-diem-danh.evidence.shape": "Bóng ghế trống có vai áo",
+      "nguoi-diem-danh.evidence.cadence": "Lời gọi ngắt ngay trước ký hiệu ghế",
+      "nguoi-diem-danh.evidence.residue": "Phấn vẽ dấu phẩy dưới ghế",
+      "fact.chalk-trail-complete.description": "Nối nét phấn từ cửa lớp tới khay bụi khi đi bộ.",
+      "ban-truc-nhat.name": "Bạn Trực Nhật",
+      "ban-truc-nhat.description": "Quét phấn về phía người mang mẫu, xóa dấu đường vừa đặt.",
+      "ban-truc-nhat.behavior": "Quét phấn về phía người mang mẫu, xóa dấu đường vừa đặt.",
+      "ban-truc-nhat.counterplay": "Nối nét phấn từ cửa lớp tới khay bụi khi đi bộ.",
+      "ban-truc-nhat.capture": "Nối nét phấn từ cửa lớp tới khay bụi khi đi bộ.",
+      "ban-truc-nhat.evidence.shape": "Bóng chổi dài hơn cán",
+      "ban-truc-nhat.evidence.cadence": "Hai tiếng quét rồi một nhịp dừng",
+      "ban-truc-nhat.evidence.residue": "Bụi phấn gom thành đường về cửa",
+      "hop_thu_nguoc.name": "Hộp Thư Ngược",
+      "hop_thu_nguoc.description": "Miệng hộp quay về phòng vừa rời; đừng thả nó gần mép bậc.",
+      "hop_thu_nguoc.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "kim_do_vang.name": "Kim Đo Vắng",
+      "kim_do_vang.description": "Kim đồng hồ đo nhích theo điều không có; máy đo bên cạnh dễ đọc sai.",
+      "kim_do_vang.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "cuon_chi_nguoc.name": "Cuộn Chỉ Ngược",
+      "cuon_chi_nguoc.description": "Sợi chỉ in một đường dẫn không tồn tại; dấu vọng không phải bằng chứng.",
+      "cuon_chi_nguoc.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "muoi_can_suong.name": "Muôi Cân Sương",
+      "muoi_can_suong.description": "Muôi giữ một phần sương vô hình; tải đổi ngay khi người mang đứng yên.",
+      "muoi_can_suong.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "nut_ong_dem.name": "Nút Ống Đêm",
+      "nut_ong_dem.description": "Nút gỗ làm đường ống gõ nhịp giao ca dù nước đã ngừng chảy.",
+      "nut_ong_dem.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "phan_viet_bong.name": "Phấn viết bóng",
+      "phan_viet_bong.description": "Bọc phấn khi đi qua sân; bụi phấn tự chỉ ghế trống.",
+      "phan_viet_bong.handling": "Bọc phấn khi đi qua sân; bụi phấn tự chỉ ghế trống.",
+      "thuoc_ke_cong.name": "Thước kẻ cong",
+      "thuoc_ke_cong.description": "Đặt sát hộp thước trước khi quét để không sai góc.",
+      "thuoc_ke_cong.handling": "Đặt sát hộp thước trước khi quét để không sai góc.",
+      "so_dau_bai_ngu.name": "Sổ đầu bài ngủ",
+      "so_dau_bai_ngu.description": "Khép sổ khi có tiếng điểm danh; trang mở sẽ đáp lời.",
+      "so_dau_bai_ngu.handling": "Khép sổ khi có tiếng điểm danh; trang mở sẽ đáp lời.",
+      "hop_but_cho.name": "Hộp bút chờ",
+      "hop_but_cho.description": "Đếm bút trước khi nhấc; thiếu một chiếc làm hộp nặng.",
+      "hop_but_cho.handling": "Đếm bút trước khi nhấc; thiếu một chiếc làm hộp nặng.",
+      "qua_cau_san_vang.name": "Quả cầu sân vắng",
+      "qua_cau_san_vang.description": "Giữ trong giỏ, không chạy cạnh cột bóng.",
+      "qua_cau_san_vang.handling": "Giữ trong giỏ, không chạy cạnh cột bóng.",
+      "chuong_ra_choi.name": "Chuông ra chơi",
+      "chuong_ra_choi.description": "Bọc lưỡi chuông để không dẫn Bạn Trực Nhật theo.",
+      "chuong_ra_choi.handling": "Bọc lưỡi chuông để không dẫn Bạn Trực Nhật theo.",
+      "lo_muc_kho.name": "Lọ mực khô",
+      "lo_muc_kho.description": "Cất xa đèn mạnh để bóng mực không che mẫu khác.",
+      "lo_muc_kho.handling": "Cất xa đèn mạnh để bóng mực không che mẫu khác.",
+      "the_thu_vien_trang.name": "Thẻ thư viện trắng",
+      "the_thu_vien_trang.description": "Ghi dấu quét ở mặt gấp trước khi mang.",
+      "the_thu_vien_trang.handling": "Ghi dấu quét ở mặt gấp trước khi mang.",
+      "ban_lau_bang.name": "Bàn lau bảng",
+      "ban_lau_bang.description": "Đặt úp lúc nghỉ để bụi không xóa mốc đường.",
+      "ban_lau_bang.handling": "Đặt úp lúc nghỉ để bụi không xóa mốc đường.",
+      "compa_khep.name": "Compa khép",
+      "compa_khep.description": "Khóa chân compa khi máy quét hoạt động gần.",
+      "compa_khep.handling": "Khóa chân compa khi máy quét hoạt động gần.",
+      "khan_quang_ghe.name": "Khăn quàng ghế",
+      "khan_quang_ghe.description": "Cuộn quanh thanh ghế để khăn không giật đồ mang.",
+      "khan_quang_ghe.handling": "Cuộn quanh thanh ghế để khăn không giật đồ mang.",
+      "ong_nghiem_suong.name": "Ống nghiệm sương",
+      "ong_nghiem_suong.description": "Giữ ống trong vỏ đục để đèn không bị mờ.",
+      "ong_nghiem_suong.handling": "Giữ ống trong vỏ đục để đèn không bị mờ.",
+      "chalk-line.name": "Dây phấn dẫn đường",
+      "chalk-line.description": "Đặt mốc đọc được dưới bụi phấn.",
+      "chalk-line.purpose": "Đặt mốc đọc được dưới bụi phấn.",
+      "chalk-line.limitation": "Mỗi cuộn chỉ sáu lần, không tiết lộ phòng chưa thăm.",
+      "quiet-mat.name": "Thảm triệt rung",
+      "quiet-mat.description": "Giảm vọng tại chỗ đặt kiện.",
+      "quiet-mat.purpose": "Giảm vọng tại chỗ đặt kiện.",
+      "quiet-mat.limitation": "Chỉ tác dụng tại vị trí trải, không làm người chạy im lặng.",
+      "mirror-tab.name": "Thẻ đối chiếu gương",
+      "mirror-tab.description": "Làm lộ dấu phản chiếu đã quét.",
+      "mirror-tab.purpose": "Làm lộ dấu phản chiếu đã quét.",
+      "mirror-tab.limitation": "Không tự nhận diện loài hoặc thay bằng chứng.",
+      "event.chalk-rain.name": "Mưa phấn",
+      "event.chalk-rain.description": "Bụi phấn phủ dấu tự vẽ nhưng giữ biển thoát hiểm.",
+      "event.chalk-rain.warning": "Phấn rơi dọc mép bảng.",
+      "event.chalk-rain.response": "Đọc biển cố định thay vì mốc tự đặt.",
+      "event.recess-echo.name": "Giờ chơi vọng",
+      "event.recess-echo.description": "Tiếng sân trường dội về thư viện, hút linh thể nghe âm.",
+      "event.recess-echo.warning": "Khung cửa rung kèm phụ đề tiếng sân.",
+      "event.recess-echo.response": "Đặt thiết bị phát ở sân rồi vòng sang hành lang.",
+      "event.desk-shadows.name": "Bóng bàn điểm danh",
+      "event.desk-shadows.description": "Bóng bàn kê thêm người ngồi, không cung cấp bằng chứng loài.",
+      "event.desk-shadows.warning": "Mặt bàn hiện viền bóng đôi.",
+      "event.desk-shadows.response": "Quét bằng chứng thật, không ghi nhận hình giả.",
+      "event.library-night.name": "Thư viện khép đèn",
+      "event.library-night.description": "Thẻ sách đồng loạt quay mặt làm đèn lối đọc mờ đi.",
+      "event.library-night.warning": "Thẻ kêu lật và hiện chỉ báo độ sáng.",
+      "event.library-night.response": "Dùng đèn đeo và đường gờ dẫn sàn.",
+      "event.bell-skip.name": "Chuông hụt nhịp",
+      "event.bell-skip.description": "Chuông cuối thiếu một nhịp, làm nhãn hướng lớp nhiễu tạm thời.",
+      "event.bell-skip.warning": "Thanh nhịp hiện một khoảng trống.",
+      "event.bell-skip.response": "Đợi nhịp đủ ở chiếu nghỉ.",
+      "school-chalk.name": "Nét phấn còn lại",
+      "school-chalk.description": "Thu mẫu phấn từ lớp học nơi tên phòng bị xóa.",
+      "school-chalk.briefing": "Thu mẫu phấn từ lớp học nơi tên phòng bị xóa.",
+      "school-chalk.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-chalk.objective": "Thu mẫu phấn từ lớp học nơi tên phòng bị xóa.",
+      "school-chalk.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "school-reflection.name": "Mặt gương điểm danh",
+      "school-reflection.description": "Đối chiếu bóng ghế trong gương với sơ đồ chỗ ngồi.",
+      "school-reflection.briefing": "Đối chiếu bóng ghế trong gương với sơ đồ chỗ ngồi.",
+      "school-reflection.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-reflection.objective": "Đối chiếu bóng ghế trong gương với sơ đồ chỗ ngồi.",
+      "school-reflection.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "school-monitor.name": "Ca trực cuối lớp",
+      "school-monitor.description": "Nối đường phấn cho Bạn Trực Nhật trước khi giữ cộng hưởng.",
+      "school-monitor.briefing": "Nối đường phấn cho Bạn Trực Nhật trước khi giữ cộng hưởng.",
+      "school-monitor.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-monitor.objective": "Nối đường phấn cho Bạn Trực Nhật trước khi giữ cộng hưởng.",
+      "school-monitor.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "school-library.name": "Sách trả trước ngày",
+      "school-library.description": "Đọc thẻ sách để tìm tuyến đi giữa thư viện và gác mái.",
+      "school-library.briefing": "Đọc thẻ sách để tìm tuyến đi giữa thư viện và gác mái.",
+      "school-library.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-library.objective": "Đọc thẻ sách để tìm tuyến đi giữa thư viện và gác mái.",
+      "school-library.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "school-rollcall.name": "Điểm ghế trống",
+      "school-rollcall.description": "Điền ký hiệu ghế đúng sơ đồ để ngừng các lời đáp lạc.",
+      "school-rollcall.briefing": "Điền ký hiệu ghế đúng sơ đồ để ngừng các lời đáp lạc.",
+      "school-rollcall.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-rollcall.objective": "Điền ký hiệu ghế đúng sơ đồ để ngừng các lời đáp lạc.",
+      "school-rollcall.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "school-mimic.name": "Vật trong phòng y tế",
+      "school-mimic.description": "Tìm đồ giả bằng hai mặt hình dạng, rồi niêm linh thể.",
+      "school-mimic.briefing": "Tìm đồ giả bằng hai mặt hình dạng, rồi niêm linh thể.",
+      "school-mimic.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-mimic.objective": "Tìm đồ giả bằng hai mặt hình dạng, rồi niêm linh thể.",
+      "school-mimic.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "school-lesson.name": "Sổ bài ngủ quên",
+      "school-lesson.description": "Bọc sổ đầu bài để đưa về trạm mà không đáp lời điểm danh.",
+      "school-lesson.briefing": "Bọc sổ đầu bài để đưa về trạm mà không đáp lời điểm danh.",
+      "school-lesson.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "school-lesson.objective": "Bọc sổ đầu bài để đưa về trạm mà không đáp lời điểm danh.",
+      "school-lesson.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "story-school-seat.name": "Hồ sơ 03: Chỗ ngồi không người",
+      "story-school-seat.description": "Sơ đồ ghế dùng dấu cân thay cho tên học sinh.",
+      "story-school-seat.briefing": "Sơ đồ ghế dùng dấu cân thay cho tên học sinh.",
+      "story-school-seat.resolution": "Sơ đồ ghế dùng dấu cân thay cho tên học sinh. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-school-seat.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-school-seat.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-school-seat.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "story-school-debt.name": "Hồ sơ 04: Học phí tính bằng bước",
+      "story-school-debt.description": "Sổ học phí chỉ đường tới quầy nợ ở chợ đêm.",
+      "story-school-debt.briefing": "Sổ học phí chỉ đường tới quầy nợ ở chợ đêm.",
+      "story-school-debt.resolution": "Sổ học phí chỉ đường tới quầy nợ ở chợ đêm. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-school-debt.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-school-debt.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-school-debt.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "decor.chalk-mural.name": "Tranh nét phấn",
+      "decor.chalk-mural.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.desk-clock-school.name": "Đồng hồ bàn lớp",
+      "decor.desk-clock-school.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.book-step.name": "Bậc sách",
+      "decor.book-step.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.attendance-board.name": "Bảng ghế trống",
+      "decor.attendance-board.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.paper-crane-mobile.name": "Giàn chim giấy",
+      "decor.paper-crane-mobile.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.slate-coaster.name": "Lót cốc bảng đá",
+      "decor.slate-coaster.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.window-shelf.name": "Kệ cửa lớp",
+      "decor.window-shelf.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.ruler-sculpture.name": "Tượng thước kẻ",
+      "decor.ruler-sculpture.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "decor.pencil-vase.name": "Lọ bút gốm",
+      "decor.pencil-vase.description": "Vật trưng bày lưu dấu cuộc điều tra tại Trường học không tên. Không tăng chỉ số chiến đấu.",
+      "unnamed-school.area.foyer": "Tiền sảnh",
+      "unnamed-school.area.classroom": "Lớp học",
+      "unnamed-school.area.staffroom": "Phòng giáo viên",
+      "unnamed-school.area.library": "Thư viện",
+      "unnamed-school.area.infirmary": "Phòng y tế",
+      "unnamed-school.area.yard": "Sân trường",
+      "unnamed-school.area.stairs": "Cầu thang",
+      "unnamed-school.area.attic": "Gác mái",
+      "unnamed-school.area.extraction": "Điểm rút"
+    },
+    "en": {
+      "fact.attendance-complete.description": "Fill empty seats with symbols instead of names; an incorrect roll call draws spirits into the classroom.",
+      "unnamed-school.name": "The Unnamed School",
+      "unnamed-school.description": "Fill empty seats with symbols instead of names; an incorrect roll call draws spirits into the classroom.",
+      "unnamed-school.materials": "Flaking green limewash, chalk and hand-polished desks; every classroom number is erased.",
+      "unnamed-school.landmark.0": "A flagpole shadow without a pole",
+      "unnamed-school.landmark.1": "An attendance board retaining only commas",
+      "unnamed-school.clue.0": "Worksheets from different years share the same crossed-out error.",
+      "unnamed-school.clue.1": "Lesson plans assign seats to a class that never opened.",
+      "unnamed-school.clue.2": "Library cards record returns before their borrowing dates.",
+      "unnamed-school.mechanic": "Fill empty seats with symbols instead of names; an incorrect roll call draws spirits into the classroom.",
+      "unnamed-school.fallback.name": "Fixed-post fallback route",
+      "unnamed-school.special.name": "School gate after a complete bell cadence",
+      "fact.reflection-matches.description": "Scan the real mirror and its shadow angle once.",
+      "ke-trong-guong.name": "The One in the Mirror",
+      "ke-trong-guong.description": "Moves between reflective surfaces and leaves a shadow one gesture late.",
+      "ke-trong-guong.behavior": "Moves between reflective surfaces and leaves a shadow one gesture late.",
+      "ke-trong-guong.counterplay": "Scan the real mirror and its shadow angle once.",
+      "ke-trong-guong.capture": "Scan the real mirror and its shadow angle once.",
+      "ke-trong-guong.evidence.shape": "A hand shadow lags the real hand",
+      "ke-trong-guong.evidence.cadence": "Glass taps come from the opposite side",
+      "ke-trong-guong.evidence.residue": "Condensation forms a double frame",
+      "fact.disguise-exposed.description": "Inspect both sides and mark the incorrect silhouette.",
+      "ma-gia-vat.name": "Object Mimic",
+      "ma-gia-vat.description": "Mimics unchecked props; misaligned joints appear when the observer stops.",
+      "ma-gia-vat.behavior": "Mimics unchecked props; misaligned joints appear when the observer stops.",
+      "ma-gia-vat.counterplay": "Inspect both sides and mark the incorrect silhouette.",
+      "ma-gia-vat.capture": "Inspect both sides and mark the incorrect silhouette.",
+      "ma-gia-vat.evidence.shape": "Prop joints lean toward the observer",
+      "ma-gia-vat.evidence.cadence": "Wood scrapes when the observer turns away",
+      "ma-gia-vat.evidence.residue": "Dust clears around false feet",
+      "fact.seats-marked.description": "Mark four seats from the plan without using real names.",
+      "nguoi-diem-danh.name": "The Roll Caller",
+      "nguoi-diem-danh.description": "Calls empty-seat symbols and turns toward emitter replies.",
+      "nguoi-diem-danh.behavior": "Calls empty-seat symbols and turns toward emitter replies.",
+      "nguoi-diem-danh.counterplay": "Mark four seats from the plan without using real names.",
+      "nguoi-diem-danh.capture": "Mark four seats from the plan without using real names.",
+      "nguoi-diem-danh.evidence.shape": "An empty-seat shadow has shoulders",
+      "nguoi-diem-danh.evidence.cadence": "Calls stop just before a seat symbol",
+      "nguoi-diem-danh.evidence.residue": "Chalk commas appear below the seat",
+      "fact.chalk-trail-complete.description": "Join the chalk line from classroom door to dust tray at walking pace.",
+      "ban-truc-nhat.name": "The Last Monitor",
+      "ban-truc-nhat.description": "Sweeps chalk toward sample carriers and erases fresh trail marks.",
+      "ban-truc-nhat.behavior": "Sweeps chalk toward sample carriers and erases fresh trail marks.",
+      "ban-truc-nhat.counterplay": "Join the chalk line from classroom door to dust tray at walking pace.",
+      "ban-truc-nhat.capture": "Join the chalk line from classroom door to dust tray at walking pace.",
+      "ban-truc-nhat.evidence.shape": "A broom shadow exceeds its handle",
+      "ban-truc-nhat.evidence.cadence": "Two sweeps followed by a pause",
+      "ban-truc-nhat.evidence.residue": "Chalk dust gathers into a path to the door",
+      "hop_thu_nguoc.name": "Reverse Mailbox",
+      "hop_thu_nguoc.description": "Its slot turns toward the room just left; keep it away from stair edges.",
+      "hop_thu_nguoc.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "kim_do_vang.name": "Absence Needle",
+      "kim_do_vang.description": "Its needle measures what is absent, disrupting instruments nearby.",
+      "kim_do_vang.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "cuon_chi_nguoc.name": "Reverse Thread",
+      "cuon_chi_nguoc.description": "Its thread sketches a nonexistent path; the echo is no evidence.",
+      "cuon_chi_nguoc.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "muoi_can_suong.name": "Mist Ladle",
+      "muoi_can_suong.description": "It holds invisible mist, changing the burden when its carrier pauses.",
+      "muoi_can_suong.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "nut_ong_dem.name": "Night Pipe Stopper",
+      "nut_ong_dem.description": "A wooden stopper makes dry pipes tap a shift-change rhythm.",
+      "nut_ong_dem.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "phan_viet_bong.name": "Shadow-writing chalk",
+      "phan_viet_bong.description": "Wrap it in the yard; loose dust points toward empty seats.",
+      "phan_viet_bong.handling": "Wrap it in the yard; loose dust points toward empty seats.",
+      "thuoc_ke_cong.name": "Curved ruler",
+      "thuoc_ke_cong.description": "Seat it in its case before scanning to avoid angular errors.",
+      "thuoc_ke_cong.handling": "Seat it in its case before scanning to avoid angular errors.",
+      "so_dau_bai_ngu.name": "Sleeping lesson ledger",
+      "so_dau_bai_ngu.description": "Close it during roll call; open pages answer aloud.",
+      "so_dau_bai_ngu.handling": "Close it during roll call; open pages answer aloud.",
+      "hop_but_cho.name": "Waiting pencil tin",
+      "hop_but_cho.description": "Count its pencils before lifting; a missing pencil adds weight.",
+      "hop_but_cho.handling": "Count its pencils before lifting; a missing pencil adds weight.",
+      "qua_cau_san_vang.name": "Empty-yard shuttlecock",
+      "qua_cau_san_vang.description": "Keep it in a basket and walk beside the shadow pole.",
+      "qua_cau_san_vang.handling": "Keep it in a basket and walk beside the shadow pole.",
+      "chuong_ra_choi.name": "Recess bell",
+      "chuong_ra_choi.description": "Wrap the clapper to avoid attracting the Last Monitor.",
+      "chuong_ra_choi.handling": "Wrap the clapper to avoid attracting the Last Monitor.",
+      "lo_muc_kho.name": "Dry ink jar",
+      "lo_muc_kho.description": "Keep it away from bright lamps so ink shadows do not obscure samples.",
+      "lo_muc_kho.handling": "Keep it away from bright lamps so ink shadows do not obscure samples.",
+      "the_thu_vien_trang.name": "Blank library card",
+      "the_thu_vien_trang.description": "Record its scan on the folded face before carrying.",
+      "the_thu_vien_trang.handling": "Record its scan on the folded face before carrying.",
+      "ban_lau_bang.name": "Board eraser",
+      "ban_lau_bang.description": "Rest it face down so dust does not erase waymarks.",
+      "ban_lau_bang.handling": "Rest it face down so dust does not erase waymarks.",
+      "compa_khep.name": "Closed compass",
+      "compa_khep.description": "Lock its legs when a scanner is active nearby.",
+      "compa_khep.handling": "Lock its legs when a scanner is active nearby.",
+      "khan_quang_ghe.name": "Chair scarf",
+      "khan_quang_ghe.description": "Roll it around a chair rail to prevent cargo tugs.",
+      "khan_quang_ghe.handling": "Roll it around a chair rail to prevent cargo tugs.",
+      "ong_nghiem_suong.name": "Mist test tube",
+      "ong_nghiem_suong.description": "Keep it in an opaque sleeve to prevent lamp dimming.",
+      "ong_nghiem_suong.handling": "Keep it in an opaque sleeve to prevent lamp dimming.",
+      "chalk-line.name": "Chalk trail line",
+      "chalk-line.description": "Place waymarks readable through chalk dust.",
+      "chalk-line.purpose": "Place waymarks readable through chalk dust.",
+      "chalk-line.limitation": "Six marks per reel; reveals no unvisited rooms.",
+      "quiet-mat.name": "Vibration mat",
+      "quiet-mat.description": "Reduce echoes beneath deposited cargo.",
+      "quiet-mat.purpose": "Reduce echoes beneath deposited cargo.",
+      "quiet-mat.limitation": "Works only where placed; does not silence running actors.",
+      "mirror-tab.name": "Mirror comparison tab",
+      "mirror-tab.description": "Reveal already-scanned reflection marks.",
+      "mirror-tab.purpose": "Reveal already-scanned reflection marks.",
+      "mirror-tab.limitation": "Does not identify species or replace evidence.",
+      "event.chalk-rain.name": "Chalk rain",
+      "event.chalk-rain.description": "Chalk dust covers player marks while leaving exit signs visible.",
+      "event.chalk-rain.warning": "Chalk falls along the board edge.",
+      "event.chalk-rain.response": "Use fixed signs instead of placed marks.",
+      "event.recess-echo.name": "Echo recess",
+      "event.recess-echo.description": "Yard sounds echo into the library and draw hearing spirits.",
+      "event.recess-echo.warning": "Window frames tremble with a yard-sound caption.",
+      "event.recess-echo.response": "Place the emitter in the yard and use the corridor.",
+      "event.desk-shadows.name": "Desk attendance",
+      "event.desk-shadows.description": "Desk shadows add seated figures without supplying species evidence.",
+      "event.desk-shadows.warning": "Desk surfaces show double shadow outlines.",
+      "event.desk-shadows.response": "Scan real evidence instead of logging decoys.",
+      "event.library-night.name": "Library dimming",
+      "event.library-night.description": "Book cards turn together and dim reading-lane lamps.",
+      "event.library-night.warning": "Cards flip beside a brightness indicator.",
+      "event.library-night.response": "Use the headlamp and floor guide ridge.",
+      "event.bell-skip.name": "Skipped bell",
+      "event.bell-skip.description": "The final bell misses a beat and briefly jams classroom bearings.",
+      "event.bell-skip.warning": "The cadence bar shows one gap.",
+      "event.bell-skip.response": "Wait for the full cadence at the landing.",
+      "school-chalk.name": "The remaining chalk line",
+      "school-chalk.description": "Retrieve chalk from the classroom whose name was erased.",
+      "school-chalk.briefing": "Retrieve chalk from the classroom whose name was erased.",
+      "school-chalk.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-chalk.objective": "Retrieve chalk from the classroom whose name was erased.",
+      "school-chalk.extract.label": "Extract the investigator and investigation results.",
+      "school-reflection.name": "Roll-call reflection",
+      "school-reflection.description": "Compare mirror-seat shadows with the seating plan.",
+      "school-reflection.briefing": "Compare mirror-seat shadows with the seating plan.",
+      "school-reflection.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-reflection.objective": "Compare mirror-seat shadows with the seating plan.",
+      "school-reflection.extract.label": "Extract the investigator and investigation results.",
+      "school-monitor.name": "The last classroom duty",
+      "school-monitor.description": "Complete the chalk path for the Last Monitor before sustaining resonance.",
+      "school-monitor.briefing": "Complete the chalk path for the Last Monitor before sustaining resonance.",
+      "school-monitor.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-monitor.objective": "Complete the chalk path for the Last Monitor before sustaining resonance.",
+      "school-monitor.extract.label": "Extract the investigator and investigation results.",
+      "school-library.name": "Books returned too early",
+      "school-library.description": "Read book cards to trace the library-to-attic route.",
+      "school-library.briefing": "Read book cards to trace the library-to-attic route.",
+      "school-library.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-library.objective": "Read book cards to trace the library-to-attic route.",
+      "school-library.extract.label": "Extract the investigator and investigation results.",
+      "school-rollcall.name": "Count the empty seats",
+      "school-rollcall.description": "Fill seat symbols from the plan to stop stray replies.",
+      "school-rollcall.briefing": "Fill seat symbols from the plan to stop stray replies.",
+      "school-rollcall.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-rollcall.objective": "Fill seat symbols from the plan to stop stray replies.",
+      "school-rollcall.extract.label": "Extract the investigator and investigation results.",
+      "school-mimic.name": "The infirmary object",
+      "school-mimic.description": "Find the mimic using both silhouette faces, then seal the spirit.",
+      "school-mimic.briefing": "Find the mimic using both silhouette faces, then seal the spirit.",
+      "school-mimic.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-mimic.objective": "Find the mimic using both silhouette faces, then seal the spirit.",
+      "school-mimic.extract.label": "Extract the investigator and investigation results.",
+      "school-lesson.name": "The sleeping lesson log",
+      "school-lesson.description": "Wrap the lesson ledger for return without answering roll call.",
+      "school-lesson.briefing": "Wrap the lesson ledger for return without answering roll call.",
+      "school-lesson.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "school-lesson.objective": "Wrap the lesson ledger for return without answering roll call.",
+      "school-lesson.extract.label": "Extract the investigator and investigation results.",
+      "story-school-seat.name": "Dossier 03: The unoccupied seat",
+      "story-school-seat.description": "The seating plan uses scale marks instead of student names.",
+      "story-school-seat.briefing": "The seating plan uses scale marks instead of student names.",
+      "story-school-seat.resolution": "The seating plan uses scale marks instead of student names. The next dossier opens after successful handover.",
+      "story-school-seat.survey.label": "Compare environmental clues with the shift log.",
+      "story-school-seat.recover.label": "Recover evidence with its provenance label intact.",
+      "story-school-seat.extract.label": "Hand over the dossier at extraction.",
+      "story-school-debt.name": "Dossier 04: Tuition counted in steps",
+      "story-school-debt.description": "The tuition ledger gives directions to a night-market debt stall.",
+      "story-school-debt.briefing": "The tuition ledger gives directions to a night-market debt stall.",
+      "story-school-debt.resolution": "The tuition ledger gives directions to a night-market debt stall. The next dossier opens after successful handover.",
+      "story-school-debt.survey.label": "Compare environmental clues with the shift log.",
+      "story-school-debt.recover.label": "Recover evidence with its provenance label intact.",
+      "story-school-debt.extract.label": "Hand over the dossier at extraction.",
+      "decor.chalk-mural.name": "Chalk mural",
+      "decor.chalk-mural.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.desk-clock-school.name": "Classroom desk clock",
+      "decor.desk-clock-school.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.book-step.name": "Book step",
+      "decor.book-step.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.attendance-board.name": "Empty-seat board",
+      "decor.attendance-board.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.paper-crane-mobile.name": "Paper bird mobile",
+      "decor.paper-crane-mobile.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.slate-coaster.name": "Slate coaster",
+      "decor.slate-coaster.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.window-shelf.name": "Classroom window shelf",
+      "decor.window-shelf.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.ruler-sculpture.name": "Ruler sculpture",
+      "decor.ruler-sculpture.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "decor.pencil-vase.name": "Clay pencil vase",
+      "decor.pencil-vase.description": "A display preserving the investigation at The Unnamed School. Grants no combat statistics.",
+      "unnamed-school.area.foyer": "Foyer",
+      "unnamed-school.area.classroom": "Classroom",
+      "unnamed-school.area.staffroom": "Staffroom",
+      "unnamed-school.area.library": "Library",
+      "unnamed-school.area.infirmary": "Infirmary",
+      "unnamed-school.area.yard": "Yard",
+      "unnamed-school.area.stairs": "Stairs",
+      "unnamed-school.area.attic": "Attic",
+      "unnamed-school.area.extraction": "Extraction"
+    }
+  }
+}

@@ -329,6 +329,28 @@
       "modifications": "Original code-native geometry, simple poses and VI/EN copy. No external artwork, recordings or player voice cloning.",
       "createdOrAcquiredOn": "2026-12-12",
       "provenanceNotes": "Functional chamber blockout for cooperative gameplay, not final artwork or new approved canon. Dependencies retain their own licenses."
+    },
+    {
+      "id": "dh-content-packs-001",
+      "paths": [
+        "packages/content/src/packs/assets.json",
+        "packages/content/src/packs/pack-01-station-zero.json",
+        "packages/content/src/packs/pack-02-unnamed-school.json",
+        "packages/content/src/packs/pack-03-endless-market.json",
+        "packages/content/src/packs/pack-04-floor-thirteen.json",
+        "packages/content/src/packs/pack-05-dry-puppet-theatre.json",
+        "packages/content/src/packs/pack-06-fog-village.json"
+      ],
+      "kind": "original-bilingual-text-and-procedural-geometry-recipes",
+      "title": "Dạ Hành six-map expansion catalog and primitive assembly recipes",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#content-packs--dh-des-content-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#content-packs--dh-des-content-001",
+      "attribution": "",
+      "modifications": "Original bilingual dossiers, rules, modular blockout kits and procedural primitive assemblies. Reuses existing internal identities through explicit runtime bindings. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-12",
+      "provenanceNotes": "Simulation-validated content and technical blockout recipes; not final art, approved narrative canon, playtested balance or live mission integration."
     }
   ]
 }

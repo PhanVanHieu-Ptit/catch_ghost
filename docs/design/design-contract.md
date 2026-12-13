@@ -304,3 +304,17 @@ Anomaly 0–100 chuyển /100 vào capture 0–1, terminal trước reward. Remo
 interpolate, client prediction không thay quyền authority. Kit/cargo inventory
 trong room độc lập với workbench/persistent economy. Chamber geometry/motor không
 thay contract Ga tàu số 0/Rapier/solo motor và chưa là full 3D mission gate.
+
+## Expansion content contract — 12/12/2026
+
+[Content packs](../CONTENT_PACKS.md) là catalog versioned opt in, không ghi đè
+`*.default.json` đang chạy. `runtimeId` liên kết danh tính; không chứng nhận
+hành vi hoặc readiness giống runtime cũ. Pack sau chỉ tham chiếu dependency
+closure đã load; lỗi schema/ID/ref/asset/config chặn toàn catalog.
+Facts phải do authority lấy từ world/equipment/notebook; thiếu fact không mở
+capture hoặc extraction riêng. Required objectives luôn một người thực hiện
+được; mỗi map có extraction fallback vô điều kiện. Event phải báo trước,
+có cooldown, số cơ hội hữu hạn và lease TTL; dispose hủy warning/lease.
+Decoy/echo/waypoint không cấp evidence, reward, custody hoặc sửa collision.
+100 cổ vật/20 thiết bị/50 trang trí là tổng định nghĩa bao gồm identity cũ;
+không đếm thêm pin dự phòng hoặc tutorial vào mục tiêu sản phẩm.

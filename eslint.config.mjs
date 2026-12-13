@@ -78,6 +78,9 @@ export default tseslint.config(
     },
   },
   // The network harness intentionally composes the real server and client adapters.
-  { files: ['tests/network/**/*.ts'], rules: { 'no-restricted-imports': 'off' } },
+  {
+    files: ['tests/network/**/*.ts', 'tests/content/**/*.ts'],
+    rules: { 'no-restricted-imports': 'off' },
+  },
   prettier,
 );

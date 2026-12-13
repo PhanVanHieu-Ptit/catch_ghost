@@ -1,0 +1,3322 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-04-floor-thirteen",
+  "version": "v1.0.0",
+  "requires": ["pack-03-endless-market"],
+  "status": "simulation-validated-blockout",
+  "facts": [
+    {
+      "id": "fact.lift-grounded",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.lift-grounded.description"
+    },
+    {
+      "id": "fact.illumination",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.illumination.description"
+    },
+    {
+      "id": "fact.stable-seconds",
+      "min": 0,
+      "max": 12,
+      "source": "world",
+      "description": "fact.stable-seconds.description"
+    },
+    {
+      "id": "fact.knocks-answered",
+      "min": 0,
+      "max": 6,
+      "source": "world",
+      "description": "fact.knocks-answered.description"
+    },
+    {
+      "id": "fact.valves-vented",
+      "min": 0,
+      "max": 4,
+      "source": "world",
+      "description": "fact.valves-vented.description"
+    }
+  ],
+  "maps": [
+    {
+      "id": "floor-thirteen",
+      "name": "floor-thirteen.name",
+      "description": "floor-thirteen.description",
+      "assetId": "asset.floor-thirteen",
+      "runtimeId": null,
+      "visual": {
+        "palette": ["#313645", "#96938c", "#c69255"],
+        "materials": "floor-thirteen.materials",
+        "landmarks": ["floor-thirteen.landmark.0", "floor-thirteen.landmark.1"]
+      },
+      "storytelling": [
+        {
+          "areaId": "mailroom",
+          "clue": "floor-thirteen.clue.0"
+        },
+        {
+          "areaId": "rooftop",
+          "clue": "floor-thirteen.clue.1"
+        },
+        {
+          "areaId": "pump",
+          "clue": "floor-thirteen.clue.2"
+        }
+      ],
+      "mechanics": [
+        {
+          "description": "floor-thirteen.mechanic",
+          "rule": {
+            "id": "rule.floor-thirteen-mechanic",
+            "when": [
+              {
+                "fact": "fact.lift-grounded",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "fact": "fact.nearby",
+                "op": "gte",
+                "value": 1
+              }
+            ],
+            "effects": [
+              {
+                "kind": "interference",
+                "target": "room",
+                "amount": 1,
+                "seconds": 4
+              }
+            ],
+            "cooldownSeconds": 16,
+            "maxActivations": 12,
+            "warningSeconds": 0
+          }
+        }
+      ],
+      "ecology": [
+        {
+          "ghostId": "bong-suong",
+          "habitat": "mailroom",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": ["tho-bom-vang"]
+        },
+        {
+          "ghostId": "ke-dao-gio",
+          "habitat": "corridor",
+          "role": "migrant",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "nguoi-go-cua",
+          "habitat": "flat",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "tho-bom-vang",
+          "habitat": "pump",
+          "role": "apex",
+          "preyIds": ["ke-dao-gio"],
+          "avoidsIds": []
+        }
+      ],
+      "loot": [
+        {
+          "artifactId": "dong_ho_giu_cho",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "vali_doi_vai",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "bien_loi_ve",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "guoc_go_nhip",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "khoa_den_vang",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chia_khoa_tang_le",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "mat_than_khong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "dong_ho_nuoc_nguoc",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hop_thu_tang_le",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "day_phoi_gio",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chuong_cua_cham",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "dep_truoc_cua",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "cau_dao_mem",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hop_com_cho",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "bien_so_nha_trong",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "binh_tuoi_mua",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "thang_day_cu",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "guided",
+          "maxActiveGhosts": 1,
+          "eventBudget": 1,
+          "lootRolls": 5,
+          "pressurePerMinute": 1.9,
+          "unlockAfter": null
+        },
+        {
+          "id": "standard",
+          "maxActiveGhosts": 2,
+          "eventBudget": 2,
+          "lootRolls": 7,
+          "pressurePerMinute": 2.9,
+          "unlockAfter": "flats-pump"
+        },
+        {
+          "id": "unstable",
+          "maxActiveGhosts": 3,
+          "eventBudget": 3,
+          "lootRolls": 9,
+          "pressurePerMinute": 3.9,
+          "unlockAfter": "story-flats-curtain"
+        }
+      ],
+      "eventIds": [
+        "event.lift-countdown",
+        "event.pipe-knock",
+        "event.laundry-hand",
+        "event.peephole-row",
+        "event.courtyard-cloud"
+      ],
+      "extractions": [
+        {
+          "id": "floor-thirteen.fallback",
+          "name": "floor-thirteen.fallback.name",
+          "areaId": "extraction",
+          "when": [],
+          "holdSeconds": 8,
+          "fallback": true
+        },
+        {
+          "id": "floor-thirteen.special",
+          "name": "floor-thirteen.special.name",
+          "areaId": "lift",
+          "when": [
+            {
+              "fact": "fact.lift-grounded",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "holdSeconds": 5,
+          "fallback": false
+        }
+      ],
+      "kit": {
+        "id": "floor-thirteen-expansion",
+        "version": "v1.0.0",
+        "labelKey": "floor-thirteen.name",
+        "cellSize": 12,
+        "wallHeight": 3.2,
+        "wallThickness": 0.2,
+        "requiredAreas": [
+          "lobby",
+          "mailroom",
+          "corridor",
+          "flat",
+          "pump",
+          "lift",
+          "rooftop",
+          "shaft",
+          "extraction"
+        ],
+        "entryArea": "lobby",
+        "extractionArea": "extraction",
+        "rooms": [
+          {
+            "id": "lobby-expansion",
+            "area": "lobby",
+            "labelKey": "floor-thirteen.area.lobby",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "mailroom-expansion",
+            "area": "mailroom",
+            "labelKey": "floor-thirteen.area.mailroom",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "corridor-expansion",
+            "area": "corridor",
+            "labelKey": "floor-thirteen.area.corridor",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "flat-expansion",
+            "area": "flat",
+            "labelKey": "floor-thirteen.area.flat",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "pump-expansion",
+            "area": "pump",
+            "labelKey": "floor-thirteen.area.pump",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "lift-expansion",
+            "area": "lift",
+            "labelKey": "floor-thirteen.area.lift",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "rooftop-expansion",
+            "area": "rooftop",
+            "labelKey": "floor-thirteen.area.rooftop",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "shaft-expansion",
+            "area": "shaft",
+            "labelKey": "floor-thirteen.area.shaft",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "extraction-expansion",
+            "area": "extraction",
+            "labelKey": "floor-thirteen.area.extraction",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.15,
+                  "z": 1.4
+                }
+              }
+            ]
+          }
+        ],
+        "lootTable": [
+          "dong_ho_giu_cho",
+          "vali_doi_vai",
+          "bien_loi_ve",
+          "guoc_go_nhip",
+          "khoa_den_vang",
+          "chia_khoa_tang_le",
+          "mat_than_khong",
+          "dong_ho_nuoc_nguoc",
+          "hop_thu_tang_le",
+          "day_phoi_gio",
+          "chuong_cua_cham",
+          "dep_truoc_cua",
+          "cau_dao_mem",
+          "hop_com_cho",
+          "bien_so_nha_trong",
+          "binh_tuoi_mua",
+          "thang_day_cu"
+        ],
+        "ghostTable": ["bong-suong", "ke-dao-gio", "nguoi-go-cua", "tho-bom-vang"],
+        "eventTable": [
+          "event.lift-countdown",
+          "event.pipe-knock",
+          "event.laundry-hand",
+          "event.peephole-row",
+          "event.courtyard-cloud"
+        ],
+        "tuning": {
+          "maxAttempts": 20,
+          "minimumLoops": 1,
+          "minimumExtractionHops": 3,
+          "agentRadius": 0.35,
+          "agentHeight": 1.8,
+          "cargoWidth": 1.4,
+          "clearance": 0.1,
+          "spawnSafeRadius": 8,
+          "lootMin": 5,
+          "lootMax": 9,
+          "ghostCount": 2,
+          "eventCount": 2,
+          "eventStartSeconds": 15,
+          "eventEndSeconds": 120
+        }
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "bong-suong",
+      "name": "bong-suong.name",
+      "description": "bong-suong.description",
+      "assetId": "asset.bong-suong",
+      "runtimeId": "bong-suong",
+      "mapId": "floor-thirteen",
+      "evidence": [
+        {
+          "id": "bong-suong.shape",
+          "channel": "shape",
+          "description": "bong-suong.evidence.shape"
+        },
+        {
+          "id": "bong-suong.cadence",
+          "channel": "cadence",
+          "description": "bong-suong.evidence.cadence"
+        },
+        {
+          "id": "bong-suong.residue",
+          "channel": "residue",
+          "description": "bong-suong.evidence.residue"
+        }
+      ],
+      "behavior": "bong-suong.behavior",
+      "counterplay": "bong-suong.counterplay",
+      "rules": [
+        {
+          "id": "rule.bong-suong",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.2
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "bong-suong.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.illumination",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 4
+      }
+    },
+    {
+      "id": "ke-dao-gio",
+      "name": "ke-dao-gio.name",
+      "description": "ke-dao-gio.description",
+      "assetId": "asset.ke-dao-gio",
+      "runtimeId": "ke-dao-gio",
+      "mapId": "floor-thirteen",
+      "evidence": [
+        {
+          "id": "ke-dao-gio.shape",
+          "channel": "shape",
+          "description": "ke-dao-gio.evidence.shape"
+        },
+        {
+          "id": "ke-dao-gio.cadence",
+          "channel": "cadence",
+          "description": "ke-dao-gio.evidence.cadence"
+        },
+        {
+          "id": "ke-dao-gio.residue",
+          "channel": "residue",
+          "description": "ke-dao-gio.evidence.residue"
+        }
+      ],
+      "behavior": "ke-dao-gio.behavior",
+      "counterplay": "ke-dao-gio.counterplay",
+      "rules": [
+        {
+          "id": "rule.ke-dao-gio",
+          "when": [
+            {
+              "fact": "fact.timer",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ke-dao-gio.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.stable-seconds",
+            "op": "gte",
+            "value": 6
+          }
+        ],
+        "holdSeconds": 5
+      }
+    },
+    {
+      "id": "nguoi-go-cua",
+      "name": "nguoi-go-cua.name",
+      "description": "nguoi-go-cua.description",
+      "assetId": "asset.nguoi-go-cua",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "evidence": [
+        {
+          "id": "nguoi-go-cua.shape",
+          "channel": "shape",
+          "description": "nguoi-go-cua.evidence.shape"
+        },
+        {
+          "id": "nguoi-go-cua.cadence",
+          "channel": "cadence",
+          "description": "nguoi-go-cua.evidence.cadence"
+        },
+        {
+          "id": "nguoi-go-cua.residue",
+          "channel": "residue",
+          "description": "nguoi-go-cua.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-go-cua.behavior",
+      "counterplay": "nguoi-go-cua.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-go-cua",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-go-cua.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.knocks-answered",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "holdSeconds": 6
+      }
+    },
+    {
+      "id": "tho-bom-vang",
+      "name": "tho-bom-vang.name",
+      "description": "tho-bom-vang.description",
+      "assetId": "asset.tho-bom-vang",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "evidence": [
+        {
+          "id": "tho-bom-vang.shape",
+          "channel": "shape",
+          "description": "tho-bom-vang.evidence.shape"
+        },
+        {
+          "id": "tho-bom-vang.cadence",
+          "channel": "cadence",
+          "description": "tho-bom-vang.evidence.cadence"
+        },
+        {
+          "id": "tho-bom-vang.residue",
+          "channel": "residue",
+          "description": "tho-bom-vang.evidence.residue"
+        }
+      ],
+      "behavior": "tho-bom-vang.behavior",
+      "counterplay": "tho-bom-vang.counterplay",
+      "rules": [
+        {
+          "id": "rule.tho-bom-vang",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "tho-bom-vang.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.valves-vented",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "holdSeconds": 7
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "dong_ho_giu_cho",
+      "name": "dong_ho_giu_cho.name",
+      "description": "dong_ho_giu_cho.description",
+      "assetId": "asset.dong_ho_giu_cho",
+      "runtimeId": "dong_ho_giu_cho",
+      "mapId": "floor-thirteen",
+      "value": 310,
+      "weightKg": 3.3,
+      "rarity": "Epic",
+      "handling": "dong_ho_giu_cho.handling",
+      "rules": [
+        {
+          "id": "rule.dong_ho_giu_cho",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "vali_doi_vai",
+      "name": "vali_doi_vai.name",
+      "description": "vali_doi_vai.description",
+      "assetId": "asset.vali_doi_vai",
+      "runtimeId": "vali_doi_vai",
+      "mapId": "floor-thirteen",
+      "value": 321,
+      "weightKg": 3.65,
+      "rarity": "Epic",
+      "handling": "vali_doi_vai.handling",
+      "rules": [
+        {
+          "id": "rule.vali_doi_vai",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "bien_loi_ve",
+      "name": "bien_loi_ve.name",
+      "description": "bien_loi_ve.description",
+      "assetId": "asset.bien_loi_ve",
+      "runtimeId": "bien_loi_ve",
+      "mapId": "floor-thirteen",
+      "value": 332,
+      "weightKg": 4.0,
+      "rarity": "Epic",
+      "handling": "bien_loi_ve.handling",
+      "rules": [
+        {
+          "id": "rule.bien_loi_ve",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "guoc_go_nhip",
+      "name": "guoc_go_nhip.name",
+      "description": "guoc_go_nhip.description",
+      "assetId": "asset.guoc_go_nhip",
+      "runtimeId": "guoc_go_nhip",
+      "mapId": "floor-thirteen",
+      "value": 343,
+      "weightKg": 4.35,
+      "rarity": "Epic",
+      "handling": "guoc_go_nhip.handling",
+      "rules": [
+        {
+          "id": "rule.guoc_go_nhip",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "khoa_den_vang",
+      "name": "khoa_den_vang.name",
+      "description": "khoa_den_vang.description",
+      "assetId": "asset.khoa_den_vang",
+      "runtimeId": "khoa_den_vang",
+      "mapId": "floor-thirteen",
+      "value": 354,
+      "weightKg": 4.7,
+      "rarity": "Epic",
+      "handling": "khoa_den_vang.handling",
+      "rules": [
+        {
+          "id": "rule.khoa_den_vang",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chia_khoa_tang_le",
+      "name": "chia_khoa_tang_le.name",
+      "description": "chia_khoa_tang_le.description",
+      "assetId": "asset.chia_khoa_tang_le",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 70,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "chia_khoa_tang_le.handling",
+      "rules": [
+        {
+          "id": "rule.chia_khoa_tang_le",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 10,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "mat_than_khong",
+      "name": "mat_than_khong.name",
+      "description": "mat_than_khong.description",
+      "assetId": "asset.mat_than_khong",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 78,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "mat_than_khong.handling",
+      "rules": [
+        {
+          "id": "rule.mat_than_khong",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 11,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "dong_ho_nuoc_nguoc",
+      "name": "dong_ho_nuoc_nguoc.name",
+      "description": "dong_ho_nuoc_nguoc.description",
+      "assetId": "asset.dong_ho_nuoc_nguoc",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 86,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "dong_ho_nuoc_nguoc.handling",
+      "rules": [
+        {
+          "id": "rule.dong_ho_nuoc_nguoc",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hop_thu_tang_le",
+      "name": "hop_thu_tang_le.name",
+      "description": "hop_thu_tang_le.description",
+      "assetId": "asset.hop_thu_tang_le",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 94,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "hop_thu_tang_le.handling",
+      "rules": [
+        {
+          "id": "rule.hop_thu_tang_le",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "day_phoi_gio",
+      "name": "day_phoi_gio.name",
+      "description": "day_phoi_gio.description",
+      "assetId": "asset.day_phoi_gio",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 102,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "day_phoi_gio.handling",
+      "rules": [
+        {
+          "id": "rule.day_phoi_gio",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chuong_cua_cham",
+      "name": "chuong_cua_cham.name",
+      "description": "chuong_cua_cham.description",
+      "assetId": "asset.chuong_cua_cham",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 110,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "chuong_cua_cham.handling",
+      "rules": [
+        {
+          "id": "rule.chuong_cua_cham",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "dep_truoc_cua",
+      "name": "dep_truoc_cua.name",
+      "description": "dep_truoc_cua.description",
+      "assetId": "asset.dep_truoc_cua",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 118,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "dep_truoc_cua.handling",
+      "rules": [
+        {
+          "id": "rule.dep_truoc_cua",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 16,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "cau_dao_mem",
+      "name": "cau_dao_mem.name",
+      "description": "cau_dao_mem.description",
+      "assetId": "asset.cau_dao_mem",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 126,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "cau_dao_mem.handling",
+      "rules": [
+        {
+          "id": "rule.cau_dao_mem",
+          "when": [
+            {
+              "fact": "fact.resonance",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 17,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hop_com_cho",
+      "name": "hop_com_cho.name",
+      "description": "hop_com_cho.description",
+      "assetId": "asset.hop_com_cho",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 134,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "hop_com_cho.handling",
+      "rules": [
+        {
+          "id": "rule.hop_com_cho",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 18,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "bien_so_nha_trong",
+      "name": "bien_so_nha_trong.name",
+      "description": "bien_so_nha_trong.description",
+      "assetId": "asset.bien_so_nha_trong",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 142,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "bien_so_nha_trong.handling",
+      "rules": [
+        {
+          "id": "rule.bien_so_nha_trong",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 19,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "binh_tuoi_mua",
+      "name": "binh_tuoi_mua.name",
+      "description": "binh_tuoi_mua.description",
+      "assetId": "asset.binh_tuoi_mua",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 150,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "binh_tuoi_mua.handling",
+      "rules": [
+        {
+          "id": "rule.binh_tuoi_mua",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "pressure",
+              "target": "room",
+              "amount": 2,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 20,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "thang_day_cu",
+      "name": "thang_day_cu.name",
+      "description": "thang_day_cu.description",
+      "assetId": "asset.thang_day_cu",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "value": 158,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "thang_day_cu.handling",
+      "rules": [
+        {
+          "id": "rule.thang_day_cu",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 21,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "pipe-probe",
+      "name": "pipe-probe.name",
+      "description": "pipe-probe.description",
+      "assetId": "asset.pipe-probe",
+      "runtimeId": null,
+      "purpose": "pipe-probe.purpose",
+      "limitation": "pipe-probe.limitation",
+      "charges": 8,
+      "rules": [
+        {
+          "id": "rule.pipe-probe",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "breaker-latch",
+      "name": "breaker-latch.name",
+      "description": "breaker-latch.description",
+      "assetId": "asset.breaker-latch",
+      "runtimeId": null,
+      "purpose": "breaker-latch.purpose",
+      "limitation": "breaker-latch.limitation",
+      "charges": 3,
+      "rules": [
+        {
+          "id": "rule.breaker-latch",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "stabilize",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "door-screen",
+      "name": "door-screen.name",
+      "description": "door-screen.description",
+      "assetId": "asset.door-screen",
+      "runtimeId": null,
+      "purpose": "door-screen.purpose",
+      "limitation": "door-screen.limitation",
+      "charges": 3,
+      "rules": [
+        {
+          "id": "rule.door-screen",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "missions": [
+    {
+      "id": "flats-pump",
+      "name": "flats-pump.name",
+      "description": "flats-pump.description",
+      "assetId": "asset.flats-pump",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "flats-pump.briefing",
+      "resolution": "flats-pump.resolution",
+      "objectives": [
+        {
+          "id": "flats-pump.primary",
+          "description": "flats-pump.objective",
+          "kind": "capture",
+          "targetId": "tho-bom-vang",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-pump.extract",
+          "description": "flats-pump.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 100,
+        "research": 10
+      }
+    },
+    {
+      "id": "flats-mail",
+      "name": "flats-mail.name",
+      "description": "flats-mail.description",
+      "assetId": "asset.flats-mail",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "flats-mail.briefing",
+      "resolution": "flats-mail.resolution",
+      "objectives": [
+        {
+          "id": "flats-mail.primary",
+          "description": "flats-mail.objective",
+          "kind": "survey",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-mail.extract",
+          "description": "flats-mail.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 110,
+        "research": 10
+      }
+    },
+    {
+      "id": "flats-fog",
+      "name": "flats-fog.name",
+      "description": "flats-fog.description",
+      "assetId": "asset.flats-fog",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "flats-fog.briefing",
+      "resolution": "flats-fog.resolution",
+      "objectives": [
+        {
+          "id": "flats-fog.primary",
+          "description": "flats-fog.objective",
+          "kind": "capture",
+          "targetId": "bong-suong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-fog.extract",
+          "description": "flats-fog.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 120,
+        "research": 10
+      }
+    },
+    {
+      "id": "flats-hour",
+      "name": "flats-hour.name",
+      "description": "flats-hour.description",
+      "assetId": "asset.flats-hour",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "flats-hour.briefing",
+      "resolution": "flats-hour.resolution",
+      "objectives": [
+        {
+          "id": "flats-hour.primary",
+          "description": "flats-hour.objective",
+          "kind": "stabilize",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-hour.extract",
+          "description": "flats-hour.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 130,
+        "research": 5
+      }
+    },
+    {
+      "id": "flats-knock",
+      "name": "flats-knock.name",
+      "description": "flats-knock.description",
+      "assetId": "asset.flats-knock",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "flats-knock.briefing",
+      "resolution": "flats-knock.resolution",
+      "objectives": [
+        {
+          "id": "flats-knock.primary",
+          "description": "flats-knock.objective",
+          "kind": "identify",
+          "targetId": "nguoi-go-cua",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-knock.extract",
+          "description": "flats-knock.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 140,
+        "research": 10
+      }
+    },
+    {
+      "id": "flats-key",
+      "name": "flats-key.name",
+      "description": "flats-key.description",
+      "assetId": "asset.flats-key",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "flats-key.briefing",
+      "resolution": "flats-key.resolution",
+      "objectives": [
+        {
+          "id": "flats-key.primary",
+          "description": "flats-key.objective",
+          "kind": "recover",
+          "targetId": "chia_khoa_tang_le",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-key.extract",
+          "description": "flats-key.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 150,
+        "research": 5
+      }
+    },
+    {
+      "id": "flats-line",
+      "name": "flats-line.name",
+      "description": "flats-line.description",
+      "assetId": "asset.flats-line",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "regular",
+      "tier": "standard",
+      "prerequisites": [],
+      "briefing": "flats-line.briefing",
+      "resolution": "flats-line.resolution",
+      "objectives": [
+        {
+          "id": "flats-line.primary",
+          "description": "flats-line.objective",
+          "kind": "recover",
+          "targetId": "day_phoi_gio",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "flats-line.extract",
+          "description": "flats-line.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 160,
+        "research": 5
+      }
+    },
+    {
+      "id": "story-flats-water",
+      "name": "story-flats-water.name",
+      "description": "story-flats-water.description",
+      "assetId": "asset.story-flats-water",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-market-return"],
+      "briefing": "story-flats-water.briefing",
+      "resolution": "story-flats-water.resolution",
+      "objectives": [
+        {
+          "id": "story-flats-water.survey",
+          "description": "story-flats-water.survey.label",
+          "kind": "survey",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-flats-water.recover",
+          "description": "story-flats-water.recover.label",
+          "kind": "recover",
+          "targetId": "dong_ho_giu_cho",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-flats-water.extract",
+          "description": "story-flats-water.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    },
+    {
+      "id": "story-flats-curtain",
+      "name": "story-flats-curtain.name",
+      "description": "story-flats-curtain.description",
+      "assetId": "asset.story-flats-curtain",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-flats-water"],
+      "briefing": "story-flats-curtain.briefing",
+      "resolution": "story-flats-curtain.resolution",
+      "objectives": [
+        {
+          "id": "story-flats-curtain.survey",
+          "description": "story-flats-curtain.survey.label",
+          "kind": "survey",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-flats-curtain.recover",
+          "description": "story-flats-curtain.recover.label",
+          "kind": "recover",
+          "targetId": "vali_doi_vai",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-flats-curtain.extract",
+          "description": "story-flats-curtain.extract.label",
+          "kind": "extract",
+          "targetId": "floor-thirteen",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event.lift-countdown",
+      "name": "event.lift-countdown.name",
+      "description": "event.lift-countdown.description",
+      "assetId": "asset.event.lift-countdown",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "warning": "event.lift-countdown.warning",
+      "response": "event.lift-countdown.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.lift-countdown",
+        "when": [
+          {
+            "fact": "fact.timer",
+            "op": "gte",
+            "value": 15
+          }
+        ],
+        "effects": [
+          {
+            "kind": "interference",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.pipe-knock",
+      "name": "event.pipe-knock.name",
+      "description": "event.pipe-knock.description",
+      "assetId": "asset.event.pipe-knock",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "warning": "event.pipe-knock.warning",
+      "response": "event.pipe-knock.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.pipe-knock",
+        "when": [
+          {
+            "fact": "fact.moving",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "echo",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.laundry-hand",
+      "name": "event.laundry-hand.name",
+      "description": "event.laundry-hand.description",
+      "assetId": "asset.event.laundry-hand",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "warning": "event.laundry-hand.warning",
+      "response": "event.laundry-hand.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.laundry-hand",
+        "when": [
+          {
+            "fact": "fact.carried",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "cargo-drag",
+            "target": "cargo",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.peephole-row",
+      "name": "event.peephole-row.name",
+      "description": "event.peephole-row.description",
+      "assetId": "asset.event.peephole-row",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "warning": "event.peephole-row.warning",
+      "response": "event.peephole-row.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.peephole-row",
+        "when": [
+          {
+            "fact": "fact.inspected",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "decoy",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.courtyard-cloud",
+      "name": "event.courtyard-cloud.name",
+      "description": "event.courtyard-cloud.description",
+      "assetId": "asset.event.courtyard-cloud",
+      "runtimeId": null,
+      "mapId": "floor-thirteen",
+      "warning": "event.courtyard-cloud.warning",
+      "response": "event.courtyard-cloud.response",
+      "minimumWarningSeconds": 3,
+      "tier": "unstable",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.courtyard-cloud",
+        "when": [
+          {
+            "fact": "fact.light",
+            "op": "gte",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "kind": "dim",
+            "target": "room",
+            "amount": 0.35,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor.mailbox-cabinet",
+      "name": "decor.mailbox-cabinet.name",
+      "description": "decor.mailbox-cabinet.description",
+      "assetId": "asset.decor.mailbox-cabinet",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "floor",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.floor-marker",
+      "name": "decor.floor-marker.name",
+      "description": "decor.floor-marker.description",
+      "assetId": "asset.decor.floor-marker",
+      "runtimeId": null,
+      "area": "operations",
+      "placement": "wall",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.laundry-model",
+      "name": "decor.laundry-model.name",
+      "description": "decor.laundry-model.description",
+      "assetId": "asset.decor.laundry-model",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "table",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.atrium-garden",
+      "name": "decor.atrium-garden.name",
+      "description": "decor.atrium-garden.description",
+      "assetId": "asset.decor.atrium-garden",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "floor",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.pump-gauge-frame",
+      "name": "decor.pump-gauge-frame.name",
+      "description": "decor.pump-gauge-frame.description",
+      "assetId": "asset.decor.pump-gauge-frame",
+      "runtimeId": null,
+      "area": "workshop",
+      "placement": "wall",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.terrazzo-bench",
+      "name": "decor.terrazzo-bench.name",
+      "description": "decor.terrazzo-bench.description",
+      "assetId": "asset.decor.terrazzo-bench",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "floor",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.door-knocker-art",
+      "name": "decor.door-knocker-art.name",
+      "description": "decor.door-knocker-art.description",
+      "assetId": "asset.decor.door-knocker-art",
+      "runtimeId": null,
+      "area": "simulation",
+      "placement": "wall",
+      "unlockMissionId": "story-flats-water"
+    },
+    {
+      "id": "decor.wire-bonsai",
+      "name": "decor.wire-bonsai.name",
+      "description": "decor.wire-bonsai.description",
+      "assetId": "asset.decor.wire-bonsai",
+      "runtimeId": null,
+      "area": "research",
+      "placement": "table",
+      "unlockMissionId": "story-flats-water"
+    }
+  ],
+  "strings": {
+    "vi": {
+      "fact.lift-grounded.description": "Neo bảng tầng bằng cầu dao cơ trước khi gọi thang; bảng sai tạo nhiễu la bàn, cầu thang luôn mở.",
+      "floor-thirteen.name": "Chung cư tầng 13",
+      "floor-thirteen.description": "Neo bảng tầng bằng cầu dao cơ trước khi gọi thang; bảng sai tạo nhiễu la bàn, cầu thang luôn mở.",
+      "floor-thirteen.materials": "Terrazzo ẩm, cửa sắt mắt cáo, dây điện bện; đèn số tầng sáng chậm hơn thang máy.",
+      "floor-thirteen.landmark.0": "Giếng trời có ban công quay vào tường",
+      "floor-thirteen.landmark.1": "Hộp thư đánh số theo tiếng gõ",
+      "floor-thirteen.clue.0": "Thư nhắc phí bảo trì ghi người nhận là hành lang.",
+      "floor-thirteen.clue.1": "Dây phơi được buộc thành sơ đồ các căn hộ đã dỡ.",
+      "floor-thirteen.clue.2": "Máy bơm ghi nhận nước chảy lên một tầng chưa xây.",
+      "floor-thirteen.mechanic": "Neo bảng tầng bằng cầu dao cơ trước khi gọi thang; bảng sai tạo nhiễu la bàn, cầu thang luôn mở.",
+      "floor-thirteen.fallback.name": "Tuyến rút dự phòng có cọc cố định",
+      "floor-thirteen.special.name": "Thang hàng có bộ kiểm pha",
+      "fact.illumination.description": "Chiếu đèn cố định qua khung cửa, không cần chớp sáng.",
+      "bong-suong.name": "Bóng Sương",
+      "bong-suong.description": "Núp ở hành lang tối, tách thành mép sương khi ánh sáng chạm cửa.",
+      "bong-suong.behavior": "Núp ở hành lang tối, tách thành mép sương khi ánh sáng chạm cửa.",
+      "bong-suong.counterplay": "Chiếu đèn cố định qua khung cửa, không cần chớp sáng.",
+      "bong-suong.capture": "Chiếu đèn cố định qua khung cửa, không cần chớp sáng.",
+      "bong-suong.evidence.shape": "Mép sương giữ dáng vai khi sáng",
+      "bong-suong.evidence.cadence": "Tiếng vải ẩm kéo dọc cửa",
+      "bong-suong.evidence.residue": "Giọt nước chỉ bám mép bóng",
+      "fact.stable-seconds.description": "Giữ cầu dao pha ổn định sáu giây bằng tay hoặc neo cơ.",
+      "ke-dao-gio.name": "Kẻ Đảo Giờ",
+      "ke-dao-gio.description": "Đẩy nhãn giờ trên bảng tầng lùi một nhịp, gây nhiễu la bàn.",
+      "ke-dao-gio.behavior": "Đẩy nhãn giờ trên bảng tầng lùi một nhịp, gây nhiễu la bàn.",
+      "ke-dao-gio.counterplay": "Giữ cầu dao pha ổn định sáu giây bằng tay hoặc neo cơ.",
+      "ke-dao-gio.capture": "Giữ cầu dao pha ổn định sáu giây bằng tay hoặc neo cơ.",
+      "ke-dao-gio.evidence.shape": "Bóng kim đồng hồ quay ngược",
+      "ke-dao-gio.evidence.cadence": "Tiếng tích thiếu đầu nhịp",
+      "ke-dao-gio.evidence.residue": "Bụi đồng bám sau số tầng",
+      "fact.knocks-answered.description": "Đáp ba nhịp trên tấm gõ tại hành lang, không mở cửa giả.",
+      "nguoi-go-cua.name": "Người Gõ Cửa",
+      "nguoi-go-cua.description": "Gõ từ cửa không có căn hộ; chạy đến sẽ tạo tiếng gõ sau lưng.",
+      "nguoi-go-cua.behavior": "Gõ từ cửa không có căn hộ; chạy đến sẽ tạo tiếng gõ sau lưng.",
+      "nguoi-go-cua.counterplay": "Đáp ba nhịp trên tấm gõ tại hành lang, không mở cửa giả.",
+      "nguoi-go-cua.capture": "Đáp ba nhịp trên tấm gõ tại hành lang, không mở cửa giả.",
+      "nguoi-go-cua.evidence.shape": "Bóng bàn tay nằm sai mặt cửa",
+      "nguoi-go-cua.evidence.cadence": "Ba tiếng gõ có khoảng trống cuối",
+      "nguoi-go-cua.evidence.residue": "Bụi gỗ nằm ngoài bản lề",
+      "fact.valves-vented.description": "Xả hai van phụ rồi giữ đồng hồ áp trong vạch an toàn.",
+      "tho-bom-vang.name": "Thợ Bơm Vắng",
+      "tho-bom-vang.description": "Đuổi theo rung đường ống, đổi lực kéo của kiện gần vòi đang rò.",
+      "tho-bom-vang.behavior": "Đuổi theo rung đường ống, đổi lực kéo của kiện gần vòi đang rò.",
+      "tho-bom-vang.counterplay": "Xả hai van phụ rồi giữ đồng hồ áp trong vạch an toàn.",
+      "tho-bom-vang.capture": "Xả hai van phụ rồi giữ đồng hồ áp trong vạch an toàn.",
+      "tho-bom-vang.evidence.shape": "Bóng vai đi theo khớp ống",
+      "tho-bom-vang.evidence.cadence": "Tiếng van rít ngắt theo áp",
+      "tho-bom-vang.evidence.residue": "Cặn nước tạo vòng ở van khô",
+      "dong_ho_giu_cho.name": "Đồng Hồ Giữ Chỗ",
+      "dong_ho_giu_cho.description": "Đồng hồ sáng thay cho người gác ghế đã rời ca từ lâu.",
+      "dong_ho_giu_cho.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "vali_doi_vai.name": "Vali Đổi Vai",
+      "vali_doi_vai.description": "Vali chia lại trọng lượng của những hành lý chưa từng được gửi.",
+      "vali_doi_vai.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "bien_loi_ve.name": "Biển Lối Về",
+      "bien_loi_ve.description": "Mũi tên luôn chỉ vào một cửa giả; hãy kiểm tra bằng lối đi thật.",
+      "bien_loi_ve.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "guoc_go_nhip.name": "Guốc Gõ Nhịp",
+      "guoc_go_nhip.description": "Một chiếc guốc tự bước nửa nhịp rồi chờ chiếc còn lại không tồn tại.",
+      "guoc_go_nhip.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "khoa_den_vang.name": "Khóa Đèn Vắng",
+      "khoa_den_vang.description": "Chìa khóa không mở cửa mà làm những bóng đèn gần đó lặng xuống.",
+      "khoa_den_vang.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "chia_khoa_tang_le.name": "Chìa khóa tầng lẻ",
+      "chia_khoa_tang_le.description": "Xỏ lên vòng gỗ để tránh tiếng kim loại trong hành lang.",
+      "chia_khoa_tang_le.handling": "Xỏ lên vòng gỗ để tránh tiếng kim loại trong hành lang.",
+      "mat_than_khong.name": "Mắt thần không",
+      "mat_than_khong.description": "Che mặt kính bằng vải trước khi đi qua cửa căn hộ.",
+      "mat_than_khong.handling": "Che mặt kính bằng vải trước khi đi qua cửa căn hộ.",
+      "dong_ho_nuoc_nguoc.name": "Đồng hồ nước ngược",
+      "dong_ho_nuoc_nguoc.description": "Khóa kim bằng chốt khi mang để giữ lực tay.",
+      "dong_ho_nuoc_nguoc.handling": "Khóa kim bằng chốt khi mang để giữ lực tay.",
+      "hop_thu_tang_le.name": "Hộp thư tầng lẻ",
+      "hop_thu_tang_le.description": "Đọc nhãn giấy bằng máy quét ở chế độ nghỉ.",
+      "hop_thu_tang_le.handling": "Đọc nhãn giấy bằng máy quét ở chế độ nghỉ.",
+      "day_phoi_gio.name": "Dây phơi giờ",
+      "day_phoi_gio.description": "Cuộn từ nút cuối để không xóa dấu cầu thang.",
+      "day_phoi_gio.handling": "Cuộn từ nút cuối để không xóa dấu cầu thang.",
+      "chuong_cua_cham.name": "Chuông cửa chậm",
+      "chuong_cua_cham.description": "Kê mặt nút xuống khi dừng để không đáp tiếng gõ.",
+      "chuong_cua_cham.handling": "Kê mặt nút xuống khi dừng để không đáp tiếng gõ.",
+      "dep_truoc_cua.name": "Dép trước cửa",
+      "dep_truoc_cua.description": "Mang trong hộp trong để bóng dép không đi trước.",
+      "dep_truoc_cua.handling": "Mang trong hộp trong để bóng dép không đi trước.",
+      "cau_dao_mem.name": "Cầu dao mềm",
+      "cau_dao_mem.description": "Đặt xa thiết bị phát âm trước khi kiểm tra.",
+      "cau_dao_mem.handling": "Đặt xa thiết bị phát âm trước khi kiểm tra.",
+      "hop_com_cho.name": "Hộp cơm chờ",
+      "hop_com_cho.description": "Chốt nắp trước khi chạy, tránh kéo kiện cạnh bên.",
+      "hop_com_cho.handling": "Chốt nắp trước khi chạy, tránh kéo kiện cạnh bên.",
+      "bien_so_nha_trong.name": "Biển số nhà trống",
+      "bien_so_nha_trong.description": "Đặt nằm để bóng số không phủ bằng chứng khác.",
+      "bien_so_nha_trong.handling": "Đặt nằm để bóng số không phủ bằng chứng khác.",
+      "binh_tuoi_mua.name": "Bình tưới mưa",
+      "binh_tuoi_mua.description": "Hướng vòi về khay khô khi đặt xuống.",
+      "binh_tuoi_mua.handling": "Hướng vòi về khay khô khi đặt xuống.",
+      "thang_day_cu.name": "Thang dây cũ",
+      "thang_day_cu.description": "Buộc bậc cuối vào vỏ trước khi mang.",
+      "thang_day_cu.handling": "Buộc bậc cuối vào vỏ trước khi mang.",
+      "pipe-probe.name": "Que dò ống",
+      "pipe-probe.description": "Đánh dấu nhánh ống đã kiểm tra.",
+      "pipe-probe.purpose": "Đánh dấu nhánh ống đã kiểm tra.",
+      "pipe-probe.limitation": "Chỉ đọc tại van tiếp cận được.",
+      "breaker-latch.name": "Chốt cầu dao",
+      "breaker-latch.description": "Giữ cầu dao đã căn pha ổn định.",
+      "breaker-latch.purpose": "Giữ cầu dao đã căn pha ổn định.",
+      "breaker-latch.limitation": "Không tự giải thứ tự cầu dao.",
+      "door-screen.name": "Màn che cửa",
+      "door-screen.description": "Giảm bóng giả tại cửa đã kiểm tra.",
+      "door-screen.purpose": "Giảm bóng giả tại cửa đã kiểm tra.",
+      "door-screen.limitation": "Không khóa linh thể hoặc cản đồng đội.",
+      "event.lift-countdown.name": "Thang đếm lùi",
+      "event.lift-countdown.description": "Bảng thang đếm ngược tầng, gây nhiễu la bàn.",
+      "event.lift-countdown.warning": "Số tầng có viền chéo tĩnh.",
+      "event.lift-countdown.response": "Dùng cầu thang và số khắc trên tường.",
+      "event.pipe-knock.name": "Ống gõ đối đáp",
+      "event.pipe-knock.description": "Đường ống lặp lại bước chân ở phòng bơm.",
+      "event.pipe-knock.warning": "Ống rung cùng phụ đề ba tiếng gõ.",
+      "event.pipe-knock.response": "Đi chậm để tách nhịp thật khỏi vọng.",
+      "event.laundry-hand.name": "Tay dây phơi",
+      "event.laundry-hand.description": "Dây phơi giật kiện chưa chèn ở ban công.",
+      "event.laundry-hand.warning": "Nút dây quay và hiện hướng kéo.",
+      "event.laundry-hand.response": "Chèn kiện rồi vòng phía trong hành lang.",
+      "event.peephole-row.name": "Hàng mắt cửa",
+      "event.peephole-row.description": "Mắt cửa sáng thành bóng người đứng sau cửa giả.",
+      "event.peephole-row.warning": "Ba lỗ kính hiện viền kép.",
+      "event.peephole-row.response": "Kiểm tra số cửa thật trước khi quét.",
+      "event.courtyard-cloud.name": "Mây giếng trời",
+      "event.courtyard-cloud.description": "Bóng mây đứng trong giếng trời che đèn hành lang.",
+      "event.courtyard-cloud.warning": "Lan can có bóng đi ngược nguồn sáng.",
+      "event.courtyard-cloud.response": "Giữ đèn đeo chiếu vào biển sàn.",
+      "flats-pump.name": "Áp kế tầng chưa xây",
+      "flats-pump.description": "Xả van phụ theo áp kế để thu phục Thợ Bơm Vắng.",
+      "flats-pump.briefing": "Xả van phụ theo áp kế để thu phục Thợ Bơm Vắng.",
+      "flats-pump.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-pump.objective": "Xả van phụ theo áp kế để thu phục Thợ Bơm Vắng.",
+      "flats-pump.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "flats-mail.name": "Thư gửi hành lang",
+      "flats-mail.description": "Kiểm tra nhãn thư để tìm lịch thay đổi số tầng.",
+      "flats-mail.briefing": "Kiểm tra nhãn thư để tìm lịch thay đổi số tầng.",
+      "flats-mail.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-mail.objective": "Kiểm tra nhãn thư để tìm lịch thay đổi số tầng.",
+      "flats-mail.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "flats-fog.name": "Sáng khung cửa",
+      "flats-fog.description": "Giữ đèn tĩnh qua khung cửa cho Bóng Sương hiện mép.",
+      "flats-fog.briefing": "Giữ đèn tĩnh qua khung cửa cho Bóng Sương hiện mép.",
+      "flats-fog.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-fog.objective": "Giữ đèn tĩnh qua khung cửa cho Bóng Sương hiện mép.",
+      "flats-fog.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "flats-hour.name": "Cầu dao giữ giờ",
+      "flats-hour.description": "Neo bảng tầng đúng pha trước khi gọi thang hàng.",
+      "flats-hour.briefing": "Neo bảng tầng đúng pha trước khi gọi thang hàng.",
+      "flats-hour.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-hour.objective": "Neo bảng tầng đúng pha trước khi gọi thang hàng.",
+      "flats-hour.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "flats-knock.name": "Cửa không có căn hộ",
+      "flats-knock.description": "Ghi tiếng gõ từ tấm cửa giả mà không mở nó.",
+      "flats-knock.briefing": "Ghi tiếng gõ từ tấm cửa giả mà không mở nó.",
+      "flats-knock.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-knock.objective": "Ghi tiếng gõ từ tấm cửa giả mà không mở nó.",
+      "flats-knock.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "flats-key.name": "Khóa tầng lẻ",
+      "flats-key.description": "Xỏ khóa vào vòng gỗ trước khi rời hành lang.",
+      "flats-key.briefing": "Xỏ khóa vào vòng gỗ trước khi rời hành lang.",
+      "flats-key.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-key.objective": "Xỏ khóa vào vòng gỗ trước khi rời hành lang.",
+      "flats-key.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "flats-line.name": "Dây phơi bản đồ",
+      "flats-line.description": "Cuộn dây từ nút cuối để giữ nguyên sơ đồ nhà đã dỡ.",
+      "flats-line.briefing": "Cuộn dây từ nút cuối để giữ nguyên sơ đồ nhà đã dỡ.",
+      "flats-line.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "flats-line.objective": "Cuộn dây từ nút cuối để giữ nguyên sơ đồ nhà đã dỡ.",
+      "flats-line.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "story-flats-water.name": "Hồ sơ 07: Nước chảy lên ký ức",
+      "story-flats-water.description": "Đồng hồ nước đếm nhịp cue của một suất diễn đã hủy.",
+      "story-flats-water.briefing": "Đồng hồ nước đếm nhịp cue của một suất diễn đã hủy.",
+      "story-flats-water.resolution": "Đồng hồ nước đếm nhịp cue của một suất diễn đã hủy. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-flats-water.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-flats-water.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-flats-water.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "story-flats-curtain.name": "Hồ sơ 08: Màn sau giếng trời",
+      "story-flats-curtain.description": "Dây phơi khớp sơ đồ giàn dây nhà hát rối cạn.",
+      "story-flats-curtain.briefing": "Dây phơi khớp sơ đồ giàn dây nhà hát rối cạn.",
+      "story-flats-curtain.resolution": "Dây phơi khớp sơ đồ giàn dây nhà hát rối cạn. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-flats-curtain.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-flats-curtain.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-flats-curtain.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "decor.mailbox-cabinet.name": "Tủ thư nhỏ",
+      "decor.mailbox-cabinet.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.floor-marker.name": "Biển tầng nổi",
+      "decor.floor-marker.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.laundry-model.name": "Mô hình dây phơi",
+      "decor.laundry-model.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.atrium-garden.name": "Vườn giếng trời",
+      "decor.atrium-garden.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.pump-gauge-frame.name": "Khung đồng hồ bơm",
+      "decor.pump-gauge-frame.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.terrazzo-bench.name": "Ghế terrazzo",
+      "decor.terrazzo-bench.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.door-knocker-art.name": "Phù điêu tay gõ",
+      "decor.door-knocker-art.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "decor.wire-bonsai.name": "Cây dây đồng",
+      "decor.wire-bonsai.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chung cư tầng 13. Không tăng chỉ số chiến đấu.",
+      "floor-thirteen.area.lobby": "Sảnh cư dân",
+      "floor-thirteen.area.mailroom": "Phòng thư",
+      "floor-thirteen.area.corridor": "Hành lang",
+      "floor-thirteen.area.flat": "Căn hộ",
+      "floor-thirteen.area.pump": "Phòng bơm",
+      "floor-thirteen.area.lift": "Thang hàng",
+      "floor-thirteen.area.rooftop": "Sân thượng",
+      "floor-thirteen.area.shaft": "Giếng thang",
+      "floor-thirteen.area.extraction": "Điểm rút"
+    },
+    "en": {
+      "fact.lift-grounded.description": "Ground the floor panel before calling the lift; a wrong display jams bearings while stairs remain open.",
+      "floor-thirteen.name": "Floor Thirteen",
+      "floor-thirteen.description": "Ground the floor panel before calling the lift; a wrong display jams bearings while stairs remain open.",
+      "floor-thirteen.materials": "Damp terrazzo, lattice gates and braided cables; floor indicators lag behind the lift.",
+      "floor-thirteen.landmark.0": "An atrium balcony facing a wall",
+      "floor-thirteen.landmark.1": "Mailboxes numbered by knocks",
+      "floor-thirteen.clue.0": "Maintenance notices are addressed to the corridor.",
+      "floor-thirteen.clue.1": "Clotheslines form a map of demolished apartments.",
+      "floor-thirteen.clue.2": "Pump logs show water flowing to a floor never built.",
+      "floor-thirteen.mechanic": "Ground the floor panel before calling the lift; a wrong display jams bearings while stairs remain open.",
+      "floor-thirteen.fallback.name": "Fixed-post fallback route",
+      "floor-thirteen.special.name": "Phase-checked freight lift",
+      "fact.illumination.description": "Hold steady light through the doorway; no flashing is required.",
+      "bong-suong.name": "Mist Shadow",
+      "bong-suong.description": "Hides in dark corridors and splits along mist edges under doorway light.",
+      "bong-suong.behavior": "Hides in dark corridors and splits along mist edges under doorway light.",
+      "bong-suong.counterplay": "Hold steady light through the doorway; no flashing is required.",
+      "bong-suong.capture": "Hold steady light through the doorway; no flashing is required.",
+      "bong-suong.evidence.shape": "Mist edges keep a shoulder shape in light",
+      "bong-suong.evidence.cadence": "Damp cloth drags along a doorway",
+      "bong-suong.evidence.residue": "Droplets cling only to shadow edges",
+      "fact.stable-seconds.description": "Keep the phase breaker stable for six seconds by hand or mechanical latch.",
+      "ke-dao-gio.name": "The Hour Reverser",
+      "ke-dao-gio.description": "Shifts the floor clock backward one beat and jams bearings.",
+      "ke-dao-gio.behavior": "Shifts the floor clock backward one beat and jams bearings.",
+      "ke-dao-gio.counterplay": "Keep the phase breaker stable for six seconds by hand or mechanical latch.",
+      "ke-dao-gio.capture": "Keep the phase breaker stable for six seconds by hand or mechanical latch.",
+      "ke-dao-gio.evidence.shape": "Clock-hand shadows turn backward",
+      "ke-dao-gio.evidence.cadence": "Ticks lose their leading beat",
+      "ke-dao-gio.evidence.residue": "Brass dust collects behind floor numerals",
+      "fact.knocks-answered.description": "Answer three beats on the corridor knockboard without opening the false door.",
+      "nguoi-go-cua.name": "The Door Knocker",
+      "nguoi-go-cua.description": "Knocks behind doors with no apartment; rushing produces knocks behind the actor.",
+      "nguoi-go-cua.behavior": "Knocks behind doors with no apartment; rushing produces knocks behind the actor.",
+      "nguoi-go-cua.counterplay": "Answer three beats on the corridor knockboard without opening the false door.",
+      "nguoi-go-cua.capture": "Answer three beats on the corridor knockboard without opening the false door.",
+      "nguoi-go-cua.evidence.shape": "A hand shadow lies on the wrong door face",
+      "nguoi-go-cua.evidence.cadence": "Three knocks end in an empty beat",
+      "nguoi-go-cua.evidence.residue": "Wood dust appears outside the hinges",
+      "fact.valves-vented.description": "Vent two side valves and hold the gauge inside its safe band.",
+      "tho-bom-vang.name": "The Absent Pump Keeper",
+      "tho-bom-vang.description": "Follows pipe vibration and drags cargo near leaking taps.",
+      "tho-bom-vang.behavior": "Follows pipe vibration and drags cargo near leaking taps.",
+      "tho-bom-vang.counterplay": "Vent two side valves and hold the gauge inside its safe band.",
+      "tho-bom-vang.capture": "Vent two side valves and hold the gauge inside its safe band.",
+      "tho-bom-vang.evidence.shape": "Shoulder shadows follow pipe joints",
+      "tho-bom-vang.evidence.cadence": "Valve hisses break with pressure",
+      "tho-bom-vang.evidence.residue": "Water scale rings a dry valve",
+      "dong_ho_giu_cho.name": "Seatkeeping Clock",
+      "dong_ho_giu_cho.description": "The clock shines for a seat attendant whose shift ended long ago.",
+      "dong_ho_giu_cho.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "vali_doi_vai.name": "Burden-Switch Suitcase",
+      "vali_doi_vai.description": "It redistributes the weight of luggage that was never checked in.",
+      "vali_doi_vai.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "bien_loi_ve.name": "Homeward Sign",
+      "bien_loi_ve.description": "Its arrow points toward a false door; trust the actual passage.",
+      "bien_loi_ve.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "guoc_go_nhip.name": "Tapping Clog",
+      "guoc_go_nhip.description": "A lone clog takes half a step, waiting for its nonexistent partner.",
+      "guoc_go_nhip.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "khoa_den_vang.name": "Vacant-Light Key",
+      "khoa_den_vang.description": "It opens no door, quietly dimming the lights nearby.",
+      "khoa_den_vang.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "chia_khoa_tang_le.name": "Odd-floor key",
+      "chia_khoa_tang_le.description": "Thread it on a wooden ring to quiet corridor metal.",
+      "chia_khoa_tang_le.handling": "Thread it on a wooden ring to quiet corridor metal.",
+      "mat_than_khong.name": "Empty peephole",
+      "mat_than_khong.description": "Cover the lens with cloth before passing apartment doors.",
+      "mat_than_khong.handling": "Cover the lens with cloth before passing apartment doors.",
+      "dong_ho_nuoc_nguoc.name": "Reverse water meter",
+      "dong_ho_nuoc_nguoc.description": "Pin the needle while carrying to preserve carrying force.",
+      "dong_ho_nuoc_nguoc.handling": "Pin the needle while carrying to preserve carrying force.",
+      "hop_thu_tang_le.name": "Odd-floor mailbox",
+      "hop_thu_tang_le.description": "Read its paper label while the scanner is idle.",
+      "hop_thu_tang_le.handling": "Read its paper label while the scanner is idle.",
+      "day_phoi_gio.name": "Hour clothesline",
+      "day_phoi_gio.description": "Roll from the final knot to preserve stairway marks.",
+      "day_phoi_gio.handling": "Roll from the final knot to preserve stairway marks.",
+      "chuong_cua_cham.name": "Delayed doorbell",
+      "chuong_cua_cham.description": "Rest it button-down to avoid answering knocks.",
+      "chuong_cua_cham.handling": "Rest it button-down to avoid answering knocks.",
+      "dep_truoc_cua.name": "Doorstep slipper",
+      "dep_truoc_cua.description": "Carry it in a clear case so its shadow cannot walk ahead.",
+      "dep_truoc_cua.handling": "Carry it in a clear case so its shadow cannot walk ahead.",
+      "cau_dao_mem.name": "Soft breaker",
+      "cau_dao_mem.description": "Set it away from the emitter before inspection.",
+      "cau_dao_mem.handling": "Set it away from the emitter before inspection.",
+      "hop_com_cho.name": "Waiting lunchbox",
+      "hop_com_cho.description": "Latch it before running to avoid dragging adjacent cargo.",
+      "hop_com_cho.handling": "Latch it before running to avoid dragging adjacent cargo.",
+      "bien_so_nha_trong.name": "Blank apartment plate",
+      "bien_so_nha_trong.description": "Lay it flat so its number shadow cannot mask other evidence.",
+      "bien_so_nha_trong.handling": "Lay it flat so its number shadow cannot mask other evidence.",
+      "binh_tuoi_mua.name": "Rain watering can",
+      "binh_tuoi_mua.description": "Aim its spout into a dry tray when setting it down.",
+      "binh_tuoi_mua.handling": "Aim its spout into a dry tray when setting it down.",
+      "thang_day_cu.name": "Old rope ladder",
+      "thang_day_cu.description": "Tie the last rung to its sleeve before carrying.",
+      "thang_day_cu.handling": "Tie the last rung to its sleeve before carrying.",
+      "pipe-probe.name": "Pipe probe",
+      "pipe-probe.description": "Mark inspected pipe branches.",
+      "pipe-probe.purpose": "Mark inspected pipe branches.",
+      "pipe-probe.limitation": "Reads only accessible valves.",
+      "breaker-latch.name": "Breaker latch",
+      "breaker-latch.description": "Hold an aligned phase breaker steady.",
+      "breaker-latch.purpose": "Hold an aligned phase breaker steady.",
+      "breaker-latch.limitation": "Does not solve the breaker order.",
+      "door-screen.name": "Door screen",
+      "door-screen.description": "Suppress false shadows at an inspected door.",
+      "door-screen.purpose": "Suppress false shadows at an inspected door.",
+      "door-screen.limitation": "Neither traps spirits nor blocks teammates.",
+      "event.lift-countdown.name": "Lift countdown",
+      "event.lift-countdown.description": "The lift panel counts floors backward and jams bearings.",
+      "event.lift-countdown.warning": "Floor numbers gain a steady crosshatched border.",
+      "event.lift-countdown.response": "Use stairs and wall-carved floor numbers.",
+      "event.pipe-knock.name": "Answering pipes",
+      "event.pipe-knock.description": "Pipes repeat footsteps in the pump room.",
+      "event.pipe-knock.warning": "Pipes tremble with a three-knock caption.",
+      "event.pipe-knock.response": "Walk slowly to separate footsteps from echoes.",
+      "event.laundry-hand.name": "Clothesline hand",
+      "event.laundry-hand.description": "A clothesline tugs unbraced cargo on the balcony.",
+      "event.laundry-hand.warning": "A turning knot indicates the pull direction.",
+      "event.laundry-hand.response": "Brace cargo and use the inner corridor.",
+      "event.peephole-row.name": "Peephole row",
+      "event.peephole-row.description": "Peepholes illuminate figures behind false doors.",
+      "event.peephole-row.warning": "Three lenses show double outlines.",
+      "event.peephole-row.response": "Check actual door numbers before scanning.",
+      "event.courtyard-cloud.name": "Atrium cloud",
+      "event.courtyard-cloud.description": "A stationary cloud shadow in the atrium dims corridor lamps.",
+      "event.courtyard-cloud.warning": "Balcony shadows move against the light source.",
+      "event.courtyard-cloud.response": "Keep the headlamp on floor signs.",
+      "flats-pump.name": "Gauge of the unbuilt floor",
+      "flats-pump.description": "Vent side valves using the gauge to capture the Absent Pump Keeper.",
+      "flats-pump.briefing": "Vent side valves using the gauge to capture the Absent Pump Keeper.",
+      "flats-pump.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-pump.objective": "Vent side valves using the gauge to capture the Absent Pump Keeper.",
+      "flats-pump.extract.label": "Extract the investigator and investigation results.",
+      "flats-mail.name": "Mail addressed to a corridor",
+      "flats-mail.description": "Inspect mail labels to find the floor-renumbering schedule.",
+      "flats-mail.briefing": "Inspect mail labels to find the floor-renumbering schedule.",
+      "flats-mail.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-mail.objective": "Inspect mail labels to find the floor-renumbering schedule.",
+      "flats-mail.extract.label": "Extract the investigator and investigation results.",
+      "flats-fog.name": "Light the doorway",
+      "flats-fog.description": "Hold steady doorway light to expose the Mist Shadow edge.",
+      "flats-fog.briefing": "Hold steady doorway light to expose the Mist Shadow edge.",
+      "flats-fog.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-fog.objective": "Hold steady doorway light to expose the Mist Shadow edge.",
+      "flats-fog.extract.label": "Extract the investigator and investigation results.",
+      "flats-hour.name": "Breaker holding the hour",
+      "flats-hour.description": "Latch the floor panel to the right phase before calling freight.",
+      "flats-hour.briefing": "Latch the floor panel to the right phase before calling freight.",
+      "flats-hour.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-hour.objective": "Latch the floor panel to the right phase before calling freight.",
+      "flats-hour.extract.label": "Extract the investigator and investigation results.",
+      "flats-knock.name": "Door without a flat",
+      "flats-knock.description": "Log knocks from the false door without opening it.",
+      "flats-knock.briefing": "Log knocks from the false door without opening it.",
+      "flats-knock.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-knock.objective": "Log knocks from the false door without opening it.",
+      "flats-knock.extract.label": "Extract the investigator and investigation results.",
+      "flats-key.name": "Odd-floor lock",
+      "flats-key.description": "Thread the key on a wooden ring before leaving the corridor.",
+      "flats-key.briefing": "Thread the key on a wooden ring before leaving the corridor.",
+      "flats-key.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-key.objective": "Thread the key on a wooden ring before leaving the corridor.",
+      "flats-key.extract.label": "Extract the investigator and investigation results.",
+      "flats-line.name": "The clothesline map",
+      "flats-line.description": "Roll from the last knot to preserve the demolished-flat plan.",
+      "flats-line.briefing": "Roll from the last knot to preserve the demolished-flat plan.",
+      "flats-line.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "flats-line.objective": "Roll from the last knot to preserve the demolished-flat plan.",
+      "flats-line.extract.label": "Extract the investigator and investigation results.",
+      "story-flats-water.name": "Dossier 07: Water flowing into memory",
+      "story-flats-water.description": "The water meter counts cues from a cancelled performance.",
+      "story-flats-water.briefing": "The water meter counts cues from a cancelled performance.",
+      "story-flats-water.resolution": "The water meter counts cues from a cancelled performance. The next dossier opens after successful handover.",
+      "story-flats-water.survey.label": "Compare environmental clues with the shift log.",
+      "story-flats-water.recover.label": "Recover evidence with its provenance label intact.",
+      "story-flats-water.extract.label": "Hand over the dossier at extraction.",
+      "story-flats-curtain.name": "Dossier 08: A curtain beyond the atrium",
+      "story-flats-curtain.description": "The clothesline matches the dry puppet theatre rigging.",
+      "story-flats-curtain.briefing": "The clothesline matches the dry puppet theatre rigging.",
+      "story-flats-curtain.resolution": "The clothesline matches the dry puppet theatre rigging. The next dossier opens after successful handover.",
+      "story-flats-curtain.survey.label": "Compare environmental clues with the shift log.",
+      "story-flats-curtain.recover.label": "Recover evidence with its provenance label intact.",
+      "story-flats-curtain.extract.label": "Hand over the dossier at extraction.",
+      "decor.mailbox-cabinet.name": "Small mailbox cabinet",
+      "decor.mailbox-cabinet.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.floor-marker.name": "Raised floor sign",
+      "decor.floor-marker.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.laundry-model.name": "Clothesline model",
+      "decor.laundry-model.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.atrium-garden.name": "Atrium garden",
+      "decor.atrium-garden.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.pump-gauge-frame.name": "Pump gauge frame",
+      "decor.pump-gauge-frame.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.terrazzo-bench.name": "Terrazzo bench",
+      "decor.terrazzo-bench.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.door-knocker-art.name": "Knocker relief",
+      "decor.door-knocker-art.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "decor.wire-bonsai.name": "Copper-wire bonsai",
+      "decor.wire-bonsai.description": "A display preserving the investigation at Floor Thirteen. Grants no combat statistics.",
+      "floor-thirteen.area.lobby": "Lobby",
+      "floor-thirteen.area.mailroom": "Mailroom",
+      "floor-thirteen.area.corridor": "Corridor",
+      "floor-thirteen.area.flat": "Flat",
+      "floor-thirteen.area.pump": "Pump",
+      "floor-thirteen.area.lift": "Lift",
+      "floor-thirteen.area.rooftop": "Rooftop",
+      "floor-thirteen.area.shaft": "Shaft",
+      "floor-thirteen.area.extraction": "Extraction"
+    }
+  }
+}

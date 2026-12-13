@@ -1,0 +1,3086 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-06-fog-village",
+  "version": "v1.0.0",
+  "requires": ["pack-05-dry-puppet-theatre"],
+  "status": "simulation-validated-blockout",
+  "facts": [
+    {
+      "id": "fact.beacons-linked",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.beacons-linked.description"
+    },
+    {
+      "id": "fact.water-echoes",
+      "min": 0,
+      "max": 6,
+      "source": "world",
+      "description": "fact.water-echoes.description"
+    },
+    {
+      "id": "fact.ferry-knots",
+      "min": 0,
+      "max": 4,
+      "source": "world",
+      "description": "fact.ferry-knots.description"
+    },
+    {
+      "id": "fact.wind-vanes",
+      "min": 0,
+      "max": 6,
+      "source": "world",
+      "description": "fact.wind-vanes.description"
+    },
+    {
+      "id": "fact.cord-path-complete",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.cord-path-complete.description"
+    }
+  ],
+  "maps": [
+    {
+      "id": "fog-village",
+      "name": "fog-village.name",
+      "description": "fog-village.description",
+      "assetId": "asset.fog-village",
+      "runtimeId": null,
+      "visual": {
+        "palette": ["#263d39", "#9cad96", "#c9ad74"],
+        "materials": "fog-village.materials",
+        "landmarks": ["fog-village.landmark.0", "fog-village.landmark.1"]
+      },
+      "storytelling": [
+        {
+          "areaId": "well",
+          "clue": "fog-village.clue.0"
+        },
+        {
+          "areaId": "kiln",
+          "clue": "fog-village.clue.1"
+        },
+        {
+          "areaId": "ferry",
+          "clue": "fog-village.clue.2"
+        }
+      ],
+      "mechanics": [
+        {
+          "description": "fog-village.mechanic",
+          "rule": {
+            "id": "rule.fog-village-mechanic",
+            "when": [
+              {
+                "fact": "fact.beacons-linked",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "fact": "fact.nearby",
+                "op": "gte",
+                "value": 1
+              }
+            ],
+            "effects": [
+              {
+                "kind": "dim",
+                "target": "room",
+                "amount": 0.35,
+                "seconds": 4
+              }
+            ],
+            "cooldownSeconds": 16,
+            "maxActivations": 12,
+            "warningSeconds": 0
+          }
+        }
+      ],
+      "ecology": [
+        {
+          "ghostId": "nguoi-giu-gieng",
+          "habitat": "courtyard",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": ["tre-dan-loi"]
+        },
+        {
+          "ghostId": "khach-do-suong",
+          "habitat": "well",
+          "role": "migrant",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "nguoi-gat-gio",
+          "habitat": "kiln",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "tre-dan-loi",
+          "habitat": "granary",
+          "role": "apex",
+          "preyIds": ["khach-do-suong"],
+          "avoidsIds": []
+        }
+      ],
+      "loot": [
+        {
+          "artifactId": "tem_chua_in",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "qua_can_am",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "radio_so_khong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "then_cua_mua",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hop_dem_vong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "gao_nuoc_vong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "day_do_hai_nut",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "lo_gom_nho_nha",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chong_chong_suong",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ro_dung_gio",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "den_gio_tat",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "phieu_lo_gom",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "guoc_bun_kho",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ca_nhom_suong",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "luoc_dan_may",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "thung_hat_giong_am",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "guided",
+          "maxActiveGhosts": 1,
+          "eventBudget": 1,
+          "lootRolls": 5,
+          "pressurePerMinute": 2.5,
+          "unlockAfter": null
+        },
+        {
+          "id": "standard",
+          "maxActiveGhosts": 2,
+          "eventBudget": 2,
+          "lootRolls": 7,
+          "pressurePerMinute": 3.5,
+          "unlockAfter": "village-well"
+        },
+        {
+          "id": "unstable",
+          "maxActiveGhosts": 3,
+          "eventBudget": 3,
+          "lootRolls": 9,
+          "pressurePerMinute": 4.5,
+          "unlockAfter": "story-village-shift"
+        }
+      ],
+      "eventIds": [
+        "event.well-answer",
+        "event.fog-thread",
+        "event.ferry-pull",
+        "event.kiln-shadow",
+        "event.seed-static"
+      ],
+      "extractions": [
+        {
+          "id": "fog-village.fallback",
+          "name": "fog-village.fallback.name",
+          "areaId": "extraction",
+          "when": [],
+          "holdSeconds": 8,
+          "fallback": true
+        },
+        {
+          "id": "fog-village.special",
+          "name": "fog-village.special.name",
+          "areaId": "ferry",
+          "when": [
+            {
+              "fact": "fact.beacons-linked",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "holdSeconds": 5,
+          "fallback": false
+        }
+      ],
+      "kit": {
+        "id": "fog-village-expansion",
+        "version": "v1.0.0",
+        "labelKey": "fog-village.name",
+        "cellSize": 12,
+        "wallHeight": 3.2,
+        "wallThickness": 0.2,
+        "requiredAreas": [
+          "gate",
+          "courtyard",
+          "well",
+          "kiln",
+          "granary",
+          "garden",
+          "ferry",
+          "shrine",
+          "extraction"
+        ],
+        "entryArea": "gate",
+        "extractionArea": "extraction",
+        "rooms": [
+          {
+            "id": "gate-expansion",
+            "area": "gate",
+            "labelKey": "fog-village.area.gate",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "courtyard-expansion",
+            "area": "courtyard",
+            "labelKey": "fog-village.area.courtyard",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "well-expansion",
+            "area": "well",
+            "labelKey": "fog-village.area.well",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "kiln-expansion",
+            "area": "kiln",
+            "labelKey": "fog-village.area.kiln",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "granary-expansion",
+            "area": "granary",
+            "labelKey": "fog-village.area.granary",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "garden-expansion",
+            "area": "garden",
+            "labelKey": "fog-village.area.garden",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "ferry-expansion",
+            "area": "ferry",
+            "labelKey": "fog-village.area.ferry",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "shrine-expansion",
+            "area": "shrine",
+            "labelKey": "fog-village.area.shrine",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "extraction-expansion",
+            "area": "extraction",
+            "labelKey": "fog-village.area.extraction",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.45,
+                  "z": 1.4
+                }
+              }
+            ]
+          }
+        ],
+        "lootTable": [
+          "tem_chua_in",
+          "qua_can_am",
+          "radio_so_khong",
+          "then_cua_mua",
+          "hop_dem_vong",
+          "gao_nuoc_vong",
+          "day_do_hai_nut",
+          "lo_gom_nho_nha",
+          "chong_chong_suong",
+          "ro_dung_gio",
+          "den_gio_tat",
+          "phieu_lo_gom",
+          "guoc_bun_kho",
+          "ca_nhom_suong",
+          "luoc_dan_may",
+          "thung_hat_giong_am"
+        ],
+        "ghostTable": ["nguoi-giu-gieng", "khach-do-suong", "nguoi-gat-gio", "tre-dan-loi"],
+        "eventTable": [
+          "event.well-answer",
+          "event.fog-thread",
+          "event.ferry-pull",
+          "event.kiln-shadow",
+          "event.seed-static"
+        ],
+        "tuning": {
+          "maxAttempts": 20,
+          "minimumLoops": 1,
+          "minimumExtractionHops": 3,
+          "agentRadius": 0.35,
+          "agentHeight": 1.8,
+          "cargoWidth": 1.4,
+          "clearance": 0.1,
+          "spawnSafeRadius": 8,
+          "lootMin": 5,
+          "lootMax": 9,
+          "ghostCount": 2,
+          "eventCount": 2,
+          "eventStartSeconds": 15,
+          "eventEndSeconds": 120
+        }
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "nguoi-giu-gieng",
+      "name": "nguoi-giu-gieng.name",
+      "description": "nguoi-giu-gieng.description",
+      "assetId": "asset.nguoi-giu-gieng",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "evidence": [
+        {
+          "id": "nguoi-giu-gieng.shape",
+          "channel": "shape",
+          "description": "nguoi-giu-gieng.evidence.shape"
+        },
+        {
+          "id": "nguoi-giu-gieng.cadence",
+          "channel": "cadence",
+          "description": "nguoi-giu-gieng.evidence.cadence"
+        },
+        {
+          "id": "nguoi-giu-gieng.residue",
+          "channel": "residue",
+          "description": "nguoi-giu-gieng.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-giu-gieng.behavior",
+      "counterplay": "nguoi-giu-gieng.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-giu-gieng",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-giu-gieng.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.water-echoes",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "holdSeconds": 4
+      }
+    },
+    {
+      "id": "khach-do-suong",
+      "name": "khach-do-suong.name",
+      "description": "khach-do-suong.description",
+      "assetId": "asset.khach-do-suong",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "evidence": [
+        {
+          "id": "khach-do-suong.shape",
+          "channel": "shape",
+          "description": "khach-do-suong.evidence.shape"
+        },
+        {
+          "id": "khach-do-suong.cadence",
+          "channel": "cadence",
+          "description": "khach-do-suong.evidence.cadence"
+        },
+        {
+          "id": "khach-do-suong.residue",
+          "channel": "residue",
+          "description": "khach-do-suong.evidence.residue"
+        }
+      ],
+      "behavior": "khach-do-suong.behavior",
+      "counterplay": "khach-do-suong.counterplay",
+      "rules": [
+        {
+          "id": "rule.khach-do-suong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "khach-do-suong.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.ferry-knots",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "holdSeconds": 5
+      }
+    },
+    {
+      "id": "nguoi-gat-gio",
+      "name": "nguoi-gat-gio.name",
+      "description": "nguoi-gat-gio.description",
+      "assetId": "asset.nguoi-gat-gio",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "evidence": [
+        {
+          "id": "nguoi-gat-gio.shape",
+          "channel": "shape",
+          "description": "nguoi-gat-gio.evidence.shape"
+        },
+        {
+          "id": "nguoi-gat-gio.cadence",
+          "channel": "cadence",
+          "description": "nguoi-gat-gio.evidence.cadence"
+        },
+        {
+          "id": "nguoi-gat-gio.residue",
+          "channel": "residue",
+          "description": "nguoi-gat-gio.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-gat-gio.behavior",
+      "counterplay": "nguoi-gat-gio.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-gat-gio",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-gat-gio.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.wind-vanes",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "holdSeconds": 6
+      }
+    },
+    {
+      "id": "tre-dan-loi",
+      "name": "tre-dan-loi.name",
+      "description": "tre-dan-loi.description",
+      "assetId": "asset.tre-dan-loi",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "evidence": [
+        {
+          "id": "tre-dan-loi.shape",
+          "channel": "shape",
+          "description": "tre-dan-loi.evidence.shape"
+        },
+        {
+          "id": "tre-dan-loi.cadence",
+          "channel": "cadence",
+          "description": "tre-dan-loi.evidence.cadence"
+        },
+        {
+          "id": "tre-dan-loi.residue",
+          "channel": "residue",
+          "description": "tre-dan-loi.evidence.residue"
+        }
+      ],
+      "behavior": "tre-dan-loi.behavior",
+      "counterplay": "tre-dan-loi.counterplay",
+      "rules": [
+        {
+          "id": "rule.tre-dan-loi",
+          "when": [
+            {
+              "fact": "fact.anomaly",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "tre-dan-loi.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.cord-path-complete",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 7
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "tem_chua_in",
+      "name": "tem_chua_in.name",
+      "description": "tem_chua_in.description",
+      "assetId": "asset.tem_chua_in",
+      "runtimeId": "tem_chua_in",
+      "mapId": "fog-village",
+      "value": 420,
+      "weightKg": 4.7,
+      "rarity": "Anomalous",
+      "handling": "tem_chua_in.handling",
+      "rules": [
+        {
+          "id": "rule.tem_chua_in",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "qua_can_am",
+      "name": "qua_can_am.name",
+      "description": "qua_can_am.description",
+      "assetId": "asset.qua_can_am",
+      "runtimeId": "qua_can_am",
+      "mapId": "fog-village",
+      "value": 431,
+      "weightKg": 5.05,
+      "rarity": "Anomalous",
+      "handling": "qua_can_am.handling",
+      "rules": [
+        {
+          "id": "rule.qua_can_am",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "radio_so_khong",
+      "name": "radio_so_khong.name",
+      "description": "radio_so_khong.description",
+      "assetId": "asset.radio_so_khong",
+      "runtimeId": "radio_so_khong",
+      "mapId": "fog-village",
+      "value": 442,
+      "weightKg": 5.4,
+      "rarity": "Anomalous",
+      "handling": "radio_so_khong.handling",
+      "rules": [
+        {
+          "id": "rule.radio_so_khong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "then_cua_mua",
+      "name": "then_cua_mua.name",
+      "description": "then_cua_mua.description",
+      "assetId": "asset.then_cua_mua",
+      "runtimeId": "then_cua_mua",
+      "mapId": "fog-village",
+      "value": 453,
+      "weightKg": 5.75,
+      "rarity": "Anomalous",
+      "handling": "then_cua_mua.handling",
+      "rules": [
+        {
+          "id": "rule.then_cua_mua",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hop_dem_vong",
+      "name": "hop_dem_vong.name",
+      "description": "hop_dem_vong.description",
+      "assetId": "asset.hop_dem_vong",
+      "runtimeId": "hop_dem_vong",
+      "mapId": "fog-village",
+      "value": 464,
+      "weightKg": 6.1,
+      "rarity": "Anomalous",
+      "handling": "hop_dem_vong.handling",
+      "rules": [
+        {
+          "id": "rule.hop_dem_vong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "gao_nuoc_vong",
+      "name": "gao_nuoc_vong.name",
+      "description": "gao_nuoc_vong.description",
+      "assetId": "asset.gao_nuoc_vong",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 70,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "gao_nuoc_vong.handling",
+      "rules": [
+        {
+          "id": "rule.gao_nuoc_vong",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 10,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "day_do_hai_nut",
+      "name": "day_do_hai_nut.name",
+      "description": "day_do_hai_nut.description",
+      "assetId": "asset.day_do_hai_nut",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 78,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "day_do_hai_nut.handling",
+      "rules": [
+        {
+          "id": "rule.day_do_hai_nut",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 11,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "lo_gom_nho_nha",
+      "name": "lo_gom_nho_nha.name",
+      "description": "lo_gom_nho_nha.description",
+      "assetId": "asset.lo_gom_nho_nha",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 86,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "lo_gom_nho_nha.handling",
+      "rules": [
+        {
+          "id": "rule.lo_gom_nho_nha",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chong_chong_suong",
+      "name": "chong_chong_suong.name",
+      "description": "chong_chong_suong.description",
+      "assetId": "asset.chong_chong_suong",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 94,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "chong_chong_suong.handling",
+      "rules": [
+        {
+          "id": "rule.chong_chong_suong",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ro_dung_gio",
+      "name": "ro_dung_gio.name",
+      "description": "ro_dung_gio.description",
+      "assetId": "asset.ro_dung_gio",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 102,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "ro_dung_gio.handling",
+      "rules": [
+        {
+          "id": "rule.ro_dung_gio",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "den_gio_tat",
+      "name": "den_gio_tat.name",
+      "description": "den_gio_tat.description",
+      "assetId": "asset.den_gio_tat",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 110,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "den_gio_tat.handling",
+      "rules": [
+        {
+          "id": "rule.den_gio_tat",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "phieu_lo_gom",
+      "name": "phieu_lo_gom.name",
+      "description": "phieu_lo_gom.description",
+      "assetId": "asset.phieu_lo_gom",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 118,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "phieu_lo_gom.handling",
+      "rules": [
+        {
+          "id": "rule.phieu_lo_gom",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 16,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "guoc_bun_kho",
+      "name": "guoc_bun_kho.name",
+      "description": "guoc_bun_kho.description",
+      "assetId": "asset.guoc_bun_kho",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 126,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "guoc_bun_kho.handling",
+      "rules": [
+        {
+          "id": "rule.guoc_bun_kho",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 17,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ca_nhom_suong",
+      "name": "ca_nhom_suong.name",
+      "description": "ca_nhom_suong.description",
+      "assetId": "asset.ca_nhom_suong",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 134,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "ca_nhom_suong.handling",
+      "rules": [
+        {
+          "id": "rule.ca_nhom_suong",
+          "when": [
+            {
+              "fact": "fact.anomaly",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "pressure",
+              "target": "room",
+              "amount": 2,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 18,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "luoc_dan_may",
+      "name": "luoc_dan_may.name",
+      "description": "luoc_dan_may.description",
+      "assetId": "asset.luoc_dan_may",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 142,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "luoc_dan_may.handling",
+      "rules": [
+        {
+          "id": "rule.luoc_dan_may",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 19,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "thung_hat_giong_am",
+      "name": "thung_hat_giong_am.name",
+      "description": "thung_hat_giong_am.description",
+      "assetId": "asset.thung_hat_giong_am",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "value": 150,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "thung_hat_giong_am.handling",
+      "rules": [
+        {
+          "id": "rule.thung_hat_giong_am",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 20,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "equipment": [],
+  "roles": [],
+  "missions": [
+    {
+      "id": "village-well",
+      "name": "village-well.name",
+      "description": "village-well.description",
+      "assetId": "asset.village-well",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "village-well.briefing",
+      "resolution": "village-well.resolution",
+      "objectives": [
+        {
+          "id": "village-well.primary",
+          "description": "village-well.objective",
+          "kind": "capture",
+          "targetId": "nguoi-giu-gieng",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "village-well.extract",
+          "description": "village-well.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 100,
+        "research": 10
+      }
+    },
+    {
+      "id": "village-ferry",
+      "name": "village-ferry.name",
+      "description": "village-ferry.description",
+      "assetId": "asset.village-ferry",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "village-ferry.briefing",
+      "resolution": "village-ferry.resolution",
+      "objectives": [
+        {
+          "id": "village-ferry.primary",
+          "description": "village-ferry.objective",
+          "kind": "identify",
+          "targetId": "khach-do-suong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "village-ferry.extract",
+          "description": "village-ferry.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 110,
+        "research": 10
+      }
+    },
+    {
+      "id": "village-wind",
+      "name": "village-wind.name",
+      "description": "village-wind.description",
+      "assetId": "asset.village-wind",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "village-wind.briefing",
+      "resolution": "village-wind.resolution",
+      "objectives": [
+        {
+          "id": "village-wind.primary",
+          "description": "village-wind.objective",
+          "kind": "stabilize",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "village-wind.extract",
+          "description": "village-wind.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 120,
+        "research": 5
+      }
+    },
+    {
+      "id": "village-weaver",
+      "name": "village-weaver.name",
+      "description": "village-weaver.description",
+      "assetId": "asset.village-weaver",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "village-weaver.briefing",
+      "resolution": "village-weaver.resolution",
+      "objectives": [
+        {
+          "id": "village-weaver.primary",
+          "description": "village-weaver.objective",
+          "kind": "capture",
+          "targetId": "tre-dan-loi",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "village-weaver.extract",
+          "description": "village-weaver.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 130,
+        "research": 10
+      }
+    },
+    {
+      "id": "village-pottery",
+      "name": "village-pottery.name",
+      "description": "village-pottery.description",
+      "assetId": "asset.village-pottery",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "regular",
+      "tier": "standard",
+      "prerequisites": [],
+      "briefing": "village-pottery.briefing",
+      "resolution": "village-pottery.resolution",
+      "objectives": [
+        {
+          "id": "village-pottery.primary",
+          "description": "village-pottery.objective",
+          "kind": "recover",
+          "targetId": "phieu_lo_gom",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "village-pottery.extract",
+          "description": "village-pottery.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 140,
+        "research": 5
+      }
+    },
+    {
+      "id": "village-seeds",
+      "name": "village-seeds.name",
+      "description": "village-seeds.description",
+      "assetId": "asset.village-seeds",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "regular",
+      "tier": "unstable",
+      "prerequisites": [],
+      "briefing": "village-seeds.briefing",
+      "resolution": "village-seeds.resolution",
+      "objectives": [
+        {
+          "id": "village-seeds.primary",
+          "description": "village-seeds.objective",
+          "kind": "recover",
+          "targetId": "thung_hat_giong_am",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "village-seeds.extract",
+          "description": "village-seeds.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 150,
+        "research": 5
+      }
+    },
+    {
+      "id": "story-village-posts",
+      "name": "story-village-posts.name",
+      "description": "story-village-posts.description",
+      "assetId": "asset.story-village-posts",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-theatre-route"],
+      "briefing": "story-village-posts.briefing",
+      "resolution": "story-village-posts.resolution",
+      "objectives": [
+        {
+          "id": "story-village-posts.survey",
+          "description": "story-village-posts.survey.label",
+          "kind": "survey",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-village-posts.recover",
+          "description": "story-village-posts.recover.label",
+          "kind": "recover",
+          "targetId": "tem_chua_in",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-village-posts.extract",
+          "description": "story-village-posts.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    },
+    {
+      "id": "story-village-shift",
+      "name": "story-village-shift.name",
+      "description": "story-village-shift.description",
+      "assetId": "asset.story-village-shift",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-village-posts"],
+      "briefing": "story-village-shift.briefing",
+      "resolution": "story-village-shift.resolution",
+      "objectives": [
+        {
+          "id": "story-village-shift.survey",
+          "description": "story-village-shift.survey.label",
+          "kind": "survey",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-village-shift.recover",
+          "description": "story-village-shift.recover.label",
+          "kind": "recover",
+          "targetId": "qua_can_am",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-village-shift.extract",
+          "description": "story-village-shift.extract.label",
+          "kind": "extract",
+          "targetId": "fog-village",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event.well-answer",
+      "name": "event.well-answer.name",
+      "description": "event.well-answer.description",
+      "assetId": "asset.event.well-answer",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "warning": "event.well-answer.warning",
+      "response": "event.well-answer.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.well-answer",
+        "when": [
+          {
+            "fact": "fact.moving",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "echo",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.fog-thread",
+      "name": "event.fog-thread.name",
+      "description": "event.fog-thread.description",
+      "assetId": "asset.event.fog-thread",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "warning": "event.fog-thread.warning",
+      "response": "event.fog-thread.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.fog-thread",
+        "when": [
+          {
+            "fact": "fact.anomaly",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "waypoint",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.ferry-pull",
+      "name": "event.ferry-pull.name",
+      "description": "event.ferry-pull.description",
+      "assetId": "asset.event.ferry-pull",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "warning": "event.ferry-pull.warning",
+      "response": "event.ferry-pull.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.ferry-pull",
+        "when": [
+          {
+            "fact": "fact.carried",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "cargo-drag",
+            "target": "cargo",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.kiln-shadow",
+      "name": "event.kiln-shadow.name",
+      "description": "event.kiln-shadow.description",
+      "assetId": "asset.event.kiln-shadow",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "warning": "event.kiln-shadow.warning",
+      "response": "event.kiln-shadow.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.kiln-shadow",
+        "when": [
+          {
+            "fact": "fact.light",
+            "op": "gte",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "kind": "decoy",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.seed-static",
+      "name": "event.seed-static.name",
+      "description": "event.seed-static.description",
+      "assetId": "asset.event.seed-static",
+      "runtimeId": null,
+      "mapId": "fog-village",
+      "warning": "event.seed-static.warning",
+      "response": "event.seed-static.response",
+      "minimumWarningSeconds": 3,
+      "tier": "unstable",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.seed-static",
+        "when": [
+          {
+            "fact": "fact.device-active",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "interference",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor.fog-lantern-stand",
+      "name": "decor.fog-lantern-stand.name",
+      "description": "decor.fog-lantern-stand.description",
+      "assetId": "asset.decor.fog-lantern-stand",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "floor",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.well-diorama",
+      "name": "decor.well-diorama.name",
+      "description": "decor.well-diorama.description",
+      "assetId": "asset.decor.well-diorama",
+      "runtimeId": null,
+      "area": "research",
+      "placement": "table",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.ferry-knot-frame",
+      "name": "decor.ferry-knot-frame.name",
+      "description": "decor.ferry-knot-frame.description",
+      "assetId": "asset.decor.ferry-knot-frame",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "wall",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.clay-return-vase",
+      "name": "decor.clay-return-vase.name",
+      "description": "decor.clay-return-vase.description",
+      "assetId": "asset.decor.clay-return-vase",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "table",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.wind-vane-garden",
+      "name": "decor.wind-vane-garden.name",
+      "description": "decor.wind-vane-garden.description",
+      "assetId": "asset.decor.wind-vane-garden",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "floor",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.cord-path-map",
+      "name": "decor.cord-path-map.name",
+      "description": "decor.cord-path-map.description",
+      "assetId": "asset.decor.cord-path-map",
+      "runtimeId": null,
+      "area": "operations",
+      "placement": "wall",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.seed-drawer",
+      "name": "decor.seed-drawer.name",
+      "description": "decor.seed-drawer.description",
+      "assetId": "asset.decor.seed-drawer",
+      "runtimeId": null,
+      "area": "workshop",
+      "placement": "table",
+      "unlockMissionId": "story-village-posts"
+    },
+    {
+      "id": "decor.woven-fog-screen",
+      "name": "decor.woven-fog-screen.name",
+      "description": "decor.woven-fog-screen.description",
+      "assetId": "asset.decor.woven-fog-screen",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "floor",
+      "unlockMissionId": "story-village-posts"
+    }
+  ],
+  "strings": {
+    "vi": {
+      "fact.beacons-linked.description": "Nối ba mốc sương bằng dấu dây; rời chuỗi mốc làm đèn mờ, vẫn có tuyến cọc cố định để rút.",
+      "fog-village.name": "Làng bên kia sương",
+      "fog-village.description": "Nối ba mốc sương bằng dấu dây; rời chuỗi mốc làm đèn mờ, vẫn có tuyến cọc cố định để rút.",
+      "fog-village.materials": "Tường đất, mái lá đan, đá rêu và đèn giỏ; sương đứng thành lớp theo vết chân.",
+      "fog-village.landmark.0": "Giếng có bậc thang đi vòng quanh miệng",
+      "fog-village.landmark.1": "Bến đò cắm cọc giữa sân nhà",
+      "fog-village.clue.0": "Dấu mực nước được khắc phía ngoài thành giếng.",
+      "fog-village.clue.1": "Lò gốm lưu phiếu trả hàng từ một làng cùng tên bên kia sông khô.",
+      "fog-village.clue.2": "Sổ chuyến đò ghi số mái chèo thay cho hành khách.",
+      "fog-village.mechanic": "Nối ba mốc sương bằng dấu dây; rời chuỗi mốc làm đèn mờ, vẫn có tuyến cọc cố định để rút.",
+      "fog-village.fallback.name": "Tuyến rút dự phòng có cọc cố định",
+      "fog-village.special.name": "Đò dây neo theo chuỗi mốc",
+      "fact.water-echoes.description": "Đếm ba vọng bằng thước nước, đặt vật soi xuống bệ khô.",
+      "nguoi-giu-gieng.name": "Người Giữ Giếng",
+      "nguoi-giu-gieng.description": "Trả tiếng vọng muộn theo số vật soi xuống nước, hút dấu đường về giếng.",
+      "nguoi-giu-gieng.behavior": "Trả tiếng vọng muộn theo số vật soi xuống nước, hút dấu đường về giếng.",
+      "nguoi-giu-gieng.counterplay": "Đếm ba vọng bằng thước nước, đặt vật soi xuống bệ khô.",
+      "nguoi-giu-gieng.capture": "Đếm ba vọng bằng thước nước, đặt vật soi xuống bệ khô.",
+      "nguoi-giu-gieng.evidence.shape": "Bóng người nằm ngoài vòng giếng",
+      "nguoi-giu-gieng.evidence.cadence": "Ba vọng nước trễ dần",
+      "nguoi-giu-gieng.evidence.residue": "Cặn vôi bám phía ngoài thành",
+      "fact.ferry-knots.description": "Thắt hai nút dây ở cọc chứng rồi niêm kiện.",
+      "khach-do-suong.name": "Khách Đò Sương",
+      "khach-do-suong.description": "Đi men cọc bến, buộc thêm vòng sương vào kiện chưa niêm.",
+      "khach-do-suong.behavior": "Đi men cọc bến, buộc thêm vòng sương vào kiện chưa niêm.",
+      "khach-do-suong.counterplay": "Thắt hai nút dây ở cọc chứng rồi niêm kiện.",
+      "khach-do-suong.capture": "Thắt hai nút dây ở cọc chứng rồi niêm kiện.",
+      "khach-do-suong.evidence.shape": "Bóng mái chèo không có cán",
+      "khach-do-suong.evidence.cadence": "Dây đò rít hai nhịp ngắn",
+      "khach-do-suong.evidence.residue": "Sợi ướt thắt thành nút đôi",
+      "fact.wind-vanes.description": "Xoay ba chong chóng về cùng dấu gió, rồi đứng ở vùng lặng.",
+      "nguoi-gat-gio.name": "Người Gặt Gió",
+      "nguoi-gat-gio.description": "Gom gió trong sân phơi, đẩy tiếng bước chân sang vườn bên cạnh.",
+      "nguoi-gat-gio.behavior": "Gom gió trong sân phơi, đẩy tiếng bước chân sang vườn bên cạnh.",
+      "nguoi-gat-gio.counterplay": "Xoay ba chong chóng về cùng dấu gió, rồi đứng ở vùng lặng.",
+      "nguoi-gat-gio.capture": "Xoay ba chong chóng về cùng dấu gió, rồi đứng ở vùng lặng.",
+      "nguoi-gat-gio.evidence.shape": "Bóng lưỡi hái bằng gió",
+      "nguoi-gat-gio.evidence.cadence": "Tiếng gặt tới từ chong chóng đứng",
+      "nguoi-gat-gio.evidence.residue": "Hạt bụi xếp cùng một hướng",
+      "fact.cord-path-complete.description": "Nối dây qua các cọc có dấu tay nhỏ và đi trọn tuyến.",
+      "tre-dan-loi.name": "Trẻ Đan Lối",
+      "tre-dan-loi.description": "Đan vệt sương theo đồ vừa đặt, dựng hình người ở chỗ dây bị đứt.",
+      "tre-dan-loi.behavior": "Đan vệt sương theo đồ vừa đặt, dựng hình người ở chỗ dây bị đứt.",
+      "tre-dan-loi.counterplay": "Nối dây qua các cọc có dấu tay nhỏ và đi trọn tuyến.",
+      "tre-dan-loi.capture": "Nối dây qua các cọc có dấu tay nhỏ và đi trọn tuyến.",
+      "tre-dan-loi.evidence.shape": "Bóng bàn tay nối giữa cọc",
+      "tre-dan-loi.evidence.cadence": "Tiếng bện dây đếm theo bước",
+      "tre-dan-loi.evidence.residue": "Sợi sương giữ dấu tay nhỏ",
+      "tem_chua_in.name": "Tem Chưa In",
+      "tem_chua_in.description": "Mặt tem trống nhưng in bóng lên không khí; máy đo không nên tin bóng ấy.",
+      "tem_chua_in.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "qua_can_am.name": "Quả Cân Âm",
+      "qua_can_am.description": "Quả cân rỗng đổi tải như đang cân một vật ở căn phòng khác.",
+      "qua_can_am.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "radio_so_khong.name": "Radio Số Không",
+      "radio_so_khong.description": "Vạch dò nằm ngoài thang số; mọi thiết bị quanh nó có một khoảng im.",
+      "radio_so_khong.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "then_cua_mua.name": "Then Cửa Mưa",
+      "then_cua_mua.description": "Then rời cửa làm ống dẫn gõ thành tiếng mưa, không tự khóa lối thoát.",
+      "then_cua_mua.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "hop_dem_vong.name": "Hộp Đếm Vọng",
+      "hop_dem_vong.description": "Mỗi tiếng vọng được cất trong hộp lại gọi thêm một ký ức tới nghe.",
+      "hop_dem_vong.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "gao_nuoc_vong.name": "Gáo nước vọng",
+      "gao_nuoc_vong.description": "Cất úp xa miệng giếng để bớt tiếng trả lời.",
+      "gao_nuoc_vong.handling": "Cất úp xa miệng giếng để bớt tiếng trả lời.",
+      "day_do_hai_nut.name": "Dây đò hai nút",
+      "day_do_hai_nut.description": "Cuộn theo nút chứng để không kéo kiện ngược dòng.",
+      "day_do_hai_nut.handling": "Cuộn theo nút chứng để không kéo kiện ngược dòng.",
+      "lo_gom_nho_nha.name": "Lọ gốm nhớ nhà",
+      "lo_gom_nho_nha.description": "Đặt trong vành rơm để trọng lượng ổn định.",
+      "lo_gom_nho_nha.handling": "Đặt trong vành rơm để trọng lượng ổn định.",
+      "chong_chong_suong.name": "Chong chóng sương",
+      "chong_chong_suong.description": "Khóa cánh trước khi đi qua mốc dây.",
+      "chong_chong_suong.handling": "Khóa cánh trước khi đi qua mốc dây.",
+      "ro_dung_gio.name": "Rổ đựng gió",
+      "ro_dung_gio.description": "Đậy đáy vải khi máy phát hoạt động.",
+      "ro_dung_gio.handling": "Đậy đáy vải khi máy phát hoạt động.",
+      "den_gio_tat.name": "Đèn giỏ tắt",
+      "den_gio_tat.description": "Giữ bấc quay xuống để không hút đèn người mang.",
+      "den_gio_tat.handling": "Giữ bấc quay xuống để không hút đèn người mang.",
+      "phieu_lo_gom.name": "Phiếu lò gốm",
+      "phieu_lo_gom.description": "Ép giữa hai miếng gỗ để phiếu thôi đổi dấu.",
+      "phieu_lo_gom.handling": "Ép giữa hai miếng gỗ để phiếu thôi đổi dấu.",
+      "guoc_bun_kho.name": "Guốc bùn khô",
+      "guoc_bun_kho.description": "Bọc đế trước khi chạy qua sân phơi.",
+      "guoc_bun_kho.handling": "Bọc đế trước khi chạy qua sân phơi.",
+      "ca_nhom_suong.name": "Ca nhôm sương",
+      "ca_nhom_suong.description": "Đậy miệng ca khi đi vào lớp sương dày.",
+      "ca_nhom_suong.handling": "Đậy miệng ca khi đi vào lớp sương dày.",
+      "luoc_dan_may.name": "Lược đan mây",
+      "luoc_dan_may.description": "Cất răng lược trong bao để bóng không thành hình người.",
+      "luoc_dan_may.handling": "Cất răng lược trong bao để bóng không thành hình người.",
+      "thung_hat_giong_am.name": "Thùng hạt giống âm",
+      "thung_hat_giong_am.description": "Chèn vách ngăn trước khi mang về bến.",
+      "thung_hat_giong_am.handling": "Chèn vách ngăn trước khi mang về bến.",
+      "event.well-answer.name": "Giếng đáp",
+      "event.well-answer.description": "Giếng trả tiếng bước chân từ bến đò.",
+      "event.well-answer.warning": "Mặt giếng nổi vòng cùng phụ đề vọng.",
+      "event.well-answer.response": "Đếm vọng ở bệ khô trước khi đi tiếp.",
+      "event.fog-thread.name": "Sợi sương",
+      "event.fog-thread.description": "Sợi sương dựng chỉ đường ngược ra vườn.",
+      "event.fog-thread.warning": "Nút dây có viền chấm.",
+      "event.fog-thread.response": "Chỉ theo cọc có dấu thật.",
+      "event.ferry-pull.name": "Đò kéo kiện",
+      "event.ferry-pull.description": "Dây bến kéo kiện chưa niêm về cọc phụ.",
+      "event.ferry-pull.warning": "Vòng dây hiện hướng kéo.",
+      "event.ferry-pull.response": "Niêm kiện hoặc đặt lên bệ kê.",
+      "event.kiln-shadow.name": "Bóng lò",
+      "event.kiln-shadow.description": "Bóng thợ gốm xuất hiện khi ánh đèn chạm cửa lò.",
+      "event.kiln-shadow.warning": "Miệng lò hiện viền gốm trắng.",
+      "event.kiln-shadow.response": "Quét dấu đất thật, bỏ qua hình người.",
+      "event.seed-static.name": "Hạt giống nhiễu",
+      "event.seed-static.description": "Hạt trong kho tạo nhiễu khi máy quét mở quá gần.",
+      "event.seed-static.warning": "Bao hạt rung cùng biểu tượng nhiễu.",
+      "event.seed-static.response": "Rời kho rồi đọc lại dấu đã lưu.",
+      "village-well.name": "Ba vọng ở giếng",
+      "village-well.description": "Đếm ba vọng và dọn bệ khô cho Người Giữ Giếng.",
+      "village-well.briefing": "Đếm ba vọng và dọn bệ khô cho Người Giữ Giếng.",
+      "village-well.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "village-well.objective": "Đếm ba vọng và dọn bệ khô cho Người Giữ Giếng.",
+      "village-well.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "village-ferry.name": "Nút chứng chuyến đò",
+      "village-ferry.description": "Đối chiếu nút dây với sổ mái chèo để tìm khách đò.",
+      "village-ferry.briefing": "Đối chiếu nút dây với sổ mái chèo để tìm khách đò.",
+      "village-ferry.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "village-ferry.objective": "Đối chiếu nút dây với sổ mái chèo để tìm khách đò.",
+      "village-ferry.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "village-wind.name": "Cùng một hướng gió",
+      "village-wind.description": "Nối mốc sương và căn chong chóng cho tuyến rút.",
+      "village-wind.briefing": "Nối mốc sương và căn chong chóng cho tuyến rút.",
+      "village-wind.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "village-wind.objective": "Nối mốc sương và căn chong chóng cho tuyến rút.",
+      "village-wind.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "village-weaver.name": "Dấu tay trên cọc",
+      "village-weaver.description": "Đi trọn đường dây có dấu tay nhỏ trước khi cộng hưởng.",
+      "village-weaver.briefing": "Đi trọn đường dây có dấu tay nhỏ trước khi cộng hưởng.",
+      "village-weaver.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "village-weaver.objective": "Đi trọn đường dây có dấu tay nhỏ trước khi cộng hưởng.",
+      "village-weaver.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "village-pottery.name": "Hàng trả bên sông khô",
+      "village-pottery.description": "Thu phiếu lò gốm để lần theo làng cùng tên.",
+      "village-pottery.briefing": "Thu phiếu lò gốm để lần theo làng cùng tên.",
+      "village-pottery.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "village-pottery.objective": "Thu phiếu lò gốm để lần theo làng cùng tên.",
+      "village-pottery.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "village-seeds.name": "Hạt không gieo",
+      "village-seeds.description": "Chèn thùng hạt trước khi mang qua tuyến cọc bến.",
+      "village-seeds.briefing": "Chèn thùng hạt trước khi mang qua tuyến cọc bến.",
+      "village-seeds.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "village-seeds.objective": "Chèn thùng hạt trước khi mang qua tuyến cọc bến.",
+      "village-seeds.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "story-village-posts.name": "Hồ sơ 11: Trạm ở hai đầu dây",
+      "story-village-posts.description": "Dấu tay trên cọc trùng với sổ bàn giao Trạm 13.",
+      "story-village-posts.briefing": "Dấu tay trên cọc trùng với sổ bàn giao Trạm 13.",
+      "story-village-posts.resolution": "Dấu tay trên cọc trùng với sổ bàn giao Trạm 13. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-village-posts.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-village-posts.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-village-posts.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "story-village-shift.name": "Hồ sơ 12: Ca trực được trả lại",
+      "story-village-shift.description": "Đội đóng chuỗi mốc, thu hồi sổ ca và giữ một tuyến về mở cho người sau.",
+      "story-village-shift.briefing": "Đội đóng chuỗi mốc, thu hồi sổ ca và giữ một tuyến về mở cho người sau.",
+      "story-village-shift.resolution": "Đội đóng chuỗi mốc, thu hồi sổ ca và giữ một tuyến về mở cho người sau. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-village-shift.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-village-shift.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-village-shift.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "decor.fog-lantern-stand.name": "Chân đèn sương",
+      "decor.fog-lantern-stand.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.well-diorama.name": "Sa bàn giếng",
+      "decor.well-diorama.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.ferry-knot-frame.name": "Khung nút đò",
+      "decor.ferry-knot-frame.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.clay-return-vase.name": "Bình gốm hồi hương",
+      "decor.clay-return-vase.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.wind-vane-garden.name": "Vườn chong chóng",
+      "decor.wind-vane-garden.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.cord-path-map.name": "Bản đồ dây mốc",
+      "decor.cord-path-map.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.seed-drawer.name": "Ngăn hạt giống",
+      "decor.seed-drawer.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "decor.woven-fog-screen.name": "Bình phong đan sương",
+      "decor.woven-fog-screen.description": "Vật trưng bày lưu dấu cuộc điều tra tại Làng bên kia sương. Không tăng chỉ số chiến đấu.",
+      "fog-village.area.gate": "Cổng",
+      "fog-village.area.courtyard": "Sân nhà",
+      "fog-village.area.well": "Giếng",
+      "fog-village.area.kiln": "Lò gốm",
+      "fog-village.area.granary": "Kho hạt",
+      "fog-village.area.garden": "Vườn",
+      "fog-village.area.ferry": "Bến đò",
+      "fog-village.area.shrine": "Nhà lưu dấu",
+      "fog-village.area.extraction": "Điểm rút"
+    },
+    "en": {
+      "fact.beacons-linked.description": "Link three fog beacons with cord marks; leaving the chain dims lamps, but fixed posts preserve a retreat route.",
+      "fog-village.name": "The Village Beyond Fog",
+      "fog-village.description": "Link three fog beacons with cord marks; leaving the chain dims lamps, but fixed posts preserve a retreat route.",
+      "fog-village.materials": "Earthen walls, woven roofs, mossy stone and basket lamps; fog stratifies along footprints.",
+      "fog-village.landmark.0": "A well with steps circling its rim",
+      "fog-village.landmark.1": "Ferry posts standing inside a courtyard",
+      "fog-village.clue.0": "Water-level marks are carved outside the well.",
+      "fog-village.clue.1": "The kiln stores returns from a namesake village across a dry river.",
+      "fog-village.clue.2": "The ferry log counts paddles instead of passengers.",
+      "fog-village.mechanic": "Link three fog beacons with cord marks; leaving the chain dims lamps, but fixed posts preserve a retreat route.",
+      "fog-village.fallback.name": "Fixed-post fallback route",
+      "fog-village.special.name": "Cable ferry on the linked beacons",
+      "fact.water-echoes.description": "Count three echoes with the water gauge and set reflected objects on the dry ledge.",
+      "nguoi-giu-gieng.name": "The Well Keeper",
+      "nguoi-giu-gieng.description": "Returns delayed echoes for each reflected object and pulls waymarks toward the well.",
+      "nguoi-giu-gieng.behavior": "Returns delayed echoes for each reflected object and pulls waymarks toward the well.",
+      "nguoi-giu-gieng.counterplay": "Count three echoes with the water gauge and set reflected objects on the dry ledge.",
+      "nguoi-giu-gieng.capture": "Count three echoes with the water gauge and set reflected objects on the dry ledge.",
+      "nguoi-giu-gieng.evidence.shape": "A figure shadow lies outside the well ring",
+      "nguoi-giu-gieng.evidence.cadence": "Three water echoes grow progressively late",
+      "nguoi-giu-gieng.evidence.residue": "Lime scale coats the outside wall",
+      "fact.ferry-knots.description": "Tie two witness knots and seal the cargo.",
+      "khach-do-suong.name": "The Fog Ferry Guest",
+      "khach-do-suong.description": "Follows ferry posts and loops fog around unsealed cargo.",
+      "khach-do-suong.behavior": "Follows ferry posts and loops fog around unsealed cargo.",
+      "khach-do-suong.counterplay": "Tie two witness knots and seal the cargo.",
+      "khach-do-suong.capture": "Tie two witness knots and seal the cargo.",
+      "khach-do-suong.evidence.shape": "A paddle shadow has no shaft",
+      "khach-do-suong.evidence.cadence": "Ferry ropes creak twice briefly",
+      "khach-do-suong.evidence.residue": "Wet fibres tie themselves in paired knots",
+      "fact.wind-vanes.description": "Align three vanes to the same wind mark, then stand in the lee.",
+      "nguoi-gat-gio.name": "The Wind Harvester",
+      "nguoi-gat-gio.description": "Collects wind in drying yards and displaces footsteps into adjacent gardens.",
+      "nguoi-gat-gio.behavior": "Collects wind in drying yards and displaces footsteps into adjacent gardens.",
+      "nguoi-gat-gio.counterplay": "Align three vanes to the same wind mark, then stand in the lee.",
+      "nguoi-gat-gio.capture": "Align three vanes to the same wind mark, then stand in the lee.",
+      "nguoi-gat-gio.evidence.shape": "A sickle shadow is made of wind",
+      "nguoi-gat-gio.evidence.cadence": "Harvest sounds come from a motionless vane",
+      "nguoi-gat-gio.evidence.residue": "Dust grains align in one direction",
+      "fact.cord-path-complete.description": "Join the small hand-marked posts with cord and walk the whole route.",
+      "tre-dan-loi.name": "The Path Weaver",
+      "tre-dan-loi.description": "Weaves fog along recently placed objects and projects figures at broken cords.",
+      "tre-dan-loi.behavior": "Weaves fog along recently placed objects and projects figures at broken cords.",
+      "tre-dan-loi.counterplay": "Join the small hand-marked posts with cord and walk the whole route.",
+      "tre-dan-loi.capture": "Join the small hand-marked posts with cord and walk the whole route.",
+      "tre-dan-loi.evidence.shape": "Hand shadows link adjacent posts",
+      "tre-dan-loi.evidence.cadence": "Braiding sounds count footsteps",
+      "tre-dan-loi.evidence.residue": "Fog fibres retain small handprints",
+      "tem_chua_in.name": "Unprinted Stamp",
+      "tem_chua_in.description": "Its blank face prints shapes into air; instruments should not trust them.",
+      "tem_chua_in.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "qua_can_am.name": "Hollow Counterweight",
+      "qua_can_am.description": "The hollow weight changes as though weighing something in another room.",
+      "qua_can_am.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "radio_so_khong.name": "Channel-Zero Radio",
+      "radio_so_khong.description": "Its dial sits beyond the scale, leaving nearby instruments with a silent gap.",
+      "radio_so_khong.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "then_cua_mua.name": "Rain Doorbolt",
+      "then_cua_mua.description": "The detached bolt makes pipes sound like rain without locking an escape route.",
+      "then_cua_mua.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "hop_dem_vong.name": "Echo-Counting Box",
+      "hop_dem_vong.description": "Each echo stored inside calls another memory over to listen.",
+      "hop_dem_vong.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "gao_nuoc_vong.name": "Echo water scoop",
+      "gao_nuoc_vong.description": "Store it upside down away from the well to quiet replies.",
+      "gao_nuoc_vong.handling": "Store it upside down away from the well to quiet replies.",
+      "day_do_hai_nut.name": "Two-knot ferry rope",
+      "day_do_hai_nut.description": "Coil from the witness knot to prevent upstream cargo pulls.",
+      "day_do_hai_nut.handling": "Coil from the witness knot to prevent upstream cargo pulls.",
+      "lo_gom_nho_nha.name": "Homesick clay jar",
+      "lo_gom_nho_nha.description": "Seat it in a straw ring to stabilize its mass.",
+      "lo_gom_nho_nha.handling": "Seat it in a straw ring to stabilize its mass.",
+      "chong_chong_suong.name": "Fog vane",
+      "chong_chong_suong.description": "Lock its blades before passing cord beacons.",
+      "chong_chong_suong.handling": "Lock its blades before passing cord beacons.",
+      "ro_dung_gio.name": "Wind basket",
+      "ro_dung_gio.description": "Line the bottom while an emitter is active.",
+      "ro_dung_gio.handling": "Line the bottom while an emitter is active.",
+      "den_gio_tat.name": "Unlit basket lamp",
+      "den_gio_tat.description": "Point the wick downward to preserve the carrier’s light.",
+      "den_gio_tat.handling": "Point the wick downward to preserve the carrier’s light.",
+      "phieu_lo_gom.name": "Kiln return slip",
+      "phieu_lo_gom.description": "Press it between wooden plates to stop mark swapping.",
+      "phieu_lo_gom.handling": "Press it between wooden plates to stop mark swapping.",
+      "guoc_bun_kho.name": "Dry-mud clog",
+      "guoc_bun_kho.description": "Wrap its sole before crossing the drying yard at speed.",
+      "guoc_bun_kho.handling": "Wrap its sole before crossing the drying yard at speed.",
+      "ca_nhom_suong.name": "Fog aluminium cup",
+      "ca_nhom_suong.description": "Cover its rim before entering thick fog.",
+      "ca_nhom_suong.handling": "Cover its rim before entering thick fog.",
+      "luoc_dan_may.name": "Cloud-weaving comb",
+      "luoc_dan_may.description": "Sheathe its teeth to prevent human-shaped shadows.",
+      "luoc_dan_may.handling": "Sheathe its teeth to prevent human-shaped shadows.",
+      "thung_hat_giong_am.name": "Negative seed tin",
+      "thung_hat_giong_am.description": "Pad its dividers before carrying it to the ferry.",
+      "thung_hat_giong_am.handling": "Pad its dividers before carrying it to the ferry.",
+      "event.well-answer.name": "Answering well",
+      "event.well-answer.description": "The well returns footsteps from the ferry.",
+      "event.well-answer.warning": "Well rings appear with an echo caption.",
+      "event.well-answer.response": "Count echoes from the dry ledge before proceeding.",
+      "event.fog-thread.name": "Fog thread",
+      "event.fog-thread.description": "Fog threads project a reversed route into the garden.",
+      "event.fog-thread.warning": "Cord knots gain dotted outlines.",
+      "event.fog-thread.response": "Follow only physically marked posts.",
+      "event.ferry-pull.name": "Ferry cargo pull",
+      "event.ferry-pull.description": "Ferry ropes pull unsealed cargo toward a side post.",
+      "event.ferry-pull.warning": "A rope loop shows its pull direction.",
+      "event.ferry-pull.response": "Seal cargo or place it on the bracing ledge.",
+      "event.kiln-shadow.name": "Kiln shadow",
+      "event.kiln-shadow.description": "A potter shadow appears when light touches the kiln door.",
+      "event.kiln-shadow.warning": "The kiln mouth gains a white clay outline.",
+      "event.kiln-shadow.response": "Scan real clay residue and ignore the figure.",
+      "event.seed-static.name": "Seed static",
+      "event.seed-static.description": "Granary seeds jam scanners used too close to storage.",
+      "event.seed-static.warning": "Seed sacks tremble beside an interference icon.",
+      "event.seed-static.response": "Leave the granary and reread stored evidence.",
+      "village-well.name": "Three echoes at the well",
+      "village-well.description": "Count three echoes and clear the dry ledge for the Well Keeper.",
+      "village-well.briefing": "Count three echoes and clear the dry ledge for the Well Keeper.",
+      "village-well.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "village-well.objective": "Count three echoes and clear the dry ledge for the Well Keeper.",
+      "village-well.extract.label": "Extract the investigator and investigation results.",
+      "village-ferry.name": "Ferry witness knots",
+      "village-ferry.description": "Compare rope knots with the paddle log to find the ferry guest.",
+      "village-ferry.briefing": "Compare rope knots with the paddle log to find the ferry guest.",
+      "village-ferry.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "village-ferry.objective": "Compare rope knots with the paddle log to find the ferry guest.",
+      "village-ferry.extract.label": "Extract the investigator and investigation results.",
+      "village-wind.name": "One wind direction",
+      "village-wind.description": "Link fog beacons and align vanes along the extraction route.",
+      "village-wind.briefing": "Link fog beacons and align vanes along the extraction route.",
+      "village-wind.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "village-wind.objective": "Link fog beacons and align vanes along the extraction route.",
+      "village-wind.extract.label": "Extract the investigator and investigation results.",
+      "village-weaver.name": "Handprints on posts",
+      "village-weaver.description": "Walk the small-handprint cord route before resonance.",
+      "village-weaver.briefing": "Walk the small-handprint cord route before resonance.",
+      "village-weaver.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "village-weaver.objective": "Walk the small-handprint cord route before resonance.",
+      "village-weaver.extract.label": "Extract the investigator and investigation results.",
+      "village-pottery.name": "Returns across the dry river",
+      "village-pottery.description": "Recover the kiln return slip to trace the namesake village.",
+      "village-pottery.briefing": "Recover the kiln return slip to trace the namesake village.",
+      "village-pottery.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "village-pottery.objective": "Recover the kiln return slip to trace the namesake village.",
+      "village-pottery.extract.label": "Extract the investigator and investigation results.",
+      "village-seeds.name": "Seeds never planted",
+      "village-seeds.description": "Pad the seed tin before taking the ferry-post route.",
+      "village-seeds.briefing": "Pad the seed tin before taking the ferry-post route.",
+      "village-seeds.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "village-seeds.objective": "Pad the seed tin before taking the ferry-post route.",
+      "village-seeds.extract.label": "Extract the investigator and investigation results.",
+      "story-village-posts.name": "Dossier 11: A station at both ends",
+      "story-village-posts.description": "Post handprints match the Station 13 handover ledger.",
+      "story-village-posts.briefing": "Post handprints match the Station 13 handover ledger.",
+      "story-village-posts.resolution": "Post handprints match the Station 13 handover ledger. The next dossier opens after successful handover.",
+      "story-village-posts.survey.label": "Compare environmental clues with the shift log.",
+      "story-village-posts.recover.label": "Recover evidence with its provenance label intact.",
+      "story-village-posts.extract.label": "Hand over the dossier at extraction.",
+      "story-village-shift.name": "Dossier 12: The returned shift",
+      "story-village-shift.description": "The crew closes the beacon chain, recovers the shift log and leaves a return route for the next crew.",
+      "story-village-shift.briefing": "The crew closes the beacon chain, recovers the shift log and leaves a return route for the next crew.",
+      "story-village-shift.resolution": "The crew closes the beacon chain, recovers the shift log and leaves a return route for the next crew. The next dossier opens after successful handover.",
+      "story-village-shift.survey.label": "Compare environmental clues with the shift log.",
+      "story-village-shift.recover.label": "Recover evidence with its provenance label intact.",
+      "story-village-shift.extract.label": "Hand over the dossier at extraction.",
+      "decor.fog-lantern-stand.name": "Fog lamp stand",
+      "decor.fog-lantern-stand.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.well-diorama.name": "Well diorama",
+      "decor.well-diorama.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.ferry-knot-frame.name": "Ferry knot frame",
+      "decor.ferry-knot-frame.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.clay-return-vase.name": "Returned clay vase",
+      "decor.clay-return-vase.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.wind-vane-garden.name": "Wind-vane garden",
+      "decor.wind-vane-garden.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.cord-path-map.name": "Cord path map",
+      "decor.cord-path-map.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.seed-drawer.name": "Seed drawer",
+      "decor.seed-drawer.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "decor.woven-fog-screen.name": "Woven fog screen",
+      "decor.woven-fog-screen.description": "A display preserving the investigation at The Village Beyond Fog. Grants no combat statistics.",
+      "fog-village.area.gate": "Gate",
+      "fog-village.area.courtyard": "Courtyard",
+      "fog-village.area.well": "Well",
+      "fog-village.area.kiln": "Kiln",
+      "fog-village.area.granary": "Granary",
+      "fog-village.area.garden": "Garden",
+      "fog-village.area.ferry": "Ferry",
+      "fog-village.area.shrine": "Shrine",
+      "fog-village.area.extraction": "Extraction"
+    }
+  }
+}

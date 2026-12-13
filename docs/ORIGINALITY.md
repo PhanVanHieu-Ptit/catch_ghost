@@ -264,3 +264,14 @@ MultiplayerScene; UI phối hợp/copy VI/EN viết riêng cho dự án theo yê
 sở hữu. Không nhập model, texture, font, audio hoặc IP khác; không dùng giọng
 thật, không clone/giả giọng đồng đội. Đây là blockout kỹ thuật có TTL, chưa là
 art final hoặc canon bổ sung. Manifest `dh-cooperative-crew-001` ghi các file thật.
+
+## Content packs — DH-DES-CONTENT-001
+
+Ngày 12/12/2026. Sáu địa điểm theo yêu cầu người dùng được triển khai dưới dạng
+catalog dữ liệu có phiên bản. Hồ sơ VI/EN, dấu nhận diện, điều kiện thu phục,
+quan hệ sinh thái, câu chuyện môi trường, nhiệm vụ, sự kiện, đồ trang trí và
+primitive assembly trong `packages/content/src/packs/` được sáng tác cho Dạ Hành.
+Nội dung cũ giữ ID và nguồn gốc thông qua `runtimeId`; không tính hai lần.
+Không nhập model, texture, âm thanh, font hoặc tài sản bên ngoài. Tài sản
+procedural là công thức hình học blockout, không phải artwork hoàn thiện.
+Chi tiết truyện mới là đề xuất để duyệt/playtest. Manifest: `dh-content-packs-001`.

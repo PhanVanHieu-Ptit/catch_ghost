@@ -7,6 +7,7 @@ export default defineConfig({
       'packages/*/src/**/*.test.ts',
       'apps/*/src/**/*.test.ts',
       'tests/network/**/*.test.ts',
+      'tests/content/**/*.test.ts',
     ],
     clearMocks: true,
     restoreMocks: true,

@@ -192,5 +192,13 @@
     "source": "../../../packages/content/src/multiplayer.default.json",
     "contract": "../../MULTIPLAYER_SYSTEM.md",
     "legacy": "Single-process authoritative chamber movement, mission board, AI, delta/interest replication, team communications, pair carrying and cooperative abilities. Station Zero/Rapier world, Redis directory and durable room settlement remain separate."
+  },
+  "contentPacks": {
+    "status": "simulation-validated-blockout",
+    "source": "../../../packages/content/src/packs/manifest.json",
+    "schema": "content-pack.schema.json",
+    "contract": "../../CONTENT_PACKS.md",
+    "catalogImport": "@da-hanh/content/packs",
+    "runtimeIntegration": "Opt-in expansion authoring catalog. Existing lab, board, economy, save and room catalogs are unchanged. Not six playable mission worlds."
   }
 }
