@@ -1,5 +1,13 @@
 # Lộ trình và hiện trạng
 
+**Runtime 13/12/2026 — Story & Game Modes:** [Contract](STORY_GAME_MODES_SYSTEM.md)
+triển khai sáu chương/12 mission, 36 hồ sơ và 18 câu thoại VI/EN; skip/replay,
+archive search và save/cursor solo có version. `GameModeRegistry` snapshot bảy
+mode với gameplay/reward gates riêng; sáu mode ngoài Story hỗ trợ room
+`mission` Colyseus 1–4 người, gồm Custom Room thật. Gameplay dùng map node;
+chưa campaign sáu map 3D hoặc Story account/co-op persistence. Không nghiệm thu
+M1/M2/M3. Tuning runtime `story.default.json`, gate `content:story:check`.
+
 **Content 12/12/2026:** [Catalog sáu pack](CONTENT_PACKS.md) đã có đúng 6 map,
 24 linh thể, 100 cổ vật, 20 thiết bị, 4 nghề, 40 nhiệm vụ thường, 12 story,
 30 event và 50 trang trí ở mức dữ liệu/rule simulation/map blockout.

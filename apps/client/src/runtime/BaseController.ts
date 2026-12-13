@@ -178,7 +178,8 @@ export function baseGrantFromMission(s: MissionSnapshot, actorId: string): BaseM
     missionId: m.missionId,
     credits: r.credits,
     research: r.research,
-    exempt: m.training || m.outcome === 'SystemAbort',
+    exempt:
+      m.training || m.outcome === 'SystemAbort' || m.gameMode?.definition.rewards.salvage === false,
     extracted: actor.status === 'Extracted',
     species: m.cargo
       .filter((c) => c.kind === 'spirit' && c.custody === 'extracted' && c.speciesId)

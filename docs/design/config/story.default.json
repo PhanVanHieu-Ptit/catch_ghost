@@ -1,0 +1,1280 @@
+{
+  "version": "story-1.0.0",
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "order": 1,
+      "name": "story.chapter-01.name",
+      "recap": "story.chapter-01.recap",
+      "prerequisite": null,
+      "missions": [
+        {
+          "id": "chapter-01-mission-1",
+          "name": "story.chapter-01.mission.1",
+          "objectives": [
+            {
+              "id": "chapter-01-story",
+              "label": {
+                "vi": "Ghi tín hiệu tại bàn điều hành",
+                "en": "Record the signal at control"
+              },
+              "metric": "story",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        },
+        {
+          "id": "chapter-01-mission-2",
+          "name": "story.chapter-01.mission.2",
+          "objectives": [
+            {
+              "id": "chapter-01-artifactValue",
+              "label": {
+                "vi": "Đưa cổ vật trị giá 200 vào cargo",
+                "en": "Deposit artifacts worth 200"
+              },
+              "metric": "artifactValue",
+              "target": 200,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            },
+            {
+              "id": "chapter-01-research",
+              "label": {
+                "vi": "Đo một mẫu nghiên cứu",
+                "en": "Measure one research sample"
+              },
+              "metric": "research",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-02",
+      "order": 2,
+      "name": "story.chapter-02.name",
+      "recap": "story.chapter-02.recap",
+      "prerequisite": "chapter-01",
+      "missions": [
+        {
+          "id": "chapter-02-mission-1",
+          "name": "story.chapter-02.mission.1",
+          "objectives": [
+            {
+              "id": "chapter-02-story",
+              "label": {
+                "vi": "Ghi tín hiệu tại bàn điều hành",
+                "en": "Record the signal at control"
+              },
+              "metric": "story",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        },
+        {
+          "id": "chapter-02-mission-2",
+          "name": "story.chapter-02.mission.2",
+          "objectives": [
+            {
+              "id": "chapter-02-artifactValue",
+              "label": {
+                "vi": "Đưa cổ vật trị giá 200 vào cargo",
+                "en": "Deposit artifacts worth 200"
+              },
+              "metric": "artifactValue",
+              "target": 200,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            },
+            {
+              "id": "chapter-02-research",
+              "label": {
+                "vi": "Đo một mẫu nghiên cứu",
+                "en": "Measure one research sample"
+              },
+              "metric": "research",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-03",
+      "order": 3,
+      "name": "story.chapter-03.name",
+      "recap": "story.chapter-03.recap",
+      "prerequisite": "chapter-02",
+      "missions": [
+        {
+          "id": "chapter-03-mission-1",
+          "name": "story.chapter-03.mission.1",
+          "objectives": [
+            {
+              "id": "chapter-03-story",
+              "label": {
+                "vi": "Ghi tín hiệu tại bàn điều hành",
+                "en": "Record the signal at control"
+              },
+              "metric": "story",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        },
+        {
+          "id": "chapter-03-mission-2",
+          "name": "story.chapter-03.mission.2",
+          "objectives": [
+            {
+              "id": "chapter-03-artifactValue",
+              "label": {
+                "vi": "Đưa cổ vật trị giá 200 vào cargo",
+                "en": "Deposit artifacts worth 200"
+              },
+              "metric": "artifactValue",
+              "target": 200,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            },
+            {
+              "id": "chapter-03-research",
+              "label": {
+                "vi": "Đo một mẫu nghiên cứu",
+                "en": "Measure one research sample"
+              },
+              "metric": "research",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-04",
+      "order": 4,
+      "name": "story.chapter-04.name",
+      "recap": "story.chapter-04.recap",
+      "prerequisite": "chapter-03",
+      "missions": [
+        {
+          "id": "chapter-04-mission-1",
+          "name": "story.chapter-04.mission.1",
+          "objectives": [
+            {
+              "id": "chapter-04-story",
+              "label": {
+                "vi": "Ghi tín hiệu tại bàn điều hành",
+                "en": "Record the signal at control"
+              },
+              "metric": "story",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        },
+        {
+          "id": "chapter-04-mission-2",
+          "name": "story.chapter-04.mission.2",
+          "objectives": [
+            {
+              "id": "chapter-04-artifactValue",
+              "label": {
+                "vi": "Đưa cổ vật trị giá 200 vào cargo",
+                "en": "Deposit artifacts worth 200"
+              },
+              "metric": "artifactValue",
+              "target": 200,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            },
+            {
+              "id": "chapter-04-research",
+              "label": {
+                "vi": "Đo một mẫu nghiên cứu",
+                "en": "Measure one research sample"
+              },
+              "metric": "research",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-05",
+      "order": 5,
+      "name": "story.chapter-05.name",
+      "recap": "story.chapter-05.recap",
+      "prerequisite": "chapter-04",
+      "missions": [
+        {
+          "id": "chapter-05-mission-1",
+          "name": "story.chapter-05.mission.1",
+          "objectives": [
+            {
+              "id": "chapter-05-story",
+              "label": {
+                "vi": "Ghi tín hiệu tại bàn điều hành",
+                "en": "Record the signal at control"
+              },
+              "metric": "story",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        },
+        {
+          "id": "chapter-05-mission-2",
+          "name": "story.chapter-05.mission.2",
+          "objectives": [
+            {
+              "id": "chapter-05-artifactValue",
+              "label": {
+                "vi": "Đưa cổ vật trị giá 200 vào cargo",
+                "en": "Deposit artifacts worth 200"
+              },
+              "metric": "artifactValue",
+              "target": 200,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            },
+            {
+              "id": "chapter-05-research",
+              "label": {
+                "vi": "Đo một mẫu nghiên cứu",
+                "en": "Measure one research sample"
+              },
+              "metric": "research",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapter-06",
+      "order": 6,
+      "name": "story.chapter-06.name",
+      "recap": "story.chapter-06.recap",
+      "prerequisite": "chapter-05",
+      "missions": [
+        {
+          "id": "chapter-06-mission-1",
+          "name": "story.chapter-06.mission.1",
+          "objectives": [
+            {
+              "id": "chapter-06-story",
+              "label": {
+                "vi": "Ghi tín hiệu tại bàn điều hành",
+                "en": "Record the signal at control"
+              },
+              "metric": "story",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        },
+        {
+          "id": "chapter-06-mission-2",
+          "name": "story.chapter-06.mission.2",
+          "objectives": [
+            {
+              "id": "chapter-06-artifactValue",
+              "label": {
+                "vi": "Đưa cổ vật trị giá 200 vào cargo",
+                "en": "Deposit artifacts worth 200"
+              },
+              "metric": "artifactValue",
+              "target": 200,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            },
+            {
+              "id": "chapter-06-research",
+              "label": {
+                "vi": "Đo một mẫu nghiên cứu",
+                "en": "Measure one research sample"
+              },
+              "metric": "research",
+              "target": 1,
+              "required": true,
+              "hidden": false,
+              "withinSeconds": null,
+              "participants": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "chapter-01-briefing",
+      "chapterId": "chapter-01",
+      "channel": "briefing",
+      "title": "story.chapter-01.briefing.title",
+      "body": "story.chapter-01.briefing.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": []
+    },
+    {
+      "id": "chapter-01-researchLog",
+      "chapterId": "chapter-01",
+      "channel": "researchLog",
+      "title": "story.chapter-01.researchLog.title",
+      "body": "story.chapter-01.researchLog.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "research",
+      "lines": []
+    },
+    {
+      "id": "chapter-01-artifactMemory",
+      "chapterId": "chapter-01",
+      "channel": "artifactMemory",
+      "title": "story.chapter-01.artifactMemory.title",
+      "body": "story.chapter-01.artifactMemory.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "artifact",
+      "lines": []
+    },
+    {
+      "id": "chapter-01-environmentalClue",
+      "chapterId": "chapter-01",
+      "channel": "environmentalClue",
+      "title": "story.chapter-01.environmentalClue.title",
+      "body": "story.chapter-01.environmentalClue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "secret",
+      "lines": []
+    },
+    {
+      "id": "chapter-01-dialogue",
+      "chapterId": "chapter-01",
+      "channel": "dialogue",
+      "title": "story.chapter-01.dialogue.title",
+      "body": "story.chapter-01.dialogue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": [
+        {
+          "speaker": "speaker.an",
+          "text": "story.chapter-01.line.0"
+        },
+        {
+          "speaker": "speaker.nghi",
+          "text": "story.chapter-01.line.1"
+        },
+        {
+          "speaker": "speaker.moc",
+          "text": "story.chapter-01.line.2"
+        }
+      ]
+    },
+    {
+      "id": "chapter-01-archive",
+      "chapterId": "chapter-01",
+      "channel": "archive",
+      "title": "story.chapter-01.archive.title",
+      "body": "story.chapter-01.archive.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "complete",
+      "lines": []
+    },
+    {
+      "id": "chapter-02-briefing",
+      "chapterId": "chapter-02",
+      "channel": "briefing",
+      "title": "story.chapter-02.briefing.title",
+      "body": "story.chapter-02.briefing.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": []
+    },
+    {
+      "id": "chapter-02-researchLog",
+      "chapterId": "chapter-02",
+      "channel": "researchLog",
+      "title": "story.chapter-02.researchLog.title",
+      "body": "story.chapter-02.researchLog.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "research",
+      "lines": []
+    },
+    {
+      "id": "chapter-02-artifactMemory",
+      "chapterId": "chapter-02",
+      "channel": "artifactMemory",
+      "title": "story.chapter-02.artifactMemory.title",
+      "body": "story.chapter-02.artifactMemory.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "artifact",
+      "lines": []
+    },
+    {
+      "id": "chapter-02-environmentalClue",
+      "chapterId": "chapter-02",
+      "channel": "environmentalClue",
+      "title": "story.chapter-02.environmentalClue.title",
+      "body": "story.chapter-02.environmentalClue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "secret",
+      "lines": []
+    },
+    {
+      "id": "chapter-02-dialogue",
+      "chapterId": "chapter-02",
+      "channel": "dialogue",
+      "title": "story.chapter-02.dialogue.title",
+      "body": "story.chapter-02.dialogue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": [
+        {
+          "speaker": "speaker.an",
+          "text": "story.chapter-02.line.0"
+        },
+        {
+          "speaker": "speaker.nghi",
+          "text": "story.chapter-02.line.1"
+        },
+        {
+          "speaker": "speaker.moc",
+          "text": "story.chapter-02.line.2"
+        }
+      ]
+    },
+    {
+      "id": "chapter-02-archive",
+      "chapterId": "chapter-02",
+      "channel": "archive",
+      "title": "story.chapter-02.archive.title",
+      "body": "story.chapter-02.archive.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "complete",
+      "lines": []
+    },
+    {
+      "id": "chapter-03-briefing",
+      "chapterId": "chapter-03",
+      "channel": "briefing",
+      "title": "story.chapter-03.briefing.title",
+      "body": "story.chapter-03.briefing.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": []
+    },
+    {
+      "id": "chapter-03-researchLog",
+      "chapterId": "chapter-03",
+      "channel": "researchLog",
+      "title": "story.chapter-03.researchLog.title",
+      "body": "story.chapter-03.researchLog.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "research",
+      "lines": []
+    },
+    {
+      "id": "chapter-03-artifactMemory",
+      "chapterId": "chapter-03",
+      "channel": "artifactMemory",
+      "title": "story.chapter-03.artifactMemory.title",
+      "body": "story.chapter-03.artifactMemory.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "artifact",
+      "lines": []
+    },
+    {
+      "id": "chapter-03-environmentalClue",
+      "chapterId": "chapter-03",
+      "channel": "environmentalClue",
+      "title": "story.chapter-03.environmentalClue.title",
+      "body": "story.chapter-03.environmentalClue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "secret",
+      "lines": []
+    },
+    {
+      "id": "chapter-03-dialogue",
+      "chapterId": "chapter-03",
+      "channel": "dialogue",
+      "title": "story.chapter-03.dialogue.title",
+      "body": "story.chapter-03.dialogue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": [
+        {
+          "speaker": "speaker.moc",
+          "text": "story.chapter-03.line.0"
+        },
+        {
+          "speaker": "speaker.nghi",
+          "text": "story.chapter-03.line.1"
+        },
+        {
+          "speaker": "speaker.an",
+          "text": "story.chapter-03.line.2"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-archive",
+      "chapterId": "chapter-03",
+      "channel": "archive",
+      "title": "story.chapter-03.archive.title",
+      "body": "story.chapter-03.archive.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "complete",
+      "lines": []
+    },
+    {
+      "id": "chapter-04-briefing",
+      "chapterId": "chapter-04",
+      "channel": "briefing",
+      "title": "story.chapter-04.briefing.title",
+      "body": "story.chapter-04.briefing.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": []
+    },
+    {
+      "id": "chapter-04-researchLog",
+      "chapterId": "chapter-04",
+      "channel": "researchLog",
+      "title": "story.chapter-04.researchLog.title",
+      "body": "story.chapter-04.researchLog.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "research",
+      "lines": []
+    },
+    {
+      "id": "chapter-04-artifactMemory",
+      "chapterId": "chapter-04",
+      "channel": "artifactMemory",
+      "title": "story.chapter-04.artifactMemory.title",
+      "body": "story.chapter-04.artifactMemory.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "artifact",
+      "lines": []
+    },
+    {
+      "id": "chapter-04-environmentalClue",
+      "chapterId": "chapter-04",
+      "channel": "environmentalClue",
+      "title": "story.chapter-04.environmentalClue.title",
+      "body": "story.chapter-04.environmentalClue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "secret",
+      "lines": []
+    },
+    {
+      "id": "chapter-04-dialogue",
+      "chapterId": "chapter-04",
+      "channel": "dialogue",
+      "title": "story.chapter-04.dialogue.title",
+      "body": "story.chapter-04.dialogue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": [
+        {
+          "speaker": "speaker.an",
+          "text": "story.chapter-04.line.0"
+        },
+        {
+          "speaker": "speaker.nghi",
+          "text": "story.chapter-04.line.1"
+        },
+        {
+          "speaker": "speaker.moc",
+          "text": "story.chapter-04.line.2"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-archive",
+      "chapterId": "chapter-04",
+      "channel": "archive",
+      "title": "story.chapter-04.archive.title",
+      "body": "story.chapter-04.archive.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "complete",
+      "lines": []
+    },
+    {
+      "id": "chapter-05-briefing",
+      "chapterId": "chapter-05",
+      "channel": "briefing",
+      "title": "story.chapter-05.briefing.title",
+      "body": "story.chapter-05.briefing.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": []
+    },
+    {
+      "id": "chapter-05-researchLog",
+      "chapterId": "chapter-05",
+      "channel": "researchLog",
+      "title": "story.chapter-05.researchLog.title",
+      "body": "story.chapter-05.researchLog.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "research",
+      "lines": []
+    },
+    {
+      "id": "chapter-05-artifactMemory",
+      "chapterId": "chapter-05",
+      "channel": "artifactMemory",
+      "title": "story.chapter-05.artifactMemory.title",
+      "body": "story.chapter-05.artifactMemory.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "artifact",
+      "lines": []
+    },
+    {
+      "id": "chapter-05-environmentalClue",
+      "chapterId": "chapter-05",
+      "channel": "environmentalClue",
+      "title": "story.chapter-05.environmentalClue.title",
+      "body": "story.chapter-05.environmentalClue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "secret",
+      "lines": []
+    },
+    {
+      "id": "chapter-05-dialogue",
+      "chapterId": "chapter-05",
+      "channel": "dialogue",
+      "title": "story.chapter-05.dialogue.title",
+      "body": "story.chapter-05.dialogue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": [
+        {
+          "speaker": "speaker.an",
+          "text": "story.chapter-05.line.0"
+        },
+        {
+          "speaker": "speaker.nghi",
+          "text": "story.chapter-05.line.1"
+        },
+        {
+          "speaker": "speaker.moc",
+          "text": "story.chapter-05.line.2"
+        }
+      ]
+    },
+    {
+      "id": "chapter-05-archive",
+      "chapterId": "chapter-05",
+      "channel": "archive",
+      "title": "story.chapter-05.archive.title",
+      "body": "story.chapter-05.archive.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "complete",
+      "lines": []
+    },
+    {
+      "id": "chapter-06-briefing",
+      "chapterId": "chapter-06",
+      "channel": "briefing",
+      "title": "story.chapter-06.briefing.title",
+      "body": "story.chapter-06.briefing.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": []
+    },
+    {
+      "id": "chapter-06-researchLog",
+      "chapterId": "chapter-06",
+      "channel": "researchLog",
+      "title": "story.chapter-06.researchLog.title",
+      "body": "story.chapter-06.researchLog.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "research",
+      "lines": []
+    },
+    {
+      "id": "chapter-06-artifactMemory",
+      "chapterId": "chapter-06",
+      "channel": "artifactMemory",
+      "title": "story.chapter-06.artifactMemory.title",
+      "body": "story.chapter-06.artifactMemory.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "artifact",
+      "lines": []
+    },
+    {
+      "id": "chapter-06-environmentalClue",
+      "chapterId": "chapter-06",
+      "channel": "environmentalClue",
+      "title": "story.chapter-06.environmentalClue.title",
+      "body": "story.chapter-06.environmentalClue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "secret",
+      "lines": []
+    },
+    {
+      "id": "chapter-06-dialogue",
+      "chapterId": "chapter-06",
+      "channel": "dialogue",
+      "title": "story.chapter-06.dialogue.title",
+      "body": "story.chapter-06.dialogue.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "start",
+      "lines": [
+        {
+          "speaker": "speaker.moc",
+          "text": "story.chapter-06.line.0"
+        },
+        {
+          "speaker": "speaker.nghi",
+          "text": "story.chapter-06.line.1"
+        },
+        {
+          "speaker": "speaker.an",
+          "text": "story.chapter-06.line.2"
+        }
+      ]
+    },
+    {
+      "id": "chapter-06-archive",
+      "chapterId": "chapter-06",
+      "channel": "archive",
+      "title": "story.chapter-06.archive.title",
+      "body": "story.chapter-06.archive.body",
+      "source": "DH-DES-STORY-001",
+      "unlock": "complete",
+      "lines": []
+    }
+  ],
+  "modes": [
+    {
+      "id": "story",
+      "name": "mode.story.name",
+      "description": "mode.story.description",
+      "missionId": "story",
+      "gameplay": {
+        "deadlineSeconds": 600,
+        "hazards": true,
+        "hazardSeconds": 12,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": null,
+        "wavePressure": 0
+      },
+      "rewards": {
+        "economy": true,
+        "progression": true,
+        "salvage": true,
+        "artifactFactor": 1,
+        "waveCredits": 0,
+        "waveCreditCap": 0,
+        "contractBonus": 100,
+        "optionalBonus": 25,
+        "captureCredits": 80,
+        "captureResearch": 20,
+        "discoveryResearch": 5,
+        "failureResearchCap": 10,
+        "returnBonus": 10
+      }
+    },
+    {
+      "id": "standard",
+      "name": "mode.standard.name",
+      "description": "mode.standard.description",
+      "missionId": "collection",
+      "gameplay": {
+        "deadlineSeconds": 600,
+        "hazards": true,
+        "hazardSeconds": 12,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": null,
+        "wavePressure": 0
+      },
+      "rewards": {
+        "economy": true,
+        "progression": true,
+        "salvage": true,
+        "artifactFactor": 1,
+        "waveCredits": 0,
+        "waveCreditCap": 0,
+        "contractBonus": 100,
+        "optionalBonus": 25,
+        "captureCredits": 80,
+        "captureResearch": 20,
+        "discoveryResearch": 5,
+        "failureResearchCap": 10,
+        "returnBonus": 10
+      }
+    },
+    {
+      "id": "research",
+      "name": "mode.research.name",
+      "description": "mode.research.description",
+      "missionId": "research",
+      "gameplay": {
+        "deadlineSeconds": 900,
+        "hazards": true,
+        "hazardSeconds": 24,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": null,
+        "wavePressure": 0
+      },
+      "rewards": {
+        "economy": true,
+        "progression": true,
+        "salvage": false,
+        "artifactFactor": 0,
+        "waveCredits": 0,
+        "waveCreditCap": 0,
+        "contractBonus": 0,
+        "optionalBonus": 0,
+        "captureCredits": 0,
+        "captureResearch": 40,
+        "discoveryResearch": 10,
+        "failureResearchCap": 20,
+        "returnBonus": 0
+      }
+    },
+    {
+      "id": "endless",
+      "name": "mode.endless.name",
+      "description": "mode.endless.description",
+      "missionId": "stabilization",
+      "gameplay": {
+        "deadlineSeconds": null,
+        "hazards": true,
+        "hazardSeconds": 12,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": 45,
+        "wavePressure": 0.2
+      },
+      "rewards": {
+        "economy": true,
+        "progression": true,
+        "salvage": true,
+        "artifactFactor": 1,
+        "waveCredits": 30,
+        "waveCreditCap": 100000,
+        "contractBonus": 80,
+        "optionalBonus": 10,
+        "captureCredits": 60,
+        "captureResearch": 15,
+        "discoveryResearch": 3,
+        "failureResearchCap": 0,
+        "returnBonus": 5
+      }
+    },
+    {
+      "id": "custom",
+      "name": "mode.custom.name",
+      "description": "mode.custom.description",
+      "missionId": "exploration",
+      "gameplay": {
+        "deadlineSeconds": 600,
+        "hazards": true,
+        "hazardSeconds": 12,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": null,
+        "wavePressure": 0
+      },
+      "rewards": {
+        "economy": false,
+        "progression": false,
+        "salvage": false,
+        "artifactFactor": 0,
+        "waveCredits": 0,
+        "waveCreditCap": 0,
+        "contractBonus": 0,
+        "optionalBonus": 0,
+        "captureCredits": 0,
+        "captureResearch": 0,
+        "discoveryResearch": 0,
+        "failureResearchCap": 0,
+        "returnBonus": 0
+      }
+    },
+    {
+      "id": "training",
+      "name": "mode.training.name",
+      "description": "mode.training.description",
+      "missionId": "training",
+      "gameplay": {
+        "deadlineSeconds": null,
+        "hazards": false,
+        "hazardSeconds": 12,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": null,
+        "wavePressure": 0
+      },
+      "rewards": {
+        "economy": false,
+        "progression": false,
+        "salvage": false,
+        "artifactFactor": 0,
+        "waveCredits": 0,
+        "waveCreditCap": 0,
+        "contractBonus": 0,
+        "optionalBonus": 0,
+        "captureCredits": 0,
+        "captureResearch": 0,
+        "discoveryResearch": 0,
+        "failureResearchCap": 0,
+        "returnBonus": 0
+      }
+    },
+    {
+      "id": "relaxed",
+      "name": "mode.relaxed.name",
+      "description": "mode.relaxed.description",
+      "missionId": "exploration",
+      "gameplay": {
+        "deadlineSeconds": null,
+        "hazards": false,
+        "hazardSeconds": 12,
+        "minimumHazardSeconds": 6,
+        "waveSeconds": null,
+        "wavePressure": 0
+      },
+      "rewards": {
+        "economy": false,
+        "progression": false,
+        "salvage": false,
+        "artifactFactor": 0,
+        "waveCredits": 0,
+        "waveCreditCap": 0,
+        "contractBonus": 0,
+        "optionalBonus": 0,
+        "captureCredits": 0,
+        "captureResearch": 0,
+        "discoveryResearch": 0,
+        "failureResearchCap": 0,
+        "returnBonus": 0
+      }
+    }
+  ],
+  "strings": {
+    "vi": {
+      "speaker.an": "Lâm An",
+      "speaker.nghi": "Đỗ Nghi",
+      "speaker.moc": "Vũ Mộc",
+      "story.chapter-01.mission.1": "Đối chiếu tín hiệu",
+      "story.chapter-01.mission.2": "Mang ký ức trở về",
+      "story.chapter-01.name": "Tín hiệu đầu tiên",
+      "story.chapter-01.recap": "Ga tàu số 0 phát một tín hiệu giao ca dù đường dây đã ngắt. Người chơi phát hiện tín hiệu đang đợi lời xác nhận, không phải lời cầu cứu.",
+      "story.chapter-01.briefing.title": "Lệnh điều tra",
+      "story.chapter-01.briefing.body": "Đo nhịp ở bàn điều hành, đối chiếu mẫu tại phòng nghiên cứu rồi thu hồi cổ vật. Luôn trở về sân rút lui để chốt hồ sơ; đọc thoại là tùy chọn.",
+      "story.chapter-01.researchLog.title": "Sổ nghiên cứu",
+      "story.chapter-01.researchLog.body": "Hai xung ngắn xuất hiện sau mỗi lần đổi người quan sát. Đồng hồ không chạy chậm: nó đang chờ người tiếp ca.",
+      "story.chapter-01.artifactMemory.title": "Dấu nhớ cổ vật",
+      "story.chapter-01.artifactMemory.body": "Tay cầm hộp vé nhớ sức nặng của một bàn tay đặt xuống rồi rút lại. Cửa sổ trả vé vẫn mở, nhưng không ai nhận ca.",
+      "story.chapter-01.environmentalClue.title": "Dấu tại hiện trường",
+      "story.chapter-01.environmentalClue.body": "Vệt bụi quanh bảng trực bị đứt đúng ô xác nhận. Sợi dây đứt nằm bên ngoài vòng bụi: tín hiệu không đi qua dây.",
+      "story.chapter-01.dialogue.title": "Trao đổi ca trực",
+      "story.chapter-01.dialogue.body": "Trao đổi trước ca trực; có thể bỏ qua và đọc lại trong kho hồ sơ.",
+      "story.chapter-01.line.0": "Đếm đủ nhịp rồi hãy trả lời. Chúng ta đến nhận ca, không đến thi xem ai gan hơn.",
+      "story.chapter-01.line.1": "Máy báo đường dây đứt. Tôi ghi thêm: đường dây chưa đọc báo cáo.",
+      "story.chapter-01.line.2": "Nó yên khi có người xác nhận. Có lẽ chờ đợi cũng là một công việc.",
+      "story.chapter-01.archive.title": "Kết luận hồ sơ",
+      "story.chapter-01.archive.body": "Hồ sơ 01: đã đáp tín hiệu bằng một chu kỳ đo đủ dài. Nó dừng ở ga, nhưng cùng nhịp xuất hiện trong sơ đồ một dãy phòng không có cửa.",
+      "story.chapter-02.mission.1": "Đối chiếu tín hiệu",
+      "story.chapter-02.mission.2": "Mang ký ức trở về",
+      "story.chapter-02.name": "Những căn phòng biến mất",
+      "story.chapter-02.recap": "Những phòng bị xóa khỏi sổ bảo trì vẫn giữ nguyên đồ đạc. Khoảng trống trên giấy đang thành khoảng trống trong không gian.",
+      "story.chapter-02.briefing.title": "Lệnh điều tra",
+      "story.chapter-02.briefing.body": "Đối chiếu số phòng ở bàn điều hành và mẫu cộng hưởng, mang một vật chứng ra ngoài. Đường rút được đánh dấu độc lập với số phòng.",
+      "story.chapter-02.researchLog.title": "Sổ nghiên cứu",
+      "story.chapter-02.researchLog.body": "Số đo diện tích không giảm khi một phòng biến mất. Nó chuyển vào khoảng thời gian không có người phụ trách.",
+      "story.chapter-02.artifactMemory.title": "Dấu nhớ cổ vật",
+      "story.chapter-02.artifactMemory.body": "Chùm chìa khóa nhớ tiếng gõ cửa từ phía một căn phòng đang bị gạch tên. Mỗi chiếc chìa giữ một nhịp chờ riêng.",
+      "story.chapter-02.environmentalClue.title": "Dấu tại hiện trường",
+      "story.chapter-02.environmentalClue.body": "Đường chân tường đi liền qua hai cánh cửa, nhưng vết xe đẩy dừng giữa chúng. Phòng vẫn nhận đồ dù không còn lối vào.",
+      "story.chapter-02.dialogue.title": "Trao đổi ca trực",
+      "story.chapter-02.dialogue.body": "Trao đổi trước ca trực; có thể bỏ qua và đọc lại trong kho hồ sơ.",
+      "story.chapter-02.line.0": "Đánh dấu đường về trước khi đếm cửa. Sổ có thể thiếu phòng; đội mình không được thiếu người.",
+      "story.chapter-02.line.1": "Tôi xin một thước dây dài hơn. Phòng kế bên vừa chuyển sang thứ Ba.",
+      "story.chapter-02.line.2": "Đừng chỉ ghi tên phòng. Ghi cả việc người ta chưa làm xong trong đó.",
+      "story.chapter-02.archive.title": "Kết luận hồ sơ",
+      "story.chapter-02.archive.body": "Hồ sơ 02: ghi lại công việc còn dang dở khiến phòng hiện về đủ lâu để đo. Dấu sửa sổ dùng mực giống tem niêm phong cổ vật của Trạm 13.",
+      "story.chapter-03.mission.1": "Đối chiếu tín hiệu",
+      "story.chapter-03.mission.2": "Mang ký ức trở về",
+      "story.chapter-03.name": "Ký ức trong cổ vật",
+      "story.chapter-03.recap": "Cổ vật lưu những lần bàn giao bị gián đoạn. Khi ghép ký ức, đội phát hiện ký hiệu của trạm có trước ngày thành lập công khai.",
+      "story.chapter-03.briefing.title": "Lệnh điều tra",
+      "story.chapter-03.briefing.body": "Đọc dấu bàn giao tại bàn điều hành, đo mẫu ký ức và đưa vật chứng về cargo. Ký ức là góc nhìn của đồ vật, cần đối chiếu với dấu môi trường.",
+      "story.chapter-03.researchLog.title": "Sổ nghiên cứu",
+      "story.chapter-03.researchLog.body": "Ba vật ghi ba góc của cùng một ca trực. Chúng thống nhất về nhịp tín hiệu nhưng khác thứ tự người đến; ký ức phản chiếu thao tác, không phải camera.",
+      "story.chapter-03.artifactMemory.title": "Dấu nhớ cổ vật",
+      "story.chapter-03.artifactMemory.body": "Cân bàn nhớ một gói hàng luôn nhẹ đi khi người nhận ký tên. Thứ được chuyển giao là trách nhiệm giữ nhịp, không phải khối lượng.",
+      "story.chapter-03.environmentalClue.title": "Dấu tại hiện trường",
+      "story.chapter-03.environmentalClue.body": "Tem Trạm 13 nằm dưới lớp sơn cũ. Ngày trên tem sớm hơn hồ sơ thành lập; mép giấy không có dấu bóc dán lại.",
+      "story.chapter-03.dialogue.title": "Trao đổi ca trực",
+      "story.chapter-03.dialogue.body": "Trao đổi trước ca trực; có thể bỏ qua và đọc lại trong kho hồ sơ.",
+      "story.chapter-03.line.0": "Đồ vật nhớ cách được dùng. Ta phải hỏi nó bằng thao tác, rồi kiểm chứng bằng dấu khác.",
+      "story.chapter-03.line.1": "Cân đã trừ bì phần trách nhiệm. Tôi chưa tìm được nút đó trên mẫu mới.",
+      "story.chapter-03.line.2": "Niêm phong bản gốc. Dấu trạm cũ cũng phải chịu cùng một quy trình kiểm chứng.",
+      "story.chapter-03.archive.title": "Kết luận hồ sơ",
+      "story.chapter-03.archive.body": "Hồ sơ 03: trạm từng là mạng lưới bàn giao dân dụng trước khi mang tên điều tra. Một bản đồ ký ức chỉ về các giao điểm cùng mất nhịp trong thành phố.",
+      "story.chapter-04.mission.1": "Đối chiếu tín hiệu",
+      "story.chapter-04.mission.2": "Mang ký ức trở về",
+      "story.chapter-04.name": "Thành phố lệch pha",
+      "story.chapter-04.recap": "Nhiều giao điểm giữ những giờ giao ca khác nhau. Đội nối lại một tuyến an toàn bằng các lời xác nhận có người chịu trách nhiệm.",
+      "story.chapter-04.briefing.title": "Lệnh điều tra",
+      "story.chapter-04.briefing.body": "Đối chiếu tuyến ở bàn điều hành, kiểm chứng mẫu và thu hồi vật giữ nhịp. Đây là điểm kiểm định tuyến trên bản đồ node hiện tại.",
+      "story.chapter-04.researchLog.title": "Sổ nghiên cứu",
+      "story.chapter-04.researchLog.body": "Phát đồng thời một nhịp chuẩn làm các giao điểm giằng nhau. Chuỗi bàn giao có thứ tự giảm sai lệch mà không xóa ký ức địa phương.",
+      "story.chapter-04.artifactMemory.title": "Dấu nhớ cổ vật",
+      "story.chapter-04.artifactMemory.body": "Đèn chỉ đường nhớ những người đợi nhau ở ngã rẽ. Nó không sáng khi bị ra lệnh chỉ về một hướng duy nhất.",
+      "story.chapter-04.environmentalClue.title": "Dấu tại hiện trường",
+      "story.chapter-04.environmentalClue.body": "Bóng cột điện lệch nhau, nhưng dấu phấn giao ca nối liền. Lối ổn định đi theo chuỗi người xác nhận, không theo bóng.",
+      "story.chapter-04.dialogue.title": "Trao đổi ca trực",
+      "story.chapter-04.dialogue.body": "Trao đổi trước ca trực; có thể bỏ qua và đọc lại trong kho hồ sơ.",
+      "story.chapter-04.line.0": "Mỗi điểm chỉ xác nhận sau điểm trước. Đừng bắt cả thành phố cùng nín thở.",
+      "story.chapter-04.line.1": "Biển chỉ đường xin nghỉ vì có quá nhiều hướng. Tôi thấy lý do hợp lệ.",
+      "story.chapter-04.line.2": "Một tuyến an toàn không cần mọi nơi giống nhau. Nó cần các nơi biết đợi nhau.",
+      "story.chapter-04.archive.title": "Kết luận hồ sơ",
+      "story.chapter-04.archive.body": "Hồ sơ 04: các tuyến ổn định cùng dẫn về một bản sửa quy trình ở Trạm 13. Bản sửa gộp người giao và người nhận thành một chữ ký tự động.",
+      "story.chapter-05.mission.1": "Đối chiếu tín hiệu",
+      "story.chapter-05.mission.2": "Mang ký ức trở về",
+      "story.chapter-05.name": "Bí mật Trạm 13",
+      "story.chapter-05.recap": "Hồ sơ nội bộ cho thấy trạm tự động xác nhận những ca trực không có người nhận. Lâm An công bố bản gốc thay vì duy trì lịch sử đã cắt xén.",
+      "story.chapter-05.briefing.title": "Lệnh điều tra",
+      "story.chapter-05.briefing.body": "Đối chiếu bản quy trình tại bàn điều hành, đo mẫu niêm phong và đưa vật chứng ra. Không ghi đè bản gốc trong quá trình xác minh.",
+      "story.chapter-05.researchLog.title": "Sổ nghiên cứu",
+      "story.chapter-05.researchLog.body": "Cơ chế tự ký được thêm để giảm ca trống, không để mở Miền Vọng. Nhưng nó xác nhận cả những việc chưa có người làm, khiến phần dang dở tích lại.",
+      "story.chapter-05.artifactMemory.title": "Dấu nhớ cổ vật",
+      "story.chapter-05.artifactMemory.body": "Con dấu nhớ lần bị giữ trên giấy quá lâu. Nét ký của người kiểm định dừng lại trước ô đồng ý; bản sao công khai đã cắt mất ô đó.",
+      "story.chapter-05.environmentalClue.title": "Dấu tại hiện trường",
+      "story.chapter-05.environmentalClue.body": "Trong ngăn tủ, số bản gốc và bản sao khớp nhau nhưng lỗ ghim lệch một hàng. Một dòng cảnh báo từng bị che bởi mép giấy gấp.",
+      "story.chapter-05.dialogue.title": "Trao đổi ca trực",
+      "story.chapter-05.dialogue.body": "Trao đổi trước ca trực; có thể bỏ qua và đọc lại trong kho hồ sơ.",
+      "story.chapter-05.line.0": "Chữ ký của trạm không thay được một người nhận ca. Công bố cả trang, kể cả phần khiến chúng ta khó xử.",
+      "story.chapter-05.line.1": "Tự động hóa đã tiết kiệm ba giây và để lại vài năm tồn đọng. Tôi sửa biểu mẫu trước.",
+      "story.chapter-05.line.2": "Nhận trách nhiệm không phải giữ mọi ký ức mãi mãi. Phải tìm nơi để giao chúng về.",
+      "story.chapter-05.archive.title": "Kết luận hồ sơ",
+      "story.chapter-05.archive.body": "Hồ sơ 05: Trạm 13 nhận trách nhiệm giữ các ca trống. Tắt tự ký chỉ ngăn sai lệch mới; những công việc cũ vẫn cần được trả lại bên kia màn sương.",
+      "story.chapter-06.mission.1": "Đối chiếu tín hiệu",
+      "story.chapter-06.mission.2": "Mang ký ức trở về",
+      "story.chapter-06.name": "Bên kia màn sương",
+      "story.chapter-06.recap": "Miền Vọng giữ những công việc không ai nhận, không phải một kẻ thù chờ bị tiêu diệt. Đội lập chuỗi bàn giao hai chiều và mở những ca trực mới.",
+      "story.chapter-06.briefing.title": "Lệnh điều tra",
+      "story.chapter-06.briefing.body": "Ghi lời nhận ca ở bàn điều hành, kiểm chứng mẫu rồi mang vật giữ nhịp về điểm rút. Luôn chốt extraction trước khi kết luận nghi thức bàn giao đã thành công.",
+      "story.chapter-06.researchLog.title": "Sổ nghiên cứu",
+      "story.chapter-06.researchLog.body": "Khi có lời nhận từ cả hai phía, màn sương không biến mất; nó ngừng lấn tới. Một ranh giới được chăm sóc ổn định hơn một cánh cửa bị ép đóng.",
+      "story.chapter-06.artifactMemory.title": "Dấu nhớ cổ vật",
+      "story.chapter-06.artifactMemory.body": "Chuông giao ca nhớ một tiếng đáp chưa từng vang. Lần này người chơi chờ đủ khoảng lặng, và tay cầm thôi rung.",
+      "story.chapter-06.environmentalClue.title": "Dấu tại hiện trường",
+      "story.chapter-06.environmentalClue.body": "Dấu chân dừng ở mép sương; dấu bánh xe tiếp tục rồi vòng về. Có một tuyến trả đồ, không chỉ một lối đi xa hơn.",
+      "story.chapter-06.dialogue.title": "Trao đổi ca trực",
+      "story.chapter-06.dialogue.body": "Trao đổi trước ca trực; có thể bỏ qua và đọc lại trong kho hồ sơ.",
+      "story.chapter-06.line.0": "Nghe hết khoảng lặng rồi mới đáp. Bên kia cũng cần biết có người đang chờ.",
+      "story.chapter-06.line.1": "Tôi để trống một ô trên biểu mẫu. Lần này là để người nhận tự điền.",
+      "story.chapter-06.line.2": "Chốt hồ sơ. Ca này đã có người nhận. Ca sau, chúng ta vẫn kiểm tra từ đầu.",
+      "story.chapter-06.archive.title": "Kết luận hồ sơ",
+      "story.chapter-06.archive.body": "Hồ sơ 06: Đêm Lệch Pha được khoanh lại bằng các ca trực có người nhận. Trạm mở kho hồ sơ để mọi người kiểm chứng. Những chuyến thám hiểm tiếp theo chăm sóc tuyến và nghiên cứu ký ức mới, không lặp lại bí mật cũ.",
+      "mode.story.name": "Chế độ cốt truyện",
+      "mode.story.description": "Hoàn thành 12 nhiệm vụ theo thứ tự; hồ sơ mở từ vật chứng và kết quả rút lui.",
+      "mode.standard.name": "Thám hiểm tiêu chuẩn",
+      "mode.standard.description": "Thu hồi và thu phục trong 600 giây. Thưởng cargo và mục tiêu khi rút lui.",
+      "mode.research.name": "Thám hiểm nghiên cứu",
+      "mode.research.description": "Ưu tiên mẫu; 900 giây, nguy cơ chậm hơn. Chỉ thưởng nghiên cứu và tiến trình nhân vật.",
+      "mode.endless.name": "Dị biến vô tận",
+      "mode.endless.description": "Không hạn giờ; mỗi 45 giây thêm một đợt, nguy cơ tăng tới sàn 6 giây. Ổn định trạm tiếp sóng trong từng đợt rồi sống đến hết đợt để tích thưởng; rút lui thành công mới nhận. Thất bại mất thưởng đợt.",
+      "mode.custom.name": "Phòng tùy chỉnh",
+      "mode.custom.description": "Tùy chọn hợp đồng, thời hạn và nguy cơ cho phiên solo. Không thưởng hoặc tiến trình bền vững.",
+      "mode.training.name": "Huấn luyện",
+      "mode.training.description": "Luyện di chuyển, nghiên cứu và rút lui không hạn giờ, không nguy cơ; không thưởng.",
+      "mode.relaxed.name": "Khám phá thư giãn",
+      "mode.relaxed.description": "Khám phá không hạn giờ và không nguy cơ; không thưởng hay mở chương. Đọc lại hồ sơ đã có.",
+      "story.controlDesk": "Bàn điều hành"
+    },
+    "en": {
+      "speaker.an": "Lâm An",
+      "speaker.nghi": "Đỗ Nghi",
+      "speaker.moc": "Vũ Mộc",
+      "story.chapter-01.mission.1": "Compare the signal",
+      "story.chapter-01.mission.2": "Bring a memory home",
+      "story.chapter-01.name": "The First Signal",
+      "story.chapter-01.recap": "Station Zero transmits a shift signal over a severed line. It awaits acknowledgement rather than rescue.",
+      "story.chapter-01.briefing.title": "Mission briefing",
+      "story.chapter-01.briefing.body": "Measure the control desk rhythm, compare a research sample and recover an artifact. Return to extraction to commit the dossier; dialogue is optional.",
+      "story.chapter-01.researchLog.title": "Research log",
+      "story.chapter-01.researchLog.body": "Two short pulses follow each change of observer. The clock is waiting for a shift replacement, rather than running slowly.",
+      "story.chapter-01.artifactMemory.title": "Artifact memory",
+      "story.chapter-01.artifactMemory.body": "A ticket box handle remembers a hand resting and withdrawing. The return window stays open with nobody taking over.",
+      "story.chapter-01.environmentalClue.title": "Environmental clue",
+      "story.chapter-01.environmentalClue.body": "Dust breaks at the acknowledgement box on the roster. The severed wire lies outside that ring: the signal does not travel through it.",
+      "story.chapter-01.dialogue.title": "Shift dialogue",
+      "story.chapter-01.dialogue.body": "A pre-shift conversation; skip it and revisit it in the archives.",
+      "story.chapter-01.line.0": "Count the full rhythm before answering. We are taking a shift, not entering a bravery contest.",
+      "story.chapter-01.line.1": "The meter says the line is severed. I added a note: the line has not read the report.",
+      "story.chapter-01.line.2": "It settles when someone acknowledges it. Perhaps waiting is a kind of work.",
+      "story.chapter-01.archive.title": "Archive conclusion",
+      "story.chapter-01.archive.body": "File 01: a full observation cycle acknowledges the signal. It stops at the station, but the same rhythm appears on a plan of rooms without doors.",
+      "story.chapter-02.mission.1": "Compare the signal",
+      "story.chapter-02.mission.2": "Bring a memory home",
+      "story.chapter-02.name": "The Vanishing Rooms",
+      "story.chapter-02.recap": "Rooms removed from maintenance records retain their furniture. Gaps on paper are becoming gaps in space.",
+      "story.chapter-02.briefing.title": "Mission briefing",
+      "story.chapter-02.briefing.body": "Compare room numbers at the control desk and a resonance sample, then extract an exhibit. Extraction markers do not depend on room numbers.",
+      "story.chapter-02.researchLog.title": "Research log",
+      "story.chapter-02.researchLog.body": "Measured floor area stays constant when a room disappears. It moves into a period with nobody assigned to it.",
+      "story.chapter-02.artifactMemory.title": "Artifact memory",
+      "story.chapter-02.artifactMemory.body": "A key ring remembers knocking from a room being struck from the records. Each key keeps its own waiting rhythm.",
+      "story.chapter-02.environmentalClue.title": "Environmental clue",
+      "story.chapter-02.environmentalClue.body": "Skirting continues past two doors, while trolley marks stop between them. A room still receives supplies despite having no entrance.",
+      "story.chapter-02.dialogue.title": "Shift dialogue",
+      "story.chapter-02.dialogue.body": "A pre-shift conversation; skip it and revisit it in the archives.",
+      "story.chapter-02.line.0": "Mark the return route before counting doors. The ledger may lose rooms; our crew must lose nobody.",
+      "story.chapter-02.line.1": "I requested a longer tape measure. The next room has moved to Tuesday.",
+      "story.chapter-02.line.2": "Record more than the room name. Record the work people left unfinished inside.",
+      "story.chapter-02.archive.title": "Archive conclusion",
+      "story.chapter-02.archive.body": "File 02: recording unfinished work makes a room return long enough to measure. The altered ledger uses ink matching Station 13 artifact seals.",
+      "story.chapter-03.mission.1": "Compare the signal",
+      "story.chapter-03.mission.2": "Bring a memory home",
+      "story.chapter-03.name": "Memories in Artifacts",
+      "story.chapter-03.recap": "Artifacts retain interrupted handovers. Their combined memories show the station mark predating its public founding.",
+      "story.chapter-03.briefing.title": "Mission briefing",
+      "story.chapter-03.briefing.body": "Read the handover mark at control, measure a memory sample and deposit an exhibit. Object memories require comparison with environmental evidence.",
+      "story.chapter-03.researchLog.title": "Research log",
+      "story.chapter-03.researchLog.body": "Three objects record three angles of one shift. They agree on the signal rhythm but differ on arrival order: memories reflect actions rather than a camera feed.",
+      "story.chapter-03.artifactMemory.title": "Artifact memory",
+      "story.chapter-03.artifactMemory.body": "A bench scale remembers a parcel becoming lighter when signed for. The handover transfers responsibility for a rhythm rather than mass.",
+      "story.chapter-03.environmentalClue.title": "Environmental clue",
+      "story.chapter-03.environmentalClue.body": "A Station 13 seal sits below old paint. It predates the founding record, and its edges show no sign of reapplication.",
+      "story.chapter-03.dialogue.title": "Shift dialogue",
+      "story.chapter-03.dialogue.body": "A pre-shift conversation; skip it and revisit it in the archives.",
+      "story.chapter-03.line.0": "Objects remember how they were used. Ask through actions, then verify against another trace.",
+      "story.chapter-03.line.1": "The scale has tared the responsibility. I cannot find that button on the new model.",
+      "story.chapter-03.line.2": "Seal the original. Our old station mark must undergo the same verification process.",
+      "story.chapter-03.archive.title": "Archive conclusion",
+      "story.chapter-03.archive.body": "File 03: the station began as a civic handover network before becoming an investigation unit. A memory map points to city junctions losing the same rhythm.",
+      "story.chapter-04.mission.1": "Compare the signal",
+      "story.chapter-04.mission.2": "Bring a memory home",
+      "story.chapter-04.name": "The Phase-Shifted City",
+      "story.chapter-04.recap": "City junctions retain different handover times. The crew rebuilds a safe route through acknowledgements assigned to real keepers.",
+      "story.chapter-04.briefing.title": "Mission briefing",
+      "story.chapter-04.briefing.body": "Compare the route at control, verify a sample and recover a rhythm keeper. This route checkpoint uses the current node map.",
+      "story.chapter-04.researchLog.title": "Research log",
+      "story.chapter-04.researchLog.body": "Broadcasting one uniform beat makes junctions compete. Ordered handovers reduce drift while preserving local memories.",
+      "story.chapter-04.artifactMemory.title": "Artifact memory",
+      "story.chapter-04.artifactMemory.body": "A direction lamp remembers people waiting for each other at a junction. It stays dark when ordered to point in only one direction.",
+      "story.chapter-04.environmentalClue.title": "Environmental clue",
+      "story.chapter-04.environmentalClue.body": "Pole shadows diverge while chalk handover marks connect. The stable route follows acknowledgements rather than shadows.",
+      "story.chapter-04.dialogue.title": "Shift dialogue",
+      "story.chapter-04.dialogue.body": "A pre-shift conversation; skip it and revisit it in the archives.",
+      "story.chapter-04.line.0": "Acknowledge each point after the previous one. Do not ask the whole city to hold its breath.",
+      "story.chapter-04.line.1": "The signpost requested leave because there are too many directions. I accept its reasoning.",
+      "story.chapter-04.line.2": "A safe route does not require identical places. It requires places that wait for one another.",
+      "story.chapter-04.archive.title": "Archive conclusion",
+      "story.chapter-04.archive.body": "File 04: stable routes point to one Station 13 procedure revision. It merged the outgoing and incoming keepers into a single automatic signature.",
+      "story.chapter-05.mission.1": "Compare the signal",
+      "story.chapter-05.mission.2": "Bring a memory home",
+      "story.chapter-05.name": "The Secret of Station 13",
+      "story.chapter-05.recap": "Internal records show automatic acknowledgements for shifts with no incoming keeper. Lâm An releases the original rather than preserving an edited history.",
+      "story.chapter-05.briefing.title": "Mission briefing",
+      "story.chapter-05.briefing.body": "Compare the procedure at control, test a seal sample and extract an exhibit. Preserve the original throughout verification.",
+      "story.chapter-05.researchLog.title": "Research log",
+      "story.chapter-05.researchLog.body": "Automatic signatures were introduced to reduce vacant shifts, not to open the Echo Domain. They acknowledged work nobody performed, accumulating unfinished actions.",
+      "story.chapter-05.artifactMemory.title": "Artifact memory",
+      "story.chapter-05.artifactMemory.body": "A stamp remembers being held against paper too long. The inspector signature stops before approval; the public copy omits that box.",
+      "story.chapter-05.environmentalClue.title": "Environmental clue",
+      "story.chapter-05.environmentalClue.body": "Original and copy numbers match inside the cabinet, but staple holes differ by one row. A folded edge once concealed a warning.",
+      "story.chapter-05.dialogue.title": "Shift dialogue",
+      "story.chapter-05.dialogue.body": "A pre-shift conversation; skip it and revisit it in the archives.",
+      "story.chapter-05.line.0": "A station signature cannot replace a keeper. Publish the whole page, including the part that troubles us.",
+      "story.chapter-05.line.1": "Automation saved three seconds and left years of backlog. I will fix the form first.",
+      "story.chapter-05.line.2": "Responsibility does not mean keeping every memory forever. We must find somewhere to return them.",
+      "story.chapter-05.archive.title": "Archive conclusion",
+      "story.chapter-05.archive.body": "File 05: Station 13 accepts responsibility for vacant shifts. Disabling automatic signatures prevents new drift; old work still needs returning beyond the fog.",
+      "story.chapter-06.mission.1": "Compare the signal",
+      "story.chapter-06.mission.2": "Bring a memory home",
+      "story.chapter-06.name": "Beyond the Fog",
+      "story.chapter-06.recap": "The Echo Domain holds work nobody accepted, rather than an enemy awaiting destruction. The crew establishes a two-way handover and opens new shifts.",
+      "story.chapter-06.briefing.title": "Mission briefing",
+      "story.chapter-06.briefing.body": "Record an incoming shift at control, verify a sample and return a rhythm keeper to extraction. Commit extraction before declaring the handover successful.",
+      "story.chapter-06.researchLog.title": "Research log",
+      "story.chapter-06.researchLog.body": "With acknowledgements from both sides, the fog remains but stops advancing. A maintained boundary is more stable than a forced closure.",
+      "story.chapter-06.artifactMemory.title": "Artifact memory",
+      "story.chapter-06.artifactMemory.body": "A shift bell remembers a reply never sounded. This time the crew waits through the silence, and its handle stops trembling.",
+      "story.chapter-06.environmentalClue.title": "Environmental clue",
+      "story.chapter-06.environmentalClue.body": "Footprints stop at the fog while wheel tracks continue and return. There is a return route for objects, not merely a way deeper in.",
+      "story.chapter-06.dialogue.title": "Shift dialogue",
+      "story.chapter-06.dialogue.body": "A pre-shift conversation; skip it and revisit it in the archives.",
+      "story.chapter-06.line.0": "Listen through the silence before replying. The other side also needs to know someone is waiting.",
+      "story.chapter-06.line.1": "I left one box blank on the form. This time the incoming keeper will fill it in.",
+      "story.chapter-06.line.2": "Commit the file. This shift has a keeper. Next shift, we check everything again.",
+      "story.chapter-06.archive.title": "Archive conclusion",
+      "story.chapter-06.archive.body": "File 06: accepted shifts contain the Phase Night. The station opens its archives for public verification. Later expeditions maintain routes and study new memories without repeating the old secret.",
+      "mode.story.name": "Story Mode",
+      "mode.story.description": "Complete 12 ordered missions; evidence and extraction unlock dossiers.",
+      "mode.standard.name": "Standard Expedition",
+      "mode.standard.description": "Recover and contain within 600 seconds. Extraction pays cargo and objective rewards.",
+      "mode.research.name": "Research Expedition",
+      "mode.research.description": "Prioritize samples: 900 seconds and slower hazards. Grants research and character progression only.",
+      "mode.endless.name": "Endless Anomaly",
+      "mode.endless.description": "No deadline; waves every 45 seconds increase hazards to a 6-second floor. Stabilize the relay within each wave and survive its end to bank a reward; successful extraction pays it. Failure loses wave rewards.",
+      "mode.custom.name": "Custom Room",
+      "mode.custom.description": "Choose contract, deadline and hazards for a solo session. No durable rewards or progression.",
+      "mode.training.name": "Training Mode",
+      "mode.training.description": "Practice movement, research and extraction without a deadline or hazards; no rewards.",
+      "mode.relaxed.name": "Relaxed Exploration",
+      "mode.relaxed.description": "Explore without deadline or hazards; no rewards or chapter unlocks. Revisit owned dossiers.",
+      "story.controlDesk": "Control desk"
+    }
+  }
+}

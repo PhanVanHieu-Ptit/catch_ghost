@@ -44,3 +44,18 @@ export const missionCommandSchema = z.strictObject({
     }),
   ]),
 });
+
+/** Creation options only; rewards, tuning and story completion are never client inputs. */
+export const missionRoomOptionsSchema = z
+  .object({
+    definitionId: id.default('collection'),
+    modeId: z.enum(['standard', 'research', 'endless', 'custom', 'training', 'relaxed']).optional(),
+    custom: z
+      .strictObject({
+        missionId: z.enum(['collection', 'research', 'exploration', 'stabilization']),
+        deadlineSeconds: z.number().int().min(120).max(1800),
+        hazards: z.boolean(),
+      })
+      .optional(),
+  })
+  .refine((v) => !v.custom || v.modeId === 'custom', 'Custom rules require custom mode');

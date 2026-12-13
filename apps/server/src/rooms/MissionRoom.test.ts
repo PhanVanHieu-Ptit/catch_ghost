@@ -195,3 +195,70 @@ it('starts the actual mission selected at the base and rejects unknown room defi
     await room.room.leave();
   }
 });
+it('snapshots custom rules for two real clients and prevents switching to a rewarded contract', async () => {
+  const a = observe(
+    await new Client(endpoint).create(MISSION_ROOM, {
+      modeId: 'custom',
+      custom: { missionId: 'research', deadlineSeconds: 120, hazards: false },
+    }),
+  );
+  const b = observe(await new Client(endpoint).joinById(a.room.roomId, { modeId: 'standard' }));
+  try {
+    await a.wait((s) => s.actors.length === 2);
+    await b.wait((s) => s.actors.length === 2);
+    expect(a.snapshot.gameMode?.definition).toMatchObject({
+      id: 'custom',
+      gameplay: { deadlineSeconds: 120, hazards: false },
+      rewards: { economy: false, progression: false },
+    });
+    expect(b.snapshot.gameMode).toEqual(a.snapshot.gameMode);
+    await a.send({ type: 'prepare' });
+    await b.wait((s) => s.phase === 'Preparing');
+    expect(
+      (await a.send({ type: 'configure', definitionId: 'collection', difficulty: 'unstable' }))
+        .receipt.error,
+    ).toBe('invalid');
+    await a.send({ type: 'ready' });
+    await b.wait((s) => s.actors.some((p) => p.ready));
+    await b.send({ type: 'ready' });
+    await a.wait((s) => s.actors.every((p) => p.ready));
+    await a.send({ type: 'deploy' });
+    await b.wait((s) => s.phase === 'Loading');
+    await a.send({ type: 'loaded' });
+    await b.wait((s) => s.actors.some((p) => p.loaded));
+    await b.send({ type: 'loaded' });
+    await a.wait((s) => s.phase === 'Exploring');
+    await a.send({ type: 'launch', confirmedRevision: a.snapshot.revision });
+    await a.wait((s) => s.phase === 'Settlement', 10000);
+    expect(a.snapshot.rewards.every((r) => r.credits === 0 && r.research === 0)).toBe(true);
+    expect(Object.values(a.snapshot.characters ?? {}).every((p) => p.xp === 0)).toBe(true);
+  } finally {
+    await a.room.leave();
+    await b.room.leave();
+  }
+}, 20000);
+it('rejects unsupported online story, invalid custom bounds and custom reward injection', async () => {
+  await expect(
+    new Client(endpoint).create(MISSION_ROOM, {
+      modeId: 'story',
+      definitionId: 'chapter-06-mission-2',
+    }),
+  ).rejects.toThrow();
+  await expect(
+    new Client(endpoint).create(MISSION_ROOM, {
+      modeId: 'custom',
+      custom: { missionId: 'research', deadlineSeconds: 1, hazards: false },
+    }),
+  ).rejects.toThrow();
+  await expect(
+    new Client(endpoint).create(MISSION_ROOM, {
+      modeId: 'custom',
+      custom: {
+        missionId: 'research',
+        deadlineSeconds: 120,
+        hazards: false,
+        rewards: { economy: true },
+      },
+    }),
+  ).rejects.toThrow();
+});

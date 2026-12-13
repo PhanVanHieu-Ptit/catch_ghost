@@ -47,6 +47,8 @@ const vi = {
   launch: 'Giữ khởi hành',
   confirm: 'Xác nhận rút sớm / bỏ người ngoài vùng',
   warning: 'Xác nhận gắn với roster và cargo hiện tại. Thay đổi dữ liệu sẽ yêu cầu xác nhận lại.',
+  rulesUntimed:
+    'Cần người đang hoạt động ở neo; giữ {hold} giây và đếm ngược {countdown} giây. Không có hạn giờ. Người gục trong vùng được cứu; người ngoài bị bỏ lại. Chỉ cargo đã nạp được tính.',
   rules:
     'Cần người đang hoạt động ở neo; giữ {hold} giây và đếm ngược {countdown} giây. Deadline vẫn chạy. Người gục trong vùng được cứu; người ngoài bị bỏ lại. Chỉ cargo đã nạp được tính.',
   cancel: 'Hủy thao tác / đếm ngược',
@@ -164,6 +166,8 @@ const en: Record<MissionCopyKey, string> = {
   confirm: 'Confirm early withdrawal / leave outsiders behind',
   warning:
     'Confirmation applies to the current roster and cargo. Changes require a new confirmation.',
+  rulesUntimed:
+    'An active operator must be at the anchor. Hold for {hold} seconds, then count down for {countdown} seconds. There is no deadline. Downed members inside are rescued; outsiders are left behind. Only deposited cargo counts.',
   rules:
     'An active operator must be at the anchor. Hold for {hold} seconds, then count down for {countdown} seconds. The deadline keeps running. Downed members inside are rescued; outsiders are left behind. Only deposited cargo counts.',
   cancel: 'Cancel action / countdown',

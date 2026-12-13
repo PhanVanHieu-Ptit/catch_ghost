@@ -1,5 +1,9 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+Story & Game Modes: mở `/#story` để chơi sáu chương, chọn bảy chế độ và đọc lại
+hồ sơ Việt/Anh. [Phạm vi, luật thưởng và save](docs/STORY_GAME_MODES_SYSTEM.md).
+Campaign hiện dùng bản đồ node; Story lưu solo, các mode khác có room Colyseus.
+
 **Runtime 11/12/2026 — Network synchronization:** [Contract](docs/MULTIPLAYER_SYSTEM.md)
 bổ sung movement/rotation/animation trong buồng 3D theo node nhiệm vụ, Ghost AI,
 Anomaly và world replication authoritative. Có prediction/reconciliation, input sequence

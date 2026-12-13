@@ -351,6 +351,25 @@
       "modifications": "Original bilingual dossiers, rules, modular blockout kits and procedural primitive assemblies. Reuses existing internal identities through explicit runtime bindings. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-12",
       "provenanceNotes": "Simulation-validated content and technical blockout recipes; not final art, approved narrative canon, playtested balance or live mission integration."
+    },
+    {
+      "id": "dh-story-modes-001",
+      "paths": [
+        "packages/content/src/story.default.json",
+        "apps/client/src/i18n/story.ts",
+        "apps/client/src/app/StoryOperations.tsx",
+        "apps/client/src/app/story.css"
+      ],
+      "kind": "original-bilingual-narrative-and-code-native-interface",
+      "title": "Dạ Hành six-chapter campaign, archives, dialogue and mode interface",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#story-and-game-modes--dh-des-story-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#story-and-game-modes--dh-des-story-001",
+      "attribution": "",
+      "modifications": "Original six-chapter plot, 36 bilingual records, 18 dialogue lines, localized mode controls and CSS interface. Reuses existing internal world rules and characters. No external assets imported.",
+      "createdOrAcquiredOn": "2026-12-13",
+      "provenanceNotes": "Playable node-map narrative and game mode systems; not final 3D campaign maps, voiced dialogue or playtested balance. No plot, characters or dialogue from reference games."
     }
   ]
 }

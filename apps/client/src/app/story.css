@@ -1,0 +1,32 @@
+.story-chapter {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.story-chapter button[aria-pressed='true'] {
+  border-color: var(--color-teal);
+  box-shadow: inset 0 0 0 1px var(--color-teal);
+}
+.story-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1rem;
+}
+.story-records article,
+.story-reader {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+}
+.story-reader {
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+.story-operations textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 1rem;
+}
+.story-records small {
+  color: var(--color-muted);
+}

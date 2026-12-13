@@ -275,3 +275,14 @@ Nội dung cũ giữ ID và nguồn gốc thông qua `runtimeId`; không tính h
 Không nhập model, texture, âm thanh, font hoặc tài sản bên ngoài. Tài sản
 procedural là công thức hình học blockout, không phải artwork hoàn thiện.
 Chi tiết truyện mới là đề xuất để duyệt/playtest. Manifest: `dh-content-packs-001`.
+
+## Story and game modes — DH-DES-STORY-001
+
+Ngày 13/12/2026, theo yêu cầu chủ dự án, Codex sáng tác sáu chương: Tín hiệu đầu
+tiên; Những căn phòng biến mất; Ký ức trong cổ vật; Thành phố lệch pha; Bí mật
+Trạm 13; Bên kia màn sương. 36 entry, 18 câu thoại và bản dịch VI/EN được viết
+trực tiếp cho Dạ Hành trong `packages/content/src/story.default.json`, dựa trên
+quy luật Miền Vọng và ba nhân vật nội bộ Lâm An/Đỗ Nghi/Vũ Mộc. Không lấy tình
+tiết, nhân vật hay lời thoại từ game tham chiếu. UI/CSS và copy điều khiển viết
+riêng, không nhập font/ảnh/model/audio. Chưa voice acting hoặc art final; balance
+và truyện là nội dung triển khai để review/playtest. Manifest `dh-story-modes-001`.
