@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "packIds": [
+    "pack-01-station-zero",
+    "pack-02-unnamed-school",
+    "pack-03-endless-market",
+    "pack-04-floor-thirteen",
+    "pack-05-dry-puppet-theatre",
+    "pack-06-fog-village"
+  ],
+  "packFiles": [
+    "pack-01-station-zero.json",
+    "pack-02-unnamed-school.json",
+    "pack-03-endless-market.json",
+    "pack-04-floor-thirteen.json",
+    "pack-05-dry-puppet-theatre.json",
+    "pack-06-fog-village.json"
+  ]
+}

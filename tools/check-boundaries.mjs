@@ -37,11 +37,19 @@ async function files(directory) {
     )
   ).flat();
 }
+const manifests = new Map(
+  await Promise.all(
+    Object.keys(graph).map(async (name) => {
+      const folder = ['client', 'server'].includes(name) ? 'apps' : 'packages';
+      return [name, JSON.parse(await readFile(path.resolve(folder, name, 'package.json'), 'utf8'))];
+    }),
+  ),
+);
 for (const [name, allowed] of Object.entries(graph)) {
   const directory = path.resolve(
     `${['client', 'server'].includes(name) ? 'apps' : 'packages'}/${name}`,
   );
-  const manifest = JSON.parse(await readFile(path.join(directory, 'package.json'), 'utf8'));
+  const manifest = manifests.get(name);
   for (const dependency of Object.keys({
     ...manifest.dependencies,
     ...manifest.peerDependencies,
@@ -74,9 +82,13 @@ for (const [name, allowed] of Object.entries(graph)) {
       if (specifier && ts.isStringLiteralLike(specifier)) {
         const target = specifier.text;
         if (target.startsWith('@da-hanh/')) {
-          const dependency = target.slice(9);
+          const [dependency, ...subpath] = target.slice(9).split('/');
+          const packageName = `@da-hanh/${dependency}`;
+          const exportKey = subpath.length ? `./${subpath.join('/')}` : '.';
+          if (!manifests.get(dependency)?.exports?.[exportKey])
+            fail(`${filename}: unexported workspace path ${target}`);
           if (!allowed.includes(dependency)) fail(`${filename}: forbidden import ${target}`);
-          if (!manifest.dependencies?.[target] && !manifest.peerDependencies?.[target])
+          if (!manifest.dependencies?.[packageName] && !manifest.peerDependencies?.[packageName])
             fail(`${filename}: undeclared workspace import ${target}`);
         } else if (target.startsWith('.') || target.startsWith('@/')) {
           const resolved = target.startsWith('@/')

@@ -30,3 +30,10 @@ Không ghi đè mission/extraction/economy proposal cũ bằng tuning board mớ
 Character tuning: `pnpm content:characters:sync` cập nhật config/schema/aggregate;
 `pnpm content:characters:check` kiểm drift trong `pnpm check`. Nguồn và giới hạn
 tại [Character & Progression](../docs/CHARACTER_PROGRESSION_SYSTEM.md).
+
+Expansion content: `pnpm content:packs:check` kiểm schema snapshot, tổng mục tiêu,
+reference/dependency closure, asset/provenance và tám blockout seeded mỗi map.
+`node tools/validate-content-packs.mjs --through pack-03-endless-market` kiểm prefix.
+`pnpm test:content` chạy regression dữ liệu/rules/filesystem; `pnpm content:packs:sync`
+cập nhật JSON schema khi sửa schema có chủ đích. Gate đầy đủ nằm trong `pnpm check`.
+Contract và giới hạn integration: [Content packs](../docs/CONTENT_PACKS.md).

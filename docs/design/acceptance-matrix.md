@@ -328,3 +328,20 @@ role abilities, extraction, spectator, AFK/disconnect/grief và surprises có TT
 socket thật trong `MultiplayerRoom.test.ts`, browser VI/EN/mute và touch 390 px
 trong `tests/e2e/multiplayer.spec.ts`. Không thay gate full map Rapier, durable
 settlement/PostgreSQL, WAN/thiết bị thật hoặc balance playtest.
+
+## Content pack gates — 12/12/2026
+
+Contract: [Content packs](../CONTENT_PACKS.md). Chỉ nghiệm thu dữ liệu, luật
+headless và blockout; chưa nghiệm thu gameplay sáu map/world adapter/art.
+
+| ID | Scenario | Bằng chứng |
+| --- | --- | --- |
+| CP-01 | Tổng đúng 6/24/100/20/4/40/12/30/50; identity cũ không đếm hai lần | `content:packs:check --complete`, integration counts |
+| CP-02 | Load prefix 01→06, dependency closure, cycle/duplicate/ref invalid fail atomic | `tests/content/packs.test.ts` |
+| CP-03 | Missing/duplicate asset, scale invalid, file missing/empty/symlink escape/unlicensed/provenance anchor fail | pack schema, `check-content-assets.test.mjs` |
+| CP-04 | Mỗi map đủ 8 nhóm dữ liệu; spawn table ID thật; 8 seeded layouts/map có navigation và deterministic hash | CLI + integration generation |
+| CP-05 | 24 species, 3 evidence channels, unique gates và signature bỏ màu/số; thiếu fact không mở capture | integration capture + clone negatives |
+| CP-06 | Weighted loot tier/cap, quota khả thi, progression không lùi, fallback solo luôn mở | loader + `content-rules.test.ts` |
+| CP-07 | Event warning trước effect, recheck/cancel, cooldown/cap, TTL/dispose; fact forged/out-of-range fail | rule runtime unit + every-pack rule execution |
+| CP-08 | Tất cả khóa hiển thị VI/EN, stale schema snapshot chặn CI | loader + `content:packs:check --schema` |
+| CP-09 | Pack mới chỉ được thêm sau checkpoint trước pass; readiness không bị gọi là world playable | rollout record trong contract; future promotion cần E2E/playtest |

@@ -74,3 +74,5 @@ export * from './base.js';
 export * from './economy.js';
 
 export * from './cooperation.js';
+
+export * from './content-packs.js';

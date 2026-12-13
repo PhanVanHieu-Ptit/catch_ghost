@@ -1,0 +1,3322 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-03-endless-market",
+  "version": "v1.0.0",
+  "requires": ["pack-02-unnamed-school"],
+  "status": "simulation-validated-blockout",
+  "facts": [
+    {
+      "id": "fact.balance-settled",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.balance-settled.description"
+    },
+    {
+      "id": "fact.shadow-balanced",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.shadow-balanced.description"
+    },
+    {
+      "id": "fact.call-reversed",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.call-reversed.description"
+    },
+    {
+      "id": "fact.receipts-paired",
+      "min": 0,
+      "max": 4,
+      "source": "world",
+      "description": "fact.receipts-paired.description"
+    },
+    {
+      "id": "fact.stalls-closed",
+      "min": 0,
+      "max": 6,
+      "source": "world",
+      "description": "fact.stalls-closed.description"
+    }
+  ],
+  "maps": [
+    {
+      "id": "endless-market",
+      "name": "endless-market.name",
+      "description": "endless-market.description",
+      "assetId": "asset.endless-market",
+      "runtimeId": null,
+      "visual": {
+        "palette": ["#3f2943", "#c56b46", "#d3bf79"],
+        "materials": "endless-market.materials",
+        "landmarks": ["endless-market.landmark.0", "endless-market.landmark.1"]
+      },
+      "storytelling": [
+        {
+          "areaId": "scale",
+          "clue": "endless-market.clue.0"
+        },
+        {
+          "areaId": "coldstore",
+          "clue": "endless-market.clue.1"
+        },
+        {
+          "areaId": "foodcourt",
+          "clue": "endless-market.clue.2"
+        }
+      ],
+      "mechanics": [
+        {
+          "description": "endless-market.mechanic",
+          "rule": {
+            "id": "rule.endless-market-mechanic",
+            "when": [
+              {
+                "fact": "fact.balance-settled",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "fact": "fact.nearby",
+                "op": "gte",
+                "value": 1
+              }
+            ],
+            "effects": [
+              {
+                "kind": "cargo-mass",
+                "target": "room",
+                "amount": 1.4,
+                "seconds": 4
+              }
+            ],
+            "cooldownSeconds": 16,
+            "maxActivations": 12,
+            "warningSeconds": 0
+          }
+        }
+      ],
+      "ecology": [
+        {
+          "ghostId": "ba-can-bong",
+          "habitat": "produce",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": ["nguoi-don-cho"]
+        },
+        {
+          "ghostId": "nguoi-rao-nguoc",
+          "habitat": "scale",
+          "role": "migrant",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "ke-doi-phieu",
+          "habitat": "cloth",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "nguoi-don-cho",
+          "habitat": "coldstore",
+          "role": "apex",
+          "preyIds": ["nguoi-rao-nguoc"],
+          "avoidsIds": []
+        }
+      ],
+      "loot": [
+        {
+          "artifactId": "khung_mua",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "guong_ngoai_khung",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ban_do_tho",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "con_dau_truot",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "loa_khong_mang",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "can_dia_lech",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "gio_dung_vong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hoa_don_moc",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "muoi_khong_day",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "thung_da_am",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "quan_vai_gio",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "tien_go_doi",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "bong_den_quay",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "bang_gia_xoa",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chai_mua_dem",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "khay_tra_thieu",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "quat_mui_cho",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "guided",
+          "maxActiveGhosts": 1,
+          "eventBudget": 1,
+          "lootRolls": 5,
+          "pressurePerMinute": 1.6,
+          "unlockAfter": null
+        },
+        {
+          "id": "standard",
+          "maxActiveGhosts": 2,
+          "eventBudget": 2,
+          "lootRolls": 7,
+          "pressurePerMinute": 2.6,
+          "unlockAfter": "market-balance"
+        },
+        {
+          "id": "unstable",
+          "maxActiveGhosts": 3,
+          "eventBudget": 3,
+          "lootRolls": 9,
+          "pressurePerMinute": 3.6,
+          "unlockAfter": "story-market-return"
+        }
+      ],
+      "eventIds": [
+        "event.price-wind",
+        "event.scale-surge",
+        "event.vendor-chorus",
+        "event.awning-shade",
+        "event.late-customer"
+      ],
+      "extractions": [
+        {
+          "id": "endless-market.fallback",
+          "name": "endless-market.fallback.name",
+          "areaId": "extraction",
+          "when": [],
+          "holdSeconds": 8,
+          "fallback": true
+        },
+        {
+          "id": "endless-market.special",
+          "name": "endless-market.special.name",
+          "areaId": "loading",
+          "when": [
+            {
+              "fact": "fact.balance-settled",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "holdSeconds": 5,
+          "fallback": false
+        }
+      ],
+      "kit": {
+        "id": "endless-market-expansion",
+        "version": "v1.0.0",
+        "labelKey": "endless-market.name",
+        "cellSize": 12,
+        "wallHeight": 3.2,
+        "wallThickness": 0.2,
+        "requiredAreas": [
+          "gate",
+          "produce",
+          "scale",
+          "cloth",
+          "coldstore",
+          "foodcourt",
+          "loading",
+          "alley",
+          "extraction"
+        ],
+        "entryArea": "gate",
+        "extractionArea": "extraction",
+        "rooms": [
+          {
+            "id": "gate-expansion",
+            "area": "gate",
+            "labelKey": "endless-market.area.gate",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "produce-expansion",
+            "area": "produce",
+            "labelKey": "endless-market.area.produce",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "scale-expansion",
+            "area": "scale",
+            "labelKey": "endless-market.area.scale",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "cloth-expansion",
+            "area": "cloth",
+            "labelKey": "endless-market.area.cloth",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "coldstore-expansion",
+            "area": "coldstore",
+            "labelKey": "endless-market.area.coldstore",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "foodcourt-expansion",
+            "area": "foodcourt",
+            "labelKey": "endless-market.area.foodcourt",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "loading-expansion",
+            "area": "loading",
+            "labelKey": "endless-market.area.loading",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "alley-expansion",
+            "area": "alley",
+            "labelKey": "endless-market.area.alley",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "extraction-expansion",
+            "area": "extraction",
+            "labelKey": "endless-market.area.extraction",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.0,
+                  "z": 1.4
+                }
+              }
+            ]
+          }
+        ],
+        "lootTable": [
+          "khung_mua",
+          "guong_ngoai_khung",
+          "ban_do_tho",
+          "con_dau_truot",
+          "loa_khong_mang",
+          "can_dia_lech",
+          "gio_dung_vong",
+          "hoa_don_moc",
+          "muoi_khong_day",
+          "thung_da_am",
+          "quan_vai_gio",
+          "tien_go_doi",
+          "bong_den_quay",
+          "bang_gia_xoa",
+          "chai_mua_dem",
+          "khay_tra_thieu",
+          "quat_mui_cho"
+        ],
+        "ghostTable": ["ba-can-bong", "nguoi-rao-nguoc", "ke-doi-phieu", "nguoi-don-cho"],
+        "eventTable": [
+          "event.price-wind",
+          "event.scale-surge",
+          "event.vendor-chorus",
+          "event.awning-shade",
+          "event.late-customer"
+        ],
+        "tuning": {
+          "maxAttempts": 20,
+          "minimumLoops": 1,
+          "minimumExtractionHops": 3,
+          "agentRadius": 0.35,
+          "agentHeight": 1.8,
+          "cargoWidth": 1.4,
+          "clearance": 0.1,
+          "spawnSafeRadius": 8,
+          "lootMin": 5,
+          "lootMax": 9,
+          "ghostCount": 2,
+          "eventCount": 2,
+          "eventStartSeconds": 15,
+          "eventEndSeconds": 120
+        }
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "ba-can-bong",
+      "name": "ba-can-bong.name",
+      "description": "ba-can-bong.description",
+      "assetId": "asset.ba-can-bong",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "evidence": [
+        {
+          "id": "ba-can-bong.shape",
+          "channel": "shape",
+          "description": "ba-can-bong.evidence.shape"
+        },
+        {
+          "id": "ba-can-bong.cadence",
+          "channel": "cadence",
+          "description": "ba-can-bong.evidence.cadence"
+        },
+        {
+          "id": "ba-can-bong.residue",
+          "channel": "residue",
+          "description": "ba-can-bong.evidence.residue"
+        }
+      ],
+      "behavior": "ba-can-bong.behavior",
+      "counterplay": "ba-can-bong.counterplay",
+      "rules": [
+        {
+          "id": "rule.ba-can-bong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ba-can-bong.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.shadow-balanced",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 4
+      }
+    },
+    {
+      "id": "nguoi-rao-nguoc",
+      "name": "nguoi-rao-nguoc.name",
+      "description": "nguoi-rao-nguoc.description",
+      "assetId": "asset.nguoi-rao-nguoc",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "evidence": [
+        {
+          "id": "nguoi-rao-nguoc.shape",
+          "channel": "shape",
+          "description": "nguoi-rao-nguoc.evidence.shape"
+        },
+        {
+          "id": "nguoi-rao-nguoc.cadence",
+          "channel": "cadence",
+          "description": "nguoi-rao-nguoc.evidence.cadence"
+        },
+        {
+          "id": "nguoi-rao-nguoc.residue",
+          "channel": "residue",
+          "description": "nguoi-rao-nguoc.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-rao-nguoc.behavior",
+      "counterplay": "nguoi-rao-nguoc.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-rao-nguoc",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 0.2
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-rao-nguoc.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.call-reversed",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 5
+      }
+    },
+    {
+      "id": "ke-doi-phieu",
+      "name": "ke-doi-phieu.name",
+      "description": "ke-doi-phieu.description",
+      "assetId": "asset.ke-doi-phieu",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "evidence": [
+        {
+          "id": "ke-doi-phieu.shape",
+          "channel": "shape",
+          "description": "ke-doi-phieu.evidence.shape"
+        },
+        {
+          "id": "ke-doi-phieu.cadence",
+          "channel": "cadence",
+          "description": "ke-doi-phieu.evidence.cadence"
+        },
+        {
+          "id": "ke-doi-phieu.residue",
+          "channel": "residue",
+          "description": "ke-doi-phieu.evidence.residue"
+        }
+      ],
+      "behavior": "ke-doi-phieu.behavior",
+      "counterplay": "ke-doi-phieu.counterplay",
+      "rules": [
+        {
+          "id": "rule.ke-doi-phieu",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ke-doi-phieu.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.receipts-paired",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "holdSeconds": 6
+      }
+    },
+    {
+      "id": "nguoi-don-cho",
+      "name": "nguoi-don-cho.name",
+      "description": "nguoi-don-cho.description",
+      "assetId": "asset.nguoi-don-cho",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "evidence": [
+        {
+          "id": "nguoi-don-cho.shape",
+          "channel": "shape",
+          "description": "nguoi-don-cho.evidence.shape"
+        },
+        {
+          "id": "nguoi-don-cho.cadence",
+          "channel": "cadence",
+          "description": "nguoi-don-cho.evidence.cadence"
+        },
+        {
+          "id": "nguoi-don-cho.residue",
+          "channel": "residue",
+          "description": "nguoi-don-cho.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-don-cho.behavior",
+      "counterplay": "nguoi-don-cho.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-don-cho",
+          "when": [
+            {
+              "fact": "fact.anomaly",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-don-cho.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.stalls-closed",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "holdSeconds": 7
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "khung_mua",
+      "name": "khung_mua.name",
+      "description": "khung_mua.description",
+      "assetId": "asset.khung_mua",
+      "runtimeId": "khung_mua",
+      "mapId": "endless-market",
+      "value": 170,
+      "weightKg": 2.6,
+      "rarity": "Rare",
+      "handling": "khung_mua.handling",
+      "rules": [
+        {
+          "id": "rule.khung_mua",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "guong_ngoai_khung",
+      "name": "guong_ngoai_khung.name",
+      "description": "guong_ngoai_khung.description",
+      "assetId": "asset.guong_ngoai_khung",
+      "runtimeId": "guong_ngoai_khung",
+      "mapId": "endless-market",
+      "value": 181,
+      "weightKg": 2.95,
+      "rarity": "Rare",
+      "handling": "guong_ngoai_khung.handling",
+      "rules": [
+        {
+          "id": "rule.guong_ngoai_khung",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ban_do_tho",
+      "name": "ban_do_tho.name",
+      "description": "ban_do_tho.description",
+      "assetId": "asset.ban_do_tho",
+      "runtimeId": "ban_do_tho",
+      "mapId": "endless-market",
+      "value": 192,
+      "weightKg": 3.3,
+      "rarity": "Rare",
+      "handling": "ban_do_tho.handling",
+      "rules": [
+        {
+          "id": "rule.ban_do_tho",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "con_dau_truot",
+      "name": "con_dau_truot.name",
+      "description": "con_dau_truot.description",
+      "assetId": "asset.con_dau_truot",
+      "runtimeId": "con_dau_truot",
+      "mapId": "endless-market",
+      "value": 203,
+      "weightKg": 3.65,
+      "rarity": "Rare",
+      "handling": "con_dau_truot.handling",
+      "rules": [
+        {
+          "id": "rule.con_dau_truot",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "loa_khong_mang",
+      "name": "loa_khong_mang.name",
+      "description": "loa_khong_mang.description",
+      "assetId": "asset.loa_khong_mang",
+      "runtimeId": "loa_khong_mang",
+      "mapId": "endless-market",
+      "value": 214,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "loa_khong_mang.handling",
+      "rules": [
+        {
+          "id": "rule.loa_khong_mang",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "can_dia_lech",
+      "name": "can_dia_lech.name",
+      "description": "can_dia_lech.description",
+      "assetId": "asset.can_dia_lech",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 70,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "can_dia_lech.handling",
+      "rules": [
+        {
+          "id": "rule.can_dia_lech",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 10,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "gio_dung_vong",
+      "name": "gio_dung_vong.name",
+      "description": "gio_dung_vong.description",
+      "assetId": "asset.gio_dung_vong",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 78,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "gio_dung_vong.handling",
+      "rules": [
+        {
+          "id": "rule.gio_dung_vong",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 11,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hoa_don_moc",
+      "name": "hoa_don_moc.name",
+      "description": "hoa_don_moc.description",
+      "assetId": "asset.hoa_don_moc",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 86,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "hoa_don_moc.handling",
+      "rules": [
+        {
+          "id": "rule.hoa_don_moc",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "muoi_khong_day",
+      "name": "muoi_khong_day.name",
+      "description": "muoi_khong_day.description",
+      "assetId": "asset.muoi_khong_day",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 94,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "muoi_khong_day.handling",
+      "rules": [
+        {
+          "id": "rule.muoi_khong_day",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "thung_da_am",
+      "name": "thung_da_am.name",
+      "description": "thung_da_am.description",
+      "assetId": "asset.thung_da_am",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 102,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "thung_da_am.handling",
+      "rules": [
+        {
+          "id": "rule.thung_da_am",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "quan_vai_gio",
+      "name": "quan_vai_gio.name",
+      "description": "quan_vai_gio.description",
+      "assetId": "asset.quan_vai_gio",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 110,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "quan_vai_gio.handling",
+      "rules": [
+        {
+          "id": "rule.quan_vai_gio",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "tien_go_doi",
+      "name": "tien_go_doi.name",
+      "description": "tien_go_doi.description",
+      "assetId": "asset.tien_go_doi",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 118,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "tien_go_doi.handling",
+      "rules": [
+        {
+          "id": "rule.tien_go_doi",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 16,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "bong_den_quay",
+      "name": "bong_den_quay.name",
+      "description": "bong_den_quay.description",
+      "assetId": "asset.bong_den_quay",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 126,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "bong_den_quay.handling",
+      "rules": [
+        {
+          "id": "rule.bong_den_quay",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 17,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "bang_gia_xoa",
+      "name": "bang_gia_xoa.name",
+      "description": "bang_gia_xoa.description",
+      "assetId": "asset.bang_gia_xoa",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 134,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "bang_gia_xoa.handling",
+      "rules": [
+        {
+          "id": "rule.bang_gia_xoa",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 18,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chai_mua_dem",
+      "name": "chai_mua_dem.name",
+      "description": "chai_mua_dem.description",
+      "assetId": "asset.chai_mua_dem",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 142,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "chai_mua_dem.handling",
+      "rules": [
+        {
+          "id": "rule.chai_mua_dem",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "pressure",
+              "target": "room",
+              "amount": 2,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 19,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "khay_tra_thieu",
+      "name": "khay_tra_thieu.name",
+      "description": "khay_tra_thieu.description",
+      "assetId": "asset.khay_tra_thieu",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 150,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "khay_tra_thieu.handling",
+      "rules": [
+        {
+          "id": "rule.khay_tra_thieu",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 20,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "quat_mui_cho",
+      "name": "quat_mui_cho.name",
+      "description": "quat_mui_cho.description",
+      "assetId": "asset.quat_mui_cho",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "value": 158,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "quat_mui_cho.handling",
+      "rules": [
+        {
+          "id": "rule.quat_mui_cho",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 21,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "balance-clamp",
+      "name": "balance-clamp.name",
+      "description": "balance-clamp.description",
+      "assetId": "asset.balance-clamp",
+      "runtimeId": null,
+      "purpose": "balance-clamp.purpose",
+      "limitation": "balance-clamp.limitation",
+      "charges": 4,
+      "rules": [
+        {
+          "id": "rule.balance-clamp",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "stabilize",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "receipt-reader",
+      "name": "receipt-reader.name",
+      "description": "receipt-reader.description",
+      "assetId": "asset.receipt-reader",
+      "runtimeId": null,
+      "purpose": "receipt-reader.purpose",
+      "limitation": "receipt-reader.limitation",
+      "charges": 6,
+      "rules": [
+        {
+          "id": "rule.receipt-reader",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "call-baffle",
+      "name": "call-baffle.name",
+      "description": "call-baffle.description",
+      "assetId": "asset.call-baffle",
+      "runtimeId": null,
+      "purpose": "call-baffle.purpose",
+      "limitation": "call-baffle.limitation",
+      "charges": 3,
+      "rules": [
+        {
+          "id": "rule.call-baffle",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "missions": [
+    {
+      "id": "market-balance",
+      "name": "market-balance.name",
+      "description": "market-balance.description",
+      "assetId": "asset.market-balance",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-balance.briefing",
+      "resolution": "market-balance.resolution",
+      "objectives": [
+        {
+          "id": "market-balance.primary",
+          "description": "market-balance.objective",
+          "kind": "capture",
+          "targetId": "ba-can-bong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-balance.extract",
+          "description": "market-balance.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 100,
+        "research": 10
+      }
+    },
+    {
+      "id": "market-receipt",
+      "name": "market-receipt.name",
+      "description": "market-receipt.description",
+      "assetId": "asset.market-receipt",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-receipt.briefing",
+      "resolution": "market-receipt.resolution",
+      "objectives": [
+        {
+          "id": "market-receipt.primary",
+          "description": "market-receipt.objective",
+          "kind": "identify",
+          "targetId": "ke-doi-phieu",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-receipt.extract",
+          "description": "market-receipt.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 110,
+        "research": 10
+      }
+    },
+    {
+      "id": "market-cold",
+      "name": "market-cold.name",
+      "description": "market-cold.description",
+      "assetId": "asset.market-cold",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-cold.briefing",
+      "resolution": "market-cold.resolution",
+      "objectives": [
+        {
+          "id": "market-cold.primary",
+          "description": "market-cold.objective",
+          "kind": "survey",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-cold.extract",
+          "description": "market-cold.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 120,
+        "research": 10
+      }
+    },
+    {
+      "id": "market-call",
+      "name": "market-call.name",
+      "description": "market-call.description",
+      "assetId": "asset.market-call",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-call.briefing",
+      "resolution": "market-call.resolution",
+      "objectives": [
+        {
+          "id": "market-call.primary",
+          "description": "market-call.objective",
+          "kind": "capture",
+          "targetId": "nguoi-rao-nguoc",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-call.extract",
+          "description": "market-call.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 130,
+        "research": 10
+      }
+    },
+    {
+      "id": "market-closure",
+      "name": "market-closure.name",
+      "description": "market-closure.description",
+      "assetId": "asset.market-closure",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-closure.briefing",
+      "resolution": "market-closure.resolution",
+      "objectives": [
+        {
+          "id": "market-closure.primary",
+          "description": "market-closure.objective",
+          "kind": "stabilize",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-closure.extract",
+          "description": "market-closure.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 140,
+        "research": 5
+      }
+    },
+    {
+      "id": "market-scale",
+      "name": "market-scale.name",
+      "description": "market-scale.description",
+      "assetId": "asset.market-scale",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-scale.briefing",
+      "resolution": "market-scale.resolution",
+      "objectives": [
+        {
+          "id": "market-scale.primary",
+          "description": "market-scale.objective",
+          "kind": "recover",
+          "targetId": "can_dia_lech",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-scale.extract",
+          "description": "market-scale.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 150,
+        "research": 5
+      }
+    },
+    {
+      "id": "market-basket",
+      "name": "market-basket.name",
+      "description": "market-basket.description",
+      "assetId": "asset.market-basket",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "market-basket.briefing",
+      "resolution": "market-basket.resolution",
+      "objectives": [
+        {
+          "id": "market-basket.primary",
+          "description": "market-basket.objective",
+          "kind": "recover",
+          "targetId": "gio_dung_vong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "market-basket.extract",
+          "description": "market-basket.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 160,
+        "research": 5
+      }
+    },
+    {
+      "id": "story-market-scale",
+      "name": "story-market-scale.name",
+      "description": "story-market-scale.description",
+      "assetId": "asset.story-market-scale",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-school-debt"],
+      "briefing": "story-market-scale.briefing",
+      "resolution": "story-market-scale.resolution",
+      "objectives": [
+        {
+          "id": "story-market-scale.survey",
+          "description": "story-market-scale.survey.label",
+          "kind": "survey",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-market-scale.recover",
+          "description": "story-market-scale.recover.label",
+          "kind": "recover",
+          "targetId": "khung_mua",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-market-scale.extract",
+          "description": "story-market-scale.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    },
+    {
+      "id": "story-market-return",
+      "name": "story-market-return.name",
+      "description": "story-market-return.description",
+      "assetId": "asset.story-market-return",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-market-scale"],
+      "briefing": "story-market-return.briefing",
+      "resolution": "story-market-return.resolution",
+      "objectives": [
+        {
+          "id": "story-market-return.survey",
+          "description": "story-market-return.survey.label",
+          "kind": "survey",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-market-return.recover",
+          "description": "story-market-return.recover.label",
+          "kind": "recover",
+          "targetId": "guong_ngoai_khung",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-market-return.extract",
+          "description": "story-market-return.extract.label",
+          "kind": "extract",
+          "targetId": "endless-market",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event.price-wind",
+      "name": "event.price-wind.name",
+      "description": "event.price-wind.description",
+      "assetId": "asset.event.price-wind",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "warning": "event.price-wind.warning",
+      "response": "event.price-wind.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.price-wind",
+        "when": [
+          {
+            "fact": "fact.moving",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "waypoint",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.scale-surge",
+      "name": "event.scale-surge.name",
+      "description": "event.scale-surge.description",
+      "assetId": "asset.event.scale-surge",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "warning": "event.scale-surge.warning",
+      "response": "event.scale-surge.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.scale-surge",
+        "when": [
+          {
+            "fact": "fact.carried",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "cargo-mass",
+            "target": "cargo",
+            "amount": 1.4,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.vendor-chorus",
+      "name": "event.vendor-chorus.name",
+      "description": "event.vendor-chorus.description",
+      "assetId": "asset.event.vendor-chorus",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "warning": "event.vendor-chorus.warning",
+      "response": "event.vendor-chorus.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.vendor-chorus",
+        "when": [
+          {
+            "fact": "fact.device-active",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "echo",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.awning-shade",
+      "name": "event.awning-shade.name",
+      "description": "event.awning-shade.description",
+      "assetId": "asset.event.awning-shade",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "warning": "event.awning-shade.warning",
+      "response": "event.awning-shade.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.awning-shade",
+        "when": [
+          {
+            "fact": "fact.light",
+            "op": "gte",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "kind": "dim",
+            "target": "room",
+            "amount": 0.35,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.late-customer",
+      "name": "event.late-customer.name",
+      "description": "event.late-customer.description",
+      "assetId": "asset.event.late-customer",
+      "runtimeId": null,
+      "mapId": "endless-market",
+      "warning": "event.late-customer.warning",
+      "response": "event.late-customer.response",
+      "minimumWarningSeconds": 3,
+      "tier": "unstable",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.late-customer",
+        "when": [
+          {
+            "fact": "fact.anomaly",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "decoy",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor.market-awning",
+      "name": "decor.market-awning.name",
+      "description": "decor.market-awning.description",
+      "assetId": "asset.decor.market-awning",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "wall",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.bamboo-basket",
+      "name": "decor.bamboo-basket.name",
+      "description": "decor.bamboo-basket.description",
+      "assetId": "asset.decor.bamboo-basket",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "floor",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.token-tree",
+      "name": "decor.token-tree.name",
+      "description": "decor.token-tree.description",
+      "assetId": "asset.decor.token-tree",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "table",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.scale-display",
+      "name": "decor.scale-display.name",
+      "description": "decor.scale-display.description",
+      "assetId": "asset.decor.scale-display",
+      "runtimeId": null,
+      "area": "vault",
+      "placement": "table",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.cloth-rug",
+      "name": "decor.cloth-rug.name",
+      "description": "decor.cloth-rug.description",
+      "assetId": "asset.decor.cloth-rug",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "floor",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.price-mosaic",
+      "name": "decor.price-mosaic.name",
+      "description": "decor.price-mosaic.description",
+      "assetId": "asset.decor.price-mosaic",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "wall",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.oil-lamp-case",
+      "name": "decor.oil-lamp-case.name",
+      "description": "decor.oil-lamp-case.description",
+      "assetId": "asset.decor.oil-lamp-case",
+      "runtimeId": null,
+      "area": "research",
+      "placement": "floor",
+      "unlockMissionId": "story-market-scale"
+    },
+    {
+      "id": "decor.vendor-bell-frame",
+      "name": "decor.vendor-bell-frame.name",
+      "description": "decor.vendor-bell-frame.description",
+      "assetId": "asset.decor.vendor-bell-frame",
+      "runtimeId": null,
+      "area": "operations",
+      "placement": "wall",
+      "unlockMissionId": "story-market-scale"
+    }
+  ],
+  "strings": {
+    "vi": {
+      "fact.balance-settled.description": "Đặt đồ lên cân trước khi đổi lối quầy; chênh lệch làm kiện hàng nặng tạm thời.",
+      "endless-market.name": "Chợ Đêm Vô Tận",
+      "endless-market.description": "Đặt đồ lên cân trước khi đổi lối quầy; chênh lệch làm kiện hàng nặng tạm thời.",
+      "endless-market.materials": "Bạt dầu, giỏ tre, bảng giá viết bằng dấu cân; ánh đèn nằm dưới quầy.",
+      "endless-market.landmark.0": "Cân hàng có hai đĩa cùng nằm một phía",
+      "endless-market.landmark.1": "Quầy đóng cửa vẫn có hàng người xếp bóng",
+      "endless-market.clue.0": "Sổ nợ tính bằng số bước từ quầy tới cổng.",
+      "endless-market.clue.1": "Phiếu lạnh ghi nhiệt độ của người giao hàng thay vì hàng hóa.",
+      "endless-market.clue.2": "Ghế cuối dãy được đặt thêm mỗi lần một quầy biến mất.",
+      "endless-market.mechanic": "Đặt đồ lên cân trước khi đổi lối quầy; chênh lệch làm kiện hàng nặng tạm thời.",
+      "endless-market.fallback.name": "Tuyến rút dự phòng có cọc cố định",
+      "endless-market.special.name": "Cửa giao hàng sau khi chốt cân",
+      "fact.shadow-balanced.description": "Đặt một vật đối trọng lên đĩa rỗng rồi bỏ tay khỏi cân.",
+      "ba-can-bong.name": "Bà Cân Bóng",
+      "ba-can-bong.description": "Cân bóng đồ đang mang; càng chồng nhiều kiện càng kéo chậm người.",
+      "ba-can-bong.behavior": "Cân bóng đồ đang mang; càng chồng nhiều kiện càng kéo chậm người.",
+      "ba-can-bong.counterplay": "Đặt một vật đối trọng lên đĩa rỗng rồi bỏ tay khỏi cân.",
+      "ba-can-bong.capture": "Đặt một vật đối trọng lên đĩa rỗng rồi bỏ tay khỏi cân.",
+      "ba-can-bong.evidence.shape": "Bóng tay nâng hai đĩa một phía",
+      "ba-can-bong.evidence.cadence": "Cân kêu dù không đặt đồ",
+      "ba-can-bong.evidence.residue": "Bột cân tụ thành số âm",
+      "fact.call-reversed.description": "Phát lại nhịp rao theo chiều đúng bằng máy phát.",
+      "nguoi-rao-nguoc.name": "Người Rao Ngược",
+      "nguoi-rao-nguoc.description": "Rao từ cuối câu về đầu; đi theo âm sẽ vòng về quầy cũ.",
+      "nguoi-rao-nguoc.behavior": "Rao từ cuối câu về đầu; đi theo âm sẽ vòng về quầy cũ.",
+      "nguoi-rao-nguoc.counterplay": "Phát lại nhịp rao theo chiều đúng bằng máy phát.",
+      "nguoi-rao-nguoc.capture": "Phát lại nhịp rao theo chiều đúng bằng máy phát.",
+      "nguoi-rao-nguoc.evidence.shape": "Miệng bóng mở sau lời rao",
+      "nguoi-rao-nguoc.evidence.cadence": "Lời rao chạy từ cuối về đầu",
+      "nguoi-rao-nguoc.evidence.residue": "Mực giá tạo vệt đọc ngược",
+      "fact.receipts-paired.description": "Ghép hai nửa phiếu ở cùng bàn đối chiếu.",
+      "ke-doi-phieu.name": "Kẻ Đổi Phiếu",
+      "ke-doi-phieu.description": "Đổi dấu trên phiếu thu ở hai quầy và bám theo người giữ phiếu lẻ.",
+      "ke-doi-phieu.behavior": "Đổi dấu trên phiếu thu ở hai quầy và bám theo người giữ phiếu lẻ.",
+      "ke-doi-phieu.counterplay": "Ghép hai nửa phiếu ở cùng bàn đối chiếu.",
+      "ke-doi-phieu.capture": "Ghép hai nửa phiếu ở cùng bàn đối chiếu.",
+      "ke-doi-phieu.evidence.shape": "Bóng phiếu chỉ có một nửa",
+      "ke-doi-phieu.evidence.cadence": "Giấy sột soạt xen hai nhịp gõ",
+      "ke-doi-phieu.evidence.residue": "Dấu mực trùng ở hai quầy",
+      "fact.stalls-closed.description": "Đóng ba biển quầy theo thứ tự dấu chổi, giữ đèn cổng sáng.",
+      "nguoi-don-cho.name": "Người Dọn Chợ",
+      "nguoi-don-cho.description": "Thu đèn quầy còn mở, dồn bầy di cư về lối giao hàng.",
+      "nguoi-don-cho.behavior": "Thu đèn quầy còn mở, dồn bầy di cư về lối giao hàng.",
+      "nguoi-don-cho.counterplay": "Đóng ba biển quầy theo thứ tự dấu chổi, giữ đèn cổng sáng.",
+      "nguoi-don-cho.capture": "Đóng ba biển quầy theo thứ tự dấu chổi, giữ đèn cổng sáng.",
+      "nguoi-don-cho.evidence.shape": "Bóng chổi không chạm sàn",
+      "nguoi-don-cho.evidence.cadence": "Tiếng chổi đi trước tiếng bước",
+      "nguoi-don-cho.evidence.residue": "Bụi chợ tạo ba vạch đóng",
+      "khung_mua.name": "Khung Mưa",
+      "khung_mua.description": "Khung không giữ tranh, chỉ giữ bóng của một cơn mưa chưa tới.",
+      "khung_mua.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "guong_ngoai_khung.name": "Gương Ngoài Khung",
+      "guong_ngoai_khung.description": "Mặt gương vẫn nằm trong khung, còn ánh sáng rơi ra ngoài.",
+      "guong_ngoai_khung.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "ban_do_tho.name": "Bản Đồ Thở",
+      "ban_do_tho.description": "Những nếp giấy thở dài và gọi một bước chân không thuộc người mang.",
+      "ban_do_tho.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "con_dau_truot.name": "Con Dấu Trượt",
+      "con_dau_truot.description": "Mỗi lần chớp mắt con dấu đã nằm ở chỗ khác trong cùng góc phòng.",
+      "con_dau_truot.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "loa_khong_mang.name": "Loa Không Màng",
+      "loa_khong_mang.description": "Chiếc loa không còn màng vẫn phát một âm chuẩn khiến máy dò lạc số.",
+      "loa_khong_mang.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "can_dia_lech.name": "Cân đĩa lệch",
+      "can_dia_lech.description": "Khóa hai đĩa trước khi nhấc, tránh đổi lực mang.",
+      "can_dia_lech.handling": "Khóa hai đĩa trước khi nhấc, tránh đổi lực mang.",
+      "gio_dung_vong.name": "Giỏ đựng vọng",
+      "gio_dung_vong.description": "Lót đáy vải để không phát tiếng quầy cũ.",
+      "gio_dung_vong.handling": "Lót đáy vải để không phát tiếng quầy cũ.",
+      "hoa_don_moc.name": "Hóa đơn mốc",
+      "hoa_don_moc.description": "Ép phẳng phiếu trước khi đánh dấu đường.",
+      "hoa_don_moc.handling": "Ép phẳng phiếu trước khi đánh dấu đường.",
+      "muoi_khong_day.name": "Muôi không đáy",
+      "muoi_khong_day.description": "Mang úp để bóng muôi không gọi khách giả.",
+      "muoi_khong_day.handling": "Mang úp để bóng muôi không gọi khách giả.",
+      "thung_da_am.name": "Thùng đá ấm",
+      "thung_da_am.description": "Đặt cách thiết bị đang chạy một sải tay.",
+      "thung_da_am.handling": "Đặt cách thiết bị đang chạy một sải tay.",
+      "quan_vai_gio.name": "Cuộn vải gió",
+      "quan_vai_gio.description": "Buộc hai đầu vải để không kéo lệch kiện bên cạnh.",
+      "quan_vai_gio.handling": "Buộc hai đầu vải để không kéo lệch kiện bên cạnh.",
+      "tien_go_doi.name": "Tiền gỗ đôi",
+      "tien_go_doi.description": "Xếp đủ đôi, tránh tiếng gõ gọi Kẻ Đổi Phiếu.",
+      "tien_go_doi.handling": "Xếp đủ đôi, tránh tiếng gõ gọi Kẻ Đổi Phiếu.",
+      "bong_den_quay.name": "Bóng đèn quầy",
+      "bong_den_quay.description": "Đậy trong giỏ mờ để bảo toàn ánh đèn cổng.",
+      "bong_den_quay.handling": "Đậy trong giỏ mờ để bảo toàn ánh đèn cổng.",
+      "bang_gia_xoa.name": "Bảng giá xóa",
+      "bang_gia_xoa.description": "Đọc mặt hông trước khi đặt; mặt trống hút mốc.",
+      "bang_gia_xoa.handling": "Đọc mặt hông trước khi đặt; mặt trống hút mốc.",
+      "chai_mua_dem.name": "Chai mưa đêm",
+      "chai_mua_dem.description": "Không chạy khi cầm vì bóng nước tạo áp lực.",
+      "chai_mua_dem.handling": "Không chạy khi cầm vì bóng nước tạo áp lực.",
+      "khay_tra_thieu.name": "Khay trà thiếu",
+      "khay_tra_thieu.description": "Chèn ô chén thiếu bằng vải khi vận chuyển.",
+      "khay_tra_thieu.handling": "Chèn ô chén thiếu bằng vải khi vận chuyển.",
+      "quat_mui_cho.name": "Quạt mùi chợ",
+      "quat_mui_cho.description": "Gập quạt ở ngã rẽ để tiếng rao không đổi hướng.",
+      "quat_mui_cho.handling": "Gập quạt ở ngã rẽ để tiếng rao không đổi hướng.",
+      "balance-clamp.name": "Kẹp khóa cân",
+      "balance-clamp.description": "Ổn định lực kiện trên bàn cân.",
+      "balance-clamp.purpose": "Ổn định lực kiện trên bàn cân.",
+      "balance-clamp.limitation": "Phải đặt kiện xuống trước, không dùng khi đang mang.",
+      "receipt-reader.name": "Máy ghép phiếu",
+      "receipt-reader.description": "Hiện nét đối chiếu hai nửa phiếu.",
+      "receipt-reader.purpose": "Hiện nét đối chiếu hai nửa phiếu.",
+      "receipt-reader.limitation": "Cần đủ hai nửa phiếu thật.",
+      "call-baffle.name": "Tấm chắn lời rao",
+      "call-baffle.description": "Hạ âm vọng quầy trong vùng nhỏ.",
+      "call-baffle.purpose": "Hạ âm vọng quầy trong vùng nhỏ.",
+      "call-baffle.limitation": "Không chặn tiếng bước chân ngoài vùng đặt.",
+      "event.price-wind.name": "Gió bảng giá",
+      "event.price-wind.description": "Bảng giá rung hướng về quầy còn nợ, dựng mốc đường giả.",
+      "event.price-wind.warning": "Bảng giá lật cạnh có ký hiệu gió.",
+      "event.price-wind.response": "Theo hàng cọc giao nhận cố định.",
+      "event.scale-surge.name": "Cân tăng bóng",
+      "event.scale-surge.description": "Bóng cân chạm kiện làm lực mang tăng ngắn hạn.",
+      "event.scale-surge.warning": "Vạch cân vươn ra sàn.",
+      "event.scale-surge.response": "Đặt kiện ngoài vòng cân trước khi di chuyển.",
+      "event.vendor-chorus.name": "Dàn rao vắng",
+      "event.vendor-chorus.description": "Nhiều quầy phát cùng một lời rao để kéo bầy di cư.",
+      "event.vendor-chorus.warning": "Các bảng quầy cùng sáng viền tĩnh.",
+      "event.vendor-chorus.response": "Cắt máy phát và sang lối giao hàng.",
+      "event.awning-shade.name": "Bạt che đêm",
+      "event.awning-shade.description": "Bóng bạt phủ xuống làm đèn yếu; vật lý mái không thay đổi.",
+      "event.awning-shade.warning": "Mép bạt hiện đường viền xuống thấp.",
+      "event.awning-shade.response": "Đi dưới dải sáng nền cố định.",
+      "event.late-customer.name": "Khách mua muộn",
+      "event.late-customer.description": "Một bóng khách xếp hàng cuối quầy lạnh rồi tan.",
+      "event.late-customer.warning": "Phiếu hàng nổi lên trước mặt quầy.",
+      "event.late-customer.response": "Không đặt hàng thật vào tay bóng.",
+      "market-balance.name": "Phiếu cân thiếu bóng",
+      "market-balance.description": "Cân lại bóng kiện để tách Bà Cân Bóng khỏi lối hàng.",
+      "market-balance.briefing": "Cân lại bóng kiện để tách Bà Cân Bóng khỏi lối hàng.",
+      "market-balance.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-balance.objective": "Cân lại bóng kiện để tách Bà Cân Bóng khỏi lối hàng.",
+      "market-balance.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "market-receipt.name": "Hai nửa một khoản nợ",
+      "market-receipt.description": "Ghép phiếu hai quầy để theo dấu Kẻ Đổi Phiếu.",
+      "market-receipt.briefing": "Ghép phiếu hai quầy để theo dấu Kẻ Đổi Phiếu.",
+      "market-receipt.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-receipt.objective": "Ghép phiếu hai quầy để theo dấu Kẻ Đổi Phiếu.",
+      "market-receipt.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "market-cold.name": "Nhiệt độ người giao",
+      "market-cold.description": "Đối chiếu phiếu lạnh với sổ người giao hàng.",
+      "market-cold.briefing": "Đối chiếu phiếu lạnh với sổ người giao hàng.",
+      "market-cold.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-cold.objective": "Đối chiếu phiếu lạnh với sổ người giao hàng.",
+      "market-cold.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "market-call.name": "Lời rao thuận chiều",
+      "market-call.description": "Ghi lời rao ngược và phát lại nhịp thuận để thu phục.",
+      "market-call.briefing": "Ghi lời rao ngược và phát lại nhịp thuận để thu phục.",
+      "market-call.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-call.objective": "Ghi lời rao ngược và phát lại nhịp thuận để thu phục.",
+      "market-call.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "market-closure.name": "Đóng quầy cuối đêm",
+      "market-closure.description": "Đóng biển quầy theo dấu chổi để bảo vệ tuyến cổng.",
+      "market-closure.briefing": "Đóng biển quầy theo dấu chổi để bảo vệ tuyến cổng.",
+      "market-closure.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-closure.objective": "Đóng biển quầy theo dấu chổi để bảo vệ tuyến cổng.",
+      "market-closure.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "market-scale.name": "Cân cần kiểm định",
+      "market-scale.description": "Khóa đĩa cân lệch trước khi chuyển lên xe bàn giao.",
+      "market-scale.briefing": "Khóa đĩa cân lệch trước khi chuyển lên xe bàn giao.",
+      "market-scale.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-scale.objective": "Khóa đĩa cân lệch trước khi chuyển lên xe bàn giao.",
+      "market-scale.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "market-basket.name": "Giỏ giữ tiếng rao",
+      "market-basket.description": "Lót giỏ vọng để mang mẫu qua lối quầy đang ngủ.",
+      "market-basket.briefing": "Lót giỏ vọng để mang mẫu qua lối quầy đang ngủ.",
+      "market-basket.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "market-basket.objective": "Lót giỏ vọng để mang mẫu qua lối quầy đang ngủ.",
+      "market-basket.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "story-market-scale.name": "Hồ sơ 05: Món nợ của hành lang",
+      "story-market-scale.description": "Người mua trên hóa đơn là hành lang tầng 13.",
+      "story-market-scale.briefing": "Người mua trên hóa đơn là hành lang tầng 13.",
+      "story-market-scale.resolution": "Người mua trên hóa đơn là hành lang tầng 13. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-market-scale.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-market-scale.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-market-scale.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "story-market-return.name": "Hồ sơ 06: Giao hàng tới tầng chưa xây",
+      "story-market-return.description": "Phiếu giao lạnh ghi số van bơm thay địa chỉ.",
+      "story-market-return.briefing": "Phiếu giao lạnh ghi số van bơm thay địa chỉ.",
+      "story-market-return.resolution": "Phiếu giao lạnh ghi số van bơm thay địa chỉ. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-market-return.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-market-return.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-market-return.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "decor.market-awning.name": "Mái bạt bàn trà",
+      "decor.market-awning.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.bamboo-basket.name": "Giỏ mây tre",
+      "decor.bamboo-basket.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.token-tree.name": "Cây phiếu gỗ",
+      "decor.token-tree.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.scale-display.name": "Cân trưng bày",
+      "decor.scale-display.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.cloth-rug.name": "Thảm vải quầy",
+      "decor.cloth-rug.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.price-mosaic.name": "Tranh bảng giá",
+      "decor.price-mosaic.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.oil-lamp-case.name": "Tủ đèn dầu",
+      "decor.oil-lamp-case.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "decor.vendor-bell-frame.name": "Khung chuông rao",
+      "decor.vendor-bell-frame.description": "Vật trưng bày lưu dấu cuộc điều tra tại Chợ Đêm Vô Tận. Không tăng chỉ số chiến đấu.",
+      "endless-market.area.gate": "Cổng",
+      "endless-market.area.produce": "Quầy rau",
+      "endless-market.area.scale": "Bàn cân",
+      "endless-market.area.cloth": "Quầy vải",
+      "endless-market.area.coldstore": "Kho lạnh",
+      "endless-market.area.foodcourt": "Dãy ăn đêm",
+      "endless-market.area.loading": "Cửa giao hàng",
+      "endless-market.area.alley": "Ngõ quầy",
+      "endless-market.area.extraction": "Điểm rút"
+    },
+    "en": {
+      "fact.balance-settled.description": "Weigh cargo before changing stall lanes; imbalance temporarily increases its carrying mass.",
+      "endless-market.name": "The Endless Night Market",
+      "endless-market.description": "Weigh cargo before changing stall lanes; imbalance temporarily increases its carrying mass.",
+      "endless-market.materials": "Oilcloth awnings, bamboo baskets and prices written as balance marks; lamps glow beneath stalls.",
+      "endless-market.landmark.0": "A scale with both pans on one side",
+      "endless-market.landmark.1": "A closed stall with a queue made of shadows",
+      "endless-market.clue.0": "Debt is counted in steps between the stall and the gate.",
+      "endless-market.clue.1": "Cold-room slips record courier temperatures instead of goods.",
+      "endless-market.clue.2": "A chair was added to the last row whenever a stall disappeared.",
+      "endless-market.mechanic": "Weigh cargo before changing stall lanes; imbalance temporarily increases its carrying mass.",
+      "endless-market.fallback.name": "Fixed-post fallback route",
+      "endless-market.special.name": "Loading shutter after balancing the ledger",
+      "fact.shadow-balanced.description": "Place a counterweight on the empty pan and release the scale.",
+      "ba-can-bong.name": "The Shadow Weigher",
+      "ba-can-bong.description": "Weighs cargo shadows and slows overloaded carriers.",
+      "ba-can-bong.behavior": "Weighs cargo shadows and slows overloaded carriers.",
+      "ba-can-bong.counterplay": "Place a counterweight on the empty pan and release the scale.",
+      "ba-can-bong.capture": "Place a counterweight on the empty pan and release the scale.",
+      "ba-can-bong.evidence.shape": "A hand shadow holds both pans on one side",
+      "ba-can-bong.evidence.cadence": "The scale rings with no load",
+      "ba-can-bong.evidence.residue": "Scale powder forms negative numerals",
+      "fact.call-reversed.description": "Replay the cadence forward through the emitter.",
+      "nguoi-rao-nguoc.name": "The Reverse Hawker",
+      "nguoi-rao-nguoc.description": "Hawks sentences backward; following the voice returns to the same stall.",
+      "nguoi-rao-nguoc.behavior": "Hawks sentences backward; following the voice returns to the same stall.",
+      "nguoi-rao-nguoc.counterplay": "Replay the cadence forward through the emitter.",
+      "nguoi-rao-nguoc.capture": "Replay the cadence forward through the emitter.",
+      "nguoi-rao-nguoc.evidence.shape": "The mouth opens after the call",
+      "nguoi-rao-nguoc.evidence.cadence": "Calls run from ending to beginning",
+      "nguoi-rao-nguoc.evidence.residue": "Price ink trails read backward",
+      "fact.receipts-paired.description": "Match both receipt halves on the reconciliation table.",
+      "ke-doi-phieu.name": "The Token Exchanger",
+      "ke-doi-phieu.description": "Swaps receipt marks between stalls and follows unmatched receipts.",
+      "ke-doi-phieu.behavior": "Swaps receipt marks between stalls and follows unmatched receipts.",
+      "ke-doi-phieu.counterplay": "Match both receipt halves on the reconciliation table.",
+      "ke-doi-phieu.capture": "Match both receipt halves on the reconciliation table.",
+      "ke-doi-phieu.evidence.shape": "A receipt shadow has only one half",
+      "ke-doi-phieu.evidence.cadence": "Paper rustles between paired knocks",
+      "ke-doi-phieu.evidence.residue": "Ink marks match across two stalls",
+      "fact.stalls-closed.description": "Close three stall signs in broom-mark order while keeping the gate lamp lit.",
+      "nguoi-don-cho.name": "The Closing Sweeper",
+      "nguoi-don-cho.description": "Collects lamps from open stalls and herds migrants toward loading lanes.",
+      "nguoi-don-cho.behavior": "Collects lamps from open stalls and herds migrants toward loading lanes.",
+      "nguoi-don-cho.counterplay": "Close three stall signs in broom-mark order while keeping the gate lamp lit.",
+      "nguoi-don-cho.capture": "Close three stall signs in broom-mark order while keeping the gate lamp lit.",
+      "nguoi-don-cho.evidence.shape": "The broom shadow never touches the floor",
+      "nguoi-don-cho.evidence.cadence": "Sweeps precede footsteps",
+      "nguoi-don-cho.evidence.residue": "Market dust forms three closure strokes",
+      "khung_mua.name": "Rain Frame",
+      "khung_mua.description": "It holds no picture, only the image of rain that has yet to arrive.",
+      "khung_mua.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "guong_ngoai_khung.name": "Unframed Reflection",
+      "guong_ngoai_khung.description": "The glass stays in its frame while its light falls outside.",
+      "guong_ngoai_khung.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "ban_do_tho.name": "Breathing Map",
+      "ban_do_tho.description": "Paper folds sigh, calling a footstep that belongs to no carrier.",
+      "ban_do_tho.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "con_dau_truot.name": "Slipping Seal",
+      "con_dau_truot.description": "Between glances the stamp slips to another place within the same corner.",
+      "con_dau_truot.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "loa_khong_mang.name": "Membraneless Speaker",
+      "loa_khong_mang.description": "A speaker without a diaphragm emits a reference tone that unsettles detectors.",
+      "loa_khong_mang.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "can_dia_lech.name": "Crooked market scale",
+      "can_dia_lech.description": "Lock both pans before lifting to prevent mass shifts.",
+      "can_dia_lech.handling": "Lock both pans before lifting to prevent mass shifts.",
+      "gio_dung_vong.name": "Echo basket",
+      "gio_dung_vong.description": "Line the bottom with cloth to quiet old-stall calls.",
+      "gio_dung_vong.handling": "Line the bottom with cloth to quiet old-stall calls.",
+      "hoa_don_moc.name": "Moss receipt",
+      "hoa_don_moc.description": "Flatten the receipt before placing waymarks.",
+      "hoa_don_moc.handling": "Flatten the receipt before placing waymarks.",
+      "muoi_khong_day.name": "Bottomless ladle",
+      "muoi_khong_day.description": "Carry it upside down to stop its shadow calling false customers.",
+      "muoi_khong_day.handling": "Carry it upside down to stop its shadow calling false customers.",
+      "thung_da_am.name": "Warm ice chest",
+      "thung_da_am.description": "Keep it an arm’s length from operating equipment.",
+      "thung_da_am.handling": "Keep it an arm’s length from operating equipment.",
+      "quan_vai_gio.name": "Wind cloth roll",
+      "quan_vai_gio.description": "Tie both ends to prevent it dragging nearby cargo.",
+      "quan_vai_gio.handling": "Tie both ends to prevent it dragging nearby cargo.",
+      "tien_go_doi.name": "Paired wooden tokens",
+      "tien_go_doi.description": "Stack matched pairs to avoid calling the Token Exchanger.",
+      "tien_go_doi.handling": "Stack matched pairs to avoid calling the Token Exchanger.",
+      "bong_den_quay.name": "Stall bulb",
+      "bong_den_quay.description": "Cover it with a shaded basket to preserve gate lighting.",
+      "bong_den_quay.handling": "Cover it with a shaded basket to preserve gate lighting.",
+      "bang_gia_xoa.name": "Erased price board",
+      "bang_gia_xoa.description": "Read its edge before placing it; the blank face attracts waymarks.",
+      "bang_gia_xoa.handling": "Read its edge before placing it; the blank face attracts waymarks.",
+      "chai_mua_dem.name": "Night rain bottle",
+      "chai_mua_dem.description": "Walk while carrying; running stirs pressure in its water shadow.",
+      "chai_mua_dem.handling": "Walk while carrying; running stirs pressure in its water shadow.",
+      "khay_tra_thieu.name": "Incomplete tea tray",
+      "khay_tra_thieu.description": "Fill the missing cup space with cloth during transport.",
+      "khay_tra_thieu.handling": "Fill the missing cup space with cloth during transport.",
+      "quat_mui_cho.name": "Market scent fan",
+      "quat_mui_cho.description": "Fold it at junctions so stall calls do not change direction.",
+      "quat_mui_cho.handling": "Fold it at junctions so stall calls do not change direction.",
+      "balance-clamp.name": "Scale locking clamp",
+      "balance-clamp.description": "Stabilize cargo force on a scale.",
+      "balance-clamp.purpose": "Stabilize cargo force on a scale.",
+      "balance-clamp.limitation": "Cargo must be deposited; cannot operate while carrying.",
+      "receipt-reader.name": "Receipt matcher",
+      "receipt-reader.description": "Reveal matching lines on receipt halves.",
+      "receipt-reader.purpose": "Reveal matching lines on receipt halves.",
+      "receipt-reader.limitation": "Requires both physical receipt halves.",
+      "call-baffle.name": "Hawker baffle",
+      "call-baffle.description": "Reduce stall echoes in a small area.",
+      "call-baffle.purpose": "Reduce stall echoes in a small area.",
+      "call-baffle.limitation": "Does not block footsteps outside its area.",
+      "event.price-wind.name": "Price-board wind",
+      "event.price-wind.description": "Price boards point toward an unsettled stall and project false waymarks.",
+      "event.price-wind.warning": "Boards turn edge-on beside a wind symbol.",
+      "event.price-wind.response": "Follow the fixed delivery posts.",
+      "event.scale-surge.name": "Scale shadow surge",
+      "event.scale-surge.description": "A scale shadow touches cargo and briefly increases carrying mass.",
+      "event.scale-surge.warning": "Scale marks extend onto the floor.",
+      "event.scale-surge.response": "Set cargo outside the scale ring before moving.",
+      "event.vendor-chorus.name": "Empty vendor chorus",
+      "event.vendor-chorus.description": "Stalls repeat one call to draw migrant spirits.",
+      "event.vendor-chorus.warning": "Stall boards gain steady outlines together.",
+      "event.vendor-chorus.response": "Switch off emitters and use the loading lane.",
+      "event.awning-shade.name": "Night awning",
+      "event.awning-shade.description": "Awning shadows dim lamps without changing physical roofing.",
+      "event.awning-shade.warning": "The awning edge gains a low outline.",
+      "event.awning-shade.response": "Use the fixed floor-light strip.",
+      "event.late-customer.name": "Late customer",
+      "event.late-customer.description": "A customer silhouette queues at the cold stall and dissolves.",
+      "event.late-customer.warning": "A queue slip appears in front of the stall.",
+      "event.late-customer.response": "Keep real cargo away from the silhouette.",
+      "market-balance.name": "The missing shadow weight",
+      "market-balance.description": "Reweigh cargo shadows to separate the Shadow Weigher from deliveries.",
+      "market-balance.briefing": "Reweigh cargo shadows to separate the Shadow Weigher from deliveries.",
+      "market-balance.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-balance.objective": "Reweigh cargo shadows to separate the Shadow Weigher from deliveries.",
+      "market-balance.extract.label": "Extract the investigator and investigation results.",
+      "market-receipt.name": "Two halves of a debt",
+      "market-receipt.description": "Pair receipts from two stalls to track the Token Exchanger.",
+      "market-receipt.briefing": "Pair receipts from two stalls to track the Token Exchanger.",
+      "market-receipt.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-receipt.objective": "Pair receipts from two stalls to track the Token Exchanger.",
+      "market-receipt.extract.label": "Extract the investigator and investigation results.",
+      "market-cold.name": "The courier temperature",
+      "market-cold.description": "Compare cold-room slips with the courier ledger.",
+      "market-cold.briefing": "Compare cold-room slips with the courier ledger.",
+      "market-cold.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-cold.objective": "Compare cold-room slips with the courier ledger.",
+      "market-cold.extract.label": "Extract the investigator and investigation results.",
+      "market-call.name": "A forward market call",
+      "market-call.description": "Record the backward call and replay it forward for capture.",
+      "market-call.briefing": "Record the backward call and replay it forward for capture.",
+      "market-call.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-call.objective": "Record the backward call and replay it forward for capture.",
+      "market-call.extract.label": "Extract the investigator and investigation results.",
+      "market-closure.name": "Closing the last stalls",
+      "market-closure.description": "Close stall signs in broom-mark order to protect the gate route.",
+      "market-closure.briefing": "Close stall signs in broom-mark order to protect the gate route.",
+      "market-closure.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-closure.objective": "Close stall signs in broom-mark order to protect the gate route.",
+      "market-closure.extract.label": "Extract the investigator and investigation results.",
+      "market-scale.name": "A scale for inspection",
+      "market-scale.description": "Lock the crooked scale pans before trolley handover.",
+      "market-scale.briefing": "Lock the crooked scale pans before trolley handover.",
+      "market-scale.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-scale.objective": "Lock the crooked scale pans before trolley handover.",
+      "market-scale.extract.label": "Extract the investigator and investigation results.",
+      "market-basket.name": "Basket holding a call",
+      "market-basket.description": "Line the echo basket to carry it past sleeping stalls.",
+      "market-basket.briefing": "Line the echo basket to carry it past sleeping stalls.",
+      "market-basket.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "market-basket.objective": "Line the echo basket to carry it past sleeping stalls.",
+      "market-basket.extract.label": "Extract the investigator and investigation results.",
+      "story-market-scale.name": "Dossier 05: The corridor debt",
+      "story-market-scale.description": "The buyer on the receipt is the thirteenth-floor corridor.",
+      "story-market-scale.briefing": "The buyer on the receipt is the thirteenth-floor corridor.",
+      "story-market-scale.resolution": "The buyer on the receipt is the thirteenth-floor corridor. The next dossier opens after successful handover.",
+      "story-market-scale.survey.label": "Compare environmental clues with the shift log.",
+      "story-market-scale.recover.label": "Recover evidence with its provenance label intact.",
+      "story-market-scale.extract.label": "Hand over the dossier at extraction.",
+      "story-market-return.name": "Dossier 06: Delivery to an unbuilt floor",
+      "story-market-return.description": "The cold delivery slip lists pump valves in place of an address.",
+      "story-market-return.briefing": "The cold delivery slip lists pump valves in place of an address.",
+      "story-market-return.resolution": "The cold delivery slip lists pump valves in place of an address. The next dossier opens after successful handover.",
+      "story-market-return.survey.label": "Compare environmental clues with the shift log.",
+      "story-market-return.recover.label": "Recover evidence with its provenance label intact.",
+      "story-market-return.extract.label": "Hand over the dossier at extraction.",
+      "decor.market-awning.name": "Tea awning",
+      "decor.market-awning.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.bamboo-basket.name": "Woven basket",
+      "decor.bamboo-basket.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.token-tree.name": "Wood token tree",
+      "decor.token-tree.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.scale-display.name": "Display scale",
+      "decor.scale-display.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.cloth-rug.name": "Stall cloth rug",
+      "decor.cloth-rug.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.price-mosaic.name": "Price-board mosaic",
+      "decor.price-mosaic.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.oil-lamp-case.name": "Oil lamp case",
+      "decor.oil-lamp-case.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "decor.vendor-bell-frame.name": "Hawker bell frame",
+      "decor.vendor-bell-frame.description": "A display preserving the investigation at The Endless Night Market. Grants no combat statistics.",
+      "endless-market.area.gate": "Gate",
+      "endless-market.area.produce": "Produce",
+      "endless-market.area.scale": "Scale",
+      "endless-market.area.cloth": "Cloth",
+      "endless-market.area.coldstore": "Coldstore",
+      "endless-market.area.foodcourt": "Foodcourt",
+      "endless-market.area.loading": "Loading",
+      "endless-market.area.alley": "Alley",
+      "endless-market.area.extraction": "Extraction"
+    }
+  }
+}

@@ -1,5 +1,12 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Content 12/12/2026:** [Catalog sáu pack](CONTENT_PACKS.md) đã có đúng 6 map,
+24 linh thể, 100 cổ vật, 20 thiết bị, 4 nghề, 40 nhiệm vụ thường, 12 story,
+30 event và 50 trang trí ở mức dữ liệu/rule simulation/map blockout.
+Export opt in `@da-hanh/content/packs`; có gate duplicate/ref/asset/config,
+schema snapshot và kiểm thử từng pack. Chưa promote vào mission world 3D,
+lab/room/save hiện tại hoặc nghiệm thu bản game hoàn chỉnh.
+
 **Runtime 12/12/2026 — Cooperative gameplay:** [Contract](COOPERATIVE_GAMEPLAY_SYSTEM.md)
 đã nối ping/quick chat ưu tiên, shared objectives, mang đôi có lời mời, cộng
 hưởng/cứu hộ, shared extraction, HUD đội, spectator, bốn kỹ năng hỗ trợ và

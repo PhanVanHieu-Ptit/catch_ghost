@@ -1,0 +1,3225 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-05-dry-puppet-theatre",
+  "version": "v1.0.0",
+  "requires": ["pack-04-floor-thirteen"],
+  "status": "simulation-validated-blockout",
+  "facts": [
+    {
+      "id": "fact.curtain-balanced",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.curtain-balanced.description"
+    },
+    {
+      "id": "fact.strings-slack",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.strings-slack.description"
+    },
+    {
+      "id": "fact.cue-sequence",
+      "min": 0,
+      "max": 6,
+      "source": "world",
+      "description": "fact.cue-sequence.description"
+    },
+    {
+      "id": "fact.seats-empty",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.seats-empty.description"
+    },
+    {
+      "id": "fact.weights-balanced",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.weights-balanced.description"
+    }
+  ],
+  "maps": [
+    {
+      "id": "dry-puppet-theatre",
+      "name": "dry-puppet-theatre.name",
+      "description": "dry-puppet-theatre.description",
+      "assetId": "asset.dry-puppet-theatre",
+      "runtimeId": null,
+      "visual": {
+        "palette": ["#352937", "#aa6950", "#d9c5a3"],
+        "materials": "dry-puppet-theatre.materials",
+        "landmarks": ["dry-puppet-theatre.landmark.0", "dry-puppet-theatre.landmark.1"]
+      },
+      "storytelling": [
+        {
+          "areaId": "wings",
+          "clue": "dry-puppet-theatre.clue.0"
+        },
+        {
+          "areaId": "booth",
+          "clue": "dry-puppet-theatre.clue.1"
+        },
+        {
+          "areaId": "workshop",
+          "clue": "dry-puppet-theatre.clue.2"
+        }
+      ],
+      "mechanics": [
+        {
+          "description": "dry-puppet-theatre.mechanic",
+          "rule": {
+            "id": "rule.dry-puppet-theatre-mechanic",
+            "when": [
+              {
+                "fact": "fact.curtain-balanced",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "fact": "fact.nearby",
+                "op": "gte",
+                "value": 1
+              }
+            ],
+            "effects": [
+              {
+                "kind": "decoy",
+                "target": "room",
+                "amount": 1,
+                "seconds": 4
+              }
+            ],
+            "cooldownSeconds": 16,
+            "maxActivations": 12,
+            "warningSeconds": 0
+          }
+        }
+      ],
+      "ecology": [
+        {
+          "ghostId": "con-roi-bo-vai",
+          "habitat": "audience",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": ["ke-keo-man"]
+        },
+        {
+          "ghostId": "nguoi-nhac-cue",
+          "habitat": "stage",
+          "role": "migrant",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "bong-khan-gia",
+          "habitat": "wings",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "ke-keo-man",
+          "habitat": "booth",
+          "role": "apex",
+          "preyIds": ["nguoi-nhac-cue"],
+          "avoidsIds": []
+        }
+      ],
+      "loot": [
+        {
+          "artifactId": "hat_mua_dong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "so_ban_giao_trang",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "mam_gom_gio",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "thau_den_day",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "cot_moc_ngu",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "mat_na_hau_truong",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "con_roi_thieu_tay",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "cuon_cue_am",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "qua_doi_trong_go",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chot_san_khau",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "guong_trang_diem_mo",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ghe_khan_gia_gap",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "kim_khau_man",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "trong_go_khong_mat",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "giay_mua_roi",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hop_phan_vai",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "guided",
+          "maxActiveGhosts": 1,
+          "eventBudget": 1,
+          "lootRolls": 5,
+          "pressurePerMinute": 2.2,
+          "unlockAfter": null
+        },
+        {
+          "id": "standard",
+          "maxActiveGhosts": 2,
+          "eventBudget": 2,
+          "lootRolls": 7,
+          "pressurePerMinute": 3.2,
+          "unlockAfter": "theatre-puppet"
+        },
+        {
+          "id": "unstable",
+          "maxActiveGhosts": 3,
+          "eventBudget": 3,
+          "lootRolls": 9,
+          "pressurePerMinute": 4.2,
+          "unlockAfter": "story-theatre-route"
+        }
+      ],
+      "eventIds": [
+        "event.curtain-applause",
+        "event.puppet-parade",
+        "event.counterweight-drift",
+        "event.cue-smear",
+        "event.footlight-sleep"
+      ],
+      "extractions": [
+        {
+          "id": "dry-puppet-theatre.fallback",
+          "name": "dry-puppet-theatre.fallback.name",
+          "areaId": "extraction",
+          "when": [],
+          "holdSeconds": 8,
+          "fallback": true
+        },
+        {
+          "id": "dry-puppet-theatre.special",
+          "name": "dry-puppet-theatre.special.name",
+          "areaId": "dock",
+          "when": [
+            {
+              "fact": "fact.curtain-balanced",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "holdSeconds": 5,
+          "fallback": false
+        }
+      ],
+      "kit": {
+        "id": "dry-puppet-theatre-expansion",
+        "version": "v1.0.0",
+        "labelKey": "dry-puppet-theatre.name",
+        "cellSize": 12,
+        "wallHeight": 3.2,
+        "wallThickness": 0.2,
+        "requiredAreas": [
+          "foyer",
+          "audience",
+          "stage",
+          "wings",
+          "booth",
+          "workshop",
+          "rigging",
+          "dock",
+          "extraction"
+        ],
+        "entryArea": "foyer",
+        "extractionArea": "extraction",
+        "rooms": [
+          {
+            "id": "foyer-expansion",
+            "area": "foyer",
+            "labelKey": "dry-puppet-theatre.area.foyer",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "audience-expansion",
+            "area": "audience",
+            "labelKey": "dry-puppet-theatre.area.audience",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "stage-expansion",
+            "area": "stage",
+            "labelKey": "dry-puppet-theatre.area.stage",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "wings-expansion",
+            "area": "wings",
+            "labelKey": "dry-puppet-theatre.area.wings",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "booth-expansion",
+            "area": "booth",
+            "labelKey": "dry-puppet-theatre.area.booth",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "workshop-expansion",
+            "area": "workshop",
+            "labelKey": "dry-puppet-theatre.area.workshop",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "rigging-expansion",
+            "area": "rigging",
+            "labelKey": "dry-puppet-theatre.area.rigging",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "dock-expansion",
+            "area": "dock",
+            "labelKey": "dry-puppet-theatre.area.dock",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "extraction-expansion",
+            "area": "extraction",
+            "labelKey": "dry-puppet-theatre.area.extraction",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 1.2999999999999998,
+                  "z": 1.4
+                }
+              }
+            ]
+          }
+        ],
+        "lootTable": [
+          "hat_mua_dong",
+          "so_ban_giao_trang",
+          "mam_gom_gio",
+          "thau_den_day",
+          "cot_moc_ngu",
+          "mat_na_hau_truong",
+          "con_roi_thieu_tay",
+          "cuon_cue_am",
+          "qua_doi_trong_go",
+          "chot_san_khau",
+          "guong_trang_diem_mo",
+          "ghe_khan_gia_gap",
+          "kim_khau_man",
+          "trong_go_khong_mat",
+          "giay_mua_roi",
+          "hop_phan_vai"
+        ],
+        "ghostTable": ["con-roi-bo-vai", "nguoi-nhac-cue", "bong-khan-gia", "ke-keo-man"],
+        "eventTable": [
+          "event.curtain-applause",
+          "event.puppet-parade",
+          "event.counterweight-drift",
+          "event.cue-smear",
+          "event.footlight-sleep"
+        ],
+        "tuning": {
+          "maxAttempts": 20,
+          "minimumLoops": 1,
+          "minimumExtractionHops": 3,
+          "agentRadius": 0.35,
+          "agentHeight": 1.8,
+          "cargoWidth": 1.4,
+          "clearance": 0.1,
+          "spawnSafeRadius": 8,
+          "lootMin": 5,
+          "lootMax": 9,
+          "ghostCount": 2,
+          "eventCount": 2,
+          "eventStartSeconds": 15,
+          "eventEndSeconds": 120
+        }
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "con-roi-bo-vai",
+      "name": "con-roi-bo-vai.name",
+      "description": "con-roi-bo-vai.description",
+      "assetId": "asset.con-roi-bo-vai",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "evidence": [
+        {
+          "id": "con-roi-bo-vai.shape",
+          "channel": "shape",
+          "description": "con-roi-bo-vai.evidence.shape"
+        },
+        {
+          "id": "con-roi-bo-vai.cadence",
+          "channel": "cadence",
+          "description": "con-roi-bo-vai.evidence.cadence"
+        },
+        {
+          "id": "con-roi-bo-vai.residue",
+          "channel": "residue",
+          "description": "con-roi-bo-vai.evidence.residue"
+        }
+      ],
+      "behavior": "con-roi-bo-vai.behavior",
+      "counterplay": "con-roi-bo-vai.counterplay",
+      "rules": [
+        {
+          "id": "rule.con-roi-bo-vai",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "con-roi-bo-vai.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.strings-slack",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 4
+      }
+    },
+    {
+      "id": "nguoi-nhac-cue",
+      "name": "nguoi-nhac-cue.name",
+      "description": "nguoi-nhac-cue.description",
+      "assetId": "asset.nguoi-nhac-cue",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "evidence": [
+        {
+          "id": "nguoi-nhac-cue.shape",
+          "channel": "shape",
+          "description": "nguoi-nhac-cue.evidence.shape"
+        },
+        {
+          "id": "nguoi-nhac-cue.cadence",
+          "channel": "cadence",
+          "description": "nguoi-nhac-cue.evidence.cadence"
+        },
+        {
+          "id": "nguoi-nhac-cue.residue",
+          "channel": "residue",
+          "description": "nguoi-nhac-cue.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-nhac-cue.behavior",
+      "counterplay": "nguoi-nhac-cue.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-nhac-cue",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 0.2
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-nhac-cue.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.cue-sequence",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "holdSeconds": 5
+      }
+    },
+    {
+      "id": "bong-khan-gia",
+      "name": "bong-khan-gia.name",
+      "description": "bong-khan-gia.description",
+      "assetId": "asset.bong-khan-gia",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "evidence": [
+        {
+          "id": "bong-khan-gia.shape",
+          "channel": "shape",
+          "description": "bong-khan-gia.evidence.shape"
+        },
+        {
+          "id": "bong-khan-gia.cadence",
+          "channel": "cadence",
+          "description": "bong-khan-gia.evidence.cadence"
+        },
+        {
+          "id": "bong-khan-gia.residue",
+          "channel": "residue",
+          "description": "bong-khan-gia.evidence.residue"
+        }
+      ],
+      "behavior": "bong-khan-gia.behavior",
+      "counterplay": "bong-khan-gia.counterplay",
+      "rules": [
+        {
+          "id": "rule.bong-khan-gia",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.2
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "bong-khan-gia.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.seats-empty",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 6
+      }
+    },
+    {
+      "id": "ke-keo-man",
+      "name": "ke-keo-man.name",
+      "description": "ke-keo-man.description",
+      "assetId": "asset.ke-keo-man",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "evidence": [
+        {
+          "id": "ke-keo-man.shape",
+          "channel": "shape",
+          "description": "ke-keo-man.evidence.shape"
+        },
+        {
+          "id": "ke-keo-man.cadence",
+          "channel": "cadence",
+          "description": "ke-keo-man.evidence.cadence"
+        },
+        {
+          "id": "ke-keo-man.residue",
+          "channel": "residue",
+          "description": "ke-keo-man.evidence.residue"
+        }
+      ],
+      "behavior": "ke-keo-man.behavior",
+      "counterplay": "ke-keo-man.counterplay",
+      "rules": [
+        {
+          "id": "rule.ke-keo-man",
+          "when": [
+            {
+              "fact": "fact.resonance",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ke-keo-man.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.weights-balanced",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 7
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "hat_mua_dong",
+      "name": "hat_mua_dong.name",
+      "description": "hat_mua_dong.description",
+      "assetId": "asset.hat_mua_dong",
+      "runtimeId": "hat_mua_dong",
+      "mapId": "dry-puppet-theatre",
+      "value": 540,
+      "weightKg": 4.0,
+      "rarity": "Legendary",
+      "handling": "hat_mua_dong.handling",
+      "rules": [
+        {
+          "id": "rule.hat_mua_dong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "so_ban_giao_trang",
+      "name": "so_ban_giao_trang.name",
+      "description": "so_ban_giao_trang.description",
+      "assetId": "asset.so_ban_giao_trang",
+      "runtimeId": "so_ban_giao_trang",
+      "mapId": "dry-puppet-theatre",
+      "value": 551,
+      "weightKg": 4.35,
+      "rarity": "Legendary",
+      "handling": "so_ban_giao_trang.handling",
+      "rules": [
+        {
+          "id": "rule.so_ban_giao_trang",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "mam_gom_gio",
+      "name": "mam_gom_gio.name",
+      "description": "mam_gom_gio.description",
+      "assetId": "asset.mam_gom_gio",
+      "runtimeId": "mam_gom_gio",
+      "mapId": "dry-puppet-theatre",
+      "value": 562,
+      "weightKg": 4.7,
+      "rarity": "Legendary",
+      "handling": "mam_gom_gio.handling",
+      "rules": [
+        {
+          "id": "rule.mam_gom_gio",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "thau_den_day",
+      "name": "thau_den_day.name",
+      "description": "thau_den_day.description",
+      "assetId": "asset.thau_den_day",
+      "runtimeId": "thau_den_day",
+      "mapId": "dry-puppet-theatre",
+      "value": 573,
+      "weightKg": 5.05,
+      "rarity": "Legendary",
+      "handling": "thau_den_day.handling",
+      "rules": [
+        {
+          "id": "rule.thau_den_day",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "cot_moc_ngu",
+      "name": "cot_moc_ngu.name",
+      "description": "cot_moc_ngu.description",
+      "assetId": "asset.cot_moc_ngu",
+      "runtimeId": "cot_moc_ngu",
+      "mapId": "dry-puppet-theatre",
+      "value": 584,
+      "weightKg": 5.4,
+      "rarity": "Legendary",
+      "handling": "cot_moc_ngu.handling",
+      "rules": [
+        {
+          "id": "rule.cot_moc_ngu",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "mat_na_hau_truong",
+      "name": "mat_na_hau_truong.name",
+      "description": "mat_na_hau_truong.description",
+      "assetId": "asset.mat_na_hau_truong",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 70,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "mat_na_hau_truong.handling",
+      "rules": [
+        {
+          "id": "rule.mat_na_hau_truong",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 10,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "con_roi_thieu_tay",
+      "name": "con_roi_thieu_tay.name",
+      "description": "con_roi_thieu_tay.description",
+      "assetId": "asset.con_roi_thieu_tay",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 78,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "con_roi_thieu_tay.handling",
+      "rules": [
+        {
+          "id": "rule.con_roi_thieu_tay",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 11,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "cuon_cue_am",
+      "name": "cuon_cue_am.name",
+      "description": "cuon_cue_am.description",
+      "assetId": "asset.cuon_cue_am",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 86,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "cuon_cue_am.handling",
+      "rules": [
+        {
+          "id": "rule.cuon_cue_am",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "qua_doi_trong_go",
+      "name": "qua_doi_trong_go.name",
+      "description": "qua_doi_trong_go.description",
+      "assetId": "asset.qua_doi_trong_go",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 94,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "qua_doi_trong_go.handling",
+      "rules": [
+        {
+          "id": "rule.qua_doi_trong_go",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chot_san_khau",
+      "name": "chot_san_khau.name",
+      "description": "chot_san_khau.description",
+      "assetId": "asset.chot_san_khau",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 102,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "chot_san_khau.handling",
+      "rules": [
+        {
+          "id": "rule.chot_san_khau",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "guong_trang_diem_mo",
+      "name": "guong_trang_diem_mo.name",
+      "description": "guong_trang_diem_mo.description",
+      "assetId": "asset.guong_trang_diem_mo",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 110,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "guong_trang_diem_mo.handling",
+      "rules": [
+        {
+          "id": "rule.guong_trang_diem_mo",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.3
+            }
+          ],
+          "effects": [
+            {
+              "kind": "dim",
+              "target": "room",
+              "amount": 0.35,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ghe_khan_gia_gap",
+      "name": "ghe_khan_gia_gap.name",
+      "description": "ghe_khan_gia_gap.description",
+      "assetId": "asset.ghe_khan_gia_gap",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 118,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "ghe_khan_gia_gap.handling",
+      "rules": [
+        {
+          "id": "rule.ghe_khan_gia_gap",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 16,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "kim_khau_man",
+      "name": "kim_khau_man.name",
+      "description": "kim_khau_man.description",
+      "assetId": "asset.kim_khau_man",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 126,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "kim_khau_man.handling",
+      "rules": [
+        {
+          "id": "rule.kim_khau_man",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "suppress",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 17,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "trong_go_khong_mat",
+      "name": "trong_go_khong_mat.name",
+      "description": "trong_go_khong_mat.description",
+      "assetId": "asset.trong_go_khong_mat",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 134,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "trong_go_khong_mat.handling",
+      "rules": [
+        {
+          "id": "rule.trong_go_khong_mat",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 18,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "giay_mua_roi",
+      "name": "giay_mua_roi.name",
+      "description": "giay_mua_roi.description",
+      "assetId": "asset.giay_mua_roi",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 142,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "giay_mua_roi.handling",
+      "rules": [
+        {
+          "id": "rule.giay_mua_roi",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 19,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hop_phan_vai",
+      "name": "hop_phan_vai.name",
+      "description": "hop_phan_vai.description",
+      "assetId": "asset.hop_phan_vai",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "value": 150,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "hop_phan_vai.handling",
+      "rules": [
+        {
+          "id": "rule.hop_phan_vai",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 20,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "cue-reader",
+      "name": "cue-reader.name",
+      "description": "cue-reader.description",
+      "assetId": "asset.cue-reader",
+      "runtimeId": null,
+      "purpose": "cue-reader.purpose",
+      "limitation": "cue-reader.limitation",
+      "charges": 6,
+      "rules": [
+        {
+          "id": "rule.cue-reader",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "string-brace",
+      "name": "string-brace.name",
+      "description": "string-brace.description",
+      "assetId": "asset.string-brace",
+      "runtimeId": null,
+      "purpose": "string-brace.purpose",
+      "limitation": "string-brace.limitation",
+      "charges": 4,
+      "rules": [
+        {
+          "id": "rule.string-brace",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "stabilize",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "fog-cord",
+      "name": "fog-cord.name",
+      "description": "fog-cord.description",
+      "assetId": "asset.fog-cord",
+      "runtimeId": null,
+      "purpose": "fog-cord.purpose",
+      "limitation": "fog-cord.limitation",
+      "charges": 8,
+      "rules": [
+        {
+          "id": "rule.fog-cord",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "roles": [],
+  "missions": [
+    {
+      "id": "theatre-puppet",
+      "name": "theatre-puppet.name",
+      "description": "theatre-puppet.description",
+      "assetId": "asset.theatre-puppet",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "theatre-puppet.briefing",
+      "resolution": "theatre-puppet.resolution",
+      "objectives": [
+        {
+          "id": "theatre-puppet.primary",
+          "description": "theatre-puppet.objective",
+          "kind": "capture",
+          "targetId": "con-roi-bo-vai",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "theatre-puppet.extract",
+          "description": "theatre-puppet.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 100,
+        "research": 10
+      }
+    },
+    {
+      "id": "theatre-cue",
+      "name": "theatre-cue.name",
+      "description": "theatre-cue.description",
+      "assetId": "asset.theatre-cue",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "theatre-cue.briefing",
+      "resolution": "theatre-cue.resolution",
+      "objectives": [
+        {
+          "id": "theatre-cue.primary",
+          "description": "theatre-cue.objective",
+          "kind": "identify",
+          "targetId": "nguoi-nhac-cue",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "theatre-cue.extract",
+          "description": "theatre-cue.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 110,
+        "research": 10
+      }
+    },
+    {
+      "id": "theatre-curtain",
+      "name": "theatre-curtain.name",
+      "description": "theatre-curtain.description",
+      "assetId": "asset.theatre-curtain",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "theatre-curtain.briefing",
+      "resolution": "theatre-curtain.resolution",
+      "objectives": [
+        {
+          "id": "theatre-curtain.primary",
+          "description": "theatre-curtain.objective",
+          "kind": "stabilize",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "theatre-curtain.extract",
+          "description": "theatre-curtain.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 120,
+        "research": 5
+      }
+    },
+    {
+      "id": "theatre-seats",
+      "name": "theatre-seats.name",
+      "description": "theatre-seats.description",
+      "assetId": "asset.theatre-seats",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "theatre-seats.briefing",
+      "resolution": "theatre-seats.resolution",
+      "objectives": [
+        {
+          "id": "theatre-seats.primary",
+          "description": "theatre-seats.objective",
+          "kind": "survey",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "theatre-seats.extract",
+          "description": "theatre-seats.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 130,
+        "research": 10
+      }
+    },
+    {
+      "id": "theatre-mask",
+      "name": "theatre-mask.name",
+      "description": "theatre-mask.description",
+      "assetId": "asset.theatre-mask",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "theatre-mask.briefing",
+      "resolution": "theatre-mask.resolution",
+      "objectives": [
+        {
+          "id": "theatre-mask.primary",
+          "description": "theatre-mask.objective",
+          "kind": "recover",
+          "targetId": "mat_na_hau_truong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "theatre-mask.extract",
+          "description": "theatre-mask.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 140,
+        "research": 5
+      }
+    },
+    {
+      "id": "theatre-weights",
+      "name": "theatre-weights.name",
+      "description": "theatre-weights.description",
+      "assetId": "asset.theatre-weights",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "regular",
+      "tier": "standard",
+      "prerequisites": [],
+      "briefing": "theatre-weights.briefing",
+      "resolution": "theatre-weights.resolution",
+      "objectives": [
+        {
+          "id": "theatre-weights.primary",
+          "description": "theatre-weights.objective",
+          "kind": "recover",
+          "targetId": "qua_doi_trong_go",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "theatre-weights.extract",
+          "description": "theatre-weights.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 150,
+        "research": 5
+      }
+    },
+    {
+      "id": "story-theatre-role",
+      "name": "story-theatre-role.name",
+      "description": "story-theatre-role.description",
+      "assetId": "asset.story-theatre-role",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-flats-curtain"],
+      "briefing": "story-theatre-role.briefing",
+      "resolution": "story-theatre-role.resolution",
+      "objectives": [
+        {
+          "id": "story-theatre-role.survey",
+          "description": "story-theatre-role.survey.label",
+          "kind": "survey",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-theatre-role.recover",
+          "description": "story-theatre-role.recover.label",
+          "kind": "recover",
+          "targetId": "hat_mua_dong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-theatre-role.extract",
+          "description": "story-theatre-role.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    },
+    {
+      "id": "story-theatre-route",
+      "name": "story-theatre-route.name",
+      "description": "story-theatre-route.description",
+      "assetId": "asset.story-theatre-route",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story-theatre-role"],
+      "briefing": "story-theatre-route.briefing",
+      "resolution": "story-theatre-route.resolution",
+      "objectives": [
+        {
+          "id": "story-theatre-route.survey",
+          "description": "story-theatre-route.survey.label",
+          "kind": "survey",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-theatre-route.recover",
+          "description": "story-theatre-route.recover.label",
+          "kind": "recover",
+          "targetId": "so_ban_giao_trang",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-theatre-route.extract",
+          "description": "story-theatre-route.extract.label",
+          "kind": "extract",
+          "targetId": "dry-puppet-theatre",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event.curtain-applause",
+      "name": "event.curtain-applause.name",
+      "description": "event.curtain-applause.description",
+      "assetId": "asset.event.curtain-applause",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "warning": "event.curtain-applause.warning",
+      "response": "event.curtain-applause.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.curtain-applause",
+        "when": [
+          {
+            "fact": "fact.noise",
+            "op": "gte",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "kind": "echo",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.puppet-parade",
+      "name": "event.puppet-parade.name",
+      "description": "event.puppet-parade.description",
+      "assetId": "asset.event.puppet-parade",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "warning": "event.puppet-parade.warning",
+      "response": "event.puppet-parade.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.puppet-parade",
+        "when": [
+          {
+            "fact": "fact.timer",
+            "op": "gte",
+            "value": 15
+          }
+        ],
+        "effects": [
+          {
+            "kind": "decoy",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.counterweight-drift",
+      "name": "event.counterweight-drift.name",
+      "description": "event.counterweight-drift.description",
+      "assetId": "asset.event.counterweight-drift",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "warning": "event.counterweight-drift.warning",
+      "response": "event.counterweight-drift.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.counterweight-drift",
+        "when": [
+          {
+            "fact": "fact.carried",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "cargo-mass",
+            "target": "cargo",
+            "amount": 1.4,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.cue-smear",
+      "name": "event.cue-smear.name",
+      "description": "event.cue-smear.description",
+      "assetId": "asset.event.cue-smear",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "warning": "event.cue-smear.warning",
+      "response": "event.cue-smear.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.cue-smear",
+        "when": [
+          {
+            "fact": "fact.inspected",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "suppress",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.footlight-sleep",
+      "name": "event.footlight-sleep.name",
+      "description": "event.footlight-sleep.description",
+      "assetId": "asset.event.footlight-sleep",
+      "runtimeId": null,
+      "mapId": "dry-puppet-theatre",
+      "warning": "event.footlight-sleep.warning",
+      "response": "event.footlight-sleep.response",
+      "minimumWarningSeconds": 3,
+      "tier": "unstable",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.footlight-sleep",
+        "when": [
+          {
+            "fact": "fact.device-active",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "dim",
+            "target": "room",
+            "amount": 0.35,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor.puppet-rack",
+      "name": "decor.puppet-rack.name",
+      "description": "decor.puppet-rack.description",
+      "assetId": "asset.decor.puppet-rack",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "floor",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.curtain-fold",
+      "name": "decor.curtain-fold.name",
+      "description": "decor.curtain-fold.description",
+      "assetId": "asset.decor.curtain-fold",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "wall",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.cue-light-model",
+      "name": "decor.cue-light-model.name",
+      "description": "decor.cue-light-model.description",
+      "assetId": "asset.decor.cue-light-model",
+      "runtimeId": null,
+      "area": "operations",
+      "placement": "table",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.wood-joint-study",
+      "name": "decor.wood-joint-study.name",
+      "description": "decor.wood-joint-study.description",
+      "assetId": "asset.decor.wood-joint-study",
+      "runtimeId": null,
+      "area": "research",
+      "placement": "table",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.stage-miniature",
+      "name": "decor.stage-miniature.name",
+      "description": "decor.stage-miniature.description",
+      "assetId": "asset.decor.stage-miniature",
+      "runtimeId": null,
+      "area": "simulation",
+      "placement": "floor",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.audience-shadow-art",
+      "name": "decor.audience-shadow-art.name",
+      "description": "decor.audience-shadow-art.description",
+      "assetId": "asset.decor.audience-shadow-art",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "wall",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.string-harp",
+      "name": "decor.string-harp.name",
+      "description": "decor.string-harp.description",
+      "assetId": "asset.decor.string-harp",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "floor",
+      "unlockMissionId": "story-theatre-role"
+    },
+    {
+      "id": "decor.lacquer-prop-box",
+      "name": "decor.lacquer-prop-box.name",
+      "description": "decor.lacquer-prop-box.description",
+      "assetId": "asset.decor.lacquer-prop-box",
+      "runtimeId": null,
+      "area": "workshop",
+      "placement": "table",
+      "unlockMissionId": "story-theatre-role"
+    }
+  ],
+  "strings": {
+    "vi": {
+      "fact.curtain-balanced.description": "Đổi vị trí đối trọng để chiếu đúng bóng phông; sai cảnh dựng rối giả thay vì sinh vật thật.",
+      "dry-puppet-theatre.name": "Nhà hát rối cạn",
+      "dry-puppet-theatre.description": "Đổi vị trí đối trọng để chiếu đúng bóng phông; sai cảnh dựng rối giả thay vì sinh vật thật.",
+      "dry-puppet-theatre.materials": "Sơn mài mờ, vải màn thô, khớp gỗ; sân khấu khô có vệt nước chỉ hiện trong bóng.",
+      "dry-puppet-theatre.landmark.0": "Màn sân khấu khâu từ áo nhân viên cũ",
+      "dry-puppet-theatre.landmark.1": "Giàn dây kéo nối xuống hàng ghế khán giả",
+      "dry-puppet-theatre.clue.0": "Sổ đạo cụ ghi diễn viên là số hiệu khớp gỗ.",
+      "dry-puppet-theatre.clue.1": "Cuộn cue yêu cầu khán giả im lặng trước khi ghế được đặt xuống.",
+      "dry-puppet-theatre.clue.2": "Thợ sửa rối ghi chú: đừng thay nút dây cuối cùng.",
+      "dry-puppet-theatre.mechanic": "Đổi vị trí đối trọng để chiếu đúng bóng phông; sai cảnh dựng rối giả thay vì sinh vật thật.",
+      "dry-puppet-theatre.fallback.name": "Tuyến rút dự phòng có cọc cố định",
+      "dry-puppet-theatre.special.name": "Cửa hậu theo cue kết màn",
+      "fact.strings-slack.description": "Chùng dây đối trọng trong lúc rối cúi chào.",
+      "con-roi-bo-vai.name": "Con Rối Bỏ Vai",
+      "con-roi-bo-vai.description": "Diễn theo cử động gần nhất của người nhìn, để bóng chạm kiện hàng.",
+      "con-roi-bo-vai.behavior": "Diễn theo cử động gần nhất của người nhìn, để bóng chạm kiện hàng.",
+      "con-roi-bo-vai.counterplay": "Chùng dây đối trọng trong lúc rối cúi chào.",
+      "con-roi-bo-vai.capture": "Chùng dây đối trọng trong lúc rối cúi chào.",
+      "con-roi-bo-vai.evidence.shape": "Bóng rối có tay đang thiếu",
+      "con-roi-bo-vai.evidence.cadence": "Khớp gõ sau động tác một nhịp",
+      "con-roi-bo-vai.evidence.residue": "Mạt gỗ nằm thành vòng dây",
+      "fact.cue-sequence.description": "Bấm ba cue đúng trên bảng đèn tĩnh.",
+      "nguoi-nhac-cue.name": "Người Nhắc Cue",
+      "nguoi-nhac-cue.description": "Thì thầm lệnh diễn chưa tới, tắt dấu đường ở cue sai.",
+      "nguoi-nhac-cue.behavior": "Thì thầm lệnh diễn chưa tới, tắt dấu đường ở cue sai.",
+      "nguoi-nhac-cue.counterplay": "Bấm ba cue đúng trên bảng đèn tĩnh.",
+      "nguoi-nhac-cue.capture": "Bấm ba cue đúng trên bảng đèn tĩnh.",
+      "nguoi-nhac-cue.evidence.shape": "Bóng miệng trên mép bảng cue",
+      "nguoi-nhac-cue.evidence.cadence": "Lời nhắc tới trước đèn cảnh",
+      "nguoi-nhac-cue.evidence.residue": "Mực giấy dồn về cue bị gạch",
+      "fact.seats-empty.description": "Dọn đạo cụ khỏi dãy ghế rồi quét dấu tay dưới mặt ghế.",
+      "bong-khan-gia.name": "Bóng Khán Giả",
+      "bong-khan-gia.description": "Dời bóng qua ghế có đồ vật, để lại tiếng vỗ tay khi bị soi.",
+      "bong-khan-gia.behavior": "Dời bóng qua ghế có đồ vật, để lại tiếng vỗ tay khi bị soi.",
+      "bong-khan-gia.counterplay": "Dọn đạo cụ khỏi dãy ghế rồi quét dấu tay dưới mặt ghế.",
+      "bong-khan-gia.capture": "Dọn đạo cụ khỏi dãy ghế rồi quét dấu tay dưới mặt ghế.",
+      "bong-khan-gia.evidence.shape": "Bóng ghế có đầu quay ngược",
+      "bong-khan-gia.evidence.cadence": "Vỗ tay từ dưới mặt ghế",
+      "bong-khan-gia.evidence.residue": "Dấu tay bụi ở đáy ghế",
+      "fact.weights-balanced.description": "Cân hai đối trọng rồi hạ ánh đèn sân khấu về mức đọc dấu.",
+      "ke-keo-man.name": "Kẻ Kéo Màn",
+      "ke-keo-man.description": "Kéo bóng màn về phía ánh đèn mạnh, che dấu hình dạng loài khác.",
+      "ke-keo-man.behavior": "Kéo bóng màn về phía ánh đèn mạnh, che dấu hình dạng loài khác.",
+      "ke-keo-man.counterplay": "Cân hai đối trọng rồi hạ ánh đèn sân khấu về mức đọc dấu.",
+      "ke-keo-man.capture": "Cân hai đối trọng rồi hạ ánh đèn sân khấu về mức đọc dấu.",
+      "ke-keo-man.evidence.shape": "Bóng màn không khớp nếp vải",
+      "ke-keo-man.evidence.cadence": "Tiếng ròng rọc chạy khi dây chùng",
+      "ke-keo-man.evidence.residue": "Bụi sơn mài thành hai quả cân",
+      "hat_mua_dong.name": "Hạt Mưa Đồng",
+      "hat_mua_dong.description": "Giọt đồng biến mất rồi trở lại trong tầm tay, không đi qua cửa đóng.",
+      "hat_mua_dong.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "so_ban_giao_trang.name": "Sổ Bàn Giao Trắng",
+      "so_ban_giao_trang.description": "Trang trắng phát tiếng đọc tên các ca trực chưa diễn ra.",
+      "so_ban_giao_trang.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "mam_gom_gio.name": "Mâm Gom Gió",
+      "mam_gom_gio.description": "Gió không động lá nhưng những ký ức rời rạc đều dạt về chiếc mâm.",
+      "mam_gom_gio.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "thau_den_day.name": "Thau Đèn Đầy",
+      "thau_den_day.description": "Thau không đựng nước; ánh sáng ngọc nằm ngang như một mặt hồ yên.",
+      "thau_den_day.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "cot_moc_ngu.name": "Cột Mốc Ngủ",
+      "cot_moc_ngu.description": "Mốc nhỏ đổi chỗ khi không ai mang, luôn ở trong cùng khoảng nền an toàn.",
+      "cot_moc_ngu.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "mat_na_hau_truong.name": "Mặt nạ hậu trường",
+      "mat_na_hau_truong.description": "Úp mặt nạ vào vải để bóng không nhập vai.",
+      "mat_na_hau_truong.handling": "Úp mặt nạ vào vải để bóng không nhập vai.",
+      "con_roi_thieu_tay.name": "Con rối thiếu tay",
+      "con_roi_thieu_tay.description": "Giữ dây chùng khi mang qua cánh gà.",
+      "con_roi_thieu_tay.handling": "Giữ dây chùng khi mang qua cánh gà.",
+      "cuon_cue_am.name": "Cuộn cue âm",
+      "cuon_cue_am.description": "Đậy cửa đọc để tránh phát lệnh sớm.",
+      "cuon_cue_am.handling": "Đậy cửa đọc để tránh phát lệnh sớm.",
+      "qua_doi_trong_go.name": "Quả đối trọng gỗ",
+      "qua_doi_trong_go.description": "Khóa móc để trọng lượng không chuyển giữa hai người.",
+      "qua_doi_trong_go.handling": "Khóa móc để trọng lượng không chuyển giữa hai người.",
+      "chot_san_khau.name": "Chốt sân khấu",
+      "chot_san_khau.description": "Đặt đầu tròn về cửa để giữ mốc đường đúng.",
+      "chot_san_khau.handling": "Đặt đầu tròn về cửa để giữ mốc đường đúng.",
+      "guong_trang_diem_mo.name": "Gương trang điểm mờ",
+      "guong_trang_diem_mo.description": "Dùng vỏ mờ để ánh đèn không bị nuốt.",
+      "guong_trang_diem_mo.handling": "Dùng vỏ mờ để ánh đèn không bị nuốt.",
+      "ghe_khan_gia_gap.name": "Ghế khán giả gập",
+      "ghe_khan_gia_gap.description": "Buộc đệm ghế trước khi mở để không phát vỗ tay.",
+      "ghe_khan_gia_gap.handling": "Buộc đệm ghế trước khi mở để không phát vỗ tay.",
+      "kim_khau_man.name": "Kim khâu màn",
+      "kim_khau_man.description": "Cắm kim trong hộp để không xóa nhãn thiết bị.",
+      "kim_khau_man.handling": "Cắm kim trong hộp để không xóa nhãn thiết bị.",
+      "trong_go_khong_mat.name": "Trống gỗ không mặt",
+      "trong_go_khong_mat.description": "Lót thân trống bằng vải khi đi nhanh.",
+      "trong_go_khong_mat.handling": "Lót thân trống bằng vải khi đi nhanh.",
+      "giay_mua_roi.name": "Giày múa rối",
+      "giay_mua_roi.description": "Đặt cả đôi xuống trước khi quét hình dạng.",
+      "giay_mua_roi.handling": "Đặt cả đôi xuống trước khi quét hình dạng.",
+      "hop_phan_vai.name": "Hộp phân vai",
+      "hop_phan_vai.description": "Giữ các ô chia kín để không tạo bóng diễn viên.",
+      "hop_phan_vai.handling": "Giữ các ô chia kín để không tạo bóng diễn viên.",
+      "cue-reader.name": "Bộ đọc cue",
+      "cue-reader.description": "Hiện nhịp cue đã ghi trong sổ.",
+      "cue-reader.purpose": "Hiện nhịp cue đã ghi trong sổ.",
+      "cue-reader.limitation": "Không cấp cue chưa khám phá.",
+      "string-brace.name": "Nẹp dây rối",
+      "string-brace.description": "Giữ dây chùng trong lúc kiểm tra rối.",
+      "string-brace.purpose": "Giữ dây chùng trong lúc kiểm tra rối.",
+      "string-brace.limitation": "Chỉ nẹp một dây, không thu phục thay người chơi.",
+      "fog-cord.name": "Dây mốc sương",
+      "fog-cord.description": "Đặt mốc đọc được trong lớp sương.",
+      "fog-cord.purpose": "Đặt mốc đọc được trong lớp sương.",
+      "fog-cord.limitation": "Chỉ nối cọc đã chạm; không vẽ đường chưa đi.",
+      "event.curtain-applause.name": "Màn vỗ tay",
+      "event.curtain-applause.description": "Màn phát nhịp vỗ tay hút bóng khán giả về sân khấu.",
+      "event.curtain-applause.warning": "Nếp màn rung cùng phụ đề vỗ tay.",
+      "event.curtain-applause.response": "Đứng ngoài vệt sân khấu và tắt máy phát.",
+      "event.puppet-parade.name": "Rối qua ghế",
+      "event.puppet-parade.description": "Rối chiếu đi qua hàng ghế, không cản lối hoặc giữ đồ.",
+      "event.puppet-parade.warning": "Khớp rối có viền giấy.",
+      "event.puppet-parade.response": "Đi theo gờ sàn để bỏ qua hình chiếu.",
+      "event.counterweight-drift.name": "Đối trọng trôi",
+      "event.counterweight-drift.description": "Bóng đối trọng làm kiện gần giàn dây nặng hơn.",
+      "event.counterweight-drift.warning": "Dây phụ hiện dấu căng.",
+      "event.counterweight-drift.response": "Đặt kiện xuống và đi vòng cánh gà.",
+      "event.cue-smear.name": "Cue nhòe",
+      "event.cue-smear.description": "Mực cue che mốc người chơi sau một lần quét.",
+      "event.cue-smear.warning": "Giấy cue hiện viền mực loang.",
+      "event.cue-smear.response": "Đối chiếu cue khắc trên bảng cơ.",
+      "event.footlight-sleep.name": "Đèn chân ngủ",
+      "event.footlight-sleep.description": "Đèn chân sân khấu mờ khi máy phát quá gần.",
+      "event.footlight-sleep.warning": "Vạch đèn giảm sáng theo thang tĩnh.",
+      "event.footlight-sleep.response": "Đưa máy phát ra khỏi mép sân khấu.",
+      "theatre-puppet.name": "Vai bị bỏ trống",
+      "theatre-puppet.description": "Chùng dây trong nhịp cúi chào để thu phục rối.",
+      "theatre-puppet.briefing": "Chùng dây trong nhịp cúi chào để thu phục rối.",
+      "theatre-puppet.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "theatre-puppet.objective": "Chùng dây trong nhịp cúi chào để thu phục rối.",
+      "theatre-puppet.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "theatre-cue.name": "Người nhắc sai cảnh",
+      "theatre-cue.description": "Đối chiếu cue giấy với bảng cơ để tìm lời nhắc sớm.",
+      "theatre-cue.briefing": "Đối chiếu cue giấy với bảng cơ để tìm lời nhắc sớm.",
+      "theatre-cue.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "theatre-cue.objective": "Đối chiếu cue giấy với bảng cơ để tìm lời nhắc sớm.",
+      "theatre-cue.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "theatre-curtain.name": "Cân màn kết",
+      "theatre-curtain.description": "Cân đối trọng để giữ cửa hậu theo cue kết.",
+      "theatre-curtain.briefing": "Cân đối trọng để giữ cửa hậu theo cue kết.",
+      "theatre-curtain.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "theatre-curtain.objective": "Cân đối trọng để giữ cửa hậu theo cue kết.",
+      "theatre-curtain.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "theatre-seats.name": "Khán giả chưa tới",
+      "theatre-seats.description": "Khảo sát dấu tay dưới ghế trước khi đặt lại đạo cụ.",
+      "theatre-seats.briefing": "Khảo sát dấu tay dưới ghế trước khi đặt lại đạo cụ.",
+      "theatre-seats.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "theatre-seats.objective": "Khảo sát dấu tay dưới ghế trước khi đặt lại đạo cụ.",
+      "theatre-seats.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "theatre-mask.name": "Mặt nạ nghỉ vai",
+      "theatre-mask.description": "Bọc mặt nạ để bóng không tiếp tục vai cũ trên đường về.",
+      "theatre-mask.briefing": "Bọc mặt nạ để bóng không tiếp tục vai cũ trên đường về.",
+      "theatre-mask.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "theatre-mask.objective": "Bọc mặt nạ để bóng không tiếp tục vai cũ trên đường về.",
+      "theatre-mask.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "theatre-weights.name": "Quả nặng bằng gỗ",
+      "theatre-weights.description": "Khóa móc đối trọng để chuyển mẫu qua hàng ghế.",
+      "theatre-weights.briefing": "Khóa móc đối trọng để chuyển mẫu qua hàng ghế.",
+      "theatre-weights.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "theatre-weights.objective": "Khóa móc đối trọng để chuyển mẫu qua hàng ghế.",
+      "theatre-weights.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "story-theatre-role.name": "Hồ sơ 09: Vai của người giao nhận",
+      "story-theatre-role.description": "Vai cuối trong sổ diễn chỉ ghi hai nút dây đò.",
+      "story-theatre-role.briefing": "Vai cuối trong sổ diễn chỉ ghi hai nút dây đò.",
+      "story-theatre-role.resolution": "Vai cuối trong sổ diễn chỉ ghi hai nút dây đò. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-theatre-role.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-theatre-role.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-theatre-role.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "story-theatre-route.name": "Hồ sơ 10: Cue về làng",
+      "story-theatre-route.description": "Cue kết màn là bản đồ cọc của một bến trong sân nhà.",
+      "story-theatre-route.briefing": "Cue kết màn là bản đồ cọc của một bến trong sân nhà.",
+      "story-theatre-route.resolution": "Cue kết màn là bản đồ cọc của một bến trong sân nhà. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-theatre-route.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-theatre-route.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-theatre-route.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "decor.puppet-rack.name": "Giá rối nghỉ",
+      "decor.puppet-rack.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.curtain-fold.name": "Nếp màn trưng bày",
+      "decor.curtain-fold.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.cue-light-model.name": "Mô hình đèn cue",
+      "decor.cue-light-model.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.wood-joint-study.name": "Mẫu khớp gỗ",
+      "decor.wood-joint-study.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.stage-miniature.name": "Sân khấu nhỏ",
+      "decor.stage-miniature.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.audience-shadow-art.name": "Tranh bóng ghế",
+      "decor.audience-shadow-art.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.string-harp.name": "Đàn dây im",
+      "decor.string-harp.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "decor.lacquer-prop-box.name": "Hộp đạo cụ sơn mài",
+      "decor.lacquer-prop-box.description": "Vật trưng bày lưu dấu cuộc điều tra tại Nhà hát rối cạn. Không tăng chỉ số chiến đấu.",
+      "dry-puppet-theatre.area.foyer": "Tiền sảnh",
+      "dry-puppet-theatre.area.audience": "Hàng ghế",
+      "dry-puppet-theatre.area.stage": "Sân khấu",
+      "dry-puppet-theatre.area.wings": "Cánh gà",
+      "dry-puppet-theatre.area.booth": "Buồng cue",
+      "dry-puppet-theatre.area.workshop": "Xưởng sửa rối",
+      "dry-puppet-theatre.area.rigging": "Giàn dây",
+      "dry-puppet-theatre.area.dock": "Cửa hậu",
+      "dry-puppet-theatre.area.extraction": "Điểm rút"
+    },
+    "en": {
+      "fact.curtain-balanced.description": "Rebalance counterweights to cast the correct backdrop; a wrong scene projects puppet decoys.",
+      "dry-puppet-theatre.name": "The Dry Puppet Theatre",
+      "dry-puppet-theatre.description": "Rebalance counterweights to cast the correct backdrop; a wrong scene projects puppet decoys.",
+      "dry-puppet-theatre.materials": "Matte lacquer, coarse curtains and wooden joints; water marks appear only in stage shadows.",
+      "dry-puppet-theatre.landmark.0": "A curtain sewn from retired staff coats",
+      "dry-puppet-theatre.landmark.1": "Rigging lines descending into audience seats",
+      "dry-puppet-theatre.clue.0": "The prop ledger lists performers as wooden joint numbers.",
+      "dry-puppet-theatre.clue.1": "Cue rolls ask the audience for silence before seats are installed.",
+      "dry-puppet-theatre.clue.2": "A repair note says: never replace the last string knot.",
+      "dry-puppet-theatre.mechanic": "Rebalance counterweights to cast the correct backdrop; a wrong scene projects puppet decoys.",
+      "dry-puppet-theatre.fallback.name": "Fixed-post fallback route",
+      "dry-puppet-theatre.special.name": "Stage dock on the closing cue",
+      "fact.strings-slack.description": "Slacken the counterweight line while the puppet bows.",
+      "con-roi-bo-vai.name": "The Uncast Puppet",
+      "con-roi-bo-vai.description": "Copies the observer’s last gesture and reaches for cargo with its shadow.",
+      "con-roi-bo-vai.behavior": "Copies the observer’s last gesture and reaches for cargo with its shadow.",
+      "con-roi-bo-vai.counterplay": "Slacken the counterweight line while the puppet bows.",
+      "con-roi-bo-vai.capture": "Slacken the counterweight line while the puppet bows.",
+      "con-roi-bo-vai.evidence.shape": "The puppet shadow has its missing hand",
+      "con-roi-bo-vai.evidence.cadence": "Joints tap one beat after a gesture",
+      "con-roi-bo-vai.evidence.residue": "Wood shavings form a string loop",
+      "fact.cue-sequence.description": "Press the three correct cues on the steady-light board.",
+      "nguoi-nhac-cue.name": "The Cue Whisperer",
+      "nguoi-nhac-cue.description": "Whispers premature stage cues and suppresses waymarks on a wrong cue.",
+      "nguoi-nhac-cue.behavior": "Whispers premature stage cues and suppresses waymarks on a wrong cue.",
+      "nguoi-nhac-cue.counterplay": "Press the three correct cues on the steady-light board.",
+      "nguoi-nhac-cue.capture": "Press the three correct cues on the steady-light board.",
+      "nguoi-nhac-cue.evidence.shape": "A mouth shadow rests on a cue board edge",
+      "nguoi-nhac-cue.evidence.cadence": "Prompts arrive before scene lamps",
+      "nguoi-nhac-cue.evidence.residue": "Paper ink gathers at a crossed-out cue",
+      "fact.seats-empty.description": "Clear props from the row and scan handprints beneath the seats.",
+      "bong-khan-gia.name": "The Audience Shadow",
+      "bong-khan-gia.description": "Moves through seats holding objects and claps when illuminated.",
+      "bong-khan-gia.behavior": "Moves through seats holding objects and claps when illuminated.",
+      "bong-khan-gia.counterplay": "Clear props from the row and scan handprints beneath the seats.",
+      "bong-khan-gia.capture": "Clear props from the row and scan handprints beneath the seats.",
+      "bong-khan-gia.evidence.shape": "A seat shadow has a backward head",
+      "bong-khan-gia.evidence.cadence": "Applause comes from beneath a seat",
+      "bong-khan-gia.evidence.residue": "Dust handprints lie on seat undersides",
+      "fact.weights-balanced.description": "Balance both counterweights and lower stage lighting to a readable level.",
+      "ke-keo-man.name": "The Curtain Puller",
+      "ke-keo-man.description": "Pulls curtain shadows toward bright lamps and obscures other species’ silhouettes.",
+      "ke-keo-man.behavior": "Pulls curtain shadows toward bright lamps and obscures other species’ silhouettes.",
+      "ke-keo-man.counterplay": "Balance both counterweights and lower stage lighting to a readable level.",
+      "ke-keo-man.capture": "Balance both counterweights and lower stage lighting to a readable level.",
+      "ke-keo-man.evidence.shape": "Curtain shadows mismatch fabric folds",
+      "ke-keo-man.evidence.cadence": "Pulleys sound while ropes are slack",
+      "ke-keo-man.evidence.residue": "Lacquer dust forms paired weights",
+      "hat_mua_dong.name": "Copper Raindrop",
+      "hat_mua_dong.description": "A copper drop vanishes and returns within reach, never crossing a closed door.",
+      "hat_mua_dong.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "so_ban_giao_trang.name": "Blank Handover Book",
+      "so_ban_giao_trang.description": "Blank pages read out shifts that have not happened yet.",
+      "so_ban_giao_trang.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "mam_gom_gio.name": "Wind-Gathering Tray",
+      "mam_gom_gio.description": "No leaf stirs, yet scattered memories drift toward this tray.",
+      "mam_gom_gio.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "thau_den_day.name": "Light-Filled Basin",
+      "thau_den_day.description": "It holds no water; jade light rests level like a still pond.",
+      "thau_den_day.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "cot_moc_ngu.name": "Sleeping Milestone",
+      "cot_moc_ngu.description": "The small marker relocates when uncarried, staying on the same safe floor.",
+      "cot_moc_ngu.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "mat_na_hau_truong.name": "Backstage mask",
+      "mat_na_hau_truong.description": "Rest the mask in cloth to prevent shadow roles.",
+      "mat_na_hau_truong.handling": "Rest the mask in cloth to prevent shadow roles.",
+      "con_roi_thieu_tay.name": "One-handed puppet",
+      "con_roi_thieu_tay.description": "Keep its strings slack while passing the wings.",
+      "con_roi_thieu_tay.handling": "Keep its strings slack while passing the wings.",
+      "cuon_cue_am.name": "Negative cue roll",
+      "cuon_cue_am.description": "Cover the reading slot to prevent premature cues.",
+      "cuon_cue_am.handling": "Cover the reading slot to prevent premature cues.",
+      "qua_doi_trong_go.name": "Wooden counterweight",
+      "qua_doi_trong_go.description": "Lock the hook to prevent weight shifts between carriers.",
+      "qua_doi_trong_go.handling": "Lock the hook to prevent weight shifts between carriers.",
+      "chot_san_khau.name": "Stage peg",
+      "chot_san_khau.description": "Point its round end at the door to preserve waymarks.",
+      "chot_san_khau.handling": "Point its round end at the door to preserve waymarks.",
+      "guong_trang_diem_mo.name": "Clouded dressing mirror",
+      "guong_trang_diem_mo.description": "Use its shaded sleeve to prevent light absorption.",
+      "guong_trang_diem_mo.handling": "Use its shaded sleeve to prevent light absorption.",
+      "ghe_khan_gia_gap.name": "Folding audience chair",
+      "ghe_khan_gia_gap.description": "Bind its cushion before unfolding to prevent applause.",
+      "ghe_khan_gia_gap.handling": "Bind its cushion before unfolding to prevent applause.",
+      "kim_khau_man.name": "Curtain needle",
+      "kim_khau_man.description": "Seat the needle in its box to preserve equipment labels.",
+      "kim_khau_man.handling": "Seat the needle in its box to preserve equipment labels.",
+      "trong_go_khong_mat.name": "Faceless wooden drum",
+      "trong_go_khong_mat.description": "Line its body with cloth before walking fast.",
+      "trong_go_khong_mat.handling": "Line its body with cloth before walking fast.",
+      "giay_mua_roi.name": "Puppet dance shoe",
+      "giay_mua_roi.description": "Set down both shoes before scanning their silhouette.",
+      "giay_mua_roi.handling": "Set down both shoes before scanning their silhouette.",
+      "hop_phan_vai.name": "Casting box",
+      "hop_phan_vai.description": "Keep its dividers shut to prevent actor shadows.",
+      "hop_phan_vai.handling": "Keep its dividers shut to prevent actor shadows.",
+      "cue-reader.name": "Cue reader",
+      "cue-reader.description": "Reveal cues already logged in the notebook.",
+      "cue-reader.purpose": "Reveal cues already logged in the notebook.",
+      "cue-reader.limitation": "Does not supply undiscovered cues.",
+      "string-brace.name": "Puppet string brace",
+      "string-brace.description": "Keep a puppet string slack during inspection.",
+      "string-brace.purpose": "Keep a puppet string slack during inspection.",
+      "string-brace.limitation": "Braces one string; does not perform capture.",
+      "fog-cord.name": "Fog beacon cord",
+      "fog-cord.description": "Place readable beacons through fog layers.",
+      "fog-cord.purpose": "Place readable beacons through fog layers.",
+      "fog-cord.limitation": "Links only touched posts; reveals no untravelled route.",
+      "event.curtain-applause.name": "Curtain applause",
+      "event.curtain-applause.description": "The curtain emits applause and draws audience shadows to the stage.",
+      "event.curtain-applause.warning": "Curtain folds tremble with an applause caption.",
+      "event.curtain-applause.response": "Stay off the stage stripe and switch off emitters.",
+      "event.puppet-parade.name": "Puppet procession",
+      "event.puppet-parade.description": "Projected puppets cross the rows without blocking movement or holding cargo.",
+      "event.puppet-parade.warning": "Puppet joints have paper outlines.",
+      "event.puppet-parade.response": "Follow floor ridges past the projections.",
+      "event.counterweight-drift.name": "Counterweight drift",
+      "event.counterweight-drift.description": "Counterweight shadows make cargo near the rigging heavier.",
+      "event.counterweight-drift.warning": "Side ropes show tension marks.",
+      "event.counterweight-drift.response": "Set cargo down and use the wings.",
+      "event.cue-smear.name": "Smudged cue",
+      "event.cue-smear.description": "Cue ink obscures placed waymarks after a scan.",
+      "event.cue-smear.warning": "Cue paper shows spreading ink edges.",
+      "event.cue-smear.response": "Compare with cues engraved on the mechanical board.",
+      "event.footlight-sleep.name": "Sleeping footlights",
+      "event.footlight-sleep.description": "Footlights dim when an emitter is too close.",
+      "event.footlight-sleep.warning": "The light strip decreases on a steady scale.",
+      "event.footlight-sleep.response": "Move the emitter away from the stage edge.",
+      "theatre-puppet.name": "The uncast role",
+      "theatre-puppet.description": "Slacken strings during the bow to capture the puppet.",
+      "theatre-puppet.briefing": "Slacken strings during the bow to capture the puppet.",
+      "theatre-puppet.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "theatre-puppet.objective": "Slacken strings during the bow to capture the puppet.",
+      "theatre-puppet.extract.label": "Extract the investigator and investigation results.",
+      "theatre-cue.name": "The wrong-scene prompter",
+      "theatre-cue.description": "Compare paper cues with the mechanical board to find premature prompts.",
+      "theatre-cue.briefing": "Compare paper cues with the mechanical board to find premature prompts.",
+      "theatre-cue.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "theatre-cue.objective": "Compare paper cues with the mechanical board to find premature prompts.",
+      "theatre-cue.extract.label": "Extract the investigator and investigation results.",
+      "theatre-curtain.name": "Balance the closing curtain",
+      "theatre-curtain.description": "Balance counterweights to preserve the closing-cue stage dock.",
+      "theatre-curtain.briefing": "Balance counterweights to preserve the closing-cue stage dock.",
+      "theatre-curtain.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "theatre-curtain.objective": "Balance counterweights to preserve the closing-cue stage dock.",
+      "theatre-curtain.extract.label": "Extract the investigator and investigation results.",
+      "theatre-seats.name": "An audience not yet arrived",
+      "theatre-seats.description": "Survey handprints beneath seats before replacing props.",
+      "theatre-seats.briefing": "Survey handprints beneath seats before replacing props.",
+      "theatre-seats.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "theatre-seats.objective": "Survey handprints beneath seats before replacing props.",
+      "theatre-seats.extract.label": "Extract the investigator and investigation results.",
+      "theatre-mask.name": "A mask off duty",
+      "theatre-mask.description": "Wrap the mask so its shadow stops playing its old role on return.",
+      "theatre-mask.briefing": "Wrap the mask so its shadow stops playing its old role on return.",
+      "theatre-mask.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "theatre-mask.objective": "Wrap the mask so its shadow stops playing its old role on return.",
+      "theatre-mask.extract.label": "Extract the investigator and investigation results.",
+      "theatre-weights.name": "A weight made of wood",
+      "theatre-weights.description": "Lock the counterweight hook to carry the sample through the rows.",
+      "theatre-weights.briefing": "Lock the counterweight hook to carry the sample through the rows.",
+      "theatre-weights.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "theatre-weights.objective": "Lock the counterweight hook to carry the sample through the rows.",
+      "theatre-weights.extract.label": "Extract the investigator and investigation results.",
+      "story-theatre-role.name": "Dossier 09: The courier role",
+      "story-theatre-role.description": "The final cast entry records only two ferry knots.",
+      "story-theatre-role.briefing": "The final cast entry records only two ferry knots.",
+      "story-theatre-role.resolution": "The final cast entry records only two ferry knots. The next dossier opens after successful handover.",
+      "story-theatre-role.survey.label": "Compare environmental clues with the shift log.",
+      "story-theatre-role.recover.label": "Recover evidence with its provenance label intact.",
+      "story-theatre-role.extract.label": "Hand over the dossier at extraction.",
+      "story-theatre-route.name": "Dossier 10: The village cue",
+      "story-theatre-route.description": "The closing cue maps ferry posts inside a courtyard.",
+      "story-theatre-route.briefing": "The closing cue maps ferry posts inside a courtyard.",
+      "story-theatre-route.resolution": "The closing cue maps ferry posts inside a courtyard. The next dossier opens after successful handover.",
+      "story-theatre-route.survey.label": "Compare environmental clues with the shift log.",
+      "story-theatre-route.recover.label": "Recover evidence with its provenance label intact.",
+      "story-theatre-route.extract.label": "Hand over the dossier at extraction.",
+      "decor.puppet-rack.name": "Resting puppet rack",
+      "decor.puppet-rack.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.curtain-fold.name": "Curtain fold display",
+      "decor.curtain-fold.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.cue-light-model.name": "Cue lamp model",
+      "decor.cue-light-model.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.wood-joint-study.name": "Wood joint study",
+      "decor.wood-joint-study.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.stage-miniature.name": "Miniature stage",
+      "decor.stage-miniature.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.audience-shadow-art.name": "Seat shadow art",
+      "decor.audience-shadow-art.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.string-harp.name": "Silent string harp",
+      "decor.string-harp.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "decor.lacquer-prop-box.name": "Lacquer prop box",
+      "decor.lacquer-prop-box.description": "A display preserving the investigation at The Dry Puppet Theatre. Grants no combat statistics.",
+      "dry-puppet-theatre.area.foyer": "Foyer",
+      "dry-puppet-theatre.area.audience": "Audience",
+      "dry-puppet-theatre.area.stage": "Stage",
+      "dry-puppet-theatre.area.wings": "Wings",
+      "dry-puppet-theatre.area.booth": "Booth",
+      "dry-puppet-theatre.area.workshop": "Workshop",
+      "dry-puppet-theatre.area.rigging": "Rigging",
+      "dry-puppet-theatre.area.dock": "Dock",
+      "dry-puppet-theatre.area.extraction": "Extraction"
+    }
+  }
+}

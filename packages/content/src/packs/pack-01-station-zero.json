@@ -1,0 +1,3691 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-01-station-zero",
+  "version": "v1.0.0",
+  "requires": [],
+  "status": "simulation-validated-blockout",
+  "facts": [
+    {
+      "id": "fact.noise",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.noise.description"
+    },
+    {
+      "id": "fact.light",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.light.description"
+    },
+    {
+      "id": "fact.anomaly",
+      "min": 0,
+      "max": 100,
+      "source": "world",
+      "description": "fact.anomaly.description"
+    },
+    {
+      "id": "fact.moving",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.moving.description"
+    },
+    {
+      "id": "fact.carried",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.carried.description"
+    },
+    {
+      "id": "fact.speed",
+      "min": 0,
+      "max": 10,
+      "source": "world",
+      "description": "fact.speed.description"
+    },
+    {
+      "id": "fact.inspected",
+      "min": 0,
+      "max": 1,
+      "source": "notebook",
+      "description": "fact.inspected.description"
+    },
+    {
+      "id": "fact.identified",
+      "min": 0,
+      "max": 1,
+      "source": "notebook",
+      "description": "fact.identified.description"
+    },
+    {
+      "id": "fact.nearby",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.nearby.description"
+    },
+    {
+      "id": "fact.resonance",
+      "min": 0,
+      "max": 1,
+      "source": "equipment",
+      "description": "fact.resonance.description"
+    },
+    {
+      "id": "fact.device-active",
+      "min": 0,
+      "max": 1,
+      "source": "equipment",
+      "description": "fact.device-active.description"
+    },
+    {
+      "id": "fact.timer",
+      "min": 0,
+      "max": 3600,
+      "source": "world",
+      "description": "fact.timer.description"
+    },
+    {
+      "id": "fact.dispatch-aligned",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.dispatch-aligned.description"
+    },
+    {
+      "id": "fact.quiet-seconds",
+      "min": 0,
+      "max": 12,
+      "source": "world",
+      "description": "fact.quiet-seconds.description"
+    },
+    {
+      "id": "fact.lures-extinguished",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.lures-extinguished.description"
+    },
+    {
+      "id": "fact.ticket-punched",
+      "min": 0,
+      "max": 1,
+      "source": "world",
+      "description": "fact.ticket-punched.description"
+    },
+    {
+      "id": "fact.rail-replies",
+      "min": 0,
+      "max": 6,
+      "source": "world",
+      "description": "fact.rail-replies.description"
+    }
+  ],
+  "maps": [
+    {
+      "id": "station-zero",
+      "name": "station-zero.name",
+      "description": "station-zero.description",
+      "assetId": "asset.station-zero",
+      "runtimeId": "station-zero",
+      "visual": {
+        "palette": ["#172b32", "#a2b8ae", "#d5a04c"],
+        "materials": "station-zero.materials",
+        "landmarks": ["station-zero.landmark.0", "station-zero.landmark.1"]
+      },
+      "storytelling": [
+        {
+          "areaId": "ticket",
+          "clue": "station-zero.clue.0"
+        },
+        {
+          "areaId": "control",
+          "clue": "station-zero.clue.1"
+        },
+        {
+          "areaId": "platform",
+          "clue": "station-zero.clue.2"
+        }
+      ],
+      "mechanics": [
+        {
+          "description": "station-zero.mechanic",
+          "rule": {
+            "id": "rule.station-zero-mechanic",
+            "when": [
+              {
+                "fact": "fact.dispatch-aligned",
+                "op": "eq",
+                "value": 0
+              },
+              {
+                "fact": "fact.nearby",
+                "op": "gte",
+                "value": 1
+              }
+            ],
+            "effects": [
+              {
+                "kind": "waypoint",
+                "target": "room",
+                "amount": 1,
+                "seconds": 4
+              }
+            ],
+            "cooldownSeconds": 16,
+            "maxActivations": 12,
+            "warningSeconds": 0
+          }
+        }
+      ],
+      "ecology": [
+        {
+          "ghostId": "ma-chuong",
+          "habitat": "ticket",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": ["ke-giu-nhip-ray"]
+        },
+        {
+          "ghostId": "den-lac",
+          "habitat": "waiting",
+          "role": "migrant",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "nguoi-soat-ve-am",
+          "habitat": "baggage",
+          "role": "resident",
+          "preyIds": [],
+          "avoidsIds": []
+        },
+        {
+          "ghostId": "ke-giu-nhip-ray",
+          "habitat": "control",
+          "role": "apex",
+          "preyIds": ["den-lac"],
+          "avoidsIds": []
+        }
+      ],
+      "loot": [
+        {
+          "artifactId": "chuong_lech",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ve_chua_bam",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ca_muc_day",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "den_cho_so",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "coi_goi_bui",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "kep_ve_kep",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "den_tin_hieu_nam",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "banh_xe_nho",
+          "weight": 10,
+          "minTier": "guided",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "bang_gio_thieu_cot",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "binh_tra_san_ga",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "but_chi_phieu_tau",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "chuong_doi_ca",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "bien_cua_khong",
+          "weight": 4,
+          "minTier": "standard",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "ghe_cho_hanh_ly",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "thia_go_dem",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "hop_cat_ray",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        },
+        {
+          "artifactId": "phieu_gui_so_khong",
+          "weight": 4,
+          "minTier": "unstable",
+          "maxPerRun": 1
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "guided",
+          "maxActiveGhosts": 1,
+          "eventBudget": 1,
+          "lootRolls": 5,
+          "pressurePerMinute": 1.0,
+          "unlockAfter": null
+        },
+        {
+          "id": "standard",
+          "maxActiveGhosts": 2,
+          "eventBudget": 2,
+          "lootRolls": 7,
+          "pressurePerMinute": 2.0,
+          "unlockAfter": "collection"
+        },
+        {
+          "id": "unstable",
+          "maxActiveGhosts": 3,
+          "eventBudget": 3,
+          "lootRolls": 9,
+          "pressurePerMinute": 3.0,
+          "unlockAfter": "story-station-stub"
+        }
+      ],
+      "eventIds": [
+        "event.announcement-returns",
+        "event.signal-walk",
+        "event.baggage-rattle",
+        "event.ticket-carbon",
+        "event.empty-arrival"
+      ],
+      "extractions": [
+        {
+          "id": "station-zero.fallback",
+          "name": "station-zero.fallback.name",
+          "areaId": "extraction",
+          "when": [],
+          "holdSeconds": 8,
+          "fallback": true
+        },
+        {
+          "id": "station-zero.special",
+          "name": "station-zero.special.name",
+          "areaId": "platform",
+          "when": [
+            {
+              "fact": "fact.dispatch-aligned",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "holdSeconds": 5,
+          "fallback": false
+        }
+      ],
+      "kit": {
+        "id": "station-zero-expansion",
+        "version": "v1.0.0",
+        "labelKey": "station-zero.name",
+        "cellSize": 12,
+        "wallHeight": 3.2,
+        "wallThickness": 0.2,
+        "requiredAreas": [
+          "hall",
+          "ticket",
+          "waiting",
+          "baggage",
+          "control",
+          "platform",
+          "tunnel",
+          "secret",
+          "extraction"
+        ],
+        "entryArea": "hall",
+        "extractionArea": "extraction",
+        "rooms": [
+          {
+            "id": "hall-expansion",
+            "area": "hall",
+            "labelKey": "station-zero.area.hall",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "ticket-expansion",
+            "area": "ticket",
+            "labelKey": "station-zero.area.ticket",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "waiting-expansion",
+            "area": "waiting",
+            "labelKey": "station-zero.area.waiting",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "baggage-expansion",
+            "area": "baggage",
+            "labelKey": "station-zero.area.baggage",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "control-expansion",
+            "area": "control",
+            "labelKey": "station-zero.area.control",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "platform-expansion",
+            "area": "platform",
+            "labelKey": "station-zero.area.platform",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "tunnel-expansion",
+            "area": "tunnel",
+            "labelKey": "station-zero.area.tunnel",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "secret-expansion",
+            "area": "secret",
+            "labelKey": "station-zero.area.secret",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "extraction-expansion",
+            "area": "extraction",
+            "labelKey": "station-zero.area.extraction",
+            "size": {
+              "x": 12,
+              "z": 12
+            },
+            "rotations": [0, 1, 2, 3],
+            "doors": [
+              {
+                "id": "north",
+                "side": "north",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "east",
+                "side": "east",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "south",
+                "side": "south",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              },
+              {
+                "id": "west",
+                "side": "west",
+                "offset": 0,
+                "width": 2.4,
+                "height": 2.8,
+                "profile": "station-standard"
+              }
+            ],
+            "spawns": [
+              {
+                "id": "player",
+                "kind": "player",
+                "position": {
+                  "x": -2,
+                  "z": -2
+                },
+                "radius": 0.55
+              },
+              {
+                "id": "loot",
+                "kind": "loot",
+                "position": {
+                  "x": 2,
+                  "z": -2
+                },
+                "radius": 0.5
+              },
+              {
+                "id": "ghost",
+                "kind": "ghost",
+                "position": {
+                  "x": 2,
+                  "z": 2
+                },
+                "radius": 0.65
+              },
+              {
+                "id": "extraction",
+                "kind": "extraction",
+                "position": {
+                  "x": -2,
+                  "z": 2
+                },
+                "radius": 1
+              },
+              {
+                "id": "event",
+                "kind": "event",
+                "position": {
+                  "x": 0,
+                  "z": 3
+                },
+                "radius": 0.4
+              }
+            ],
+            "obstacles": [
+              {
+                "id": "fixture",
+                "position": {
+                  "x": 4.2,
+                  "z": 4.2
+                },
+                "size": {
+                  "x": 1.4,
+                  "y": 0.7,
+                  "z": 1.4
+                }
+              }
+            ]
+          }
+        ],
+        "lootTable": [
+          "chuong_lech",
+          "ve_chua_bam",
+          "ca_muc_day",
+          "den_cho_so",
+          "coi_goi_bui",
+          "kep_ve_kep",
+          "den_tin_hieu_nam",
+          "banh_xe_nho",
+          "bang_gio_thieu_cot",
+          "binh_tra_san_ga",
+          "but_chi_phieu_tau",
+          "chuong_doi_ca",
+          "bien_cua_khong",
+          "ghe_cho_hanh_ly",
+          "thia_go_dem",
+          "hop_cat_ray",
+          "phieu_gui_so_khong"
+        ],
+        "ghostTable": ["ma-chuong", "den-lac", "nguoi-soat-ve-am", "ke-giu-nhip-ray"],
+        "eventTable": [
+          "event.announcement-returns",
+          "event.signal-walk",
+          "event.baggage-rattle",
+          "event.ticket-carbon",
+          "event.empty-arrival"
+        ],
+        "tuning": {
+          "maxAttempts": 20,
+          "minimumLoops": 1,
+          "minimumExtractionHops": 3,
+          "agentRadius": 0.35,
+          "agentHeight": 1.8,
+          "cargoWidth": 1.4,
+          "clearance": 0.1,
+          "spawnSafeRadius": 8,
+          "lootMin": 5,
+          "lootMax": 9,
+          "ghostCount": 2,
+          "eventCount": 2,
+          "eventStartSeconds": 15,
+          "eventEndSeconds": 120
+        }
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "ma-chuong",
+      "name": "ma-chuong.name",
+      "description": "ma-chuong.description",
+      "assetId": "asset.ma-chuong",
+      "runtimeId": "ma-chuong",
+      "mapId": "station-zero",
+      "evidence": [
+        {
+          "id": "ma-chuong.shape",
+          "channel": "shape",
+          "description": "ma-chuong.evidence.shape"
+        },
+        {
+          "id": "ma-chuong.cadence",
+          "channel": "cadence",
+          "description": "ma-chuong.evidence.cadence"
+        },
+        {
+          "id": "ma-chuong.residue",
+          "channel": "residue",
+          "description": "ma-chuong.evidence.residue"
+        }
+      ],
+      "behavior": "ma-chuong.behavior",
+      "counterplay": "ma-chuong.counterplay",
+      "rules": [
+        {
+          "id": "rule.ma-chuong",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 0.2
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ma-chuong.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.quiet-seconds",
+            "op": "gte",
+            "value": 6
+          }
+        ],
+        "holdSeconds": 4
+      }
+    },
+    {
+      "id": "den-lac",
+      "name": "den-lac.name",
+      "description": "den-lac.description",
+      "assetId": "asset.den-lac",
+      "runtimeId": "den-lac",
+      "mapId": "station-zero",
+      "evidence": [
+        {
+          "id": "den-lac.shape",
+          "channel": "shape",
+          "description": "den-lac.evidence.shape"
+        },
+        {
+          "id": "den-lac.cadence",
+          "channel": "cadence",
+          "description": "den-lac.evidence.cadence"
+        },
+        {
+          "id": "den-lac.residue",
+          "channel": "residue",
+          "description": "den-lac.evidence.residue"
+        }
+      ],
+      "behavior": "den-lac.behavior",
+      "counterplay": "den-lac.counterplay",
+      "rules": [
+        {
+          "id": "rule.den-lac",
+          "when": [
+            {
+              "fact": "fact.light",
+              "op": "gte",
+              "value": 0.2
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "den-lac.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.lures-extinguished",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 5
+      }
+    },
+    {
+      "id": "nguoi-soat-ve-am",
+      "name": "nguoi-soat-ve-am.name",
+      "description": "nguoi-soat-ve-am.description",
+      "assetId": "asset.nguoi-soat-ve-am",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "evidence": [
+        {
+          "id": "nguoi-soat-ve-am.shape",
+          "channel": "shape",
+          "description": "nguoi-soat-ve-am.evidence.shape"
+        },
+        {
+          "id": "nguoi-soat-ve-am.cadence",
+          "channel": "cadence",
+          "description": "nguoi-soat-ve-am.evidence.cadence"
+        },
+        {
+          "id": "nguoi-soat-ve-am.residue",
+          "channel": "residue",
+          "description": "nguoi-soat-ve-am.evidence.residue"
+        }
+      ],
+      "behavior": "nguoi-soat-ve-am.behavior",
+      "counterplay": "nguoi-soat-ve-am.counterplay",
+      "rules": [
+        {
+          "id": "rule.nguoi-soat-ve-am",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "nguoi-soat-ve-am.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.ticket-punched",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "holdSeconds": 6
+      }
+    },
+    {
+      "id": "ke-giu-nhip-ray",
+      "name": "ke-giu-nhip-ray.name",
+      "description": "ke-giu-nhip-ray.description",
+      "assetId": "asset.ke-giu-nhip-ray",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "evidence": [
+        {
+          "id": "ke-giu-nhip-ray.shape",
+          "channel": "shape",
+          "description": "ke-giu-nhip-ray.evidence.shape"
+        },
+        {
+          "id": "ke-giu-nhip-ray.cadence",
+          "channel": "cadence",
+          "description": "ke-giu-nhip-ray.evidence.cadence"
+        },
+        {
+          "id": "ke-giu-nhip-ray.residue",
+          "channel": "residue",
+          "description": "ke-giu-nhip-ray.evidence.residue"
+        }
+      ],
+      "behavior": "ke-giu-nhip-ray.behavior",
+      "counterplay": "ke-giu-nhip-ray.counterplay",
+      "rules": [
+        {
+          "id": "rule.ke-giu-nhip-ray",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ],
+      "capture": {
+        "explanation": "ke-giu-nhip-ray.capture",
+        "when": [
+          {
+            "fact": "fact.identified",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "fact": "fact.rail-replies",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "holdSeconds": 7
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "chuong_lech",
+      "name": "chuong_lech.name",
+      "description": "chuong_lech.description",
+      "assetId": "asset.chuong_lech",
+      "runtimeId": "chuong_lech",
+      "mapId": "station-zero",
+      "value": 45,
+      "weightKg": 1.2,
+      "rarity": "Common",
+      "handling": "chuong_lech.handling",
+      "rules": [
+        {
+          "id": "rule.chuong_lech",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ve_chua_bam",
+      "name": "ve_chua_bam.name",
+      "description": "ve_chua_bam.description",
+      "assetId": "asset.ve_chua_bam",
+      "runtimeId": "ve_chua_bam",
+      "mapId": "station-zero",
+      "value": 56,
+      "weightKg": 1.55,
+      "rarity": "Common",
+      "handling": "ve_chua_bam.handling",
+      "rules": [
+        {
+          "id": "rule.ve_chua_bam",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ca_muc_day",
+      "name": "ca_muc_day.name",
+      "description": "ca_muc_day.description",
+      "assetId": "asset.ca_muc_day",
+      "runtimeId": "ca_muc_day",
+      "mapId": "station-zero",
+      "value": 67,
+      "weightKg": 1.9,
+      "rarity": "Common",
+      "handling": "ca_muc_day.handling",
+      "rules": [
+        {
+          "id": "rule.ca_muc_day",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "den_cho_so",
+      "name": "den_cho_so.name",
+      "description": "den_cho_so.description",
+      "assetId": "asset.den_cho_so",
+      "runtimeId": "den_cho_so",
+      "mapId": "station-zero",
+      "value": 78,
+      "weightKg": 2.25,
+      "rarity": "Common",
+      "handling": "den_cho_so.handling",
+      "rules": [
+        {
+          "id": "rule.den_cho_so",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "coi_goi_bui",
+      "name": "coi_goi_bui.name",
+      "description": "coi_goi_bui.description",
+      "assetId": "asset.coi_goi_bui",
+      "runtimeId": "coi_goi_bui",
+      "mapId": "station-zero",
+      "value": 89,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "coi_goi_bui.handling",
+      "rules": [
+        {
+          "id": "rule.coi_goi_bui",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "kep_ve_kep",
+      "name": "kep_ve_kep.name",
+      "description": "kep_ve_kep.description",
+      "assetId": "asset.kep_ve_kep",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 70,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "kep_ve_kep.handling",
+      "rules": [
+        {
+          "id": "rule.kep_ve_kep",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 10,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "den_tin_hieu_nam",
+      "name": "den_tin_hieu_nam.name",
+      "description": "den_tin_hieu_nam.description",
+      "assetId": "asset.den_tin_hieu_nam",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 78,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "den_tin_hieu_nam.handling",
+      "rules": [
+        {
+          "id": "rule.den_tin_hieu_nam",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 11,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "banh_xe_nho",
+      "name": "banh_xe_nho.name",
+      "description": "banh_xe_nho.description",
+      "assetId": "asset.banh_xe_nho",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 86,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "banh_xe_nho.handling",
+      "rules": [
+        {
+          "id": "rule.banh_xe_nho",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-drag",
+              "target": "cargo",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "bang_gio_thieu_cot",
+      "name": "bang_gio_thieu_cot.name",
+      "description": "bang_gio_thieu_cot.description",
+      "assetId": "asset.bang_gio_thieu_cot",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 94,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "bang_gio_thieu_cot.handling",
+      "rules": [
+        {
+          "id": "rule.bang_gio_thieu_cot",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 13,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "binh_tra_san_ga",
+      "name": "binh_tra_san_ga.name",
+      "description": "binh_tra_san_ga.description",
+      "assetId": "asset.binh_tra_san_ga",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 102,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "binh_tra_san_ga.handling",
+      "rules": [
+        {
+          "id": "rule.binh_tra_san_ga",
+          "when": [
+            {
+              "fact": "fact.moving",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 14,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "but_chi_phieu_tau",
+      "name": "but_chi_phieu_tau.name",
+      "description": "but_chi_phieu_tau.description",
+      "assetId": "asset.but_chi_phieu_tau",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 110,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "but_chi_phieu_tau.handling",
+      "rules": [
+        {
+          "id": "rule.but_chi_phieu_tau",
+          "when": [
+            {
+              "fact": "fact.inspected",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 15,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "chuong_doi_ca",
+      "name": "chuong_doi_ca.name",
+      "description": "chuong_doi_ca.description",
+      "assetId": "asset.chuong_doi_ca",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 118,
+      "weightKg": 0.5,
+      "rarity": "Common",
+      "handling": "chuong_doi_ca.handling",
+      "rules": [
+        {
+          "id": "rule.chuong_doi_ca",
+          "when": [
+            {
+              "fact": "fact.noise",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 16,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "bien_cua_khong",
+      "name": "bien_cua_khong.name",
+      "description": "bien_cua_khong.description",
+      "assetId": "asset.bien_cua_khong",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 126,
+      "weightKg": 1.2,
+      "rarity": "Uncommon",
+      "handling": "bien_cua_khong.handling",
+      "rules": [
+        {
+          "id": "rule.bien_cua_khong",
+          "when": [
+            {
+              "fact": "fact.nearby",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "decoy",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 17,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "ghe_cho_hanh_ly",
+      "name": "ghe_cho_hanh_ly.name",
+      "description": "ghe_cho_hanh_ly.description",
+      "assetId": "asset.ghe_cho_hanh_ly",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 134,
+      "weightKg": 1.9,
+      "rarity": "Rare",
+      "handling": "ghe_cho_hanh_ly.handling",
+      "rules": [
+        {
+          "id": "rule.ghe_cho_hanh_ly",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "cargo-mass",
+              "target": "cargo",
+              "amount": 1.4,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 18,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "thia_go_dem",
+      "name": "thia_go_dem.name",
+      "description": "thia_go_dem.description",
+      "assetId": "asset.thia_go_dem",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 142,
+      "weightKg": 2.6,
+      "rarity": "Common",
+      "handling": "thia_go_dem.handling",
+      "rules": [
+        {
+          "id": "rule.thia_go_dem",
+          "when": [
+            {
+              "fact": "fact.speed",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 2
+            }
+          ],
+          "cooldownSeconds": 19,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "hop_cat_ray",
+      "name": "hop_cat_ray.name",
+      "description": "hop_cat_ray.description",
+      "assetId": "asset.hop_cat_ray",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 150,
+      "weightKg": 3.3,
+      "rarity": "Uncommon",
+      "handling": "hop_cat_ray.handling",
+      "rules": [
+        {
+          "id": "rule.hop_cat_ray",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "interference",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 20,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "phieu_gui_so_khong",
+      "name": "phieu_gui_so_khong.name",
+      "description": "phieu_gui_so_khong.description",
+      "assetId": "asset.phieu_gui_so_khong",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "value": 158,
+      "weightKg": 4.0,
+      "rarity": "Rare",
+      "handling": "phieu_gui_so_khong.handling",
+      "rules": [
+        {
+          "id": "rule.phieu_gui_so_khong",
+          "when": [
+            {
+              "fact": "fact.carried",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 4
+            }
+          ],
+          "cooldownSeconds": 21,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "resonance-light",
+      "name": "resonance-light.name",
+      "description": "resonance-light.description",
+      "assetId": "asset.resonance-light",
+      "runtimeId": "resonance-light",
+      "purpose": "resonance-light.purpose",
+      "limitation": "resonance-light.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.resonance-light",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "anomaly-scanner",
+      "name": "anomaly-scanner.name",
+      "description": "anomaly-scanner.description",
+      "assetId": "asset.anomaly-scanner",
+      "runtimeId": "anomaly-scanner",
+      "purpose": "anomaly-scanner.purpose",
+      "limitation": "anomaly-scanner.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.anomaly-scanner",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "reveal",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "image-box",
+      "name": "image-box.name",
+      "description": "image-box.description",
+      "assetId": "asset.image-box",
+      "runtimeId": "image-box",
+      "purpose": "image-box.purpose",
+      "limitation": "image-box.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.image-box",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "spatial-compass",
+      "name": "spatial-compass.name",
+      "description": "spatial-compass.description",
+      "assetId": "asset.spatial-compass",
+      "runtimeId": "spatial-compass",
+      "purpose": "spatial-compass.purpose",
+      "limitation": "spatial-compass.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.spatial-compass",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "waypoint",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "audio-emitter",
+      "name": "audio-emitter.name",
+      "description": "audio-emitter.description",
+      "assetId": "asset.audio-emitter",
+      "runtimeId": "audio-emitter",
+      "purpose": "audio-emitter.purpose",
+      "limitation": "audio-emitter.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.audio-emitter",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "echo",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "spatial-anchor",
+      "name": "spatial-anchor.name",
+      "description": "spatial-anchor.description",
+      "assetId": "asset.spatial-anchor",
+      "runtimeId": "spatial-anchor",
+      "purpose": "spatial-anchor.purpose",
+      "limitation": "spatial-anchor.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.spatial-anchor",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "stabilize",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "explorer-drone",
+      "name": "explorer-drone.name",
+      "description": "explorer-drone.description",
+      "assetId": "asset.explorer-drone",
+      "runtimeId": "explorer-drone",
+      "purpose": "explorer-drone.purpose",
+      "limitation": "explorer-drone.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.explorer-drone",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "mark",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    },
+    {
+      "id": "transport-bag",
+      "name": "transport-bag.name",
+      "description": "transport-bag.description",
+      "assetId": "asset.transport-bag",
+      "runtimeId": "transport-bag",
+      "purpose": "transport-bag.purpose",
+      "limitation": "transport-bag.limitation",
+      "charges": 5,
+      "rules": [
+        {
+          "id": "rule.transport-bag",
+          "when": [
+            {
+              "fact": "fact.device-active",
+              "op": "gte",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "kind": "stabilize",
+              "target": "room",
+              "amount": 1,
+              "seconds": 3
+            }
+          ],
+          "cooldownSeconds": 12,
+          "maxActivations": 12,
+          "warningSeconds": 0
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "scout",
+      "name": "scout.name",
+      "description": "scout.description",
+      "assetId": "asset.scout",
+      "runtimeId": "scout",
+      "specialty": "scout.specialty"
+    },
+    {
+      "id": "technician",
+      "name": "technician.name",
+      "description": "technician.description",
+      "assetId": "asset.technician",
+      "runtimeId": "technician",
+      "specialty": "technician.specialty"
+    },
+    {
+      "id": "researcher",
+      "name": "researcher.name",
+      "description": "researcher.description",
+      "assetId": "asset.researcher",
+      "runtimeId": "researcher",
+      "specialty": "researcher.specialty"
+    },
+    {
+      "id": "carrier",
+      "name": "carrier.name",
+      "description": "carrier.description",
+      "assetId": "asset.carrier",
+      "runtimeId": "carrier",
+      "specialty": "carrier.specialty"
+    }
+  ],
+  "missions": [
+    {
+      "id": "collection",
+      "name": "collection.name",
+      "description": "collection.description",
+      "assetId": "asset.collection",
+      "runtimeId": "collection",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "collection.briefing",
+      "resolution": "collection.resolution",
+      "objectives": [
+        {
+          "id": "collection.primary",
+          "description": "collection.objective",
+          "kind": "recover",
+          "targetId": "chuong_lech",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "collection.extract",
+          "description": "collection.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 100,
+        "research": 5
+      }
+    },
+    {
+      "id": "capture",
+      "name": "capture.name",
+      "description": "capture.description",
+      "assetId": "asset.capture",
+      "runtimeId": "capture",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "capture.briefing",
+      "resolution": "capture.resolution",
+      "objectives": [
+        {
+          "id": "capture.primary",
+          "description": "capture.objective",
+          "kind": "capture",
+          "targetId": "ma-chuong",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "capture.extract",
+          "description": "capture.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 110,
+        "research": 10
+      }
+    },
+    {
+      "id": "research",
+      "name": "research.name",
+      "description": "research.description",
+      "assetId": "asset.research",
+      "runtimeId": "research",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "research.briefing",
+      "resolution": "research.resolution",
+      "objectives": [
+        {
+          "id": "research.primary",
+          "description": "research.objective",
+          "kind": "survey",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "research.extract",
+          "description": "research.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 120,
+        "research": 10
+      }
+    },
+    {
+      "id": "exploration",
+      "name": "exploration.name",
+      "description": "exploration.description",
+      "assetId": "asset.exploration",
+      "runtimeId": "exploration",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "exploration.briefing",
+      "resolution": "exploration.resolution",
+      "objectives": [
+        {
+          "id": "exploration.primary",
+          "description": "exploration.objective",
+          "kind": "identify",
+          "targetId": "nguoi-soat-ve-am",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "exploration.extract",
+          "description": "exploration.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 130,
+        "research": 10
+      }
+    },
+    {
+      "id": "transport",
+      "name": "transport.name",
+      "description": "transport.description",
+      "assetId": "asset.transport",
+      "runtimeId": "transport",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "transport.briefing",
+      "resolution": "transport.resolution",
+      "objectives": [
+        {
+          "id": "transport.primary",
+          "description": "transport.objective",
+          "kind": "recover",
+          "targetId": "den_cho_so",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "transport.extract",
+          "description": "transport.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 140,
+        "research": 5
+      }
+    },
+    {
+      "id": "stabilization",
+      "name": "stabilization.name",
+      "description": "stabilization.description",
+      "assetId": "asset.stabilization",
+      "runtimeId": "stabilization",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "stabilization.briefing",
+      "resolution": "stabilization.resolution",
+      "objectives": [
+        {
+          "id": "stabilization.primary",
+          "description": "stabilization.objective",
+          "kind": "stabilize",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "stabilization.extract",
+          "description": "stabilization.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 150,
+        "research": 5
+      }
+    },
+    {
+      "id": "support",
+      "name": "support.name",
+      "description": "support.description",
+      "assetId": "asset.support",
+      "runtimeId": "support",
+      "mapId": "station-zero",
+      "kind": "regular",
+      "tier": "guided",
+      "prerequisites": [],
+      "briefing": "support.briefing",
+      "resolution": "support.resolution",
+      "objectives": [
+        {
+          "id": "support.primary",
+          "description": "support.objective",
+          "kind": "identify",
+          "targetId": "ke-giu-nhip-ray",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "support.extract",
+          "description": "support.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 160,
+        "research": 10
+      }
+    },
+    {
+      "id": "story",
+      "name": "story.name",
+      "description": "story.description",
+      "assetId": "asset.story",
+      "runtimeId": "story",
+      "mapId": "station-zero",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": [],
+      "briefing": "story.briefing",
+      "resolution": "story.resolution",
+      "objectives": [
+        {
+          "id": "story.survey",
+          "description": "story.survey.label",
+          "kind": "survey",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story.recover",
+          "description": "story.recover.label",
+          "kind": "recover",
+          "targetId": "chuong_lech",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story.extract",
+          "description": "story.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    },
+    {
+      "id": "story-station-stub",
+      "name": "story-station-stub.name",
+      "description": "story-station-stub.description",
+      "assetId": "asset.story-station-stub",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "kind": "story",
+      "tier": "standard",
+      "prerequisites": ["story"],
+      "briefing": "story-station-stub.briefing",
+      "resolution": "story-station-stub.resolution",
+      "objectives": [
+        {
+          "id": "story-station-stub.survey",
+          "description": "story-station-stub.survey.label",
+          "kind": "survey",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-station-stub.recover",
+          "description": "story-station-stub.recover.label",
+          "kind": "recover",
+          "targetId": "ve_chua_bam",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        },
+        {
+          "id": "story-station-stub.extract",
+          "description": "story-station-stub.extract.label",
+          "kind": "extract",
+          "targetId": "station-zero",
+          "count": 1,
+          "required": true,
+          "participants": 1
+        }
+      ],
+      "reward": {
+        "credits": 180,
+        "research": 20
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event.announcement-returns",
+      "name": "event.announcement-returns.name",
+      "description": "event.announcement-returns.description",
+      "assetId": "asset.event.announcement-returns",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "warning": "event.announcement-returns.warning",
+      "response": "event.announcement-returns.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.announcement-returns",
+        "when": [
+          {
+            "fact": "fact.carried",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "echo",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.signal-walk",
+      "name": "event.signal-walk.name",
+      "description": "event.signal-walk.description",
+      "assetId": "asset.event.signal-walk",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "warning": "event.signal-walk.warning",
+      "response": "event.signal-walk.response",
+      "minimumWarningSeconds": 3,
+      "tier": "guided",
+      "weight": 3,
+      "rule": {
+        "id": "rule.event.signal-walk",
+        "when": [
+          {
+            "fact": "fact.timer",
+            "op": "gte",
+            "value": 15
+          }
+        ],
+        "effects": [
+          {
+            "kind": "waypoint",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.baggage-rattle",
+      "name": "event.baggage-rattle.name",
+      "description": "event.baggage-rattle.description",
+      "assetId": "asset.event.baggage-rattle",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "warning": "event.baggage-rattle.warning",
+      "response": "event.baggage-rattle.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.baggage-rattle",
+        "when": [
+          {
+            "fact": "fact.speed",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "cargo-drag",
+            "target": "cargo",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.ticket-carbon",
+      "name": "event.ticket-carbon.name",
+      "description": "event.ticket-carbon.description",
+      "assetId": "asset.event.ticket-carbon",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "warning": "event.ticket-carbon.warning",
+      "response": "event.ticket-carbon.response",
+      "minimumWarningSeconds": 3,
+      "tier": "standard",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.ticket-carbon",
+        "when": [
+          {
+            "fact": "fact.device-active",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "interference",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    },
+    {
+      "id": "event.empty-arrival",
+      "name": "event.empty-arrival.name",
+      "description": "event.empty-arrival.description",
+      "assetId": "asset.event.empty-arrival",
+      "runtimeId": null,
+      "mapId": "station-zero",
+      "warning": "event.empty-arrival.warning",
+      "response": "event.empty-arrival.response",
+      "minimumWarningSeconds": 3,
+      "tier": "unstable",
+      "weight": 1,
+      "rule": {
+        "id": "rule.event.empty-arrival",
+        "when": [
+          {
+            "fact": "fact.anomaly",
+            "op": "gte",
+            "value": 1
+          }
+        ],
+        "effects": [
+          {
+            "kind": "decoy",
+            "target": "room",
+            "amount": 1,
+            "seconds": 4
+          }
+        ],
+        "cooldownSeconds": 30,
+        "maxActivations": 2,
+        "warningSeconds": 3
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor.lamp",
+      "name": "decor.lamp.name",
+      "description": "decor.lamp.description",
+      "assetId": "asset.decor.lamp",
+      "runtimeId": "lamp",
+      "area": "operations",
+      "placement": "table",
+      "unlockMissionId": null
+    },
+    {
+      "id": "decor.plant",
+      "name": "decor.plant.name",
+      "description": "decor.plant.description",
+      "assetId": "asset.decor.plant",
+      "runtimeId": "plant",
+      "area": "rest",
+      "placement": "floor",
+      "unlockMissionId": null
+    },
+    {
+      "id": "decor.banner",
+      "name": "decor.banner.name",
+      "description": "decor.banner.description",
+      "assetId": "asset.decor.banner",
+      "runtimeId": "banner",
+      "area": "operations",
+      "placement": "wall",
+      "unlockMissionId": null
+    },
+    {
+      "id": "decor.rail-diorama",
+      "name": "decor.rail-diorama.name",
+      "description": "decor.rail-diorama.description",
+      "assetId": "asset.decor.rail-diorama",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "table",
+      "unlockMissionId": "story"
+    },
+    {
+      "id": "decor.ticket-frame",
+      "name": "decor.ticket-frame.name",
+      "description": "decor.ticket-frame.description",
+      "assetId": "asset.decor.ticket-frame",
+      "runtimeId": null,
+      "area": "archives",
+      "placement": "wall",
+      "unlockMissionId": "story"
+    },
+    {
+      "id": "decor.signal-mobile",
+      "name": "decor.signal-mobile.name",
+      "description": "decor.signal-mobile.description",
+      "assetId": "asset.decor.signal-mobile",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "wall",
+      "unlockMissionId": "story"
+    },
+    {
+      "id": "decor.tea-tray-station",
+      "name": "decor.tea-tray-station.name",
+      "description": "decor.tea-tray-station.description",
+      "assetId": "asset.decor.tea-tray-station",
+      "runtimeId": null,
+      "area": "rest",
+      "placement": "table",
+      "unlockMissionId": "story"
+    },
+    {
+      "id": "decor.brass-schedule",
+      "name": "decor.brass-schedule.name",
+      "description": "decor.brass-schedule.description",
+      "assetId": "asset.decor.brass-schedule",
+      "runtimeId": null,
+      "area": "operations",
+      "placement": "wall",
+      "unlockMissionId": "story"
+    },
+    {
+      "id": "decor.luggage-planter",
+      "name": "decor.luggage-planter.name",
+      "description": "decor.luggage-planter.description",
+      "assetId": "asset.decor.luggage-planter",
+      "runtimeId": null,
+      "area": "habitat",
+      "placement": "floor",
+      "unlockMissionId": "story"
+    }
+  ],
+  "strings": {
+    "vi": {
+      "fact.noise.description": "Cường độ tiếng động mô phỏng",
+      "fact.light.description": "Ánh sáng ổn định tại chủ thể",
+      "fact.anomaly.description": "Áp lực dị biến của khu",
+      "fact.moving.description": "Chủ thể đang đi bộ",
+      "fact.carried.description": "Cổ vật đang được mang",
+      "fact.speed.description": "Tốc độ di chuyển mét mỗi giây",
+      "fact.inspected.description": "Mẫu đã được kiểm tra",
+      "fact.identified.description": "Loài đã xác định bằng bằng chứng",
+      "fact.nearby.description": "Chủ thể ở trong vùng kích hoạt",
+      "fact.resonance.description": "Máy phát đang cộng hưởng",
+      "fact.device-active.description": "Thiết bị chủ thể đang hoạt động",
+      "fact.timer.description": "Giây kể từ khi gặp chủ thể",
+      "fact.dispatch-aligned.description": "Căn tín hiệu ghi trên ba trụ để giữ tuyến hàng hóa; sai nhịp tạo chỉ đường giả, không cắt lối thoát.",
+      "station-zero.name": "Ga tàu số 0",
+      "station-zero.description": "Căn tín hiệu ghi trên ba trụ để giữ tuyến hàng hóa; sai nhịp tạo chỉ đường giả, không cắt lối thoát.",
+      "station-zero.materials": "Men ngọc nứt, đồng xỉn, giấy than; biển giờ phủ lên biển tên.",
+      "station-zero.landmark.0": "Bảng giờ có cột 00:00 bị khoét rỗng",
+      "station-zero.landmark.1": "Đường ray kết thúc trong phòng bán vé",
+      "station-zero.clue.0": "Cuống vé được bấm hai lần ở hai ngày không tồn tại.",
+      "station-zero.clue.1": "Sổ trực ghi một chuyến tàu chỉ chở hành lý trả lại.",
+      "station-zero.clue.2": "Vạch chờ được sơn lùi khỏi mép sân ga sau mỗi ca.",
+      "station-zero.mechanic": "Căn tín hiệu ghi trên ba trụ để giữ tuyến hàng hóa; sai nhịp tạo chỉ đường giả, không cắt lối thoát.",
+      "station-zero.fallback.name": "Tuyến rút dự phòng có cọc cố định",
+      "station-zero.special.name": "Xe đẩy bàn giao theo nhịp đèn",
+      "fact.quiet-seconds.description": "Dừng bước và giữ đồ kim loại đứng yên sáu giây.",
+      "ma-chuong.name": "Ma Chuông",
+      "ma-chuong.description": "Tiến theo tiếng kim loại, dừng ở nhịp chuông thiếu.",
+      "ma-chuong.behavior": "Tiến theo tiếng kim loại, dừng ở nhịp chuông thiếu.",
+      "ma-chuong.counterplay": "Dừng bước và giữ đồ kim loại đứng yên sáu giây.",
+      "ma-chuong.capture": "Dừng bước và giữ đồ kim loại đứng yên sáu giây.",
+      "ma-chuong.evidence.shape": "Bóng chuông thiếu quai",
+      "ma-chuong.evidence.cadence": "Nhịp chuông rỗng ở tiếng thứ ba",
+      "ma-chuong.evidence.residue": "Bụi đồng tụ thành vòng hở",
+      "fact.lures-extinguished.description": "Tắt đèn mồi đã đánh dấu trước khi giữ cộng hưởng.",
+      "den-lac.name": "Đèn Lạc",
+      "den-lac.description": "Thả đèn mồi hướng về đường vòng rồi đi ngược ánh đèn người chơi.",
+      "den-lac.behavior": "Thả đèn mồi hướng về đường vòng rồi đi ngược ánh đèn người chơi.",
+      "den-lac.counterplay": "Tắt đèn mồi đã đánh dấu trước khi giữ cộng hưởng.",
+      "den-lac.capture": "Tắt đèn mồi đã đánh dấu trước khi giữ cộng hưởng.",
+      "den-lac.evidence.shape": "Đốm đèn có bấc nằm ngoài bóng",
+      "den-lac.evidence.cadence": "Ánh đèn trôi ngược tiếng bước",
+      "den-lac.evidence.residue": "Tro đèn thành mũi tên lùi",
+      "fact.ticket-punched.description": "Bấm vé ở máy cơ rồi đặt cuống tại vạch chờ.",
+      "nguoi-soat-ve-am.name": "Người Soát Vé Âm",
+      "nguoi-soat-ve-am.description": "Chặn dấu đường gần người mang vé chưa bấm; bỏ qua người đã trả cuống.",
+      "nguoi-soat-ve-am.behavior": "Chặn dấu đường gần người mang vé chưa bấm; bỏ qua người đã trả cuống.",
+      "nguoi-soat-ve-am.counterplay": "Bấm vé ở máy cơ rồi đặt cuống tại vạch chờ.",
+      "nguoi-soat-ve-am.capture": "Bấm vé ở máy cơ rồi đặt cuống tại vạch chờ.",
+      "nguoi-soat-ve-am.evidence.shape": "Vai áo có lỗ bấm hình vé",
+      "nguoi-soat-ve-am.evidence.cadence": "Tiếng kẹp bấm lệch sau bước chân",
+      "nguoi-soat-ve-am.evidence.residue": "Giấy than tạo hai lỗ chồng",
+      "fact.rail-replies.description": "Đáp ba nhịp bằng trụ tín hiệu khi đứng ngoài ray.",
+      "ke-giu-nhip-ray.name": "Kẻ Giữ Nhịp Ray",
+      "ke-giu-nhip-ray.description": "Gõ ba nhịp dưới sàn; chạy chen vào nhịp sẽ kéo kiện hàng lệch tay.",
+      "ke-giu-nhip-ray.behavior": "Gõ ba nhịp dưới sàn; chạy chen vào nhịp sẽ kéo kiện hàng lệch tay.",
+      "ke-giu-nhip-ray.counterplay": "Đáp ba nhịp bằng trụ tín hiệu khi đứng ngoài ray.",
+      "ke-giu-nhip-ray.capture": "Đáp ba nhịp bằng trụ tín hiệu khi đứng ngoài ray.",
+      "ke-giu-nhip-ray.evidence.shape": "Bóng người đứt đoạn theo thanh ray",
+      "ke-giu-nhip-ray.evidence.cadence": "Ba tiếng gõ truyền dưới sàn",
+      "ke-giu-nhip-ray.evidence.residue": "Mạt sắt tụ ở đầu ray cụt",
+      "chuong_lech.name": "Chuông Lệch",
+      "chuong_lech.description": "Chuông giao ca luôn ngân chậm một nhịp; bọc mềm giúp nhận ra tiếng thật.",
+      "chuong_lech.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "ve_chua_bam.name": "Vé Chưa Bấm",
+      "ve_chua_bam.description": "Tấm vé tự nhích về mép bàn như sợ lỡ chuyến không có lịch.",
+      "ve_chua_bam.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "ca_muc_day.name": "Ca Mực Đầy",
+      "ca_muc_day.description": "Chiếc ca rỗng nặng dần như có người tiếp mực từ phía dưới.",
+      "ca_muc_day.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "den_cho_so.name": "Đèn Chờ Số",
+      "den_cho_so.description": "Đèn bàn chỉ sáng khi không còn ai chờ đến lượt.",
+      "den_cho_so.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "coi_goi_bui.name": "Còi Gọi Bụi",
+      "coi_goi_bui.description": "Không thổi vẫn có hơi; tiếng gọi khiến ký ức quanh ga quay đầu.",
+      "coi_goi_bui.handling": "Kiểm tra tín hiệu trước khi mang; đặt mẫu xuống khi cần căn lại thiết bị.",
+      "kep_ve_kep.name": "Kẹp vé kép",
+      "kep_ve_kep.description": "Mở kẹp trên khay trước khi mang; kẹp khép sẽ phát hai tiếng bấm.",
+      "kep_ve_kep.handling": "Mở kẹp trên khay trước khi mang; kẹp khép sẽ phát hai tiếng bấm.",
+      "den_tin_hieu_nam.name": "Đèn tín hiệu nằm",
+      "den_tin_hieu_nam.description": "Đặt đứng tại vạch chờ để đèn thôi chiếu sai hướng.",
+      "den_tin_hieu_nam.handling": "Đặt đứng tại vạch chờ để đèn thôi chiếu sai hướng.",
+      "banh_xe_nho.name": "Bánh xe nhớ",
+      "banh_xe_nho.description": "Đi bộ qua đoạn ray cũ; chạy làm bánh kéo kiện về gốc.",
+      "banh_xe_nho.handling": "Đi bộ qua đoạn ray cũ; chạy làm bánh kéo kiện về gốc.",
+      "bang_gio_thieu_cot.name": "Bảng giờ thiếu cột",
+      "bang_gio_thieu_cot.description": "Che ô trống bằng bìa khi mang để giữ la bàn rõ.",
+      "bang_gio_thieu_cot.handling": "Che ô trống bằng bìa khi mang để giữ la bàn rõ.",
+      "binh_tra_san_ga.name": "Bình trà sân ga",
+      "binh_tra_san_ga.description": "Giữ bình ngang; nghiêng bình gọi tiếng rao từ sân ga vắng.",
+      "binh_tra_san_ga.handling": "Giữ bình ngang; nghiêng bình gọi tiếng rao từ sân ga vắng.",
+      "but_chi_phieu_tau.name": "Bút chì phiếu tàu",
+      "but_chi_phieu_tau.description": "Cất đầu chì trong hộp để nét đánh dấu không tự nối.",
+      "but_chi_phieu_tau.handling": "Cất đầu chì trong hộp để nét đánh dấu không tự nối.",
+      "chuong_doi_ca.name": "Chuông đổi ca",
+      "chuong_doi_ca.description": "Kê trên vải khi dừng nghỉ để không hút Ma Chuông.",
+      "chuong_doi_ca.handling": "Kê trên vải khi dừng nghỉ để không hút Ma Chuông.",
+      "bien_cua_khong.name": "Biển cửa không",
+      "bien_cua_khong.description": "Đọc mặt sau trước khi cầm; mặt trước dựng lối giả.",
+      "bien_cua_khong.handling": "Đọc mặt sau trước khi cầm; mặt trước dựng lối giả.",
+      "ghe_cho_hanh_ly.name": "Ghế chờ hành lý",
+      "ghe_cho_hanh_ly.description": "Để một tay trống khi mang qua bảng giờ.",
+      "ghe_cho_hanh_ly.handling": "Để một tay trống khi mang qua bảng giờ.",
+      "thia_go_dem.name": "Thìa gõ đêm",
+      "thia_go_dem.description": "Bọc cán bằng dây để bớt vọng trong đường hầm.",
+      "thia_go_dem.handling": "Bọc cán bằng dây để bớt vọng trong đường hầm.",
+      "hop_cat_ray.name": "Hộp cát ray",
+      "hop_cat_ray.description": "Đặt xa máy quét đang bật vì cát gây nhiễu.",
+      "hop_cat_ray.handling": "Đặt xa máy quét đang bật vì cát gây nhiễu.",
+      "phieu_gui_so_khong.name": "Phiếu gửi số không",
+      "phieu_gui_so_khong.description": "Kẹp giữa hai tấm trong để phiếu không đổi dấu kiện.",
+      "phieu_gui_so_khong.handling": "Kẹp giữa hai tấm trong để phiếu không đổi dấu kiện.",
+      "resonance-light.name": "Đèn pha cộng hưởng",
+      "resonance-light.description": "Đèn gắn người; bật để chiếu sáng, không chiếm tay.",
+      "resonance-light.purpose": "Đèn gắn người; bật để chiếu sáng, không chiếm tay.",
+      "resonance-light.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "anomaly-scanner.name": "Máy quét dị thường",
+      "anomaly-scanner.description": "Quét tín hiệu trong tầm; chế độ thụ động không hao pin.",
+      "anomaly-scanner.purpose": "Quét tín hiệu trong tầm; chế độ thụ động không hao pin.",
+      "anomaly-scanner.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "image-box.name": "Hộp lưu ảnh",
+      "image-box.description": "Ghi ảnh tín hiệu hiện trường; không tự phong ấn linh thể.",
+      "image-box.purpose": "Ghi ảnh tín hiệu hiện trường; không tự phong ấn linh thể.",
+      "image-box.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "spatial-compass.name": "La bàn không gian",
+      "spatial-compass.description": "Chỉ tới tín hiệu định hướng đã được hiện trường xác nhận.",
+      "spatial-compass.purpose": "Chỉ tới tín hiệu định hướng đã được hiện trường xác nhận.",
+      "spatial-compass.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "audio-emitter.name": "Thiết bị phát âm thanh",
+      "audio-emitter.description": "Phát tín hiệu âm thanh trong thời gian hoạt động.",
+      "audio-emitter.purpose": "Phát tín hiệu âm thanh trong thời gian hoạt động.",
+      "audio-emitter.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "spatial-anchor.name": "Điểm neo không gian",
+      "spatial-anchor.description": "Triển khai tại sàn hợp lệ; thu lại trước khi di chuyển vật phẩm.",
+      "spatial-anchor.purpose": "Triển khai tại sàn hợp lệ; thu lại trước khi di chuyển vật phẩm.",
+      "spatial-anchor.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "explorer-drone.name": "Drone thám hiểm",
+      "explorer-drone.description": "Triển khai để đọc tín hiệu thám hiểm; thu hồi trước khi chuyển tay.",
+      "explorer-drone.purpose": "Triển khai để đọc tín hiệu thám hiểm; thu hồi trước khi chuyển tay.",
+      "explorer-drone.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "transport-bag.name": "Túi vận chuyển",
+      "transport-bag.description": "Trang bị tăng 4 ô ba lô; không tăng giới hạn cân nặng.",
+      "transport-bag.purpose": "Trang bị tăng 4 ô ba lô; không tăng giới hạn cân nặng.",
+      "transport-bag.limitation": "Tiêu hao và thao tác theo catalog hành trang hiện tại.",
+      "scout.name": "Trinh sát",
+      "scout.description": "Đọc đường đi và đặt mốc đã khám phá.",
+      "scout.specialty": "Đọc đường đi và đặt mốc đã khám phá.",
+      "technician.name": "Kỹ thuật viên",
+      "technician.description": "Giữ thiết bị và pha ổn định.",
+      "technician.specialty": "Giữ thiết bị và pha ổn định.",
+      "researcher.name": "Nhà nghiên cứu",
+      "researcher.description": "Đối chiếu bằng chứng và ghi hồ sơ.",
+      "researcher.specialty": "Đối chiếu bằng chứng và ghi hồ sơ.",
+      "carrier.name": "Người vận chuyển",
+      "carrier.description": "Ổn định và chuyển kiện trên tuyến đã mở.",
+      "carrier.specialty": "Ổn định và chuyển kiện trên tuyến đã mở.",
+      "event.announcement-returns.name": "Loa trả lời",
+      "event.announcement-returns.description": "Loa đọc lại số kiện vừa đặt, dẫn linh thể nghe âm về phòng gửi đồ.",
+      "event.announcement-returns.warning": "Tiếng rít ngắn trên loa và phụ đề số kiện.",
+      "event.announcement-returns.response": "Rời phòng gửi đồ sau khi đặt kiện xuống.",
+      "event.signal-walk.name": "Đèn tín hiệu đi bộ",
+      "event.signal-walk.description": "Ba đèn đường ray sáng lần lượt, dựng hướng giả tới hầm cụt.",
+      "event.signal-walk.warning": "Mũi tên viền đứt hiện trước khi đèn đổi.",
+      "event.signal-walk.response": "Đối chiếu vạch ray cố định.",
+      "event.baggage-rattle.name": "Hành lý tự điểm số",
+      "event.baggage-rattle.description": "Kiện hàng rung theo số thẻ gửi, kéo lệch tay người đang chạy.",
+      "event.baggage-rattle.warning": "Thẻ gửi rung và hiện vạch kéo.",
+      "event.baggage-rattle.response": "Đi bộ hoặc đặt kiện trong khay chèn.",
+      "event.ticket-carbon.name": "Giấy than rơi",
+      "event.ticket-carbon.description": "Bụi giấy than phủ máy quét và tạo nhiễu đọc dấu trong phòng vé.",
+      "event.ticket-carbon.warning": "Mảnh giấy đen rơi cùng biểu tượng bụi.",
+      "event.ticket-carbon.response": "Chờ bụi lắng ở ngoài quầy.",
+      "event.empty-arrival.name": "Chuyến đến rỗng",
+      "event.empty-arrival.description": "Bóng toa tàu chạy qua tường chờ, chỉ là ảnh không cản lối.",
+      "event.empty-arrival.warning": "Vạch đỗ sáng tĩnh cùng phụ đề bánh xe.",
+      "event.empty-arrival.response": "Giữ tuyến đi thật, bỏ qua bóng toa.",
+      "collection.name": "Kiện đến không người nhận",
+      "collection.description": "Thu hồi chuông có dấu bàn giao trước khi bảng giờ đổi cột.",
+      "collection.briefing": "Thu hồi chuông có dấu bàn giao trước khi bảng giờ đổi cột.",
+      "collection.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "collection.objective": "Thu hồi chuông có dấu bàn giao trước khi bảng giờ đổi cột.",
+      "collection.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "capture.name": "Người giữ lối chờ",
+      "capture.description": "Đọc nhịp Ma Chuông để mở tuyến mang đồ qua phòng chờ.",
+      "capture.briefing": "Đọc nhịp Ma Chuông để mở tuyến mang đồ qua phòng chờ.",
+      "capture.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "capture.objective": "Đọc nhịp Ma Chuông để mở tuyến mang đồ qua phòng chờ.",
+      "capture.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "research.name": "Ba tín hiệu một chuyến",
+      "research.description": "Ghi ba trụ tín hiệu để xác định chuyến tàu hành lý.",
+      "research.briefing": "Ghi ba trụ tín hiệu để xác định chuyến tàu hành lý.",
+      "research.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "research.objective": "Ghi ba trụ tín hiệu để xác định chuyến tàu hành lý.",
+      "research.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "exploration.name": "Hầm không có đường ray",
+      "exploration.description": "Đối chiếu dấu bấm vé ở hầm cụt với Người Soát Vé Âm.",
+      "exploration.briefing": "Đối chiếu dấu bấm vé ở hầm cụt với Người Soát Vé Âm.",
+      "exploration.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "exploration.objective": "Đối chiếu dấu bấm vé ở hầm cụt với Người Soát Vé Âm.",
+      "exploration.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "transport.name": "Đèn về phòng trực",
+      "transport.description": "Đưa đèn chờ về bàn kiểm mà không nhầm bóng toa với lối thật.",
+      "transport.briefing": "Đưa đèn chờ về bàn kiểm mà không nhầm bóng toa với lối thật.",
+      "transport.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "transport.objective": "Đưa đèn chờ về bàn kiểm mà không nhầm bóng toa với lối thật.",
+      "transport.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "stabilization.name": "Căn nhịp bàn giao",
+      "stabilization.description": "Căn trụ tín hiệu, giữ tuyến đi bộ cho xe đẩy.",
+      "stabilization.briefing": "Căn trụ tín hiệu, giữ tuyến đi bộ cho xe đẩy.",
+      "stabilization.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "stabilization.objective": "Căn trụ tín hiệu, giữ tuyến đi bộ cho xe đẩy.",
+      "stabilization.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "support.name": "Hành lý của ca trước",
+      "support.description": "Tìm nhịp trả lời của Kẻ Giữ Nhịp Ray để hỗ trợ đội thu hồi.",
+      "support.briefing": "Tìm nhịp trả lời của Kẻ Giữ Nhịp Ray để hỗ trợ đội thu hồi.",
+      "support.resolution": "Bàn giao mẫu và bản ghi thật tại tuyến rút; không thưởng cho ảnh giả.",
+      "support.objective": "Tìm nhịp trả lời của Kẻ Giữ Nhịp Ray để hỗ trợ đội thu hồi.",
+      "support.extract.label": "Đưa người và kết quả điều tra ra ngoài.",
+      "story.name": "Hồ sơ 01: Chuyến không hành khách",
+      "story.description": "Sổ ca cho thấy toa chỉ nhận đồ trả lại, không có danh sách hành khách.",
+      "story.briefing": "Sổ ca cho thấy toa chỉ nhận đồ trả lại, không có danh sách hành khách.",
+      "story.resolution": "Sổ ca cho thấy toa chỉ nhận đồ trả lại, không có danh sách hành khách. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "story-station-stub.name": "Hồ sơ 02: Vé gửi tới lớp trống",
+      "story-station-stub.description": "Cuống vé mang ký hiệu ghế của trường chưa có tên.",
+      "story-station-stub.briefing": "Cuống vé mang ký hiệu ghế của trường chưa có tên.",
+      "story-station-stub.resolution": "Cuống vé mang ký hiệu ghế của trường chưa có tên. Hồ sơ tiếp theo được mở sau bàn giao thành công.",
+      "story-station-stub.survey.label": "Đối chiếu dấu môi trường với sổ ca.",
+      "story-station-stub.recover.label": "Thu hồi vật chứng còn nguyên nhãn nguồn.",
+      "story-station-stub.extract.label": "Bàn giao hồ sơ tại điểm rút.",
+      "decor.lamp.name": "Đèn bàn trạm",
+      "decor.lamp.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.plant.name": "Chậu cây ca đêm",
+      "decor.plant.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.banner.name": "Cờ hiệu ca trực",
+      "decor.banner.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.rail-diorama.name": "Sa bàn ray cụt",
+      "decor.rail-diorama.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.ticket-frame.name": "Khung cuống vé",
+      "decor.ticket-frame.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.signal-mobile.name": "Mô hình tín hiệu treo",
+      "decor.signal-mobile.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.tea-tray-station.name": "Khay trà giao ca",
+      "decor.tea-tray-station.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.brass-schedule.name": "Bảng giờ đồng",
+      "decor.brass-schedule.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "decor.luggage-planter.name": "Vali trồng cây",
+      "decor.luggage-planter.description": "Vật trưng bày lưu dấu cuộc điều tra tại Ga tàu số 0. Không tăng chỉ số chiến đấu.",
+      "station-zero.area.hall": "Sảnh ga",
+      "station-zero.area.ticket": "Quầy vé",
+      "station-zero.area.waiting": "Phòng chờ",
+      "station-zero.area.baggage": "Phòng hành lý",
+      "station-zero.area.control": "Phòng tín hiệu",
+      "station-zero.area.platform": "Sân ga",
+      "station-zero.area.tunnel": "Đường hầm",
+      "station-zero.area.secret": "Lối khuất",
+      "station-zero.area.extraction": "Điểm rút"
+    },
+    "en": {
+      "fact.noise.description": "Simulated noise strength",
+      "fact.light.description": "Steady light at the subject",
+      "fact.anomaly.description": "Local anomaly pressure",
+      "fact.moving.description": "Actor is walking",
+      "fact.carried.description": "Artifact is carried",
+      "fact.speed.description": "Movement speed in metres per second",
+      "fact.inspected.description": "Sample was inspected",
+      "fact.identified.description": "Species identified using evidence",
+      "fact.nearby.description": "Actor is inside the trigger area",
+      "fact.resonance.description": "Emitter is resonating",
+      "fact.device-active.description": "Subject equipment is operating",
+      "fact.timer.description": "Seconds since encountering the subject",
+      "fact.dispatch-aligned.description": "Align three signal posts to preserve the cargo route; a mismatch projects false waypoints without closing the exit.",
+      "station-zero.name": "Station Zero",
+      "station-zero.description": "Align three signal posts to preserve the cargo route; a mismatch projects false waypoints without closing the exit.",
+      "station-zero.materials": "Cracked jade enamel, tarnished brass and carbon paper; timetables cover place names.",
+      "station-zero.landmark.0": "A timetable with its midnight column cut out",
+      "station-zero.landmark.1": "Rails ending inside the ticket office",
+      "station-zero.clue.0": "Ticket stubs punched twice on dates that never existed.",
+      "station-zero.clue.1": "The shift log records a train carrying only returned luggage.",
+      "station-zero.clue.2": "Waiting lines were repainted farther from the platform edge each shift.",
+      "station-zero.mechanic": "Align three signal posts to preserve the cargo route; a mismatch projects false waypoints without closing the exit.",
+      "station-zero.fallback.name": "Fixed-post fallback route",
+      "station-zero.special.name": "Signal-timed handover trolley",
+      "fact.quiet-seconds.description": "Stand still with metal cargo quiet for six seconds.",
+      "ma-chuong.name": "Bell Spirit",
+      "ma-chuong.description": "Follows metal sounds and pauses at a missing bell beat.",
+      "ma-chuong.behavior": "Follows metal sounds and pauses at a missing bell beat.",
+      "ma-chuong.counterplay": "Stand still with metal cargo quiet for six seconds.",
+      "ma-chuong.capture": "Stand still with metal cargo quiet for six seconds.",
+      "ma-chuong.evidence.shape": "A bell shadow lacks its handle",
+      "ma-chuong.evidence.cadence": "The third bell beat is hollow",
+      "ma-chuong.evidence.residue": "Brass dust forms an open ring",
+      "fact.lures-extinguished.description": "Extinguish the marked lure before sustaining resonance.",
+      "den-lac.name": "Lost Lantern",
+      "den-lac.description": "Sends lure lights toward detours and moves against player light.",
+      "den-lac.behavior": "Sends lure lights toward detours and moves against player light.",
+      "den-lac.counterplay": "Extinguish the marked lure before sustaining resonance.",
+      "den-lac.capture": "Extinguish the marked lure before sustaining resonance.",
+      "den-lac.evidence.shape": "A lamp wick lies outside its shadow",
+      "den-lac.evidence.cadence": "Light drifts against footsteps",
+      "den-lac.evidence.residue": "Lamp ash points backward",
+      "fact.ticket-punched.description": "Punch the ticket mechanically and leave its stub at the waiting line.",
+      "nguoi-soat-ve-am.name": "The Negative Ticket Inspector",
+      "nguoi-soat-ve-am.description": "Masks waymarks near unpunched tickets; ignores actors who return their stubs.",
+      "nguoi-soat-ve-am.behavior": "Masks waymarks near unpunched tickets; ignores actors who return their stubs.",
+      "nguoi-soat-ve-am.counterplay": "Punch the ticket mechanically and leave its stub at the waiting line.",
+      "nguoi-soat-ve-am.capture": "Punch the ticket mechanically and leave its stub at the waiting line.",
+      "nguoi-soat-ve-am.evidence.shape": "A coat shoulder has ticket-shaped punches",
+      "nguoi-soat-ve-am.evidence.cadence": "A punch clicks after each footstep",
+      "nguoi-soat-ve-am.evidence.residue": "Carbon paper has overlapping holes",
+      "fact.rail-replies.description": "Answer three beats using the signal post while standing off the rails.",
+      "ke-giu-nhip-ray.name": "The Rail Beat Keeper",
+      "ke-giu-nhip-ray.description": "Taps three beats under the floor; running through the cadence drags cargo sideways.",
+      "ke-giu-nhip-ray.behavior": "Taps three beats under the floor; running through the cadence drags cargo sideways.",
+      "ke-giu-nhip-ray.counterplay": "Answer three beats using the signal post while standing off the rails.",
+      "ke-giu-nhip-ray.capture": "Answer three beats using the signal post while standing off the rails.",
+      "ke-giu-nhip-ray.evidence.shape": "A figure shadow breaks along rail joints",
+      "ke-giu-nhip-ray.evidence.cadence": "Three taps travel beneath the floor",
+      "ke-giu-nhip-ray.evidence.residue": "Iron filings gather at the rail end",
+      "chuong_lech.name": "Offset Bell",
+      "chuong_lech.description": "A shift bell that rings one beat late; padding helps distinguish its real voice.",
+      "chuong_lech.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "ve_chua_bam.name": "Unpunched Ticket",
+      "ve_chua_bam.description": "A ticket inches toward the table edge, afraid of missing an unscheduled train.",
+      "ve_chua_bam.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "ca_muc_day.name": "Full Ink Cup",
+      "ca_muc_day.description": "An empty cup grows heavy as though someone refills it from below.",
+      "ca_muc_day.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "den_cho_so.name": "Queue Lamp",
+      "den_cho_so.description": "A desk lamp glows only after everyone has left the queue.",
+      "den_cho_so.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "coi_goi_bui.name": "Dust Whistle",
+      "coi_goi_bui.description": "It breathes without being blown; nearby station memories turn toward its call.",
+      "coi_goi_bui.handling": "Inspect its cues before carrying; set it down before recalibrating equipment.",
+      "kep_ve_kep.name": "Double ticket clip",
+      "kep_ve_kep.description": "Open it over a tray before carrying; a closed clip clicks twice.",
+      "kep_ve_kep.handling": "Open it over a tray before carrying; a closed clip clicks twice.",
+      "den_tin_hieu_nam.name": "Sleeping signal lamp",
+      "den_tin_hieu_nam.description": "Stand it at the waiting line to stop its misdirected beam.",
+      "den_tin_hieu_nam.handling": "Stand it at the waiting line to stop its misdirected beam.",
+      "banh_xe_nho.name": "Remembering wheel",
+      "banh_xe_nho.description": "Walk across the old rail; running drags cargo toward its origin.",
+      "banh_xe_nho.handling": "Walk across the old rail; running drags cargo toward its origin.",
+      "bang_gio_thieu_cot.name": "Missing-column timetable",
+      "bang_gio_thieu_cot.description": "Cover the blank column with card to preserve bearings.",
+      "bang_gio_thieu_cot.handling": "Cover the blank column with card to preserve bearings.",
+      "binh_tra_san_ga.name": "Platform tea flask",
+      "binh_tra_san_ga.description": "Keep the flask level; tilting it calls an empty-platform vendor.",
+      "binh_tra_san_ga.handling": "Keep the flask level; tilting it calls an empty-platform vendor.",
+      "but_chi_phieu_tau.name": "Rail docket pencil",
+      "but_chi_phieu_tau.description": "Box the pencil point so waymarks stop joining themselves.",
+      "but_chi_phieu_tau.handling": "Box the pencil point so waymarks stop joining themselves.",
+      "chuong_doi_ca.name": "Shift-change gong",
+      "chuong_doi_ca.description": "Rest it on cloth to avoid drawing the Bell Spirit.",
+      "chuong_doi_ca.handling": "Rest it on cloth to avoid drawing the Bell Spirit.",
+      "bien_cua_khong.name": "Door-zero sign",
+      "bien_cua_khong.description": "Read the reverse before lifting; the face projects a false route.",
+      "bien_cua_khong.handling": "Read the reverse before lifting; the face projects a false route.",
+      "ghe_cho_hanh_ly.name": "Luggage waiting stool",
+      "ghe_cho_hanh_ly.description": "Keep one hand free while passing the timetable.",
+      "ghe_cho_hanh_ly.handling": "Keep one hand free while passing the timetable.",
+      "thia_go_dem.name": "Night tapping spoon",
+      "thia_go_dem.description": "Wrap its handle with cord to soften tunnel echoes.",
+      "thia_go_dem.handling": "Wrap its handle with cord to soften tunnel echoes.",
+      "hop_cat_ray.name": "Rail sand box",
+      "hop_cat_ray.description": "Keep it away from an active scanner; its sand jams readings.",
+      "hop_cat_ray.handling": "Keep it away from an active scanner; its sand jams readings.",
+      "phieu_gui_so_khong.name": "Zero-number claim slip",
+      "phieu_gui_so_khong.description": "Sandwich it between clear plates to stop it relabeling cargo.",
+      "phieu_gui_so_khong.handling": "Sandwich it between clear plates to stop it relabeling cargo.",
+      "resonance-light.name": "Resonance headlamp",
+      "resonance-light.description": "Body mounted light; illuminate without occupying a hand.",
+      "resonance-light.purpose": "Body mounted light; illuminate without occupying a hand.",
+      "resonance-light.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "anomaly-scanner.name": "Anomaly scanner",
+      "anomaly-scanner.description": "Read nearby signals; passive scanning consumes no battery.",
+      "anomaly-scanner.purpose": "Read nearby signals; passive scanning consumes no battery.",
+      "anomaly-scanner.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "image-box.name": "Memory Box",
+      "image-box.description": "Record scene signals; sealing requires the capture system.",
+      "image-box.purpose": "Record scene signals; sealing requires the capture system.",
+      "image-box.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "spatial-compass.name": "Spatial compass",
+      "spatial-compass.description": "Locate a direction signal verified by the scene.",
+      "spatial-compass.purpose": "Locate a direction signal verified by the scene.",
+      "spatial-compass.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "audio-emitter.name": "Audio emitter",
+      "audio-emitter.description": "Emit an audible signal while active.",
+      "audio-emitter.purpose": "Emit an audible signal while active.",
+      "audio-emitter.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "spatial-anchor.name": "Spatial anchor",
+      "spatial-anchor.description": "Deploy on valid ground; recall before moving the item.",
+      "spatial-anchor.purpose": "Deploy on valid ground; recall before moving the item.",
+      "spatial-anchor.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "explorer-drone.name": "Explorer drone",
+      "explorer-drone.description": "Deploy to read exploration signals; recall before transfer.",
+      "explorer-drone.purpose": "Deploy to read exploration signals; recall before transfer.",
+      "explorer-drone.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "transport-bag.name": "Transport bag",
+      "transport-bag.description": "Equip for 4 additional backpack slots; weight limit stays fixed.",
+      "transport-bag.purpose": "Equip for 4 additional backpack slots; weight limit stays fixed.",
+      "transport-bag.limitation": "Resource costs and operation follow the existing inventory catalog.",
+      "scout.name": "Scout",
+      "scout.description": "Read routes and mark explored paths.",
+      "scout.specialty": "Read routes and mark explored paths.",
+      "technician.name": "Technician",
+      "technician.description": "Maintain equipment and phase stability.",
+      "technician.specialty": "Maintain equipment and phase stability.",
+      "researcher.name": "Researcher",
+      "researcher.description": "Compare evidence and maintain dossiers.",
+      "researcher.specialty": "Compare evidence and maintain dossiers.",
+      "carrier.name": "Carrier",
+      "carrier.description": "Brace and transport cargo along open routes.",
+      "carrier.specialty": "Brace and transport cargo along open routes.",
+      "event.announcement-returns.name": "Answering announcement",
+      "event.announcement-returns.description": "The PA repeats the last deposited cargo number, drawing hearing spirits to baggage.",
+      "event.announcement-returns.warning": "A brief PA hiss and a cargo-number caption.",
+      "event.announcement-returns.response": "Leave baggage after setting the cargo down.",
+      "event.signal-walk.name": "Walking signal",
+      "event.signal-walk.description": "Three rail lamps light in sequence and project a false route toward a dead tunnel.",
+      "event.signal-walk.warning": "A dashed arrow appears before the lamps change.",
+      "event.signal-walk.response": "Compare against the fixed rail marks.",
+      "event.baggage-rattle.name": "Counting baggage",
+      "event.baggage-rattle.description": "Luggage rattles its tag count and tugs a running carrier sideways.",
+      "event.baggage-rattle.warning": "The luggage tag vibrates with a pull indicator.",
+      "event.baggage-rattle.response": "Walk or brace the cargo in a tray.",
+      "event.ticket-carbon.name": "Falling carbon",
+      "event.ticket-carbon.description": "Carbon dust blankets scanners and disrupts evidence readings in ticketing.",
+      "event.ticket-carbon.warning": "Black paper flecks fall beside a dust icon.",
+      "event.ticket-carbon.response": "Wait for dust to settle outside the booth.",
+      "event.empty-arrival.name": "Empty arrival",
+      "event.empty-arrival.description": "A carriage shadow crosses the waiting-room wall without collision.",
+      "event.empty-arrival.warning": "A steady stop line appears with a wheel caption.",
+      "event.empty-arrival.response": "Follow the physical route and ignore the carriage shadow.",
+      "collection.name": "Unclaimed arrival",
+      "collection.description": "Recover the signed handover bell before the timetable changes columns.",
+      "collection.briefing": "Recover the signed handover bell before the timetable changes columns.",
+      "collection.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "collection.objective": "Recover the signed handover bell before the timetable changes columns.",
+      "collection.extract.label": "Extract the investigator and investigation results.",
+      "capture.name": "Keeper of the waiting line",
+      "capture.description": "Read the Bell Spirit cadence to secure the waiting-room cargo route.",
+      "capture.briefing": "Read the Bell Spirit cadence to secure the waiting-room cargo route.",
+      "capture.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "capture.objective": "Read the Bell Spirit cadence to secure the waiting-room cargo route.",
+      "capture.extract.label": "Extract the investigator and investigation results.",
+      "research.name": "Three signals, one service",
+      "research.description": "Survey three signal posts to identify the baggage service.",
+      "research.briefing": "Survey three signal posts to identify the baggage service.",
+      "research.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "research.objective": "Survey three signal posts to identify the baggage service.",
+      "research.extract.label": "Extract the investigator and investigation results.",
+      "exploration.name": "Tunnel without rails",
+      "exploration.description": "Compare dead-tunnel ticket punches with the Negative Ticket Inspector.",
+      "exploration.briefing": "Compare dead-tunnel ticket punches with the Negative Ticket Inspector.",
+      "exploration.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "exploration.objective": "Compare dead-tunnel ticket punches with the Negative Ticket Inspector.",
+      "exploration.extract.label": "Extract the investigator and investigation results.",
+      "transport.name": "Lamp to the control room",
+      "transport.description": "Return the waiting lamp without mistaking carriage shadows for a route.",
+      "transport.briefing": "Return the waiting lamp without mistaking carriage shadows for a route.",
+      "transport.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "transport.objective": "Return the waiting lamp without mistaking carriage shadows for a route.",
+      "transport.extract.label": "Extract the investigator and investigation results.",
+      "stabilization.name": "Align the handover cadence",
+      "stabilization.description": "Align the signal posts and preserve the trolley walking lane.",
+      "stabilization.briefing": "Align the signal posts and preserve the trolley walking lane.",
+      "stabilization.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "stabilization.objective": "Align the signal posts and preserve the trolley walking lane.",
+      "stabilization.extract.label": "Extract the investigator and investigation results.",
+      "support.name": "Last shift’s luggage",
+      "support.description": "Find the Rail Beat Keeper reply cadence to assist recovery crews.",
+      "support.briefing": "Find the Rail Beat Keeper reply cadence to assist recovery crews.",
+      "support.resolution": "Hand over physical samples and real records at extraction; projections earn no reward.",
+      "support.objective": "Find the Rail Beat Keeper reply cadence to assist recovery crews.",
+      "support.extract.label": "Extract the investigator and investigation results.",
+      "story.name": "Dossier 01: The passengerless service",
+      "story.description": "The shift log lists returned goods but no passengers.",
+      "story.briefing": "The shift log lists returned goods but no passengers.",
+      "story.resolution": "The shift log lists returned goods but no passengers. The next dossier opens after successful handover.",
+      "story.survey.label": "Compare environmental clues with the shift log.",
+      "story.recover.label": "Recover evidence with its provenance label intact.",
+      "story.extract.label": "Hand over the dossier at extraction.",
+      "story-station-stub.name": "Dossier 02: A ticket to an empty class",
+      "story-station-stub.description": "The stub carries a seat symbol from a school without a name.",
+      "story-station-stub.briefing": "The stub carries a seat symbol from a school without a name.",
+      "story-station-stub.resolution": "The stub carries a seat symbol from a school without a name. The next dossier opens after successful handover.",
+      "story-station-stub.survey.label": "Compare environmental clues with the shift log.",
+      "story-station-stub.recover.label": "Recover evidence with its provenance label intact.",
+      "story-station-stub.extract.label": "Hand over the dossier at extraction.",
+      "decor.lamp.name": "Station desk lamp",
+      "decor.lamp.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.plant.name": "Night-shift plant",
+      "decor.plant.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.banner.name": "Shift pennant",
+      "decor.banner.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.rail-diorama.name": "Dead-end rail diorama",
+      "decor.rail-diorama.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.ticket-frame.name": "Ticket stub frame",
+      "decor.ticket-frame.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.signal-mobile.name": "Hanging signal model",
+      "decor.signal-mobile.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.tea-tray-station.name": "Shift tea tray",
+      "decor.tea-tray-station.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.brass-schedule.name": "Brass timetable",
+      "decor.brass-schedule.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "decor.luggage-planter.name": "Luggage planter",
+      "decor.luggage-planter.description": "A display preserving the investigation at Station Zero. Grants no combat statistics.",
+      "station-zero.area.hall": "Hall",
+      "station-zero.area.ticket": "Ticket",
+      "station-zero.area.waiting": "Waiting",
+      "station-zero.area.baggage": "Baggage",
+      "station-zero.area.control": "Control",
+      "station-zero.area.platform": "Platform",
+      "station-zero.area.tunnel": "Tunnel",
+      "station-zero.area.secret": "Secret",
+      "station-zero.area.extraction": "Extraction"
+    }
+  }
+}

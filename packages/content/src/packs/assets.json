@@ -1,0 +1,6116 @@
+[
+  {
+    "id": "asset.station-zero",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0.1, 0],
+        "scale": [4, 0.2, 4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-1, 1, 1],
+        "scale": [0.2, 2, 0.2],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [1, 1, 0],
+        "scale": [0.2, 2, 2],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.ma-chuong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.den-lac",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-soat-ve-am",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.ke-giu-nhip-ray",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.chuong_lech",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#b6b2a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ve_chua_bam",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#b6b2a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ca_muc_day",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#b6b2a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.den_cho_so",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#b6b2a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.coi_goi_bui",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#b6b2a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.kep_ve_kep",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.den_tin_hieu_nam",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.banh_xe_nho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.bang_gio_thieu_cot",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.binh_tra_san_ga",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.but_chi_phieu_tau",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.chuong_doi_ca",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.bien_cua_khong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.ghe_cho_hanh_ly",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.thia_go_dem",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_cat_ray",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.phieu_gui_so_khong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.resonance-light",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.anomaly-scanner",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.image-box",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.spatial-compass",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.audio-emitter",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.spatial-anchor",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.explorer-drone",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.transport-bag",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.scout",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.technician",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.researcher",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.carrier",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.announcement-returns",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d5a04c"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.signal-walk",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d5a04c"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.baggage-rattle",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d5a04c"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.ticket-carbon",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d5a04c"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.empty-arrival",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d5a04c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d5a04c"
+      }
+    ]
+  },
+  {
+    "id": "asset.collection",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.capture",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.research",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.exploration",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.transport",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.stabilization",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.support",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-station-stub",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.lamp",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.plant",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.banner",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.rail-diorama",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.ticket-frame",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.signal-mobile",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.tea-tray-station",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.brass-schedule",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.luggage-planter",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#a2b8ae"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#a2b8ae"
+      }
+    ]
+  },
+  {
+    "id": "asset.unnamed-school",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0.1, 0],
+        "scale": [4, 0.2, 4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-1, 1, 1],
+        "scale": [0.2, 2, 0.2],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [1, 1, 0],
+        "scale": [0.2, 2, 2],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ke-trong-guong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ma-gia-vat",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-diem-danh",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ban-truc-nhat",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_thu_nguoc",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#77b59d"
+      }
+    ]
+  },
+  {
+    "id": "asset.kim_do_vang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#77b59d"
+      }
+    ]
+  },
+  {
+    "id": "asset.cuon_chi_nguoc",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#77b59d"
+      }
+    ]
+  },
+  {
+    "id": "asset.muoi_can_suong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#77b59d"
+      }
+    ]
+  },
+  {
+    "id": "asset.nut_ong_dem",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#77b59d"
+      }
+    ]
+  },
+  {
+    "id": "asset.phan_viet_bong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.thuoc_ke_cong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.so_dau_bai_ngu",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_but_cho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.qua_cau_san_vang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.chuong_ra_choi",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.lo_muc_kho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.the_thu_vien_trang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ban_lau_bang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.compa_khep",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.khan_quang_ghe",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.ong_nghiem_suong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.chalk-line",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.quiet-mat",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.mirror-tab",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.chalk-rain",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#8b4841"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.recess-echo",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#8b4841"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.desk-shadows",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#8b4841"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.library-night",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#8b4841"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.bell-skip",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#8b4841"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#8b4841"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-chalk",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-reflection",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-monitor",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-library",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-rollcall",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-mimic",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.school-lesson",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-school-seat",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-school-debt",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.chalk-mural",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.desk-clock-school",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.book-step",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.attendance-board",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.paper-crane-mobile",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.slate-coaster",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.window-shelf",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.ruler-sculpture",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.pencil-vase",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#d3c9a2"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3c9a2"
+      }
+    ]
+  },
+  {
+    "id": "asset.endless-market",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0.1, 0],
+        "scale": [4, 0.2, 4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-1, 1, 1],
+        "scale": [0.2, 2, 0.2],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [1, 1, 0],
+        "scale": [0.2, 2, 2],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.ba-can-bong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-rao-nguoc",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.ke-doi-phieu",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-don-cho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.khung_mua",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#79b6ce"
+      }
+    ]
+  },
+  {
+    "id": "asset.guong_ngoai_khung",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#79b6ce"
+      }
+    ]
+  },
+  {
+    "id": "asset.ban_do_tho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#79b6ce"
+      }
+    ]
+  },
+  {
+    "id": "asset.con_dau_truot",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#79b6ce"
+      }
+    ]
+  },
+  {
+    "id": "asset.loa_khong_mang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#79b6ce"
+      }
+    ]
+  },
+  {
+    "id": "asset.can_dia_lech",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.gio_dung_vong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.hoa_don_moc",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.muoi_khong_day",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.thung_da_am",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.quan_vai_gio",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.tien_go_doi",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.bong_den_quay",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.bang_gia_xoa",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.chai_mua_dem",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.khay_tra_thieu",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.quat_mui_cho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.balance-clamp",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.receipt-reader",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.call-baffle",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.price-wind",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d3bf79"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.scale-surge",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3bf79"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.vendor-chorus",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d3bf79"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.awning-shade",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d3bf79"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.late-customer",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d3bf79"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d3bf79"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-balance",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-receipt",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-cold",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-call",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-closure",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-scale",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.market-basket",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-market-scale",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-market-return",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.market-awning",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.bamboo-basket",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.token-tree",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.scale-display",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.cloth-rug",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.price-mosaic",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.oil-lamp-case",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.vendor-bell-frame",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#c56b46"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c56b46"
+      }
+    ]
+  },
+  {
+    "id": "asset.floor-thirteen",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0.1, 0],
+        "scale": [4, 0.2, 4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-1, 1, 1],
+        "scale": [0.2, 2, 0.2],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [1, 1, 0],
+        "scale": [0.2, 2, 2],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.bong-suong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.ke-dao-gio",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-go-cua",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.tho-bom-vang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.dong_ho_giu_cho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#ae8cce"
+      }
+    ]
+  },
+  {
+    "id": "asset.vali_doi_vai",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#ae8cce"
+      }
+    ]
+  },
+  {
+    "id": "asset.bien_loi_ve",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#ae8cce"
+      }
+    ]
+  },
+  {
+    "id": "asset.guoc_go_nhip",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#ae8cce"
+      }
+    ]
+  },
+  {
+    "id": "asset.khoa_den_vang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#ae8cce"
+      }
+    ]
+  },
+  {
+    "id": "asset.chia_khoa_tang_le",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.mat_than_khong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.dong_ho_nuoc_nguoc",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_thu_tang_le",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.day_phoi_gio",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.chuong_cua_cham",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.dep_truoc_cua",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.cau_dao_mem",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_com_cho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.bien_so_nha_trong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.binh_tuoi_mua",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.thang_day_cu",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.pipe-probe",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.breaker-latch",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.door-screen",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.lift-countdown",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c69255"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.pipe-knock",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c69255"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.laundry-hand",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c69255"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.peephole-row",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c69255"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.courtyard-cloud",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c69255"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c69255"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-pump",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-mail",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-fog",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-hour",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-knock",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-key",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.flats-line",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-flats-water",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-flats-curtain",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.mailbox-cabinet",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.floor-marker",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.laundry-model",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.atrium-garden",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.pump-gauge-frame",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.terrazzo-bench",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.door-knocker-art",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.wire-bonsai",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#96938c"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#96938c"
+      }
+    ]
+  },
+  {
+    "id": "asset.dry-puppet-theatre",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0.1, 0],
+        "scale": [4, 0.2, 4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-1, 1, 1],
+        "scale": [0.2, 2, 0.2],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [1, 1, 0],
+        "scale": [0.2, 2, 2],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.con-roi-bo-vai",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-nhac-cue",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.bong-khan-gia",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.ke-keo-man",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.hat_mua_dong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dcbd72"
+      }
+    ]
+  },
+  {
+    "id": "asset.so_ban_giao_trang",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dcbd72"
+      }
+    ]
+  },
+  {
+    "id": "asset.mam_gom_gio",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dcbd72"
+      }
+    ]
+  },
+  {
+    "id": "asset.thau_den_day",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dcbd72"
+      }
+    ]
+  },
+  {
+    "id": "asset.cot_moc_ngu",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dcbd72"
+      }
+    ]
+  },
+  {
+    "id": "asset.mat_na_hau_truong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.con_roi_thieu_tay",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.cuon_cue_am",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.qua_doi_trong_go",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.chot_san_khau",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.guong_trang_diem_mo",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.ghe_khan_gia_gap",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.kim_khau_man",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.trong_go_khong_mat",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.giay_mua_roi",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_phan_vai",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.cue-reader",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.string-brace",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.fog-cord",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.25, 0.4, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "sphere",
+        "position": [0, 0.25, 0],
+        "scale": [0.15, 0.1, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.curtain-applause",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d9c5a3"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.puppet-parade",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d9c5a3"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.counterweight-drift",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#d9c5a3"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.cue-smear",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d9c5a3"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.footlight-sleep",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#d9c5a3"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#d9c5a3"
+      }
+    ]
+  },
+  {
+    "id": "asset.theatre-puppet",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.theatre-cue",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.theatre-curtain",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.theatre-seats",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.theatre-mask",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.theatre-weights",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-theatre-role",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-theatre-route",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.puppet-rack",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.curtain-fold",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.cue-light-model",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.wood-joint-study",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.stage-miniature",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.audience-shadow-art",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.string-harp",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.lacquer-prop-box",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#aa6950"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#aa6950"
+      }
+    ]
+  },
+  {
+    "id": "asset.fog-village",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0.1, 0],
+        "scale": [4, 0.2, 4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-1, 1, 1],
+        "scale": [0.2, 2, 0.2],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [1, 1, 0],
+        "scale": [0.2, 2, 2],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-giu-gieng",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.khach-do-suong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.nguoi-gat-gio",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.tre-dan-loi",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 1.4, 0],
+        "scale": [0.35, 0.28, 0.3],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.7, 0],
+        "scale": [0.2, 1, 0.2],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0.3, 0.8, 0],
+        "scale": [0.5, 0.12, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.tem_chua_in",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dd8faa"
+      }
+    ]
+  },
+  {
+    "id": "asset.qua_can_am",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dd8faa"
+      }
+    ]
+  },
+  {
+    "id": "asset.radio_so_khong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dd8faa"
+      }
+    ]
+  },
+  {
+    "id": "asset.then_cua_mua",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "sphere",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dd8faa"
+      }
+    ]
+  },
+  {
+    "id": "asset.hop_dem_vong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.4, 0.4],
+        "color": "#dd8faa"
+      }
+    ]
+  },
+  {
+    "id": "asset.gao_nuoc_vong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.day_do_hai_nut",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.lo_gom_nho_nha",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.chong_chong_suong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.ro_dung_gio",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.den_gio_tat",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.phieu_lo_gom",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.guoc_bun_kho",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.ca_nhom_suong",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.luoc_dan_may",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.thung_hat_giong_am",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.35, 0.18, 0.24],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0, 0.17, 0],
+        "scale": [0.1, 0.16, 0.1],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.well-answer",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c9ad74"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.fog-thread",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c9ad74"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.ferry-pull",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#c9ad74"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.kiln-shadow",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c9ad74"
+      }
+    ]
+  },
+  {
+    "id": "asset.event.seed-static",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#c9ad74"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#c9ad74"
+      }
+    ]
+  },
+  {
+    "id": "asset.village-well",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.village-ferry",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.village-wind",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.village-weaver",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.village-pottery",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.village-seeds",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-village-posts",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.story-village-shift",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "box",
+        "position": [0, 0, 0],
+        "scale": [0.5, 0.02, 0.35],
+        "color": "#b9a67b"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [0.2, 0.03, 0],
+        "scale": [0.05, 0.03, 0.05],
+        "color": "#b9a67b"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.fog-lantern-stand",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.well-diorama",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.ferry-knot-frame",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.clay-return-vase",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.wind-vane-garden",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.cord-path-map",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.45, 0.2],
+        "scale": [0.4, 0.08, 0.08],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.seed-drawer",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      }
+    ]
+  },
+  {
+    "id": "asset.decor.woven-fog-screen",
+    "kind": "procedural",
+    "parts": [
+      {
+        "primitive": "cylinder",
+        "position": [0, 0, 0],
+        "scale": [0.4, 0.1, 0.4],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "box",
+        "position": [0, 0.3, 0],
+        "scale": [0.3, 0.5, 0.15],
+        "color": "#9cad96"
+      },
+      {
+        "primitive": "cylinder",
+        "position": [-0.2, 0.3, 0],
+        "scale": [0.06, 0.5, 0.06],
+        "color": "#9cad96"
+      }
+    ]
+  }
+]
