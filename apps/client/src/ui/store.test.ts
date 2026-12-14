@@ -55,3 +55,22 @@ describe('interface preferences', () => {
     expect(useUiStore.getState().screen).toBe('hud');
   });
 });
+
+it('migrates old preferences safely and persists visual quality and independent accessibility settings', () => {
+  expect(parsePreferences({ locale: 'en' })).toMatchObject({
+    quality: 'medium',
+    reducedFlashes: true,
+    cameraShake: false,
+  });
+  expect(
+    parsePreferences({ quality: 'ultra', cameraShake: 'yes', reducedFlashes: null }),
+  ).toMatchObject({ quality: 'medium', cameraShake: false, reducedFlashes: true });
+  useUiStore
+    .getState()
+    .setPreferences({ quality: 'high', reducedFlashes: false, cameraShake: true });
+  expect(useUiStore.getState()).toMatchObject({
+    quality: 'high',
+    reducedFlashes: false,
+    cameraShake: true,
+  });
+});

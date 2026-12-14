@@ -1,5 +1,5 @@
+import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { Component, type PropsWithChildren } from 'react';
-import { Canvas } from '@react-three/fiber';
 import { Line, OrbitControls } from '@react-three/drei';
 import type { GeneratedMap } from '@da-hanh/shared';
 
@@ -44,9 +44,8 @@ export default function MapPreview({
   });
   return (
     <PreviewBoundary message={failureMessage}>
-      <Canvas
+      <ArtCanvas
         frameloop="demand"
-        dpr={[1, 1.5]}
         camera={{
           position: [cx + span * 0.7, span * 1.25, cz + span],
           fov: 50,
@@ -55,11 +54,14 @@ export default function MapPreview({
         }}
         fallback={<p role="alert">{failureMessage}</p>}
       >
-        <color attach="background" args={['#080f13']} />
-        <ambientLight intensity={1.6} />
-        <directionalLight position={[20, 50, 10]} intensity={2} />
+        <Atmosphere far={span * 8} lights={false} />
         {map.colliders.map((c) => (
-          <mesh key={c.id} position={[c.position.x, c.position.y, c.position.z]}>
+          <mesh
+            castShadow
+            receiveShadow
+            key={c.id}
+            position={[c.position.x, c.position.y, c.position.z]}
+          >
             <boxGeometry args={[c.size.x, c.size.y, c.size.z]} />
             <meshStandardMaterial
               color={
@@ -71,6 +73,8 @@ export default function MapPreview({
                     ? '#85a7a1'
                     : '#ba9465'
               }
+              flatShading
+              roughness={0.95}
               wireframe={colliders && c.kind !== 'floor'}
             />
           </mesh>
@@ -118,7 +122,7 @@ export default function MapPreview({
           maxDistance={span * 5}
           maxPolarAngle={Math.PI / 2.1}
         />
-      </Canvas>
+      </ArtCanvas>
     </PreviewBoundary>
   );
 }

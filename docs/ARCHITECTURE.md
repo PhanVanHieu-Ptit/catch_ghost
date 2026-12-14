@@ -336,3 +336,14 @@ stack, weight, capacity và custody; resources không reset khi transfer/drop.
 `content:inventory:sync/check` đồng bộ catalog/schema/aggregate design tuning.
 Workbench độc lập, chưa nối mission world/capture/cargo/extraction hoặc account
 persistence/reconnect. Không đánh dấu M1/M2/M3 hoàn thành.
+
+## Shared visual presentation — 14/12/2026
+
+[Visual direction & pipeline](VISUAL_DIRECTION.md) bổ sung `rendering/visual`,
+`config/visual.ts` và `app/VisualPreferences`: app nối Zustand/OS vào context,
+renderer chỉ đọc preferences, runtime refs/snapshots và sở hữu GPU resources.
+Năm entry point R3F hiện có dùng `ArtCanvas`; hub/sandbox/co-op chia sẻ rig,
+material/fog và budgets. GLB/glTF loader có KTX2/Meshopt, local decoder, LOD,
+instancing và baked vertex lighting trên mẫu đèn nội bộ. `/#visuals` là art
+review bench. Không đổi simulation/network authority hoặc thêm dependency;
+chưa full-map baked GI/production rig/full content pack art.

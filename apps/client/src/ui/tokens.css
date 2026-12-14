@@ -1,2 +1,30 @@
 @import '@da-hanh/ui/styles.css';
 @import './screens.css';
+
+/* Station material language: readable ink panels, warm brass edges, restrained spectral glow. */
+:root {
+  --color-background: #0c161f;
+  --color-surface: #14252e;
+  --color-surface-raised: #20333c;
+  --color-border: #435b61;
+  --color-amber: #dab06a;
+  --color-violet: #bba5ec;
+  --shadow-panel: 0 14px 40px #0004, inset 0 1px 0 #edf0df08;
+}
+:root[data-contrast='high'] {
+  --color-background: #000;
+  --color-surface: #071112;
+  --color-surface-raised: #101c1c;
+  --color-border: #a6c6c1;
+  --color-amber: #ffcf80;
+  --color-violet: #d7c3ff;
+}
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after,
+:root[data-flashes='reduced'] .capture-orbit,
+:root[data-flashes='reduced'] .capture-orbit-inner {
+  animation: none !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}

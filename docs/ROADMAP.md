@@ -261,3 +261,14 @@ stack, weight, capacity và custody; resources không reset khi transfer/drop.
 `content:inventory:sync/check` đồng bộ catalog/schema/aggregate design tuning.
 Workbench độc lập, chưa nối mission world/capture/cargo/extraction hoặc account
 persistence/reconnect. Không đánh dấu M1/M2/M3 hoàn thành.
+
+## Cập nhật visual kit — 14/12/2026
+
+[Shared visual direction](VISUAL_DIRECTION.md) và xưởng `/#visuals` đã triển khai
+presentation procedural trên các module hiện có: character/ghost rig, môi
+trường/thiết bị/cổ vật, animation/VFX, fog, bloom có chọn lọc, contact shadows,
+presets, accessibility và pipeline GLB/glTF/KTX2/LOD/instancing. Asset status
+phân biệt placeholder và decoder phần mềm. Chưa nghiệm thu art production cho
+mọi loài/map, baked GI toàn cảnh, texture authoring/compression batch hoặc QA
+GPU/thiết bị thật. Không đánh dấu milestone gameplay/co-op hoàn tất vì nâng
+cấp presentation này.

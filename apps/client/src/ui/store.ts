@@ -1,3 +1,4 @@
+import { visualDefaults, type VisualPreferences } from '../config/visual.js';
 import { create } from 'zustand';
 import type { Locale } from '@da-hanh/shared';
 export type ConnectionStatus = 'idle' | 'checking' | 'online' | 'offline';
@@ -11,7 +12,7 @@ export type Screen =
   | 'hud'
   | 'results'
   | 'loading';
-export interface Preferences {
+export interface Preferences extends VisualPreferences {
   locale: Locale;
   reducedMotion: boolean;
   highContrast: boolean;
@@ -19,6 +20,7 @@ export interface Preferences {
   uiScale: number;
 }
 export const defaultPreferences: Preferences = {
+  ...visualDefaults,
   locale: 'vi',
   reducedMotion: false,
   highContrast: false,
@@ -29,6 +31,9 @@ export function parsePreferences(value: unknown): Preferences {
   if (!value || typeof value !== 'object') return { ...defaultPreferences };
   const data = value as Record<string, unknown>;
   return {
+    quality: data.quality === 'low' || data.quality === 'high' ? data.quality : 'medium',
+    reducedFlashes: data.reducedFlashes !== false,
+    cameraShake: data.cameraShake === true,
     locale: data.locale === 'en' ? 'en' : 'vi',
     reducedMotion: data.reducedMotion === true,
     highContrast: data.highContrast === true,

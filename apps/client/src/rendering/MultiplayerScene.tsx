@@ -1,5 +1,14 @@
-import { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { CharacterRig } from './visual/CharacterRig';
+import { SpiritModel } from './visual/SpiritModel';
+import { ContactDecal, SignalEffect } from './visual/SignalEffects';
+import { StationDetails } from './visual/StationDetails';
+import { useVisuals } from './visual/VisualContext';
+import { approach } from '../config/visual';
+import { AnimationManager } from './AnimationManager';
+import { playerClips } from './PlayerAnimations';
+import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
+import { useRef, useEffect, useMemo } from 'react';
+import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import { chamberOrigin } from '@da-hanh/game-core';
 import type {
@@ -32,21 +41,39 @@ function Avatar({
   reducedMotion: boolean;
 }) {
   const group = useRef<Group>(null),
-    legs = useRef<Group>(null);
-  useFrame(({ clock }) => {
+    rig = useRef<Group>(null);
+  const upper = useMemo(() => new AnimationManager(), []),
+    lower = useMemo(() => new AnimationManager(), []);
+  const visuals = useVisuals();
+  const minimalMotion = reducedMotion || visuals.reducedMotion;
+  useEffect(() => {
+    if (rig.current) {
+      upper.addPlayer(rig.current, playerClips('upper'));
+      lower.addPlayer(rig.current, playerClips('lower'));
+    }
+    return () => {
+      upper.dispose();
+      lower.dispose();
+    };
+  }, [upper, lower]);
+  useFrame((_, dt) => {
     const pose = local ? port.localPose() : port.sample(id, 'players');
     if (!pose || !group.current) return;
     group.current.position.set(pose.position.x, pose.position.y, pose.position.z);
     group.current.rotation.y = pose.yaw;
-    group.current.scale.y =
-      state.animation === 'Crouching' ? 0.7 : state.animation === 'Incapacitated' ? 0.4 : 1;
     group.current.rotation.z = emote === 'bow' ? 0.2 : 0;
-    if (!reducedMotion && emote === 'cheer') group.current.position.y += 0.12;
-    if (legs.current)
-      legs.current.rotation.x =
-        !reducedMotion && ['Walking', 'Running'].includes(state.animation)
-          ? Math.sin(clock.elapsedTime * (state.animation === 'Running' ? 14 : 8)) * 0.25
-          : 0;
+    if (rig.current) {
+      upper.transition(rig.current, state.animation, minimalMotion ? 0 : 0.18);
+      lower.transition(
+        rig.current,
+        ['Walking', 'Running', 'Jumping', 'Falling', 'Incapacitated'].includes(state.animation)
+          ? state.animation
+          : 'Idle',
+        minimalMotion ? 0 : 0.18,
+      );
+      upper.update(minimalMotion ? 0 : Math.min(dt, 0.1));
+      lower.update(minimalMotion ? 0 : Math.min(dt, 0.1));
+    }
   });
   return (
     <group ref={group}>
@@ -62,24 +89,16 @@ function Avatar({
           <meshStandardMaterial color="#efbc77" />
         </mesh>
       )}
-      <mesh position={[0, 0.85, 0]}>
-        <capsuleGeometry args={[0.25, 0.65, 4, 8]} />
-        <meshStandardMaterial
-          color={!state.connected ? '#7a7d81' : local ? '#83ddc2' : '#efbc77'}
+      <group ref={rig} position={[0, 0.84, 0]}>
+        <CharacterRig
+          color={!state.connected ? '#7a7d81' : local ? '#507271' : '#95744e'}
+          expression={state.animation}
         />
-      </mesh>
-      <mesh position={[0, 1.45, 0.17]}>
-        <boxGeometry args={[0.3, 0.12, 0.18]} />
-        <meshStandardMaterial color="#f4f5e9" />
-      </mesh>
-      <group ref={legs} position={[0, 0.25, 0]}>
-        {[-0.15, 0.15].map((x) => (
-          <mesh key={x} position={[x, 0, 0]}>
-            <boxGeometry args={[0.18, 0.5, 0.2]} />
-            <meshStandardMaterial color="#25373e" />
-          </mesh>
-        ))}
       </group>
+      {state.animation === 'Capturing' && (
+        <SignalEffect kind="capture" position={[0, 0.03, -0.7]} />
+      )}
+      <ContactDecal />
     </group>
   );
 }
@@ -87,10 +106,12 @@ function Spirit({
   id,
   port,
   captured,
+  state,
 }: {
   id: string;
   port: MultiplayerRenderPort;
   captured: boolean;
+  state: string;
 }) {
   const ref = useRef<Group>(null);
   useFrame(() => {
@@ -102,13 +123,34 @@ function Spirit({
   });
   return (
     <group ref={ref} visible={!captured}>
-      <mesh>
-        <sphereGeometry args={[0.55, 12, 8]} />
-        <meshStandardMaterial color="#a4addd" transparent opacity={0.8} />
+      <SpiritModel identity={id} state={state} />
+    </group>
+  );
+}
+function SlidingGate({ x, open }: { x: number; open: boolean }) {
+  const ref = useRef<Group>(null);
+  const { reducedMotion } = useVisuals();
+  useFrame((_, dt) => {
+    if (ref.current)
+      ref.current.position.y = reducedMotion
+        ? open
+          ? -0.5
+          : 0.6
+        : approach(ref.current.position.y, open ? -0.5 : 0.6, dt, 9);
+  });
+  return (
+    <group ref={ref} position={[x, open ? -0.5 : 0.6, 0]}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[7.2, 1.2, 0.3]} />
+        <meshStandardMaterial color="#507271" roughness={0.95} />
       </mesh>
-      <mesh position={[0, -0.5, 0]}>
-        <coneGeometry args={[0.5, 1, 8]} />
-        <meshStandardMaterial color="#a4addd" transparent opacity={0.6} />
+      <mesh position={[0, 0.3, 0.17]} userData={{ bloom: true }}>
+        <boxGeometry args={[6.8, 0.06, 0.025]} />
+        <meshStandardMaterial
+          color={open ? '#85c9b6' : '#dab06a'}
+          emissive={open ? '#85c9b6' : '#dab06a'}
+          emissiveIntensity={1.2}
+        />
       </mesh>
     </group>
   );
@@ -143,14 +185,13 @@ function Stage({
   });
   return (
     <>
-      <color attach="background" args={['#0b181e']} />
-      <ambientLight intensity={1.2} />
-      <directionalLight position={[2, 10, 5]} intensity={2} />
+      <Atmosphere far={75} lights={false} />{' '}
       {nodes.map((node) => {
         const o = chamberOrigin(node.id, nodes);
         return (
           <group key={node.id} position={[o.x, 0, 0]}>
-            <mesh position={[0, -0.15, 0]}>
+            <StationDetails length={8} width={8} z={0} />
+            <mesh receiveShadow position={[0, -0.15, 0]}>
               <boxGeometry args={[8, 0.3, 8]} />
               <meshStandardMaterial color={node.hazard ? '#483b38' : '#253c43'} />
             </mesh>
@@ -164,10 +205,7 @@ function Stage({
         );
       })}
       {Object.values(world.doors).map((d) => (
-        <mesh key={d.id} position={[d.position.x, d.open ? 0.06 : 0.6, 0]}>
-          <boxGeometry args={[7.2, d.open ? 0.1 : 1.2, 0.3]} />
-          <meshStandardMaterial color={d.open ? '#4c9582' : '#d6a765'} />
-        </mesh>
+        <SlidingGate key={d.id} x={d.position.x} open={d.open} />
       ))}
       {Object.values(world.players).map((p) => (
         <Avatar
@@ -230,25 +268,38 @@ function Stage({
           <meshStandardMaterial color="#dfbc81" emissive="#7d542e" emissiveIntensity={0.4} />
         </mesh>
       ))}
+      {world.effects.map((e) => {
+        const node = nodes.find((n) => n.id === e.target);
+        return node ? (
+          <SignalEffect
+            key={e.id}
+            kind="anomaly"
+            position={[chamberOrigin(node.id, nodes).x, 0.04, 0]}
+          />
+        ) : null;
+      })}
       {world.ghostEffects.map((e) => (
-        <mesh
-          key={e.id}
-          position={[e.position.x, 0.1, e.position.z]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <ringGeometry args={[0.6, 0.8, 24]} />
-          <meshBasicMaterial color="#c6b7ee" />
-        </mesh>
+        <SignalEffect key={e.id} kind="anomaly" position={[e.position.x, 0.06, e.position.z]} />
       ))}
       {Object.values(world.ghosts).map((g) => (
-        <Spirit key={g.id} id={g.id} port={port} captured={g.state === 'Captured'} />
+        <Spirit
+          key={g.id}
+          id={g.id}
+          port={port}
+          captured={g.state === 'Captured'}
+          state={g.state}
+        />
       ))}
       {Object.values(world.artifacts)
         .filter((a) => !['lost', 'extracted'].includes(a.custody))
         .map((a) => (
-          <mesh key={a.id} position={[a.position.x, a.position.y + 0.3, a.position.z]}>
+          <mesh castShadow key={a.id} position={[a.position.x, a.position.y + 0.3, a.position.z]}>
             <boxGeometry args={[0.4, 0.6, 0.4]} />
-            <meshStandardMaterial color={a.owner ? '#f2cf8d' : '#ce9e67'} />
+            <meshStandardMaterial
+              color={a.owner ? '#f2cf8d' : '#ce9e67'}
+              flatShading
+              roughness={0.95}
+            />
           </mesh>
         ))}
     </>
@@ -267,13 +318,8 @@ export function MultiplayerScene(props: {
   label: string;
 }) {
   return (
-    <Canvas
-      aria-label={props.label}
-      camera={{ position: [0, 11, 11], fov: 50 }}
-      dpr={[1, 1.5]}
-      gl={{ antialias: true }}
-    >
+    <ArtCanvas aria-label={props.label} camera={{ position: [0, 11, 11], fov: 50 }}>
       <Stage {...props} />
-    </Canvas>
+    </ArtCanvas>
   );
 }

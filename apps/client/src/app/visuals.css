@@ -1,0 +1,104 @@
+.visual-workshop {
+  min-height: 100dvh;
+  padding: clamp(1rem, 3vw, 3rem);
+  background:
+    radial-gradient(ellipse at 20% 0, #344d4f55, transparent 60%), var(--color-background);
+}
+.visual-workshop header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.visual-workshop h1 {
+  font: 800 clamp(2rem, 4.5vw, 4rem)/1.1 var(--font-display);
+  letter-spacing: -0.045em;
+  margin: 0.5rem 0 1rem;
+}
+.visual-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1rem;
+}
+.visual-viewport {
+  position: relative;
+  min-height: 620px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-background);
+}
+.visual-viewport > div {
+  position: absolute !important;
+  inset: 0;
+}
+.visual-caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  pointer-events: none;
+  color: var(--color-text);
+  background: #101d2bdd;
+  padding: 0.5rem 1rem;
+  border-left: 2px solid var(--color-amber);
+  font-size: var(--text-xs);
+}
+.visual-controls {
+  display: grid;
+  gap: 1rem;
+}
+.visual-controls label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--text-sm);
+}
+.visual-controls select {
+  width: 100%;
+  padding: 0.65rem;
+  min-height: 44px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.visual-controls .visual-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+.visual-controls input {
+  accent-color: var(--color-teal);
+  width: 22px;
+  height: 22px;
+}
+.visual-palette {
+  display: flex;
+  height: 1.5rem;
+  gap: 3px;
+}
+.visual-palette span {
+  flex: 1;
+  border-radius: 2px;
+  border: 1px solid var(--color-border);
+}
+.visual-controls .muted,
+.visual-scope {
+  font-size: var(--text-xs);
+}
+.visual-scope {
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+@media (max-width: 850px) {
+  .visual-layout {
+    grid-template-columns: 1fr;
+  }
+  .visual-viewport {
+    min-height: 440px;
+  }
+  .visual-workshop header {
+    flex-wrap: wrap;
+  }
+}

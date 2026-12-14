@@ -286,3 +286,22 @@ quy luật Miền Vọng và ba nhân vật nội bộ Lâm An/Đỗ Nghi/Vũ M�
 tiết, nhân vật hay lời thoại từ game tham chiếu. UI/CSS và copy điều khiển viết
 riêng, không nhập font/ảnh/model/audio. Chưa voice acting hoặc art final; balance
 và truyện là nội dung triển khai để review/playtest. Manifest `dh-story-modes-001`.
+
+## Visual kit — DH-VISUAL-KIT-001
+
+Ngày 14/12/2026, theo brief Stylized Low Poly Horror Comedy của chủ dự án,
+Codex thiết kế trực tiếp trong code bộ hình ca trực: rig người bảo trì tỷ lệ
+trưởng thành với túi lệch bên, mặt geometry có mày/miệng, ba khối linh thể gấp/
+khâu/hứng, cửa gió, quạt, nẹp đồng, thiết bị mặt ngọc, thẻ cổ vật và đèn ca
+trực. Capture dùng vòng lục giác/hạt co; anomaly dùng contour tam giác/hạt tỏa.
+Đèn GLB/glTF hai LOD có vertex irradiance bake; nguồn procedural giữ trong
+`tools/build-visual-assets.mjs`. Không nhập concept, texture, rig, animation,
+silhouette hoặc character proportions từ game tham chiếu. Đây là bộ placeholder
+nội bộ đang sử dụng, chưa tự nhận là final character art hoặc canon được duyệt.
+
+`dh-visual-kit-001` ghi các path, creator, nguồn, license nội bộ, sửa đổi và
+usage status trong `assets/licenses.json`. `dh-visual-basis-decoder-001` ghi
+riêng phần mềm transcoder Basis từ package Three.js đã khóa; Apache-2.0,
+README/LICENSE/NOTICE được phân phối cạnh JS/WASM, không là visual asset của IP
+khác. Manifest/credits xuất vào public assets và có link ở xưởng hình ảnh.
+Chi tiết kỹ thuật và giới hạn: [Visual direction](VISUAL_DIRECTION.md).

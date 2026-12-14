@@ -364,3 +364,12 @@ Chi tiết: [Story & Game Modes](../STORY_GAME_MODES_SYSTEM.md).
 | GM-05 | Custom Room hai client và options giả | Server bounds-check options; joiner nhận mode host; không đổi sang rewarded contract hoặc gửi reward policy. |
 | GM-06 | Standard deadline và Relaxed/Training quá 1800s | Standard chốt deadline; mode không hạn giờ tiếp tục, không bị hazard/downing. |
 | ST-06 | Chuyển VI/EN, viewport cảm ứng 390×844 | Nội dung/controls dịch đủ; reader và relaxed UI không tràn ngang. Không suy diễn thành chứng nhận mọi mobile. |
+
+## Visual presentation — 14/12/2026
+
+VIS-01…06 trong [Visual direction](../VISUAL_DIRECTION.md#acceptance-và-giới-hạn)
+bổ sung nghiệm thu preset/accessibility, animation layering, frame-independent
+presentation, GLB/LOD/baked vertex colors, GPU ownership, provenance và Chromium
+preview. Đây là nghiệm thu kit procedural/các renderer hiện có, chưa thay thế
+AS-01…03 về production art, toàn bộ map, performance hoặc thiết bị thật.
+Không đổi các luật DC hoặc baseline balance.

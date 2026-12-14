@@ -1,0 +1,7 @@
+Basis Universal transcoder — Binomial LLC and Basis Universal contributors.
+Source: https://github.com/BinomialLLC/basis_universal
+License: Apache-2.0 (full terms in LICENSE in this directory).
+The JavaScript and WebAssembly files are redistributed without modification
+from three@0.187.0/examples/jsm/libs/basis, pinned by pnpm-lock.yaml.
+The README from that distribution is retained. This decoder is software,
+not a visual art asset. No external character, texture or game content is included.

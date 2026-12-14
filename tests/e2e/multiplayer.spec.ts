@@ -10,6 +10,9 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
   browser,
 }, testInfo) => {
   const second = await browser.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  second.on('pageerror', (error) => errors.push(error.message));
   try {
     await open(page, 'Lan');
     await page.getByRole('button', { name: 'Create room', exact: true }).click();
@@ -74,8 +77,10 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
         );
       })
       .toBe(true);
-    await page.getByRole('button', { name: 'Close door', exact: true }).click();
-    await expect(second.getByRole('button', { name: 'Open door', exact: true })).toBeVisible();
+    // The stationary teammate remains within the authoritative 2.5 m reach.
+    await second.getByRole('button', { name: 'Close door', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Open door', exact: true })).toBeVisible();
+    await expect(page.locator('canvas')).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath('network-world.png'), fullPage: true });
     await second.reload();
     await expect(second.getByTestId('connection-status')).toHaveText('● Connected');
@@ -86,6 +91,7 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
     await expect(page.locator('.multiplayer-roster')).toContainText('Disconnected');
     await page.getByRole('button', { name: 'Leave room', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Create room', exact: true })).toBeVisible();
+    expect(errors).toEqual([]);
   } finally {
     await second.close();
   }
