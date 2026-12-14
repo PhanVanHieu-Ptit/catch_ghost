@@ -18,7 +18,8 @@
       "attribution": "",
       "modifications": "Original SVG paths and CSS shapes authored directly in the repository; no imported reference assets.",
       "createdOrAcquiredOn": "2026-12-01",
-      "provenanceNotes": "Code-native artwork generated in this development session from the user’s art-direction brief. No external image, font, audio or game reference assets imported. Project owner has not assigned a separate public asset license."
+      "provenanceNotes": "Code-native artwork generated in this development session from the user’s art-direction brief. No external image, font, audio or game reference assets imported. Project owner has not assigned a separate public asset license.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-engine-kit-001",
@@ -38,7 +39,8 @@
       "attribution": "",
       "modifications": "Original primitive geometry/layout, SVG tile, animation keyframes and Web Audio oscillator cues authored directly. No third-party content imported.",
       "createdOrAcquiredOn": "2026-12-01",
-      "provenanceNotes": "Technical M0 sandbox, separate from proposed canon and mission balance. No external model, texture, font, recording or reference game asset. Software dependencies retain their own licenses."
+      "provenanceNotes": "Technical M0 sandbox, separate from proposed canon and mission balance. No external model, texture, font, recording or reference game asset. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-player-presentation-001",
@@ -57,7 +59,8 @@
       "attribution": "",
       "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. No imported character, motion capture or recording.",
       "createdOrAcquiredOn": "2026-12-01",
-      "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses."
+      "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-interaction-fixtures-001",
@@ -77,7 +80,8 @@
       "attribution": "",
       "modifications": "Original primitive fixtures, VI/EN records, wireframe preview, highlights and synthesized oscillator cues authored in code. Replaces decorative sample rotation with physics-owned orientation.",
       "createdOrAcquiredOn": "2026-12-02",
-      "provenanceNotes": "Technical sandbox fixtures, not proposed canon or imported IP. No external content or new software dependency introduced."
+      "provenanceNotes": "Technical sandbox fixtures, not proposed canon or imported IP. No external content or new software dependency introduced.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-map-station-zero-001",
@@ -97,7 +101,8 @@
       "attribution": "",
       "modifications": "Original room templates, primitive fixtures, seeded floorplans, SVG map and read-only 3D preview authored directly in code. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-03",
-      "provenanceNotes": "Technical map blockout and localized placement fixtures, not final artwork, approved lore or live AI/artifact behavior. Project owner has not assigned a separate public asset license. Software dependencies retain their own licenses."
+      "provenanceNotes": "Technical map blockout and localized placement fixtures, not final artwork, approved lore or live AI/artifact behavior. Project owner has not assigned a separate public asset license. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-artifacts-002",
@@ -117,7 +122,8 @@
       "attribution": "",
       "modifications": "Original bilingual names/descriptions, primitive model parameters, synthesized audio and non-interactive echo/light effects authored directly in code. No third-party content imported.",
       "createdOrAcquiredOn": "2026-12-04",
-      "provenanceNotes": "Catalog extends the earlier six internally proposed names with new descriptions and behavior definitions. Blockout art and tuning are not final canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
+      "provenanceNotes": "Catalog extends the earlier six internally proposed names with new descriptions and behavior definitions. Blockout art and tuning are not final canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-ghost-lab-001",
@@ -137,7 +143,8 @@
       "attribution": "",
       "modifications": "User-specified names; original bilingual descriptions, evidence, counterplay and primitive arena/decoys authored directly. No imported third-party content.",
       "createdOrAcquiredOn": "2026-12-05",
-      "provenanceNotes": "Technical solo AI lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
+      "provenanceNotes": "Technical solo AI lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-resonance-capture-001",
@@ -156,7 +163,8 @@
       "attribution": "",
       "modifications": "Original SVG linework, CSS orbit animation, geometric symbol sequence and bilingual copy authored directly. Feedback reuses the internally synthesized AudioManager cues. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-06",
-      "provenanceNotes": "Independent capture test bench, not final artwork, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses."
+      "provenanceNotes": "Independent capture test bench, not final artwork, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-anomaly-lab-001",
@@ -176,7 +184,8 @@
       "attribution": "",
       "modifications": "Original SVG graph, CSS meter and bilingual warning/event captions authored directly. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-07",
-      "provenanceNotes": "Technical graph lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts."
+      "provenanceNotes": "Technical graph lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-inventory-workbench-001",
@@ -195,7 +204,8 @@
       "attribution": "",
       "modifications": "Original interface, geometric glyphs and bilingual descriptions authored directly. Reuses internally synthesized AudioManager cues.",
       "createdOrAcquiredOn": "2026-12-07",
-      "provenanceNotes": "User-specified equipment names. Technical workbench, not final art or playtested balance. No external content imported."
+      "provenanceNotes": "User-specified equipment names. Technical workbench, not final art or playtested balance. No external content imported.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-mission-operations-001",
@@ -214,7 +224,8 @@
       "attribution": "",
       "modifications": "Original node graph, contract definitions, interface and bilingual copy. Reuses internal CaptureSession and ghost catalog. No external assets.",
       "createdOrAcquiredOn": "2026-12-08",
-      "provenanceNotes": "Technical operations board; not final artwork, approved canon or playtested balance."
+      "provenanceNotes": "Technical operations board; not final artwork, approved canon or playtested balance.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-character-files-001",
@@ -233,7 +244,8 @@
       "attribution": "",
       "modifications": "Original CSS personnel cards, Unicode system glyphs, bilingual role/skill/achievement text and cosmetic color variants. No external assets imported.",
       "createdOrAcquiredOn": "2026-12-09",
-      "provenanceNotes": "UI cosmetic preview only; no 3D costume, approved canon or playtested balance."
+      "provenanceNotes": "UI cosmetic preview only; no 3D costume, approved canon or playtested balance.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-base-hub-001",
@@ -254,7 +266,8 @@
       "attribution": "",
       "modifications": "Original primitive architecture, spirit links, artifact displays, decoration shapes, movement markers and bilingual copy authored directly in code. Reuses internal controller and ghost names.",
       "createdOrAcquiredOn": "2026-12-09",
-      "provenanceNotes": "Functional solo blockout; no external models, textures, fonts, recordings or reference IP assets. Tuning has not been playtested."
+      "provenanceNotes": "Functional solo blockout; no external models, textures, fonts, recordings or reference IP assets. Tuning has not been playtested.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-economy-interface-001",
@@ -273,7 +286,8 @@
       "attribution": "",
       "modifications": "Original CSS layout, cabinet lighting, SVG bell/case and VI/EN copy authored in the repository.",
       "createdOrAcquiredOn": "2026-12-10",
-      "provenanceNotes": "No external image, font, model or audio assets imported. Existing project design tokens reused."
+      "provenanceNotes": "No external image, font, model or audio assets imported. Existing project design tokens reused.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-multiplayer-lobby-001",
@@ -292,7 +306,8 @@
       "attribution": "",
       "modifications": "Original CSS layout and VI/EN copy, reusing internal design tokens and mission UI.",
       "createdOrAcquiredOn": "2026-12-10",
-      "provenanceNotes": "No external image, model, font or audio assets imported."
+      "provenanceNotes": "No external image, model, font or audio assets imported.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-network-chambers-001",
@@ -310,7 +325,8 @@
       "attribution": "",
       "modifications": "Original primitive geometry, movement presentation and localized interface; no imported assets.",
       "createdOrAcquiredOn": "2026-12-11",
-      "provenanceNotes": "Technical network blockout; no external model, texture, font, audio or reference-game asset. Software dependencies retain their own licenses."
+      "provenanceNotes": "Technical network blockout; no external model, texture, font, audio or reference-game asset. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-cooperative-crew-001",
@@ -328,7 +344,8 @@
       "attribution": "",
       "modifications": "Original code-native geometry, simple poses and VI/EN copy. No external artwork, recordings or player voice cloning.",
       "createdOrAcquiredOn": "2026-12-12",
-      "provenanceNotes": "Functional chamber blockout for cooperative gameplay, not final artwork or new approved canon. Dependencies retain their own licenses."
+      "provenanceNotes": "Functional chamber blockout for cooperative gameplay, not final artwork or new approved canon. Dependencies retain their own licenses.",
+      "status": "prototype-in-use"
     },
     {
       "id": "dh-content-packs-001",
@@ -350,7 +367,8 @@
       "attribution": "",
       "modifications": "Original bilingual dossiers, rules, modular blockout kits and procedural primitive assemblies. Reuses existing internal identities through explicit runtime bindings. No third-party assets imported.",
       "createdOrAcquiredOn": "2026-12-12",
-      "provenanceNotes": "Simulation-validated content and technical blockout recipes; not final art, approved narrative canon, playtested balance or live mission integration."
+      "provenanceNotes": "Simulation-validated content and technical blockout recipes; not final art, approved narrative canon, playtested balance or live mission integration.",
+      "status": "source-only-content"
     },
     {
       "id": "dh-story-modes-001",
@@ -369,7 +387,64 @@
       "attribution": "",
       "modifications": "Original six-chapter plot, 36 bilingual records, 18 dialogue lines, localized mode controls and CSS interface. Reuses existing internal world rules and characters. No external assets imported.",
       "createdOrAcquiredOn": "2026-12-13",
-      "provenanceNotes": "Playable node-map narrative and game mode systems; not final 3D campaign maps, voiced dialogue or playtested balance. No plot, characters or dialogue from reference games."
+      "provenanceNotes": "Playable node-map narrative and game mode systems; not final 3D campaign maps, voiced dialogue or playtested balance. No plot, characters or dialogue from reference games.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-visual-kit-001",
+      "paths": [
+        "apps/client/src/config/visual.ts",
+        "apps/client/src/rendering/visual/ArtCanvas.tsx",
+        "apps/client/src/rendering/visual/CharacterRig.tsx",
+        "apps/client/src/rendering/visual/SpiritModel.tsx",
+        "apps/client/src/rendering/visual/FixtureDetails.tsx",
+        "apps/client/src/rendering/visual/StationDetails.tsx",
+        "apps/client/src/rendering/visual/SignalEffects.tsx",
+        "apps/client/src/rendering/VisualStage.tsx",
+        "apps/client/src/rendering/PlayerAnimations.ts",
+        "apps/client/src/app/VisualWorkshop.tsx",
+        "apps/client/src/app/visuals.css",
+        "apps/client/src/ui/tokens.css",
+        "apps/client/src/i18n/visuals.ts",
+        "tools/build-visual-assets.mjs",
+        "apps/client/public/assets/models/shift-lantern.glb",
+        "apps/client/public/assets/models/shift-lantern-low.gltf",
+        "apps/client/public/assets/models/shift-lantern-low.bin"
+      ],
+      "kind": "original-procedural-3d-animation-vfx-interface-and-baked-vertex-lighting",
+      "title": "Nightshift matte workwear rig, folded spirits, station details, resonance signals and shift lantern LODs",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001",
+      "attribution": "",
+      "modifications": "Original geometry, layered keyframes, facial poses, instanced particles, analytic contact decal, authored room and deterministic vertex irradiance bake. Generated lantern source retained; no game reference silhouettes, proportions, textures or animations imported.",
+      "createdOrAcquiredOn": "2026-12-14",
+      "status": "procedural-placeholder-in-use",
+      "usageScope": "Shared presentation in existing sandbox, hub, ghost lab, network chamber and map preview; visual workshop is a presentation review bench, not mission gameplay.",
+      "provenanceNotes": "Authored directly in code from user brief. Existing content-pack catalogs remain data/blockout; this kit does not promote all six maps or 24 species to production art."
+    },
+    {
+      "id": "dh-visual-basis-decoder-001",
+      "paths": [
+        "apps/client/public/assets/decoders/basis/basis_transcoder.js",
+        "apps/client/public/assets/decoders/basis/basis_transcoder.wasm",
+        "apps/client/public/assets/decoders/basis/README.md",
+        "apps/client/public/assets/decoders/basis/LICENSE",
+        "apps/client/public/assets/decoders/basis/NOTICE"
+      ],
+      "kind": "third-party-runtime-decoder-software",
+      "title": "Basis Universal local KTX2 transcoder, redistributed from locked Three.js package",
+      "creator": "Binomial LLC and Basis Universal contributors",
+      "source": "https://github.com/BinomialLLC/basis_universal",
+      "license": "Apache-2.0",
+      "licenseEvidence": "apps/client/public/assets/decoders/basis/README.md#license",
+      "attribution": "Basis Universal — Binomial LLC and contributors. Apache-2.0. Full terms and notice distributed in assets/decoders/basis/.",
+      "modifications": "JavaScript and WASM copied byte-for-byte from three@0.187.0/examples/jsm/libs/basis. Local license terms and distribution notice included. No decoder source changes.",
+      "createdOrAcquiredOn": "2026-12-14",
+      "status": "third-party-runtime-in-use",
+      "usageScope": "Local KTX2 transcoding configured in ModelPipeline; original placeholder models use vertex colors and do not require compressed textures.",
+      "provenanceNotes": "Software, not borrowed visual content. Source version pinned by pnpm-lock.yaml; build verification compares decoder bytes to that installed package."
     }
   ]
 }

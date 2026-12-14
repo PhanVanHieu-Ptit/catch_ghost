@@ -323,6 +323,8 @@ function HubSession({
   onExit(): void;
   onMission(invite: boolean): void;
 }) {
+  const quality = useUiStore((v) => v.quality);
+  const setVisualPreferences = useUiStore((v) => v.setPreferences);
   const reducedMotion = useUiStore((v) => v.reducedMotion);
   const locale = useUiStore((v) => v.locale),
     setLocale = useUiStore((v) => v.setLocale),
@@ -331,7 +333,6 @@ function HubSession({
     world = useStore(s.store);
   const t = (key: BaseCopyKey) => baseTranslate(locale, key);
   const [paused, setPaused] = useState(false),
-    [low, setLow] = useState(true),
     [third, setThird] = useState(false),
     [backup, setBackup] = useState(''),
     [failed, setFailed] = useState(false);
@@ -425,7 +426,6 @@ function HubSession({
                 locale={locale}
                 reducedMotion={reducedMotion}
                 thirdPerson={third}
-                lowQuality={low}
                 onFailure={fail}
               />
             </SceneBoundary>
@@ -490,7 +490,16 @@ function HubSession({
         <button onClick={() => setPaused((v) => !v)}>{t(paused ? 'resume' : 'pause')}</button>
         <label>
           {t('quality')}
-          <select value={low ? 'low' : 'high'} onChange={(e) => setLow(e.target.value === 'low')}>
+          <select
+            value={quality}
+            onChange={(e) =>
+              setVisualPreferences({
+                quality:
+                  e.target.value === 'low' ? 'low' : e.target.value === 'high' ? 'high' : 'medium',
+              })
+            }
+          >
+            <option value="medium">{t('medium')}</option>
             <option value="low">{t('low')}</option>
             <option value="high">{t('high')}</option>
           </select>

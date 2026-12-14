@@ -140,6 +140,7 @@ function LiveSession({ session, onExit }: { session: GhostSession; onExit(): voi
             {view === '3d' ? (
               <Suspense fallback={<p>{t('engineLoading')}</p>}>
                 <GhostScene
+                  paused={snapshot.paused}
                   ghost={session.ghost}
                   actor={session.actor}
                   effects={snapshot.effects}

@@ -1,3 +1,4 @@
+import { visualTranslate } from '@/i18n/visuals';
 import { storyTranslate } from '@/i18n/story';
 import { economyTranslate } from '@/i18n/economy';
 import { localBase } from '@/runtime/BaseController';
@@ -34,6 +35,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const VisualWorkshop = lazy(() => import('./VisualWorkshop'));
 const StoryOperations = lazy(() => import('./StoryOperations'));
 const MultiplayerLobby = lazy(() => import('./MultiplayerLobby'));
 const EconomyScreen = lazy(() => import('./EconomyScreen'));
@@ -66,6 +68,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [visualWorkshop, setVisualWorkshop] = useState(() => location.hash === '#visuals');
   const [storyOperations, setStoryOperations] = useState(() => location.hash === '#story');
   const [economy, setEconomy] = useState(() => location.hash === '#economy');
   const [baseHub, setBaseHub] = useState(() => location.hash === '#base');
@@ -106,6 +109,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const loadingId = useRef(0);
   useEffect(() => {
     const syncLink = () => {
+      setVisualWorkshop(location.hash === '#visuals');
       setStoryOperations(location.hash === '#story');
       setBaseHub(location.hash === '#base');
       setMapViewer(new URLSearchParams(location.hash.slice(1)).has('map'));
@@ -125,7 +129,6 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     document.documentElement.lang = locale;
   }, [locale]);
   useEffect(() => {
-    document.documentElement.dataset.motion = state.reducedMotion ? 'reduced' : 'system';
     document.documentElement.dataset.contrast = state.highContrast ? 'high' : 'normal';
     document.documentElement.style.fontSize = `${16 * state.uiScale}px`;
   }, [state.reducedMotion, state.highContrast, state.uiScale]);
@@ -153,7 +156,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       else if (screen === 'hud') setOverlay('pause');
       else state.back();
     },
-    !storyOperations &&
+    !visualWorkshop &&
+      !storyOperations &&
       !prototype &&
       !mapViewer &&
       !artifactLab &&
@@ -233,6 +237,17 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
           onExit={() => {
             history.replaceState(null, '', location.pathname + location.search);
             setEconomy(false);
+          }}
+        />
+      </Suspense>
+    );
+  if (visualWorkshop)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <VisualWorkshop
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setVisualWorkshop(false);
           }}
         />
       </Suspense>
@@ -486,6 +501,13 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                       {missionTranslate(locale, 'title')}
                     </GameButton>
                     <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
+                    <GameButton
+                      onClick={() => {
+                        location.hash = 'visuals';
+                      }}
+                    >
+                      {visualTranslate(locale, 'launch')}
+                    </GameButton>
                     <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
                     <GameButton onClick={() => setAnomalyLab(true)}>
                       {anomalyTranslate(locale, 'launch')}

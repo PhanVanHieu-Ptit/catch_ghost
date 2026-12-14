@@ -37,3 +37,13 @@ reference/dependency closure, asset/provenance và tám blockout seeded mỗi ma
 `pnpm test:content` chạy regression dữ liệu/rules/filesystem; `pnpm content:packs:sync`
 cập nhật JSON schema khi sửa schema có chủ đích. Gate đầy đủ nằm trong `pnpm check`.
 Contract và giới hạn integration: [Content packs](../docs/CONTENT_PACKS.md).
+
+## Visual assets — 14/12/2026
+
+Ghi chú chưa có model pipeline phía trên là hiện trạng cũ. Nay có
+`pnpm assets:visual:build/check`: tạo đèn GLB và glTF + buffer low LOD với
+vertex irradiance bake, copy Basis JS/WASM từ Three.js đã khóa, publish
+manifest/credits và kiểm tra provenance/usage status. CLI kiểm byte tái tạo,
+GLB parse/COLOR_0/bounds và LOD ranges. Runtime KTX2/Meshopt nằm ở ModelPipeline;
+chưa có batch texture encoder hoặc production model optimizer. Xem
+[contract đầy đủ](../docs/VISUAL_DIRECTION.md).

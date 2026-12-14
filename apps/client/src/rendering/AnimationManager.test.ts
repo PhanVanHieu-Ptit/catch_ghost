@@ -76,3 +76,22 @@ it('blends walking legs independently while carrying with both arms', async () =
   upper.dispose();
   lower.dispose();
 });
+
+it('preserves the footfall phase when blending walk to run', async () => {
+  const { playerClips } = await import('./PlayerAnimations.js');
+  const root = new Object3D();
+  for (const name of ['leftLeg', 'rightLeg']) {
+    const node = new Object3D();
+    node.name = name;
+    root.add(node);
+  }
+  const lower = new AnimationManager();
+  lower.addPlayer(root, playerClips('lower'));
+  lower.transition(root, 'Walking', 0);
+  lower.update(0.1);
+  const walk = root.getObjectByName('leftLeg')!.rotation.x;
+  lower.transition(root, 'Running', 0);
+  lower.update(0);
+  expect(root.getObjectByName('leftLeg')!.rotation.x).toBeCloseTo(walk * 2);
+  lower.dispose();
+});

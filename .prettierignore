@@ -11,3 +11,7 @@ docs/design/
 docs/game-design-document.md
 docs/PRODUCT_BRIEF.md
 docs/ORIGINALITY.md
+
+# Generated models and unmodified upstream decoder distribution.
+apps/client/public/assets/decoders/
+apps/client/public/assets/models/

@@ -186,7 +186,7 @@ test('standard controller can navigate, confirm and cancel without repeating hel
   await press(15, true);
   await press(15, false);
   await expect(page.getByRole('slider', { name: 'Cỡ chữ giao diện' })).toHaveValue('1.1');
-  await page.getByRole('tabpanel').getByRole('combobox').focus();
+  await page.getByRole('tabpanel').getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).focus();
   await press(15, true);
   await press(15, false);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

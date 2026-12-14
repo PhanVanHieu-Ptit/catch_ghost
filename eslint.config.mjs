@@ -8,6 +8,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      'apps/client/public/assets/decoders/**',
       '**/node_modules/**',
       '**/coverage/**',
       '**/.husky/**',

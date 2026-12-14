@@ -1,5 +1,9 @@
+import { StationDetails } from './visual/StationDetails';
+import { Dust } from './visual/SignalEffects';
+import { GltfFixture } from './visual/GltfFixture';
+import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Html, PerspectiveCamera } from '@react-three/drei';
 import { baseCatalog } from '@da-hanh/content';
 import type { BaseState, Locale } from '@da-hanh/shared';
@@ -13,7 +17,6 @@ interface Props {
   locale: Locale;
   reducedMotion: boolean;
   thirdPerson: boolean;
-  lowQuality: boolean;
   onFailure(): void;
 }
 function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailure }: Props) {
@@ -65,11 +68,10 @@ function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailur
         reducedMotion={reducedMotion}
       />
       <PerspectiveCamera makeDefault fov={70} near={0.05} far={65} />
-      <color attach="background" args={['#0d1d26']} />
-      <fog attach="fog" args={['#0d1d26', 18, 45]} />
-      <ambientLight intensity={1.5} />
-      <hemisphereLight args={['#bdd8dc', '#344148', 1.6]} />
-      <directionalLight position={[3, 9, 2]} intensity={2.5} color="#ffe0af" />
+      <Atmosphere far={55} />
+      <StationDetails length={22} width={15} z={-7} paused={s.loop.paused} />
+      <Dust paused={s.loop.paused} />
+      <GltfFixture position={[2, 1.1, -1]} />
       {[...s.registry.entities.values()]
         .filter(
           (e) =>
@@ -77,9 +79,15 @@ function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailur
             (!e.definition.id.startsWith('gate.') || !unlocked(e.definition.id.slice(5))),
         )
         .map((e) => (
-          <mesh key={e.definition.id} position={e.definition.position} scale={e.definition.size}>
+          <mesh
+            castShadow
+            receiveShadow
+            key={e.definition.id}
+            position={e.definition.position}
+            scale={e.definition.size}
+          >
             <boxGeometry />
-            <meshStandardMaterial color={e.definition.color} roughness={0.85} />
+            <meshStandardMaterial color={e.definition.color} flatShading roughness={0.95} />
           </mesh>
         ))}
       {baseCatalog.areas.map((a, i) => (
@@ -99,7 +107,7 @@ function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailur
               {!unlocked(a.id) ? ' ◇' : ''}
             </span>
           </Html>
-          <mesh position={[0, 1.85, -1.4]}>
+          <mesh userData={{ bloom: true }} position={[0, 1.85, -1.4]}>
             <boxGeometry args={[1.7, 0.04, 0.65]} />
             <meshStandardMaterial color={a.color} emissive={a.color} emissiveIntensity={0.6} />
           </mesh>
@@ -169,13 +177,11 @@ function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailur
 }
 export function BaseScene(props: Props) {
   return (
-    <Canvas
+    <ArtCanvas
       aria-label="3D"
-      dpr={props.lowQuality ? 1 : [1, 1.5]}
-      gl={{ antialias: !props.lowQuality }}
       fallback={<p role="alert">{baseTranslate(props.locale, 'failed')}</p>}
     >
       <World {...props} />
-    </Canvas>
+    </ArtCanvas>
   );
 }

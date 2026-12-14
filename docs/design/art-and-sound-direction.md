@@ -98,3 +98,15 @@ accent hổ phách cho hành động và tím cho năng lượng dị giới. Xa
 biểu thị trạng thái/tín hiệu ổn định. Chi tiết triển khai và provenance theo
 [Design System](../DESIGN_SYSTEM.md). Đây là cập nhật presentation, không đổi
 balance, điều kiện capture hoặc nội dung canon đề xuất trong GDD.
+
+## Visual runtime — 14/12/2026
+
+Brief mới của chủ dự án chọn **Stylized Low Poly Horror Comedy**. Bộ kit
+procedural và pipeline đang chạy được mô tả trong [Visual direction](../VISUAL_DIRECTION.md):
+nhân viên ca trực, ba motif linh thể, chi tiết môi trường/đồ nghề/cổ vật,
+animation hai layer, VFX, fog, selective bloom, contact shadows, vertex bake,
+quality presets và accessibility dùng chung các cảnh 3D hiện có. `/#visuals`
+là xưởng duyệt trình diễn; không phải nhiệm vụ hoặc production content pack.
+Màu runtime giữ nền mực, đồng ấm, ngọc ổn định và tím dị giới theo UI brief.
+Không đổi sound/gameplay/balance/authority. AS-01…03 cần tiếp tục QA thiết bị,
+artist review và profiling; test kỹ thuật VIS không tự hoàn tất các gate đó.

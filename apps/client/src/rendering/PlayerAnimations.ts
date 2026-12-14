@@ -36,11 +36,26 @@ export function playerClips(
                 ? [-amplitude, amplitude, -amplitude]
                 : [air ? -0.3 : 0, air ? -0.3 : 0, air ? -0.3 : 0],
             ),
-            pose('leftArm.rotation[x]', hold ? -1.1 : air ? -0.4 : 0),
-            pose(
-              'rightArm.rotation[x]',
-              hold ? -1.1 : state === 'Interacting' ? -1.5 : air ? -0.4 : 0,
+            track(
+              'leftArm.rotation[x]',
+              hold
+                ? [-1.1, -1.1, -1.1]
+                : moving
+                  ? [-amplitude * 0.6, amplitude * 0.6, -amplitude * 0.6]
+                  : [air ? -0.4 : 0, air ? -0.4 : 0, air ? -0.4 : 0],
             ),
+            track(
+              'rightArm.rotation[x]',
+              hold
+                ? [-1.1, -1.1, -1.1]
+                : state === 'Interacting'
+                  ? [-0.5, -1.5, -0.5]
+                  : moving
+                    ? [amplitude * 0.6, -amplitude * 0.6, amplitude * 0.6]
+                    : [air ? -0.4 : 0, air ? -0.4 : 0, air ? -0.4 : 0],
+            ),
+            pose('leftArm.rotation[z]', hold ? -0.12 : 0.06),
+            pose('rightArm.rotation[z]', hold ? 0.12 : -0.06),
             pose('rig.position[y]', crouch ? -0.6 : down ? -0.55 : 0),
             pose('rig.rotation[x]', down ? 1.3 : crouch ? 0.2 : 0),
           ].filter((track) => {

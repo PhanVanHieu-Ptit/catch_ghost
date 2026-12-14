@@ -43,8 +43,9 @@ export class AssetManager {
         new MeshStandardMaterial({
           color: entity.color,
           map: entity.id.endsWith('floor') ? texture : null,
-          roughness: 0.85,
-          metalness: entity.kind === 'door' ? 0.35 : 0.08,
+          roughness: 0.95,
+          flatShading: true,
+          metalness: entity.kind === 'door' ? 0.18 : 0.03,
           emissive:
             entity.emissive ??
             (entity.kind === 'pickup' || entity.kind === 'end' || entity.kind === 'start'

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createLogger, toError } from '@da-hanh/shared';
+import { VisualPreferences } from '@/app/VisualPreferences';
 import { App } from '@/app/App';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { parseClientEnv } from '@/config/env';
@@ -22,7 +23,9 @@ try {
   root.render(
     <StrictMode>
       <ErrorBoundary log={log}>
-        <App serverUrl={env.VITE_SERVER_URL} log={log} />
+        <VisualPreferences>
+          <App serverUrl={env.VITE_SERVER_URL} log={log} />
+        </VisualPreferences>
       </ErrorBoundary>
     </StrictMode>,
   );

@@ -6,8 +6,9 @@ export function SettingsScreen({ onReset, onCheck }: { onReset(): void; onCheck(
   const state = useUiStore();
   const [tab, setTab] = useState<'accessibility' | 'display' | 'diagnostics'>('accessibility');
   const t = (key: Parameters<typeof translate>[1]) => translate(state.locale, key);
-  const toggle = (key: 'reducedMotion' | 'highContrast' | 'captions') =>
-    state.setPreferences({ [key]: !state[key] } as Partial<Preferences>);
+  const toggle = (
+    key: 'reducedMotion' | 'reducedFlashes' | 'cameraShake' | 'highContrast' | 'captions',
+  ) => state.setPreferences({ [key]: !state[key] } as Partial<Preferences>);
   return (
     <>
       <GameTabs<'accessibility' | 'display' | 'diagnostics'>
@@ -24,7 +25,15 @@ export function SettingsScreen({ onReset, onCheck }: { onReset(): void; onCheck(
         <GamePanel title={t(tab)}>
           {tab === 'accessibility' && (
             <>
-              {(['reducedMotion', 'highContrast', 'captions'] as const).map((key) => (
+              {(
+                [
+                  'reducedMotion',
+                  'reducedFlashes',
+                  'cameraShake',
+                  'highContrast',
+                  'captions',
+                ] as const
+              ).map((key) => (
                 <label className="setting-row" key={key}>
                   <span>
                     <strong>{t(key)}</strong>
@@ -42,6 +51,29 @@ export function SettingsScreen({ onReset, onCheck }: { onReset(): void; onCheck(
           )}
           {tab === 'display' && (
             <>
+              <label className="setting-row">
+                <strong>{t('visualQuality')}</strong>
+                <select
+                  aria-label={t('visualQuality')}
+                  value={state.quality}
+                  onChange={(e) =>
+                    state.setPreferences({
+                      quality:
+                        e.target.value === 'low'
+                          ? 'low'
+                          : e.target.value === 'high'
+                            ? 'high'
+                            : 'medium',
+                    })
+                  }
+                >
+                  {(['low', 'medium', 'high'] as const).map((q) => (
+                    <option key={q} value={q}>
+                      {t(`visual${q}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label className="setting-row">
                 <span>
                   <strong>{t('language')}</strong>

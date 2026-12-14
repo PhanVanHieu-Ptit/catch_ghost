@@ -1,0 +1,126 @@
+Station 13 desk illustration, emblem, character glyphs and interface icons
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#design-system--dh-des-ui-001
+prototype-in-use
+
+Test chamber 13 sandbox kit, tile texture, sample turn and synthesized cues
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001
+prototype-in-use
+
+Station controller blockout avatar, ten state poses and synthesized footstep
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#player-controller--dh-des-player-001
+prototype-in-use
+
+Silent Bell sample, Rhythm Counting Case, Unison Frame, calibrator and placement cues
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#interaction-fixtures--dh-des-interaction-001
+prototype-in-use
+
+Station Zero modular blockout kit, diagnostic floorplan and spawn fixtures
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#ga-tàu-số-0--dh-des-map-001
+prototype-in-use
+
+Thirty Station 13 living artifacts, bilingual dossiers and procedural lab presentation
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#living-artifacts--dh-des-artifact-002
+prototype-in-use
+
+Six requested spirits, original dossiers, warning cues and Ghost Lab primitive presentation
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#ghost-ai--dh-des-ghost-001
+prototype-in-use
+
+Station 13 resonance instrument, Memory Box seal, waveform traces and five challenge interfaces
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#resonance-capture--dh-des-capture-001
+prototype-in-use
+
+Station 13 anomaly meter, warnings and six-room topology fixture
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#anomaly-instrument--dh-des-anomaly-001
+prototype-in-use
+
+Station 13 equipment workbench and eight requested devices
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#inventory-workbench--dh-des-inventory-001
+prototype-in-use
+
+Station Zero mission operations board, eight contracts and bilingual briefing/results
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#mission-operations--dh-des-mission-001
+prototype-in-use
+
+Station 13 personnel files, skill trees and cosmetic insignia colors
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#character-files--dh-des-char-002
+prototype-in-use
+
+Station 13 eight-area base blockout, decorations and practice markers
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#base-hub--dh-des-base-001
+prototype-in-use
+
+Station 13 supply and archive cabinet interface
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#economy--archive-ui--dh-des-economy-001
+prototype-in-use
+
+Station 13 multiplayer dispatch lobby
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#multiplayer-lobby--dh-des-network-001
+prototype-in-use
+
+Replicated multiplayer chambers and Network Debug Overlay
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#multiplayer-chambers--dh-des-network-001
+prototype-in-use
+
+Crew pings, emotes, phase hat, spirit decoy and bowing lanterns
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#cooperative-crew--dh-des-coop-001
+prototype-in-use
+
+Dạ Hành six-map expansion catalog and primitive assembly recipes
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#content-packs--dh-des-content-001
+source-only-content
+
+Dạ Hành six-chapter campaign, archives, dialogue and mode interface
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#story-and-game-modes--dh-des-story-001
+prototype-in-use
+
+Nightshift matte workwear rig, folded spirits, station details, resonance signals and shift lantern LODs
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001
+procedural-placeholder-in-use
+
+Basis Universal local KTX2 transcoder, redistributed from locked Three.js package
+Binomial LLC and Basis Universal contributors
+Apache-2.0
+https://github.com/BinomialLLC/basis_universal
+third-party-runtime-in-use
+Basis Universal — Binomial LLC and contributors. Apache-2.0. Full terms and notice distributed in assets/decoders/basis/.

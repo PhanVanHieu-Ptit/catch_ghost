@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "dh-ui-vectors-001",
+      "paths": [
+        "apps/client/src/ui/StationScene.tsx",
+        "packages/ui/src/index.tsx",
+        "packages/ui/styles.css",
+        "apps/client/src/ui/screens.css"
+      ],
+      "kind": "code-native-vector-and-interface",
+      "title": "Station 13 desk illustration, emblem, character glyphs and interface icons",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#design-system--dh-des-ui-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#design-system--dh-des-ui-001",
+      "attribution": "",
+      "modifications": "Original SVG paths and CSS shapes authored directly in the repository; no imported reference assets.",
+      "createdOrAcquiredOn": "2026-12-01",
+      "provenanceNotes": "Code-native artwork generated in this development session from the user’s art-direction brief. No external image, font, audio or game reference assets imported. Project owner has not assigned a separate public asset license.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-engine-kit-001",
+      "paths": [
+        "packages/content/src/prototype.json",
+        "apps/client/public/assets/station-grid.svg",
+        "apps/client/src/rendering/GameCanvas.tsx",
+        "apps/client/src/rendering/AssetManager.ts",
+        "apps/client/src/rendering/AudioManager.ts"
+      ],
+      "kind": "procedural-3d-texture-animation-and-audio",
+      "title": "Test chamber 13 sandbox kit, tile texture, sample turn and synthesized cues",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001",
+      "attribution": "",
+      "modifications": "Original primitive geometry/layout, SVG tile, animation keyframes and Web Audio oscillator cues authored directly. No third-party content imported.",
+      "createdOrAcquiredOn": "2026-12-01",
+      "provenanceNotes": "Technical M0 sandbox, separate from proposed canon and mission balance. No external model, texture, font, recording or reference game asset. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-player-presentation-001",
+      "paths": [
+        "apps/client/src/rendering/PlayerAvatar.tsx",
+        "apps/client/src/rendering/AnimationManager.ts",
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/rendering/PlayerAnimations.ts"
+      ],
+      "kind": "procedural-avatar-animation-and-audio",
+      "title": "Station controller blockout avatar, ten state poses and synthesized footstep",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
+      "attribution": "",
+      "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. No imported character, motion capture or recording.",
+      "createdOrAcquiredOn": "2026-12-01",
+      "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-interaction-fixtures-001",
+      "paths": [
+        "packages/content/src/prototype.json",
+        "apps/client/src/rendering/GameCanvas.tsx",
+        "apps/client/src/rendering/AssetManager.ts",
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/i18n/index.ts"
+      ],
+      "kind": "procedural-3d-interface-audio-and-text",
+      "title": "Silent Bell sample, Rhythm Counting Case, Unison Frame, calibrator and placement cues",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#interaction-fixtures--dh-des-interaction-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#interaction-fixtures--dh-des-interaction-001",
+      "attribution": "",
+      "modifications": "Original primitive fixtures, VI/EN records, wireframe preview, highlights and synthesized oscillator cues authored in code. Replaces decorative sample rotation with physics-owned orientation.",
+      "createdOrAcquiredOn": "2026-12-02",
+      "provenanceNotes": "Technical sandbox fixtures, not proposed canon or imported IP. No external content or new software dependency introduced.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-map-station-zero-001",
+      "paths": [
+        "packages/content/src/station-zero.json",
+        "apps/client/src/app/MapDebugViewer.tsx",
+        "apps/client/src/app/map-debug.css",
+        "apps/client/src/rendering/MapPreview.tsx",
+        "apps/client/src/i18n/maps.ts"
+      ],
+      "kind": "procedural-modular-3d-vector-interface-and-text",
+      "title": "Station Zero modular blockout kit, diagnostic floorplan and spawn fixtures",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#ga-tàu-số-0--dh-des-map-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#ga-tàu-số-0--dh-des-map-001",
+      "attribution": "",
+      "modifications": "Original room templates, primitive fixtures, seeded floorplans, SVG map and read-only 3D preview authored directly in code. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-03",
+      "provenanceNotes": "Technical map blockout and localized placement fixtures, not final artwork, approved lore or live AI/artifact behavior. Project owner has not assigned a separate public asset license. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-artifacts-002",
+      "paths": [
+        "packages/content/src/artifacts.default.json",
+        "apps/client/src/rendering/ArtifactEffects.tsx",
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/app/ArtifactLab.tsx",
+        "apps/client/src/i18n/artifacts.ts"
+      ],
+      "kind": "original-text-procedural-model-and-audio",
+      "title": "Thirty Station 13 living artifacts, bilingual dossiers and procedural lab presentation",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#living-artifacts--dh-des-artifact-002",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#living-artifacts--dh-des-artifact-002",
+      "attribution": "",
+      "modifications": "Original bilingual names/descriptions, primitive model parameters, synthesized audio and non-interactive echo/light effects authored directly in code. No third-party content imported.",
+      "createdOrAcquiredOn": "2026-12-04",
+      "provenanceNotes": "Catalog extends the earlier six internally proposed names with new descriptions and behavior definitions. Blockout art and tuning are not final canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-ghost-lab-001",
+      "paths": [
+        "packages/content/src/ghosts.default.json",
+        "apps/client/src/rendering/GhostScene.tsx",
+        "apps/client/src/app/GhostLab.tsx",
+        "apps/client/src/app/ghosts.css",
+        "apps/client/src/i18n/ghosts.ts"
+      ],
+      "kind": "original-text-procedural-model-and-interface",
+      "title": "Six requested spirits, original dossiers, warning cues and Ghost Lab primitive presentation",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#ghost-ai--dh-des-ghost-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#ghost-ai--dh-des-ghost-001",
+      "attribution": "",
+      "modifications": "User-specified names; original bilingual descriptions, evidence, counterplay and primitive arena/decoys authored directly. No imported third-party content.",
+      "createdOrAcquiredOn": "2026-12-05",
+      "provenanceNotes": "Technical solo AI lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-resonance-capture-001",
+      "paths": [
+        "apps/client/src/app/CaptureLab.tsx",
+        "apps/client/src/app/capture.css",
+        "apps/client/src/i18n/capture.ts",
+        "packages/content/src/capture.default.json"
+      ],
+      "kind": "original-vector-interface-animation-and-text",
+      "title": "Station 13 resonance instrument, Memory Box seal, waveform traces and five challenge interfaces",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#resonance-capture--dh-des-capture-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#resonance-capture--dh-des-capture-001",
+      "attribution": "",
+      "modifications": "Original SVG linework, CSS orbit animation, geometric symbol sequence and bilingual copy authored directly. Feedback reuses the internally synthesized AudioManager cues. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-06",
+      "provenanceNotes": "Independent capture test bench, not final artwork, approved canon or playtested balance. No external models, recordings, textures or fonts. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-anomaly-lab-001",
+      "paths": [
+        "apps/client/src/app/AnomalyLab.tsx",
+        "apps/client/src/app/AnomalyHud.tsx",
+        "apps/client/src/app/anomaly.css",
+        "apps/client/src/i18n/anomaly.ts",
+        "packages/content/src/anomaly-site.default.json"
+      ],
+      "kind": "original-vector-interface-and-text",
+      "title": "Station 13 anomaly meter, warnings and six-room topology fixture",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#anomaly-instrument--dh-des-anomaly-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#anomaly-instrument--dh-des-anomaly-001",
+      "attribution": "",
+      "modifications": "Original SVG graph, CSS meter and bilingual warning/event captions authored directly. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-07",
+      "provenanceNotes": "Technical graph lab, not final art, approved canon or playtested balance. No external models, recordings, textures or fonts.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-inventory-workbench-001",
+      "paths": [
+        "apps/client/src/app/InventoryPanel.tsx",
+        "apps/client/src/app/inventory.css",
+        "apps/client/src/i18n/inventory.ts",
+        "packages/content/src/inventory.default.json"
+      ],
+      "kind": "original-interface-and-text",
+      "title": "Station 13 equipment workbench and eight requested devices",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#inventory-workbench--dh-des-inventory-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#inventory-workbench--dh-des-inventory-001",
+      "attribution": "",
+      "modifications": "Original interface, geometric glyphs and bilingual descriptions authored directly. Reuses internally synthesized AudioManager cues.",
+      "createdOrAcquiredOn": "2026-12-07",
+      "provenanceNotes": "User-specified equipment names. Technical workbench, not final art or playtested balance. No external content imported.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-mission-operations-001",
+      "paths": [
+        "packages/content/src/missions.default.json",
+        "apps/client/src/app/MissionOperations.tsx",
+        "apps/client/src/app/missions.css",
+        "apps/client/src/i18n/missions.ts"
+      ],
+      "kind": "original-interface-and-text",
+      "title": "Station Zero mission operations board, eight contracts and bilingual briefing/results",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#mission-operations--dh-des-mission-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#mission-operations--dh-des-mission-001",
+      "attribution": "",
+      "modifications": "Original node graph, contract definitions, interface and bilingual copy. Reuses internal CaptureSession and ghost catalog. No external assets.",
+      "createdOrAcquiredOn": "2026-12-08",
+      "provenanceNotes": "Technical operations board; not final artwork, approved canon or playtested balance.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-character-files-001",
+      "paths": [
+        "apps/client/src/app/CharacterScreen.tsx",
+        "apps/client/src/app/characters.css",
+        "apps/client/src/i18n/characters.ts",
+        "packages/content/src/characters.default.json"
+      ],
+      "kind": "original-interface-and-text",
+      "title": "Station 13 personnel files, skill trees and cosmetic insignia colors",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#character-files--dh-des-char-002",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#character-files--dh-des-char-002",
+      "attribution": "",
+      "modifications": "Original CSS personnel cards, Unicode system glyphs, bilingual role/skill/achievement text and cosmetic color variants. No external assets imported.",
+      "createdOrAcquiredOn": "2026-12-09",
+      "provenanceNotes": "UI cosmetic preview only; no 3D costume, approved canon or playtested balance.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-base-hub-001",
+      "paths": [
+        "apps/client/src/rendering/BaseScene.tsx",
+        "apps/client/src/runtime/BaseSession.ts",
+        "apps/client/src/app/BaseHub.tsx",
+        "apps/client/src/app/base.css",
+        "apps/client/src/i18n/base.ts",
+        "packages/content/src/base.default.json"
+      ],
+      "kind": "original-procedural-3d-interface-and-text",
+      "title": "Station 13 eight-area base blockout, decorations and practice markers",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#base-hub--dh-des-base-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#base-hub--dh-des-base-001",
+      "attribution": "",
+      "modifications": "Original primitive architecture, spirit links, artifact displays, decoration shapes, movement markers and bilingual copy authored directly in code. Reuses internal controller and ghost names.",
+      "createdOrAcquiredOn": "2026-12-09",
+      "provenanceNotes": "Functional solo blockout; no external models, textures, fonts, recordings or reference IP assets. Tuning has not been playtested.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-economy-interface-001",
+      "paths": [
+        "apps/client/src/app/EconomyScreen.tsx",
+        "apps/client/src/app/economy.css",
+        "apps/client/src/i18n/economy.ts",
+        "packages/content/src/economy.default.json"
+      ],
+      "kind": "code-native-interface-and-vector",
+      "title": "Station 13 supply and archive cabinet interface",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#economy--archive-ui--dh-des-economy-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#economy--archive-ui--dh-des-economy-001",
+      "attribution": "",
+      "modifications": "Original CSS layout, cabinet lighting, SVG bell/case and VI/EN copy authored in the repository.",
+      "createdOrAcquiredOn": "2026-12-10",
+      "provenanceNotes": "No external image, font, model or audio assets imported. Existing project design tokens reused.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-multiplayer-lobby-001",
+      "paths": [
+        "apps/client/src/app/MultiplayerLobby.tsx",
+        "apps/client/src/app/multiplayer.css",
+        "apps/client/src/i18n/multiplayer.ts",
+        "packages/content/src/multiplayer.default.json"
+      ],
+      "kind": "code-native-interface",
+      "title": "Station 13 multiplayer dispatch lobby",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#multiplayer-lobby--dh-des-network-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#multiplayer-lobby--dh-des-network-001",
+      "attribution": "",
+      "modifications": "Original CSS layout and VI/EN copy, reusing internal design tokens and mission UI.",
+      "createdOrAcquiredOn": "2026-12-10",
+      "provenanceNotes": "No external image, model, font or audio assets imported.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-network-chambers-001",
+      "paths": [
+        "apps/client/src/rendering/MultiplayerScene.tsx",
+        "apps/client/src/i18n/network.ts",
+        "apps/client/src/app/MultiplayerWorld.tsx"
+      ],
+      "kind": "procedural-3d-animation-and-interface",
+      "title": "Replicated multiplayer chambers and Network Debug Overlay",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#multiplayer-chambers--dh-des-network-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#multiplayer-chambers--dh-des-network-001",
+      "attribution": "",
+      "modifications": "Original primitive geometry, movement presentation and localized interface; no imported assets.",
+      "createdOrAcquiredOn": "2026-12-11",
+      "provenanceNotes": "Technical network blockout; no external model, texture, font, audio or reference-game asset. Software dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-cooperative-crew-001",
+      "paths": [
+        "apps/client/src/rendering/MultiplayerScene.tsx",
+        "apps/client/src/app/TeamPanel.tsx",
+        "apps/client/src/i18n/cooperation.ts"
+      ],
+      "kind": "procedural-3d-interface-and-text",
+      "title": "Crew pings, emotes, phase hat, spirit decoy and bowing lanterns",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#cooperative-crew--dh-des-coop-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#cooperative-crew--dh-des-coop-001",
+      "attribution": "",
+      "modifications": "Original code-native geometry, simple poses and VI/EN copy. No external artwork, recordings or player voice cloning.",
+      "createdOrAcquiredOn": "2026-12-12",
+      "provenanceNotes": "Functional chamber blockout for cooperative gameplay, not final artwork or new approved canon. Dependencies retain their own licenses.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-content-packs-001",
+      "paths": [
+        "packages/content/src/packs/assets.json",
+        "packages/content/src/packs/pack-01-station-zero.json",
+        "packages/content/src/packs/pack-02-unnamed-school.json",
+        "packages/content/src/packs/pack-03-endless-market.json",
+        "packages/content/src/packs/pack-04-floor-thirteen.json",
+        "packages/content/src/packs/pack-05-dry-puppet-theatre.json",
+        "packages/content/src/packs/pack-06-fog-village.json"
+      ],
+      "kind": "original-bilingual-text-and-procedural-geometry-recipes",
+      "title": "Dạ Hành six-map expansion catalog and primitive assembly recipes",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#content-packs--dh-des-content-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#content-packs--dh-des-content-001",
+      "attribution": "",
+      "modifications": "Original bilingual dossiers, rules, modular blockout kits and procedural primitive assemblies. Reuses existing internal identities through explicit runtime bindings. No third-party assets imported.",
+      "createdOrAcquiredOn": "2026-12-12",
+      "provenanceNotes": "Simulation-validated content and technical blockout recipes; not final art, approved narrative canon, playtested balance or live mission integration.",
+      "status": "source-only-content"
+    },
+    {
+      "id": "dh-story-modes-001",
+      "paths": [
+        "packages/content/src/story.default.json",
+        "apps/client/src/i18n/story.ts",
+        "apps/client/src/app/StoryOperations.tsx",
+        "apps/client/src/app/story.css"
+      ],
+      "kind": "original-bilingual-narrative-and-code-native-interface",
+      "title": "Dạ Hành six-chapter campaign, archives, dialogue and mode interface",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#story-and-game-modes--dh-des-story-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#story-and-game-modes--dh-des-story-001",
+      "attribution": "",
+      "modifications": "Original six-chapter plot, 36 bilingual records, 18 dialogue lines, localized mode controls and CSS interface. Reuses existing internal world rules and characters. No external assets imported.",
+      "createdOrAcquiredOn": "2026-12-13",
+      "provenanceNotes": "Playable node-map narrative and game mode systems; not final 3D campaign maps, voiced dialogue or playtested balance. No plot, characters or dialogue from reference games.",
+      "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-visual-kit-001",
+      "paths": [
+        "apps/client/src/config/visual.ts",
+        "apps/client/src/rendering/visual/ArtCanvas.tsx",
+        "apps/client/src/rendering/visual/CharacterRig.tsx",
+        "apps/client/src/rendering/visual/SpiritModel.tsx",
+        "apps/client/src/rendering/visual/FixtureDetails.tsx",
+        "apps/client/src/rendering/visual/StationDetails.tsx",
+        "apps/client/src/rendering/visual/SignalEffects.tsx",
+        "apps/client/src/rendering/VisualStage.tsx",
+        "apps/client/src/rendering/PlayerAnimations.ts",
+        "apps/client/src/app/VisualWorkshop.tsx",
+        "apps/client/src/app/visuals.css",
+        "apps/client/src/ui/tokens.css",
+        "apps/client/src/i18n/visuals.ts",
+        "tools/build-visual-assets.mjs",
+        "apps/client/public/assets/models/shift-lantern.glb",
+        "apps/client/public/assets/models/shift-lantern-low.gltf",
+        "apps/client/public/assets/models/shift-lantern-low.bin"
+      ],
+      "kind": "original-procedural-3d-animation-vfx-interface-and-baked-vertex-lighting",
+      "title": "Nightshift matte workwear rig, folded spirits, station details, resonance signals and shift lantern LODs",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001",
+      "attribution": "",
+      "modifications": "Original geometry, layered keyframes, facial poses, instanced particles, analytic contact decal, authored room and deterministic vertex irradiance bake. Generated lantern source retained; no game reference silhouettes, proportions, textures or animations imported.",
+      "createdOrAcquiredOn": "2026-12-14",
+      "status": "procedural-placeholder-in-use",
+      "usageScope": "Shared presentation in existing sandbox, hub, ghost lab, network chamber and map preview; visual workshop is a presentation review bench, not mission gameplay.",
+      "provenanceNotes": "Authored directly in code from user brief. Existing content-pack catalogs remain data/blockout; this kit does not promote all six maps or 24 species to production art."
+    },
+    {
+      "id": "dh-visual-basis-decoder-001",
+      "paths": [
+        "apps/client/public/assets/decoders/basis/basis_transcoder.js",
+        "apps/client/public/assets/decoders/basis/basis_transcoder.wasm",
+        "apps/client/public/assets/decoders/basis/README.md",
+        "apps/client/public/assets/decoders/basis/LICENSE",
+        "apps/client/public/assets/decoders/basis/NOTICE"
+      ],
+      "kind": "third-party-runtime-decoder-software",
+      "title": "Basis Universal local KTX2 transcoder, redistributed from locked Three.js package",
+      "creator": "Binomial LLC and Basis Universal contributors",
+      "source": "https://github.com/BinomialLLC/basis_universal",
+      "license": "Apache-2.0",
+      "licenseEvidence": "apps/client/public/assets/decoders/basis/README.md#license",
+      "attribution": "Basis Universal — Binomial LLC and contributors. Apache-2.0. Full terms and notice distributed in assets/decoders/basis/.",
+      "modifications": "JavaScript and WASM copied byte-for-byte from three@0.187.0/examples/jsm/libs/basis. Local license terms and distribution notice included. No decoder source changes.",
+      "createdOrAcquiredOn": "2026-12-14",
+      "status": "third-party-runtime-in-use",
+      "usageScope": "Local KTX2 transcoding configured in ModelPipeline; original placeholder models use vertex colors and do not require compressed textures.",
+      "provenanceNotes": "Software, not borrowed visual content. Source version pinned by pnpm-lock.yaml; build verification compares decoder bytes to that installed package."
+    }
+  ]
+}

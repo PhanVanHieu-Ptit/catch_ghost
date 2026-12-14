@@ -1,58 +1,72 @@
+import { approach, approachAngle } from '../config/visual';
+import { SpiritModel } from './visual/SpiritModel';
+import { CharacterRig } from './visual/CharacterRig';
+import { SignalEffect, ContactDecal } from './visual/SignalEffects';
+import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
-import type { Group, Mesh } from 'three';
+import type { Group } from 'three';
 import type { GhostEffect, GhostInstance, MapPosition } from '@da-hanh/shared';
 /** Runtime refs animate poses; React receives only coarse effect/debug snapshots. */
 function Spirit({
   ghost,
   color,
   disguised,
+  paused,
 }: {
   ghost: GhostInstance;
   color: string;
   disguised: boolean;
+  paused: boolean;
 }) {
-  const ref = useRef<Group>(null);
-  useFrame(() => {
+  const ref = useRef<Group>(null),
+    initialized = useRef(false);
+  useFrame((_, dt) => {
     if (ref.current) {
-      ref.current.position.set(ghost.position.x, 0.8, ghost.position.z);
+      if (!initialized.current) {
+        ref.current.position.set(ghost.position.x, 0.8, ghost.position.z);
+        ref.current.rotation.y = ghost.heading;
+        initialized.current = true;
+      }
+      if (!paused) {
+        ref.current.position.x = approach(ref.current.position.x, ghost.position.x, dt, 20);
+        ref.current.position.z = approach(ref.current.position.z, ghost.position.z, dt, 20);
+        ref.current.rotation.y = approachAngle(ref.current.rotation.y, ghost.heading, dt);
+      }
       ref.current.visible = ghost.state !== 'Captured';
     }
   });
   return (
     <group ref={ref}>
-      <mesh>
-        <boxGeometry args={disguised ? [0.8, 0.6, 0.8] : [0.6, 1.5, 0.45]} />
-        <meshStandardMaterial color={color} wireframe={ghost.state === 'Dormant'} />
-      </mesh>
-      {!disguised && (
-        <mesh position={[0, 0.95, 0]}>
-          <sphereGeometry args={[0.32, 12, 8]} />
-          <meshStandardMaterial color={color} />
-        </mesh>
+      <SpiritModel
+        identity={ghost.definitionId}
+        state={ghost.state}
+        color={color}
+        disguised={disguised}
+        paused={paused}
+      />
+      {['Capturable', 'Weakened'].includes(ghost.state) && (
+        <SignalEffect kind="capture" position={[0, -0.7, 0]} paused={paused} />
       )}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.72, 0]}>
-        <ringGeometry args={[0.65, 0.78, 24]} />
-        <meshBasicMaterial
-          color={['Alert', 'Interact'].includes(ghost.state) ? '#ffbb66' : color}
-        />
-      </mesh>
     </group>
   );
 }
 function Investigator({ actor }: { actor: { position: MapPosition } }) {
-  const ref = useRef<Mesh>(null);
-  useFrame(() => ref.current?.position.set(actor.position.x, 0.5, actor.position.z));
+  const ref = useRef<Group>(null);
+  useFrame(() => ref.current?.position.set(actor.position.x, 0.85, actor.position.z));
   return (
-    <mesh ref={ref}>
-      <cylinderGeometry args={[0.3, 0.3, 1, 12]} />
-      <meshStandardMaterial color="#b9eee1" />
-    </mesh>
+    <group ref={ref}>
+      <CharacterRig />
+      <group position={[0, -0.84, 0]}>
+        <ContactDecal />
+      </group>
+    </group>
   );
 }
 export default function GhostScene({
   ghost,
+  paused,
   actor,
   effects,
   path,
@@ -62,6 +76,7 @@ export default function GhostScene({
   failureMessage,
 }: {
   ghost: GhostInstance;
+  paused: boolean;
   actor: { position: MapPosition };
   effects: readonly GhostEffect[];
   path: readonly MapPosition[];
@@ -71,15 +86,10 @@ export default function GhostScene({
   failureMessage: string;
 }) {
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      camera={{ position: [7, 26, 16], fov: 46 }}
-      fallback={<p>{failureMessage}</p>}
-    >
-      <color attach="background" args={['#081318']} />
-      <ambientLight intensity={0.6 + light} />
-      <directionalLight position={[5, 12, 2]} intensity={1} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[7.5, -0.05, 0]}>
+    <ArtCanvas camera={{ position: [7, 26, 16], fov: 46 }} fallback={<p>{failureMessage}</p>}>
+      <Atmosphere far={65} lights={false} />
+      <ambientLight intensity={0.25 + light * 0.35} />
+      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[7.5, -0.05, 0]}>
         <planeGeometry args={[21, 14]} />
         <meshStandardMaterial color="#233e41" />
       </mesh>
@@ -95,6 +105,7 @@ export default function GhostScene({
       ))}
       <Spirit
         ghost={ghost}
+        paused={paused}
         color={color}
         disguised={effects.some((e) => e.ability === 'disguise')}
       />
@@ -146,6 +157,6 @@ export default function GhostScene({
             <meshBasicMaterial color={color} />
           </mesh>
         ))}
-    </Canvas>
+    </ArtCanvas>
   );
 }

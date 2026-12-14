@@ -47,7 +47,9 @@ function Session({
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const [paused, setPaused] = useState(false);
   const [debug, setDebug] = useState(false);
-  const [quality, setQuality] = useState<'low' | 'high'>('high');
+  const quality = useUiStore((s) => s.quality);
+  const setVisualPreferences = useUiStore((s) => s.setPreferences);
+  const setQuality = (quality: 'low' | 'medium' | 'high') => setVisualPreferences({ quality });
   const [audio, setAudio] = useState(false);
   const [lockDenied, setLockDenied] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
@@ -136,7 +138,6 @@ function Session({
           fallbackMessage={t('engineLoadError')}
           debug={debug}
           reducedMotion={reducedMotion || systemReduced}
-          quality={quality}
           onReady={session.attach}
           onFrame={session.tick}
           getDebug={session.debug}
@@ -357,8 +358,17 @@ function Session({
             {t('engineQuality')}
             <select
               value={quality}
-              onChange={(event) => setQuality(event.target.value === 'low' ? 'low' : 'high')}
+              onChange={(event) =>
+                setQuality(
+                  event.target.value === 'low'
+                    ? 'low'
+                    : event.target.value === 'high'
+                      ? 'high'
+                      : 'medium',
+                )
+              }
             >
+              <option value="medium">{t('visualmedium')}</option>
               <option value="high">{t('engineHigh')}</option>
               <option value="low">{t('engineLow')}</option>
             </select>

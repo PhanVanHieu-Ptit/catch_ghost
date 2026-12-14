@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import { type Entity, type EngineInput, type PlayerController } from '@da-hanh/game-core';
+import { locomotionDelta } from '../config/visual';
 import { AnimationManager } from './AnimationManager';
+import { CharacterRig } from './visual/CharacterRig';
+import { useVisuals } from './visual/VisualContext';
 import { playerClips } from './PlayerAnimations';
 
 export function PlayerAvatar({
@@ -20,6 +23,10 @@ export function PlayerAvatar({
   frame: { readonly current: { alpha: number; paused: boolean } };
   reducedMotion: boolean;
 }) {
+  const visuals = useVisuals();
+  const minimalMotion = reducedMotion || visuals.reducedMotion;
+  const travelled = useRef(motor.distance);
+  const travelTick = useRef({ latest: motor.distance, previous: motor.distance });
   const root = useRef<Group>(null);
   const posture = useRef<Group>(null);
   const manager = useMemo(() => new AnimationManager(), []);
@@ -46,8 +53,17 @@ export function PlayerAvatar({
     root.current.rotation.y = input.yaw;
     if (posture.current)
       posture.current.position.y = motor.crouched && motor.state !== 'Crouching' ? -0.6 : 0;
+    if (travelTick.current.latest !== motor.distance) {
+      travelTick.current.previous = travelTick.current.latest;
+      travelTick.current.latest = motor.distance;
+    }
+    const distanceNow =
+      travelTick.current.previous +
+      (travelTick.current.latest - travelTick.current.previous) * alpha;
+    const distance = Math.max(0, distanceNow - travelled.current);
+    travelled.current = distanceNow;
     if (!paused) {
-      manager.transition(root.current, motor.state, reducedMotion ? 0 : 0.16);
+      manager.transition(root.current, motor.state, minimalMotion ? 0 : 0.16);
       const travel = motor.activity.incapacitated
         ? 'Incapacitated'
         : !motor.grounded
@@ -59,40 +75,21 @@ export function PlayerAvatar({
               ? 'Running'
               : 'Walking'
             : 'Idle';
-      locomotion.transition(root.current, travel, reducedMotion ? 0 : 0.16);
-      manager.update(reducedMotion ? 0 : Math.min(delta, 0.1));
-      locomotion.update(reducedMotion ? 0 : Math.min(delta, 0.1));
+      locomotion.transition(root.current, travel, minimalMotion ? 0 : 0.16);
+      manager.update(minimalMotion ? 0 : Math.min(delta, 0.1));
+      locomotion.update(
+        minimalMotion
+          ? 0
+          : motor.grounded && motor.moving
+            ? locomotionDelta(distance, motor.config.stride, motor.running)
+            : Math.min(delta, 0.1),
+      );
     }
   }, -1);
   return (
     <group ref={root} visible={visible}>
       <group ref={posture}>
-        <group name="rig">
-          <mesh position={[0, 0.1, 0]} castShadow>
-            <boxGeometry args={[0.44, 0.6, 0.25]} />
-            <meshStandardMaterial color="#42605e" />
-          </mesh>
-          <mesh position={[0, 0.58, 0]} castShadow>
-            <boxGeometry args={[0.28, 0.3, 0.28]} />
-            <meshStandardMaterial color="#c5aa6e" />
-          </mesh>
-          {([-1, 1] as const).map((side) => (
-            <group key={side}>
-              <group name={side === -1 ? 'leftLeg' : 'rightLeg'} position={[side * 0.13, -0.2, 0]}>
-                <mesh position={[0, -0.28, 0]} castShadow>
-                  <boxGeometry args={[0.18, 0.55, 0.2]} />
-                  <meshStandardMaterial color="#233d43" />
-                </mesh>
-              </group>
-              <group name={side === -1 ? 'leftArm' : 'rightArm'} position={[side * 0.31, 0.35, 0]}>
-                <mesh position={[0, -0.23, 0]} castShadow>
-                  <boxGeometry args={[0.14, 0.48, 0.15]} />
-                  <meshStandardMaterial color="#42605e" />
-                </mesh>
-              </group>
-            </group>
-          ))}
-        </group>
+        <CharacterRig expression={() => motor.state} />
       </group>
     </group>
   );

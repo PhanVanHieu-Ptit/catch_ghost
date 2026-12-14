@@ -1,6 +1,8 @@
+import { FixtureDetails } from './visual/FixtureDetails';
+import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { ArtifactEffects, type ArtifactVisualState } from './ArtifactEffects';
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Grid, PerspectiveCamera } from '@react-three/drei';
 import {
   BufferAttribute,
@@ -23,6 +25,9 @@ import type {
 } from '@da-hanh/game-core';
 import type { AssetManager } from './AssetManager';
 import { CameraController, type CameraClip } from './CameraController';
+import { Dust } from './visual/SignalEffects';
+import { StationDetails } from './visual/StationDetails';
+import { useVisuals } from './visual/VisualContext';
 import { PlayerAvatar } from './PlayerAvatar';
 
 export interface RenderFrame {
@@ -46,7 +51,6 @@ interface GameCanvasProps {
   assets: AssetManager;
   debug: boolean;
   reducedMotion: boolean;
-  quality: 'low' | 'high';
   onReady(canvas: HTMLCanvasElement): void;
   onFrame(delta: number, calls: number): RenderFrame;
   getDebug(): { vertices: Float32Array; colors: Float32Array };
@@ -72,14 +76,15 @@ function updateTransforms(
   }
 }
 function WorldView(props: GameCanvasProps) {
+  const visuals = useVisuals();
   const ambient = useRef<AmbientLight>(null);
   const primitive = props.artifact?.definition.model.primitive;
   const artifactGeometry = useMemo(
     () =>
       primitive === 'sphere'
-        ? new SphereGeometry(0.5, 16, 12)
+        ? new SphereGeometry(0.5, 8, 6)
         : primitive === 'cylinder'
-          ? new CylinderGeometry(0.5, 0.5, 1, 16)
+          ? new CylinderGeometry(0.5, 0.5, 1, 8)
           : null,
     [primitive],
   );
@@ -139,7 +144,7 @@ function WorldView(props: GameCanvasProps) {
       props.motor,
       frame.paused ? 0 : delta,
       props.thirdPerson,
-      props.bobbing && !reducedMotion && !frame.paused,
+      props.bobbing && visuals.cameraShake && !reducedMotion && !frame.paused,
       props.clipCamera,
     );
     updateTransforms(meshes.current, props.registry, frame.alpha);
@@ -154,8 +159,8 @@ function WorldView(props: GameCanvasProps) {
         dim?.behavior.type === 'environment' &&
         nearby !== undefined &&
         nearby <= dim.behavior.radius
-          ? 0.75 * (1 - dim.behavior.strength)
-          : 0.75;
+          ? 0.3 * (1 - dim.behavior.strength)
+          : 0.3;
       ambient.current.intensity += (target - ambient.current.intensity) * Math.min(1, delta * 3);
     }
     const held = props.objects.held('player');
@@ -203,24 +208,10 @@ function WorldView(props: GameCanvasProps) {
         reducedMotion={reducedMotion}
       />
       <PerspectiveCamera makeDefault fov={70} near={0.05} far={60} position={[0, 1.55, 3.5]} />
-      <color attach="background" args={['#0a191f']} />
-      <fog attach="fog" args={['#0a191f', 7, 24]} />
-      <ambientLight ref={ambient} intensity={0.75} color="#9cbabc" />
-      <hemisphereLight args={['#b7dfdd', '#263033', 1]} />
-      <directionalLight
-        position={[1, 3.2, 3]}
-        intensity={1.6}
-        color="#ffddb1"
-        castShadow={props.quality === 'high'}
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-6}
-        shadow-camera-right={6}
-        shadow-camera-top={7}
-        shadow-camera-bottom={-12}
-      />
-      <pointLight position={[-2, 2.8, 1]} intensity={20} distance={10} color="#e7bc7c" />
-      <pointLight position={[0, 2.6, -5]} intensity={15} distance={9} color="#79cfca" />
-      <pointLight position={[0, 1.6, -9]} intensity={7} distance={4} color="#66d4b9" />
+      <Atmosphere far={30} reservedLights={props.artifact ? 1 : 0} />
+      <ambientLight ref={ambient} intensity={0.3} />
+      <StationDetails paused={props.paused} />
+      <Dust paused={props.paused} />
       {[...props.registry.entities.values()]
         .filter((entity) => entity.definition.kind !== 'player')
         .map((entity) => (
@@ -241,7 +232,11 @@ function WorldView(props: GameCanvasProps) {
             castShadow
             receiveShadow
             dispose={null}
-          />
+          >
+            {['pickup', 'device', 'door-switch'].includes(entity.definition.kind) && (
+              <FixtureDetails kind={entity.definition.kind} />
+            )}
+          </mesh>
         ))}
       <Grid
         position={[0, 0.015, 2]}
@@ -253,9 +248,9 @@ function WorldView(props: GameCanvasProps) {
         fadeDistance={18}
       />
       {[1, -4.5, -8].map((z) => (
-        <mesh key={z} position={[0, 3.2, z]}>
+        <mesh key={z} userData={{ bloom: true }} position={[0, 3.2, z]}>
           <boxGeometry args={[1.1, 0.06, 0.18]} />
-          <meshStandardMaterial color="#edc68a" emissive="#eacb8f" emissiveIntensity={2} />
+          <meshStandardMaterial color="#edc68a" emissive="#eacb8f" emissiveIntensity={1.5} />
         </mesh>
       ))}
       <mesh position={[0.57, 1.1, -1.88]}>
@@ -276,14 +271,8 @@ function WorldView(props: GameCanvasProps) {
 }
 export function GameCanvas(props: GameCanvasProps) {
   return (
-    <Canvas
-      aria-label="3D"
-      shadows={props.quality === 'high'}
-      dpr={props.quality === 'low' ? 1 : [1, 1.5]}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
-      fallback={<span>{props.fallbackMessage}</span>}
-    >
+    <ArtCanvas aria-label="3D" fallback={<span>{props.fallbackMessage}</span>}>
       <WorldView {...props} />
-    </Canvas>
+    </ArtCanvas>
   );
 }
