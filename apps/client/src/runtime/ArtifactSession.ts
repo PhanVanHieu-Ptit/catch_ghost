@@ -125,13 +125,7 @@ export class ArtifactSession {
               (effect.behavior.type === 'environment' && effect.behavior.event === 'pipeKnock')
             ) {
               const source = artifactRegistry.require(effect.definitionId).audio;
-              const radius = effect.behavior.radius;
-              audio.artifact({
-                ...source,
-                gain:
-                  source.gain *
-                  Math.max(0, 1 - distance(sim.player.position, this.instance.position) / radius),
-              });
+              audio.artifact(source, this.instance.position);
             }
           } else {
             this.effects.delete(effect.id);

@@ -105,6 +105,7 @@ export const prototypeSchema = z
       .array(
         z.strictObject({
           id: z.string().min(1),
+          audioSurface: z.enum(['concrete', 'metal', 'wood', 'water']).optional(),
           kind: z.enum([
             'solid',
             'door',

@@ -1,3 +1,4 @@
+import { audioDefaults, parseAudioVolumes, type AudioVolumes } from '../audio/config.js';
 import { visualDefaults, type VisualPreferences } from '../config/visual.js';
 import { create } from 'zustand';
 import type { Locale } from '@da-hanh/shared';
@@ -13,6 +14,7 @@ export type Screen =
   | 'results'
   | 'loading';
 export interface Preferences extends VisualPreferences {
+  audioVolumes: AudioVolumes;
   locale: Locale;
   reducedMotion: boolean;
   highContrast: boolean;
@@ -21,6 +23,7 @@ export interface Preferences extends VisualPreferences {
 }
 export const defaultPreferences: Preferences = {
   ...visualDefaults,
+  audioVolumes: { ...audioDefaults },
   locale: 'vi',
   reducedMotion: false,
   highContrast: false,
@@ -31,6 +34,7 @@ export function parsePreferences(value: unknown): Preferences {
   if (!value || typeof value !== 'object') return { ...defaultPreferences };
   const data = value as Record<string, unknown>;
   return {
+    audioVolumes: parseAudioVolumes(data.audioVolumes),
     quality: data.quality === 'low' || data.quality === 'high' ? data.quality : 'medium',
     reducedFlashes: data.reducedFlashes !== false,
     cameraShake: data.cameraShake === true,

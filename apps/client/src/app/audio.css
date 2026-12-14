@@ -1,0 +1,85 @@
+.audio-dock {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 35;
+  width: min(23rem, calc(100vw - 1.5rem));
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+.audio-dock > details {
+  pointer-events: auto;
+  border: 1px solid var(--color-border, #607278);
+  border-radius: 0.5rem;
+  background: var(--color-surface, #15292d);
+  color: var(--color-text, #edf2f3);
+  padding: 0.6rem;
+  max-height: 55dvh;
+  overflow-y: auto;
+}
+.audio-dock summary {
+  cursor: pointer;
+  min-height: 1.5rem;
+}
+.audio-dock button {
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+.audio-mixer input {
+  max-width: 9rem;
+}
+.audio-mixer .setting-row {
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+.audio-signals {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.audio-signal {
+  background: var(--color-surface, #15292d);
+  color: var(--color-text, #edf2f3);
+  border: 1px solid #a6c4bd;
+  border-left-width: 0.3rem;
+  padding: 0.6rem;
+  border-radius: 0.3rem;
+}
+.audio-signal span {
+  display: block;
+  margin-top: 0.2rem;
+}
+.audio-windup,
+.audio-chase {
+  border-color: #ef957a;
+}
+@media (max-width: 600px) {
+  .audio-dock {
+    width: min(19rem, calc(100vw - 1.5rem));
+  }
+  .audio-dock:has(.audio-signal) > details:not([open]) {
+    display: none;
+  }
+}
+
+/* The sandbox reserves its bottom corners for touch movement and interaction. */
+body:has(.engine-shell) .audio-dock > details {
+  position: fixed;
+  top: max(13rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  width: min(23rem, calc(100vw - 1.5rem));
+}
+.audio-dock > details:not([open]) {
+  width: fit-content;
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  body:has(.engine-shell) .audio-dock > details {
+    top: max(13rem, env(safe-area-inset-top));
+    width: min(19rem, calc(100vw - 1.5rem));
+  }
+  body:has(.engine-shell) .audio-dock > details:not([open]) {
+    width: fit-content;
+  }
+}

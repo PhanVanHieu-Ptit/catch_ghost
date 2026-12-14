@@ -1,3 +1,4 @@
+import { AudioManager } from '../rendering/AudioManager.js';
 import { createStore } from 'zustand/vanilla';
 import {
   EntityRegistry,
@@ -43,6 +44,7 @@ export function baseWorldDefinition(): PrototypeDefinition {
   return { ...prototypeDefinition, entities };
 }
 export class BaseSession {
+  readonly audio = new AudioManager();
   readonly input = new InputManager();
   readonly config = baseWorldDefinition();
   readonly registry = new EntityRegistry(this.config.entities);
@@ -103,6 +105,8 @@ export class BaseSession {
     this.position.x = player.position.x;
     this.position.y = player.position.y + this.config.eyeOffset;
     this.position.z = player.position.z;
+    this.audio.setListener(this.position, input.yaw);
+    if (this.motor.footstep) this.audio.footstep('concrete');
     this.direction.x = -Math.sin(input.yaw) * Math.cos(input.pitch);
     this.direction.y = Math.sin(input.pitch);
     this.direction.z = -Math.cos(input.yaw) * Math.cos(input.pitch);
@@ -148,6 +152,7 @@ export class BaseSession {
   }
   pause(value: boolean): void {
     this.loop.setPaused(value);
+    this.audio.setScenePaused(value);
     this.input.setEnabled(!value);
   }
   open(): void {
@@ -163,6 +168,7 @@ export class BaseSession {
     this.input.focus();
   }
   dispose(): void {
+    this.audio.dispose();
     this.input.dispose();
     this.registry.dispose();
     this.physics.dispose();

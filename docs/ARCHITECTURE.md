@@ -1,5 +1,11 @@
 # Kiến trúc mục tiêu
 
+**Runtime 14/12/2026 — Audio System:** [Contract](AUDIO_SYSTEM.md) bổ sung Web Audio
+buses, motif/ambience original, spatial/occlusion và cues theo sự kiện thật trong
+sandbox/labs/mission/chambers/base; volume lưu, autoplay opt-in, chỉ báo/phụ đề
+VI/EN và resource budgets. Không đổi balance/authority, chưa voice chat hoặc
+mix production/QA thiết bị thật, không hoàn tất gate M1/M2/M3.
+
 **Runtime 13/12/2026 — Story & Game Modes:** [Contract](STORY_GAME_MODES_SYSTEM.md)
 triển khai sáu chương/12 mission, 36 hồ sơ và 18 câu thoại VI/EN; skip/replay,
 archive search và save/cursor solo có version. `GameModeRegistry` snapshot bảy

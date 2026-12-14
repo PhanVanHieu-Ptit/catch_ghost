@@ -20,6 +20,7 @@ export class SceneManager {
   readonly store = createSessionStore();
   private readonly frame: RenderFrame = { alpha: 0, input: this.input.state, paused: false };
   private captionHoldUntil = 0;
+  private extractionBeat: number | null = null;
   private frameCount = 0;
   private frameElapsed = 0;
   disposed = false;
@@ -109,7 +110,28 @@ export class SceneManager {
       progress(2, 3);
       session.physics = new PhysicsWorld(config);
       session.simulation = new PrototypeSimulation(config, session.physics, (value) => {
-        session.audio.cue(value);
+        const sim = session.simulation;
+        if (sim) {
+          session.audio.setListener(
+            { ...sim.player.position, y: sim.player.position.y + sim.eyeOffset },
+            session.input.state.yaw,
+          );
+          if (value === 'footstep') {
+            const surfaceId = session.physics.trace(sim.player.position, { x: 0, y: -1, z: 0 }, 2);
+            const material = surfaceId
+              ? sim.registry.entities.get(surfaceId)?.definition.audioSurface
+              : undefined;
+            session.audio.footstep(material ?? 'concrete');
+          } else {
+            const source =
+              value === 'door'
+                ? sim.door.position
+                : sim.interaction.target
+                  ? sim.registry.entities.get(sim.interaction.target)?.position
+                  : undefined;
+            session.audio.cue(value, source ? { position: source } : {});
+          }
+        }
         // Keep contextual cues readable instead of immediately replacing them with footsteps.
         const now = session.simulation?.time ?? 0;
         if (value !== 'footstep' || now >= session.captionHoldUntil) {
@@ -117,6 +139,22 @@ export class SceneManager {
           if (value !== 'footstep') session.captionHoldUntil = now + 1.2;
         }
         event(value);
+      });
+      session.audio.setOcclusionQuery((a, b) => {
+        const dx = b.x - a.x,
+          dy = b.y - a.y,
+          dz = b.z - a.z,
+          length = Math.hypot(dx, dy, dz);
+        if (length < 0.2) return false;
+        const hit = session.physics.trace(
+          a,
+          { x: dx / length, y: dy / length, z: dz / length },
+          Math.max(0, length - 0.3),
+        );
+        const kind = hit
+          ? session.simulation.registry.entities.get(hit)?.definition.kind
+          : undefined;
+        return kind === 'solid' || kind === 'door';
       });
       if (artifactId)
         session.artifacts = new ArtifactSession(
@@ -127,8 +165,29 @@ export class SceneManager {
         );
       session.loop = new GameLoop(defaultSimulationConfig, (seconds) => {
         if (session.simulation.completed) return;
+        session.audio.setListener(
+          {
+            ...session.simulation.player.position,
+            y: session.simulation.player.position.y + session.simulation.eyeOffset,
+          },
+          session.input.state.yaw,
+        );
         session.simulation.step(seconds, session.input.sample());
+        session.audio.setMusic(
+          session.simulation.completed ||
+            (session.artifacts?.extraction.countdown !== null &&
+              session.artifacts?.extraction.countdown !== undefined)
+            ? 'extraction'
+            : 'calm',
+        );
         session.artifacts?.step(seconds);
+        const countdown = session.artifacts?.extraction.countdown ?? null;
+        const beat = countdown === null ? null : Math.ceil(countdown);
+        if (beat !== null && beat !== session.extractionBeat) {
+          session.audio.play(session.extractionBeat === null ? 'extraction' : 'countdown');
+          session.audio.setMusic('extraction');
+        }
+        session.extractionBeat = beat;
       });
       progress(3, 3);
       return session;
@@ -139,10 +198,10 @@ export class SceneManager {
       signal.removeEventListener('abort', abort);
     }
   }
-  setPaused(value: boolean): void {
+  setPaused(value: boolean, pauseAudio = value): void {
     this.loop.setPaused(value);
     this.input.setEnabled(!value);
-    if (value) this.audio.pause();
+    this.audio.setScenePaused(pauseAudio);
   }
   dispose(): void {
     if (this.disposed) return;

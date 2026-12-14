@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { GameplayAudio } from '../audio/GameplayAudio';
+import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import {
   artifactRarities,
@@ -96,44 +97,21 @@ function SessionPanel({
 }) {
   const state = useStore(controller.store);
   const snapshot = state.snapshot;
-  const lastCue = useRef(-1);
-  const beatCue = useRef<number | null>(null);
+  const presenter = useMemo(() => new GameplayAudio(audio), [audio]);
   const [hypothesis, setHypothesis] = useState(ghostCatalog.ghosts[0]!.id);
-  const [audible, setAudible] = useState(false);
   const [frequency, setFrequency] = useState(0.5);
   const [phase, setPhase] = useState(0);
-  const [volume, setVolume] = useState(0.25);
   useEffect(() => {
-    if (!snapshot || !audible || state.paused || state.status !== 'active' || document.hidden) {
-      audio.pause();
-      return;
-    }
-    if (lastCue.current !== snapshot.revision) {
-      lastCue.current = snapshot.revision;
-      audio.cue(
-        snapshot.result?.outcome === 'captured'
-          ? 'finish'
-          : snapshot.feedback === 'incorrect' || snapshot.result
-            ? 'blocked'
-            : 'use',
-      );
-    }
-    if (
-      snapshot.progress.challenge === 'rhythm' &&
-      snapshot.nextBeatAt !== null &&
-      snapshot.time >= snapshot.nextBeatAt - snapshot.rules.beatWindow &&
-      beatCue.current !== snapshot.nextBeatAt
-    ) {
-      beatCue.current = snapshot.nextBeatAt;
-      audio.cue('place');
-    }
-  }, [snapshot, audible, audio, state.paused, state.status]);
+    audio.setScenePaused(state.paused || state.status !== 'active');
+    if (!snapshot || state.paused || state.status !== 'active' || document.hidden) return;
+    presenter.captureSnapshot(snapshot);
+    audio.setMusic(snapshot.progress.stage === 'challenge' ? 'tension' : 'calm');
+  }, [snapshot, presenter, audio, state.paused, state.status]);
   if (!snapshot) return <p role="status">{t(state.status === 'error' ? 'error' : 'connecting')}</p>;
   const p = snapshot.progress;
   const me = snapshot.actors.find((a) => a.id === state.actorId);
   const primary = snapshot.primary === null || snapshot.primary === state.actorId;
   const send = (action: CaptureAction) => {
-    if (audible) void audio.unlock();
     controller.send(action);
   };
   const adjust = (patch: Partial<{ frequency: number; phase: number }>) => {
@@ -421,8 +399,6 @@ function SessionPanel({
             {!controller.network && (
               <button
                 onClick={() => {
-                  if (state.paused && audible) void audio.unlock();
-                  else audio.pause();
                   controller.pause();
                 }}
               >
@@ -437,27 +413,6 @@ function SessionPanel({
                 {t('cancel')}
               </button>
             )}
-            <button
-              onClick={() => {
-                void audio.unlock().then((ok) => setAudible(ok));
-              }}
-            >
-              {t('enableAudio')}
-            </button>
-            <label>
-              {t('audio')}
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={volume}
-                onChange={(e) => {
-                  setVolume(Number(e.target.value));
-                  audio.setVolume(Number(e.target.value));
-                }}
-              />
-            </label>
           </div>
         </section>
       </div>

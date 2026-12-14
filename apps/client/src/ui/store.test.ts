@@ -74,3 +74,15 @@ it('migrates old preferences safely and persists visual quality and independent 
     cameraShake: true,
   });
 });
+
+it('migrates and persists independently bounded audio buses', () => {
+  expect(parsePreferences({ locale: 'en' }).audioVolumes.master).toBe(0.4);
+  expect(
+    parsePreferences({
+      audioVolumes: { master: 0, music: -1, sfx: 4, ambient: NaN, voice: 'loud' },
+    }).audioVolumes,
+  ).toEqual({ master: 0, music: 0, sfx: 1, ambient: 0.55, voice: 0.8 });
+  const previous = useUiStore.getState().audioVolumes;
+  useUiStore.getState().setPreferences({ audioVolumes: { ...previous, music: 0.17 } });
+  expect(useUiStore.getState().audioVolumes).toEqual({ ...previous, music: 0.17 });
+});

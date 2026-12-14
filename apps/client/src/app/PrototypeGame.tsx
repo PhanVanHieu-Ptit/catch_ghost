@@ -50,7 +50,6 @@ function Session({
   const quality = useUiStore((s) => s.quality);
   const setVisualPreferences = useUiStore((s) => s.setPreferences);
   const setQuality = (quality: 'low' | 'medium' | 'high') => setVisualPreferences({ quality });
-  const [audio, setAudio] = useState(false);
   const [lockDenied, setLockDenied] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
   const [thirdPerson, setThirdPerson] = useState(false);
@@ -86,9 +85,8 @@ function Session({
     };
   }, []);
   useEffect(() => {
-    session.setPaused(paused || snapshot.completed);
-    if (!paused && !snapshot.completed && audio) void session.audio.unlock();
-  }, [session, paused, audio, snapshot.completed]);
+    session.setPaused(paused || snapshot.completed, paused);
+  }, [session, paused, snapshot.completed]);
   const legacyTargetKey =
     snapshot.target === 'door'
       ? 'engineDoor'
@@ -387,31 +385,6 @@ function Session({
               }}
             />
           </label>
-          <label>
-            {t('engineVolume')}
-            <input
-              aria-label={t('engineVolume')}
-              type="range"
-              min="0"
-              max="1"
-              step=".05"
-              defaultValue=".25"
-              onChange={(event) => {
-                session.audio.setVolume(Number(event.target.value));
-              }}
-            />
-          </label>
-          <GameButton
-            aria-pressed={audio}
-            onClick={() => {
-              if (audio) {
-                session.audio.pause();
-                setAudio(false);
-              } else void session.audio.unlock().then(setAudio);
-            }}
-          >
-            {t(audio ? 'engineMute' : 'engineSound')}
-          </GameButton>
           <GameButton
             onClick={() => {
               void session.input.lock().then((ok) => setLockDenied(!ok));

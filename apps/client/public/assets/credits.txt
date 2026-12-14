@@ -124,3 +124,9 @@ Apache-2.0
 https://github.com/BinomialLLC/basis_universal
 third-party-runtime-in-use
 Basis Universal — Binomial LLC and contributors. Apache-2.0. Full terms and notice distributed in assets/decoders/basis/.
+
+Nightshift original adaptive motifs, environmental beds, spatial gameplay cues and bilingual captions
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#audio-system--dh-des-audio-001
+prototype-in-use

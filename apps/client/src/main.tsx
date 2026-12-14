@@ -1,3 +1,4 @@
+import { AudioRoot } from '@/app/AudioRoot';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createLogger, toError } from '@da-hanh/shared';
@@ -24,7 +25,9 @@ try {
     <StrictMode>
       <ErrorBoundary log={log}>
         <VisualPreferences>
-          <App serverUrl={env.VITE_SERVER_URL} log={log} />
+          <AudioRoot>
+            <App serverUrl={env.VITE_SERVER_URL} log={log} />
+          </AudioRoot>
         </VisualPreferences>
       </ErrorBoundary>
     </StrictMode>,

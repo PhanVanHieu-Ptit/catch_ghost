@@ -1,3 +1,4 @@
+import { useSceneAudio } from '../audio/useSceneAudio';
 import { gameModeHazardSeconds } from '@da-hanh/game-core';
 import { baseTranslate } from '@/i18n/base';
 import { CharacterPanel, characterErrorCopy } from './CharacterScreen';
@@ -184,6 +185,15 @@ export function MissionSessionView({
   catalog?: MissionCatalog;
 }) {
   const s = view.snapshot;
+  const sound = useSceneAudio(!serverManaged);
+  useEffect(() => {
+    if (!sound || !s) return;
+    if (view.status !== 'active') {
+      sound.audio.pause();
+      return;
+    }
+    sound.missionSnapshot(s, view.actorId);
+  }, [sound, s, view.actorId, view.status]);
   const catalog = view.catalog ?? providedCatalog;
   const t = (k: MissionCopyKey) =>
     missionTranslate(locale, k)

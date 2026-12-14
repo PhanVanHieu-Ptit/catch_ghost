@@ -373,3 +373,13 @@ presentation, GLB/LOD/baked vertex colors, GPU ownership, provenance và Chromiu
 preview. Đây là nghiệm thu kit procedural/các renderer hiện có, chưa thay thế
 AS-01…03 về production art, toàn bộ map, performance hoặc thiết bị thật.
 Không đổi các luật DC hoặc baseline balance.
+
+## Audio runtime — 14/12/2026
+
+AUD-01…07 trong [Audio System](../AUDIO_SYSTEM.md#acceptance-và-kiểm-chứng)
+kiểm chứng opt-in/mute/captions, bus/crossfade/duck, spatial/occlusion adapters,
+pooling/PCM budgets và scene cleanup/provenance. Bằng chứng: AudioManager và
+GameplayAudio unit tests, preference migration và `audio-system.spec.ts`;
+regression engine/artifact/ghost/capture/mission/network/inventory/base.
+Không thay AS/UX acceptance về loudness, screen reader, mobile/đa browser thật
+hoặc nghiệm thu full P0/P1.
