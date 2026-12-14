@@ -35,7 +35,6 @@ const symbols = {
 function InventorySession({ controller }: { controller: InventoryController }) {
   const view = useStore(controller.store);
   const locale = useUiStore((s) => s.locale);
-  const [volume, setVolume] = useState(0.25);
   const t = (key: InventoryKey) => inventoryTranslate(locale, key);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -55,9 +54,6 @@ function InventorySession({ controller }: { controller: InventoryController }) {
       audio.current = null;
     };
   }, []);
-  useEffect(() => {
-    audio.current?.setVolume(volume);
-  }, [volume]);
   useEffect(() => {
     const effects = view.snapshot?.effects ?? [];
     for (const e of effects)
@@ -80,7 +76,6 @@ function InventorySession({ controller }: { controller: InventoryController }) {
     if (owns(item, view.actorId)) controller.send({ type: 'select', itemId: item.id });
   };
   const send = (action: InventoryAction) => {
-    void audio.current?.unlock();
     controller.send(action);
   };
   const move = (id: string, to: DropTarget) => {
@@ -316,18 +311,6 @@ function InventorySession({ controller }: { controller: InventoryController }) {
               </option>
             ))}
           </select>
-        </label>
-        <label>
-          {t('volume')}
-          <input
-            aria-label={t('volume')}
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value={volume}
-            onChange={(e) => setVolume(Number(e.target.value))}
-          />
         </label>
         <span>
           {t('weightLabel')}:{' '}

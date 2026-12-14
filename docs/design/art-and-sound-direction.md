@@ -110,3 +110,11 @@ là xưởng duyệt trình diễn; không phải nhiệm vụ hoặc production
 Màu runtime giữ nền mực, đồng ấm, ngọc ổn định và tím dị giới theo UI brief.
 Không đổi sound/gameplay/balance/authority. AS-01…03 cần tiếp tục QA thiết bị,
 artist review và profiling; test kỹ thuật VIS không tự hoàn tất các gate đó.
+
+## Audio runtime — 14/12/2026
+
+[Audio System](../AUDIO_SYSTEM.md) triển khai procedural music/ambience, bus mix,
+material footsteps, positional cues/occlusion, adaptive transitions và tín hiệu
+VI/EN trong runtime hiện có. Tuning âm thanh ở `audio/config.ts`; không đổi
+balance gameplay. Không asset audio bên ngoài; provenance theo `dh-audio-system-001`.
+Chưa voice/recordings, full-map acoustics hoặc chứng nhận mix/thiết bị thật.

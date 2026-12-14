@@ -24,6 +24,7 @@ export interface EntityDefinition {
   readonly position: Triple;
   readonly size: Triple;
   readonly color: string;
+  readonly audioSurface?: 'concrete' | 'metal' | 'wood' | 'water' | undefined;
   readonly emissive?: string;
   readonly artifactRules?: { readonly inspect: boolean; readonly pickup: boolean };
   readonly cargo?: CargoDefinition | undefined;

@@ -1,3 +1,4 @@
+import { useSceneAudio } from '../audio/useSceneAudio';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { GameButton } from '@da-hanh/ui';
@@ -89,6 +90,57 @@ function LiveSession({ session, onExit }: { session: GhostSession; onExit(): voi
     ghost = snapshot.ghosts[0]!,
     definition = ghostRegistry.require(session.definitionId);
   const [view, setView] = useState<'2d' | '3d'>('2d');
+  const sound = useSceneAudio();
+  useEffect(() => {
+    if (!sound) return;
+    let lastPosition = { ...session.store.getState().actor },
+      lastStep = 0,
+      lastScan = 0,
+      lastEvidence = 0,
+      lastAnchor = false;
+    const update = () => {
+      const current = session.store.getState();
+      sound.audio.setScenePaused(current.paused);
+      if (current.paused || document.hidden) {
+        sound.audio.pause();
+        return;
+      }
+      sound.audio.setListener({ ...current.actor, y: 1.5 });
+      sound.audio.setOcclusionQuery((a, b) => !session.lineOfSight(a, b));
+      sound.ghosts(
+        current.events,
+        new Map(current.ghosts.map((g) => [g.id, { ...g.position, y: 1.3 }])),
+        current.time,
+      );
+      const distance = Math.hypot(
+        current.actor.x - lastPosition.x,
+        current.actor.z - lastPosition.z,
+      );
+      if (distance > 0.01 && current.time - lastStep >= 0.55) {
+        sound.audio.footstep(current.actor.x < 6 ? 'concrete' : 'metal');
+        lastStep = current.time;
+      }
+      if (
+        (current.scanProgress > 0 && lastScan === 0) ||
+        current.evidence.length > lastEvidence ||
+        (current.anchor && !lastAnchor)
+      )
+        sound.audio.play('equipment');
+      lastPosition = { ...current.actor };
+      lastScan = current.scanProgress;
+      lastEvidence = current.evidence.length;
+      lastAnchor = !!current.anchor;
+      sound.audio.setMusic(
+        current.ghosts.some((g) => g.state === 'Chase' || g.state === 'Interact')
+          ? 'danger'
+          : current.ghosts.some((g) => g.state === 'Alert' || g.state === 'Investigate')
+            ? 'tension'
+            : 'calm',
+      );
+    };
+    update();
+    return session.store.subscribe(update);
+  }, [sound, session]);
   const warning = [...snapshot.events].reverse().find((e) => e.type === 'warning');
   const control = (fn: () => void) => {
     fn();

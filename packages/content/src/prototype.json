@@ -19,14 +19,16 @@
       "kind": "solid",
       "position": [0, -0.15, 2],
       "size": [8, 0.3, 8],
-      "color": "#263f43"
+      "color": "#263f43",
+      "audioSurface": "concrete"
     },
     {
       "id": "hall-floor",
       "kind": "solid",
       "position": [0, -0.15, -6],
       "size": [2.8, 0.3, 8],
-      "color": "#263f43"
+      "color": "#263f43",
+      "audioSurface": "metal"
     },
     {
       "id": "back-wall",
@@ -96,14 +98,16 @@
       "kind": "solid",
       "position": [-2.5, 0.6, 0.2],
       "size": [1.8, 1.2, 0.9],
-      "color": "#76583c"
+      "color": "#76583c",
+      "audioSurface": "wood"
     },
     {
       "id": "crate",
       "kind": "solid",
       "position": [2.6, 0.45, 2.2],
       "size": [0.9, 0.9, 0.9],
-      "color": "#5b6653"
+      "color": "#5b6653",
+      "audioSurface": "wood"
     },
     {
       "id": "cabinet",

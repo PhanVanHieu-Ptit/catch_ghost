@@ -305,3 +305,14 @@ riêng phần mềm transcoder Basis từ package Three.js đã khóa; Apache-2.
 README/LICENSE/NOTICE được phân phối cạnh JS/WASM, không là visual asset của IP
 khác. Manifest/credits xuất vào public assets và có link ở xưởng hình ảnh.
 Chi tiết kỹ thuật và giới hạn: [Visual direction](VISUAL_DIRECTION.md).
+
+## Audio System — DH-DES-AUDIO-001
+
+Ngày 14/12/2026, theo yêu cầu chủ dự án, Codex sáng tác trực tiếp trong code
+motif ca đêm calm/tension/danger/extraction, hum/rustle môi trường, footsteps
+concrete/metal/wood/water, cửa rít, thiết bị bíp, cảnh báo nhịp linh thể,
+niêm phong, rút lui và UI tick. Cổ vật giữ recipe nội bộ đã có. Mọi PCM được
+sinh từ oscillator math/noise seed; không nhập sample, recording, melody, giọng
+nói hoặc âm thanh từ IP khác. Chỉ báo/phụ đề VI/EN được viết riêng cho Dạ Hành.
+Đây là procedural runtime để playtest, chưa mix production hoặc canon mới.
+Manifest `dh-audio-system-001`; giấy phép nội bộ, chưa gán giấy phép mở riêng.

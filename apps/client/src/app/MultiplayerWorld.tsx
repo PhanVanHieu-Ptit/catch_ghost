@@ -1,3 +1,4 @@
+import { useSceneAudio } from '../audio/useSceneAudio';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { missionCatalog } from '@da-hanh/content';
@@ -29,6 +30,11 @@ export function MultiplayerWorld({
   const playerId = connection.network.playerId,
     world = state.world,
     me = world?.players[playerId];
+  const sound = useSceneAudio();
+  useEffect(() => {
+    if (world) sound?.networkSnapshot(world, playerId);
+    if (state.mission) sound?.missionSnapshot(state.mission, playerId);
+  }, [sound, world, playerId, state.mission]);
   const actor = state.mission?.actors.find((a) => a.id === playerId);
   const canMove =
     actor?.status === 'Active' &&

@@ -101,3 +101,10 @@ reduced motion, high contrast và captions mẫu. HUD/outcome là snapshot minh
 họa được ghi nhãn, không là gameplay hoặc kết quả trận thật. Chưa nghiệm thu
 UX-01/02/03 của vòng chơi; chưa có audio engine, quality, gameplay remap hoặc
 chứng nhận thiết bị/accessibility. Các yêu cầu sản phẩm ở trên vẫn là mục tiêu.
+
+## Audio runtime — 14/12/2026
+
+[Audio System](../AUDIO_SYSTEM.md) thay ghi chú lịch sử “chưa có audio engine”
+trong phạm vi scene/lab đang chạy: opt-in, bus volumes lưu, chỉ báo có hướng và
+phụ đề VI/EN cho cue quan trọng. Tắt captions vẫn có tên hành vi và hướng;
+master=0/autoplay bị chặn không tắt chỉ báo. Không thay QA screen reader/thiết bị thật.

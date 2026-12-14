@@ -1,3 +1,4 @@
+import { AudioMixer } from './AudioMixer';
 import { useState } from 'react';
 import { GameButton, GamePanel, GameTabs, ErrorState, StatusIndicator } from '@da-hanh/ui';
 import { translate } from '@/i18n';
@@ -25,6 +26,7 @@ export function SettingsScreen({ onReset, onCheck }: { onReset(): void; onCheck(
         <GamePanel title={t(tab)}>
           {tab === 'accessibility' && (
             <>
+              <AudioMixer />
               {(
                 [
                   'reducedMotion',
