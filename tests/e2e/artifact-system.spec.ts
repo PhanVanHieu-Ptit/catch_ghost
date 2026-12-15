@@ -4,7 +4,9 @@ async function launch(page: Page) {
   await expect(page.getByRole('heading', { name: 'Kho cổ vật Trạm 13' })).toBeVisible();
   await page.getByRole('button', { name: 'Vào kiểm định cổ vật', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await page.locator('.engine-settings > summary').click();
   await page.getByRole('combobox', { name: 'Chất lượng', exact: true }).selectOption('low');
+  await page.locator('.engine-settings > summary').click();
   await page.getByRole('button', { name: 'Chẩn đoán', exact: true }).click();
   await expect
     .poll(async () => Number(await page.getByTestId('engine-calls').textContent()))
@@ -58,6 +60,7 @@ test('catalog is bilingual and unknown Codex entries reveal no dossier text', as
   await expect(page.getByTestId('codex-tem_chua_in')).not.toContainText('Mặt tem trống');
   await page.getByRole('button', { name: 'Trở về trạm', exact: true }).click();
   await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
+  await page.getByText('Test facilities', { exact: true }).click();
   await page.getByRole('button', { name: 'Artifact dossiers', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Station 13 artifact archive' })).toBeVisible();
   await expect(

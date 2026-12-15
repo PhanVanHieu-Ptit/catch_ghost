@@ -7,12 +7,13 @@ test('recreates Station Zero, inspects rooms/layers, exports and reloads its see
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
+  await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Kiểm định bản đồ', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ga tàu số 0', exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Seed bản đồ', exact: true }).fill('ga-0-e2e-2042');
   await page.getByRole('button', { name: 'Tái tạo từ seed', exact: true }).click();
   const hash = await page.getByTestId('map-hash').textContent();
-  await expect(page.getByRole('status')).toContainText('Bản đồ hợp lệ');
+  await expect(page.locator('main').getByRole('status')).toContainText('Bản đồ hợp lệ');
   await page.getByRole('button', { name: 'Tái tạo từ seed', exact: true }).click();
   await expect(page.getByTestId('map-hash')).toHaveText(hash!);
   const secret = page.getByRole('button', { name: /Khu vực bí mật/ });
@@ -61,6 +62,7 @@ test('recreates Station Zero, inspects rooms/layers, exports and reloads its see
   await page.getByRole('button', { name: 'Seed mới', exact: true }).click();
   await expect(page.getByTestId('map-hash')).not.toHaveText(hash!);
   await page.getByRole('button', { name: 'Trở về trạm', exact: true }).click();
+  await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await expect(page.getByRole('button', { name: 'Kiểm định bản đồ', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -72,16 +74,17 @@ test('handles invalid/versioned seeds and allows correction without a page reloa
   await expect(page.getByRole('alert')).toContainText('Không thể sinh bản đồ');
   await page.getByRole('textbox', { name: 'Seed bản đồ', exact: true }).fill('corrected');
   await page.getByRole('button', { name: 'Tái tạo từ seed', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Bản đồ hợp lệ');
+  await expect(page.locator('main').getByRole('status')).toContainText('Bản đồ hợp lệ');
   await page.getByRole('textbox', { name: 'Seed bản đồ', exact: true }).fill('   ');
   await page.getByRole('button', { name: 'Tái tạo từ seed', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Nhập seed từ 1–128 ký tự');
   await page.getByRole('button', { name: 'Seed mới', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Bản đồ hợp lệ');
+  await expect(page.locator('main').getByRole('status')).toContainText('Bản đồ hợp lệ');
 });
 
 test('follows a new map link while the app is already open', async ({ page }) => {
   await page.goto('/');
+  await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await expect(page.getByRole('button', { name: 'Kiểm định bản đồ', exact: true })).toBeVisible();
   await page.goto('/#map=first-linked-seed');
   await expect(page.getByRole('textbox', { name: 'Seed bản đồ', exact: true })).toHaveValue(
@@ -99,10 +102,11 @@ test('follows a new map link while the app is already open', async ({ page }) =>
 
 test('localizes diagnostics in English', async ({ page }) => {
   await page.goto('/');
+  await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
   await page.getByRole('button', { name: 'Map diagnostics', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Station Zero', exact: true })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('Map valid');
+  await expect(page.locator('main').getByRole('status')).toContainText('Map valid');
   await expect(page.getByRole('button', { name: /Secret area/ })).toBeVisible();
 });
 

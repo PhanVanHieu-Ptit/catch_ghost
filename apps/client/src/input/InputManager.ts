@@ -1,23 +1,8 @@
+import { gamepadIntent } from './gamepad.js';
 import type { EngineInput } from '@da-hanh/game-core';
 
-export const defaultBindings = {
-  forward: ['KeyW', 'ArrowUp'],
-  back: ['KeyS', 'ArrowDown'],
-  left: ['KeyA', 'ArrowLeft'],
-  right: ['KeyD', 'ArrowRight'],
-  sprint: ['ShiftLeft', 'ShiftRight'],
-  crouch: ['ControlLeft', 'ControlRight'],
-  jump: ['Space'],
-  interact: ['KeyE'],
-  drop: ['KeyG'],
-  place: ['KeyV'],
-  rotate: ['KeyR'],
-  rotateBack: ['KeyT'],
-  inspect: ['KeyI'],
-  use: ['KeyU'],
-} satisfies Record<string, string[]>;
-export type InputAction = keyof typeof defaultBindings;
-export type Bindings = Record<InputAction, string[]>;
+import { defaultBindings, type Bindings, type InputAction } from '../config/controls.js';
+export { defaultBindings, type Bindings, type InputAction } from '../config/controls.js';
 const actions = Object.keys(defaultBindings) as InputAction[];
 
 /** Devices produce intents only; this mapping can be replaced without changing the motor. */
@@ -48,6 +33,8 @@ export class InputManager {
   private lastX = 0;
   private lastY = 0;
   private enabled = true;
+  private gamepadLast = 0;
+  private gamepadHeld = new Set<string>();
   private detach: (() => void) | undefined;
   setToggle(action: 'sprint' | 'crouch', value: boolean): void {
     this.reset();
@@ -156,16 +143,53 @@ export class InputManager {
     return false;
   }
   sample(): EngineInput {
+    const now = performance.now();
+    const elapsed = this.gamepadLast ? (now - this.gamepadLast) / 1000 : 0;
+    this.gamepadLast = now;
+    const pad =
+      this.enabled &&
+      this.canvas &&
+      typeof document !== 'undefined' &&
+      document.activeElement === this.canvas &&
+      typeof navigator !== 'undefined' &&
+      navigator.getGamepads
+        ? [...navigator.getGamepads()].find((p) => p?.connected && p.mapping === 'standard')
+        : null;
+    const gamepad = pad ? gamepadIntent(pad, elapsed) : null;
+    if (gamepad) {
+      this.look(gamepad.lookX, gamepad.lookY);
+      for (const action of ['jump', 'interact', 'drop'] as const) {
+        if (gamepad[action] && !this.gamepadHeld.has(action)) this.press(action);
+      }
+      this.gamepadHeld = new Set(
+        ['jump', 'interact', 'drop'].filter(
+          (action) => gamepad[action as 'jump' | 'interact' | 'drop'],
+        ),
+      );
+    } else this.gamepadHeld.clear();
     this.state.moveX = Math.max(
       -1,
-      Math.min(1, this.joystickX + Number(this.held('right')) - Number(this.held('left'))),
+      Math.min(
+        1,
+        this.joystickX + (gamepad?.x ?? 0) + Number(this.held('right')) - Number(this.held('left')),
+      ),
     );
     this.state.moveZ = Math.max(
       -1,
-      Math.min(1, this.joystickZ + Number(this.held('back')) - Number(this.held('forward'))),
+      Math.min(
+        1,
+        this.joystickZ +
+          (gamepad?.z ?? 0) +
+          Number(this.held('back')) -
+          Number(this.held('forward')),
+      ),
     );
-    this.state.sprint = this.sprintToggle ? this.sprintLatched : this.held('sprint');
-    this.state.crouch = this.crouchToggle ? this.crouchLatched : this.held('crouch');
+    this.state.sprint = this.sprintToggle
+      ? this.sprintLatched
+      : this.held('sprint') || (gamepad?.sprint ?? false);
+    this.state.crouch = this.crouchToggle
+      ? this.crouchLatched
+      : this.held('crouch') || (gamepad?.crouch ?? false);
     return this.state;
   }
   joystick(id: number, x: number, z: number): void {
@@ -220,6 +244,8 @@ export class InputManager {
     }
   }
   reset(): void {
+    this.gamepadLast = 0;
+    this.gamepadHeld.clear();
     this.keys.clear();
     this.pointers.clear();
     this.joystickId = null;

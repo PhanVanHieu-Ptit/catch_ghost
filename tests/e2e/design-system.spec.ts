@@ -8,19 +8,13 @@ test('character choices and mission briefing remain available alongside the sepa
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Chuẩn bị ca trực' }).click();
+  await page.getByRole('button', { name: 'Nhân sự', exact: true }).click();
   await page.getByRole('button', { name: /Kỹ thuật viên/ }).click();
   await page.getByRole('button', { name: 'Hồ sơ nhiệm vụ', exact: true }).click();
   await page.getByRole('button', { name: /Làm quen ca trực/ }).click();
   await page.getByRole('button', { name: 'Dùng hồ sơ này' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'Hồ sơ triển khai · Huấn luyện — không nhận thưởng' }),
-  ).toBeVisible();
-  await page.getByRole('button', { name: 'Chuẩn bị', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: 'Loại nhiệm vụ', exact: true })).toHaveValue(
-    'training',
-  );
-  await page.getByRole('button', { name: 'Về trạm', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Bài 1\/8/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Bỏ qua huấn luyện', exact: true }).click();
   await openHud(page);
   await expect(page.getByRole('progressbar', { name: 'Thể trạng' })).toHaveAttribute(
     'aria-valuenow',
@@ -236,7 +230,7 @@ test.describe('touch interaction', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Chuẩn bị ca trực' }).tap();
+    await page.getByRole('button', { name: 'Nhân sự', exact: true }).tap();
     await page.getByRole('button', { name: /Người vận chuyển/ }).tap();
     await page.getByRole('button', { name: 'Trang thiết bị', exact: true }).tap();
     await page

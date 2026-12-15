@@ -9,7 +9,7 @@ import { useUiStore } from '@/ui/store';
 import { AnomalyHud } from './AnomalyHud';
 import './anomaly.css';
 
-function Live({ session, onExit }: { session: AnomalySession; onExit(): void }) {
+export function AnomalyPractice({ session, onExit }: { session: AnomalySession; onExit(): void }) {
   const locale = useUiStore((s) => s.locale),
     t = (key: AnomalyKey) => anomalyTranslate(locale, key);
   const s = useStore(session.store);
@@ -201,7 +201,7 @@ function Running({
       current.dispose();
     };
   }, [seed, context, initial]);
-  return session && <Live session={session} onExit={onExit} />;
+  return session && <AnomalyPractice session={session} onExit={onExit} />;
 }
 export default function AnomalyLab({ onExit }: { onExit(): void }) {
   const locale = useUiStore((s) => s.locale),

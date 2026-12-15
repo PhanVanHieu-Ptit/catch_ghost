@@ -1,5 +1,10 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Runtime 15/12/2026 — UX & tutorial:** [Rà soát 12 màn và user journeys](../UX_REVIEW.md)
+ghi tutorial tương tác tám bài có skip/replay/checkpoint, điều khiển lưu, Settings
+trong phiên, VI/EN và cải thiện mobile/recovery. Kiểm chứng bằng automation và
+ảnh Chromium; chưa thay playtest người dùng/thiết bị thật hoặc nghiệm thu P0/P1.
+
 **Runtime 14/12/2026 — Audio System:** [Contract](../AUDIO_SYSTEM.md) bổ sung Web Audio
 buses, motif/ambience original, spatial/occlusion và cues theo sự kiện thật trong
 sandbox/labs/mission/chambers/base; volume lưu, autoplay opt-in, chỉ báo/phụ đề

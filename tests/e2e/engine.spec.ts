@@ -2,9 +2,13 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function launch(page: Page) {
   await page.goto('/');
+  await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await page.locator('.engine-settings > summary').click();
   await page.getByRole('combobox', { name: 'Chất lượng', exact: true }).selectOption('low');
+  await page.locator('.engine-settings > summary').click();
+  await page.locator('.engine-cargo > summary').click();
   await page.getByRole('button', { name: 'Chẩn đoán', exact: true }).click();
   await expect
     .poll(async () => Number(await page.getByTestId('engine-calls').textContent()))
@@ -36,7 +40,11 @@ test('renders a real scene, completes the route, pauses and starts a clean sessi
   ).toBeVisible();
   await expect(page.getByTestId('engine-colliders')).toHaveText('24');
   await page.keyboard.down('w');
-  await expect(page.getByRole('button', { name: 'Mở / đóng cửa E', exact: true })).toBeEnabled();
+  await expect
+    .poll(() => page.getByRole('button', { name: 'Mở / đóng cửa E', exact: true }).isEnabled(), {
+      intervals: [50],
+    })
+    .toBe(true);
   await page.keyboard.up('w');
   await page.keyboard.press('e');
   await expect(page.getByTestId('door-state')).toHaveText('Cửa đang mở');
@@ -72,6 +80,7 @@ test('renders a real scene, completes the route, pauses and starts a clean sessi
 test('reports an asset failure and retries without retaining an old world', async ({ page }) => {
   await page.route('**/assets/station-grid.svg', (route) => route.abort());
   await page.goto('/');
+  await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Không thể mở cảnh 3D');
   await page.unroute('**/assets/station-grid.svg');
@@ -215,6 +224,7 @@ test('runs, spends stamina, crouches, jumps with remapped input and switches cam
   await expect(page.getByTestId('player-state')).toHaveText('Đang cúi');
   await page.keyboard.up('Control');
   await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+  await page.locator('.engine-settings > summary').click();
   await page.getByText('Đổi phím', { exact: true }).click();
   const jump = page.getByRole('textbox', { name: 'Nhảy', exact: true });
   await jump.focus();
@@ -238,8 +248,10 @@ test('keeps drag-look and keyboard movement available when pointer lock is rejec
     HTMLCanvasElement.prototype.requestPointerLock = () => Promise.reject(new Error('Denied'));
   });
   await launch(page);
+  await page.locator('.engine-settings > summary').click();
   await page.getByRole('button', { name: 'Khóa con trỏ', exact: true }).click();
   await expect(page.getByText('Không khóa được con trỏ. Kéo trên cảnh để nhìn.')).toBeVisible();
+  await page.locator('.engine-settings > summary').click();
   const canvas = page.locator('canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) throw new Error('Canvas missing');
@@ -268,6 +280,7 @@ test('locks the pointer on a user gesture and clears held movement when released
   });
   await launch(page);
   await page.bringToFront();
+  await page.locator('.engine-settings > summary').click();
   await page.getByRole('button', { name: 'Khóa con trỏ', exact: true }).click();
   await expect
     .poll(() =>

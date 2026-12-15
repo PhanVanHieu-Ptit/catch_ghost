@@ -3,7 +3,7 @@ async function open(page: Page) {
   await page.goto('/#economy');
   await page.getByRole('combobox', { name: 'Language', exact: true }).selectOption('en');
   await expect(page.getByRole('heading', { name: 'Supply & Archives', exact: true })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('Auto-saved');
+  await expect(page.locator('main').getByRole('status')).toContainText('Auto-saved');
 }
 test('buys, crafts, upgrades the actual cabinet and restores the IndexedDB save after reload', async ({
   page,
@@ -32,7 +32,7 @@ test('buys, crafts, upgrades the actual cabinet and restores the IndexedDB save 
   await expect(page.getByText('Level 1/3', { exact: true })).toBeVisible();
   await expect(page.getByTestId('balance-credits')).toHaveText('5');
   await page.reload();
-  await expect(page.getByRole('status')).toContainText('Auto-saved');
+  await expect(page.locator('main').getByRole('status')).toContainText('Auto-saved');
   await expect(page.getByTestId('stock-field-cell')).toHaveText('2');
   await page.getByRole('button', { name: 'Collection', exact: true }).click();
   await expect(page.getByText('Level 1/3', { exact: true })).toBeVisible();
@@ -69,7 +69,7 @@ test('exports/imports a backup bundle and quarantines damaged IndexedDB data', a
     db.close();
   });
   await page.reload();
-  await expect(page.getByRole('status')).toContainText('Backup recovered');
+  await expect(page.locator('main').getByRole('status')).toContainText('Backup recovered');
   await expect(page.getByTestId('balance-credits')).toHaveText('60');
 });
 test('has usable narrow layouts and never enables purchases beyond the available budget', async ({
@@ -90,7 +90,7 @@ test('online wallet persists across reconnect and remains separate from solo sav
   await open(page);
   await page.getByRole('button', { name: 'Online account', exact: true }).click();
   await page.getByRole('button', { name: 'Connect account', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Synced with server');
+  await expect(page.locator('main').getByRole('status')).toContainText('Synced with server');
   await page
     .getByRole('article')
     .filter({ has: page.getByRole('heading', { name: 'Field cell', exact: true }) })
@@ -98,7 +98,7 @@ test('online wallet persists across reconnect and remains separate from solo sav
     .click();
   await expect(page.getByTestId('balance-credits')).toHaveText('40');
   await page.reload();
-  await expect(page.getByRole('status')).toContainText('Auto-saved');
+  await expect(page.locator('main').getByRole('status')).toContainText('Auto-saved');
   await expect(page.getByTestId('balance-credits')).toHaveText('60');
   await page.getByRole('button', { name: 'Online account', exact: true }).click();
   await page.getByRole('button', { name: 'Connect account', exact: true }).click();

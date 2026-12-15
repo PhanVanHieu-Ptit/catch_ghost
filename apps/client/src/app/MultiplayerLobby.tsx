@@ -1,3 +1,6 @@
+import { SessionSettings } from './SessionSettings';
+import { ConfirmDialog } from '@da-hanh/ui';
+import { experienceTranslate } from '@/i18n/experience';
 import { useEffect, useState } from 'react';
 import { createStore } from 'zustand/vanilla';
 import { useStore } from 'zustand';
@@ -49,6 +52,12 @@ function LobbySession({ connection, onExit }: { connection: LobbyConnection; onE
   const t = (key: MultiplayerCopyKey) => multiplayerTranslate(locale, key);
   const v = useStore(connection.store),
     s = v.snapshot;
+  const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null);
+  const ux = (k: Parameters<typeof experienceTranslate>[1]) => experienceTranslate(locale, k);
+  const requestLeave = (action: () => void) => {
+    if (s && !['Results', 'Closed'].includes(s.phase)) setPendingLeave(() => action);
+    else action();
+  };
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [visibility, setVisibility] = useState<'public' | 'private'>('private');
@@ -70,6 +79,7 @@ function LobbySession({ connection, onExit }: { connection: LobbyConnection; onE
         <div>
           <p>TRẠM 13 / NIGHTSHIFT</p>
           <h1>{t('title')}</h1>
+          <SessionSettings />
         </div>
         <label>
           {locale === 'vi' ? 'Ngôn ngữ' : 'Language'}
@@ -79,14 +89,30 @@ function LobbySession({ connection, onExit }: { connection: LobbyConnection; onE
           </select>
         </label>
         <button
-          onClick={() => {
-            connection.leave();
-            onExit();
-          }}
+          onClick={() =>
+            requestLeave(() => {
+              connection.leave();
+              onExit();
+            })
+          }
         >
           {t('back')}
         </button>
       </header>
+      {pendingLeave && (
+        <ConfirmDialog
+          open
+          title={ux('leave')}
+          description={ux('leaveHint')}
+          confirmLabel={ux('confirm')}
+          cancelLabel={ux('cancel')}
+          onConfirm={() => {
+            pendingLeave();
+            setPendingLeave(null);
+          }}
+          onClose={() => setPendingLeave(null)}
+        />
+      )}
       <p className="multiplayer-scope">{t('scope')}</p>
       <p role="status" data-testid="connection-status">
         ● {t(v.status)}
@@ -386,10 +412,12 @@ function LobbySession({ connection, onExit }: { connection: LobbyConnection; onE
             )}
             <div className="multiplayer-actions">
               <button
-                onClick={() => {
-                  connection.leave();
-                  void connection.refresh();
-                }}
+                onClick={() =>
+                  requestLeave(() => {
+                    connection.leave();
+                    void connection.refresh();
+                  })
+                }
               >
                 {t('leave')}
               </button>

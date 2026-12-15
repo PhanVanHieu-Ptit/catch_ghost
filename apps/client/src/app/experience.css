@@ -1,0 +1,140 @@
+.tutorial-shell {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 32px);
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.tutorial-shell header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.tutorial-shell h1 {
+  flex: 1;
+}
+.tutorial-shell progress {
+  width: 100%;
+  accent-color: var(--color-amber);
+}
+.training-instruction,
+.mission-next {
+  padding: 12px 16px;
+  border-left: 3px solid var(--color-amber);
+  background: var(--color-surface);
+  line-height: 1.6;
+}
+.training-viewport {
+  height: clamp(240px, 52dvh, 550px);
+  position: relative;
+  border: 1px solid var(--color-border);
+}
+.training-viewport canvas {
+  touch-action: none;
+}
+.training-controls,
+.training-dpad,
+.training-next {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0;
+}
+.training-controls .engine-joystick {
+  display: flex;
+}
+.training-next {
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+.training-next p {
+  flex: 1 1 200px;
+}
+.tutorial-shell button,
+.tutorial-shell select,
+.tutorial-shell input,
+.mission-operations button {
+  min-height: 44px;
+}
+.tutorial-shell button {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+.tutorial-shell button:disabled {
+  opacity: 0.5;
+}
+.tutorial-shell section,
+.tutorial-shell label {
+  min-width: 0;
+}
+.tutorial-shell .anomaly-lab {
+  padding: 0;
+}
+.home-facilities {
+  margin: 20px 0;
+}
+.home-facilities summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+:root[data-contrast='high'] {
+  --color-text: #fff;
+  --color-text-muted: #e0eeee;
+}
+@media (max-width: 700px) {
+  .tutorial-shell {
+    overflow-wrap: anywhere;
+  }
+  .training-controls .engine-joystick {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+  }
+  .training-dpad {
+    display: none;
+  }
+  .tutorial-shell .inventory-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setting-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .setting-row input[readonly] {
+    max-width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .tutorial-shell header h1 {
+    flex: 1 0 100%;
+    order: -1;
+    font-size: 1.7rem;
+    overflow-wrap: normal;
+  }
+  .tutorial-shell header > label {
+    margin-left: auto;
+  }
+  .inventory-columns:has(.has-selection) {
+    display: flex;
+    flex-direction: column;
+  }
+  .inventory-details.has-selection {
+    order: -1;
+    width: 100%;
+  }
+}
+/* Reserve a strip for the global audio opt-in so it cannot cover page actions. */
+.app-footer {
+  padding-bottom: max(4.5rem, env(safe-area-inset-bottom));
+}
+.mission-operations,
+.base-hub,
+.multiplayer-shell,
+.artifact-lab,
+.tutorial-shell {
+  padding-bottom: max(6rem, env(safe-area-inset-bottom));
+}

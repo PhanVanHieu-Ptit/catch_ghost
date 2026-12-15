@@ -1,3 +1,7 @@
+import { evidenceText } from '@/i18n/evidence';
+import { SessionSettings } from './SessionSettings';
+import { ConfirmDialog } from '@da-hanh/ui';
+import { experienceTranslate } from '@/i18n/experience';
 import { useSceneAudio } from '../audio/useSceneAudio';
 import { gameModeHazardSeconds } from '@da-hanh/game-core';
 import { baseTranslate } from '@/i18n/base';
@@ -22,7 +26,7 @@ import { captureTranslate, type CaptureCopyKey } from '@/i18n/capture';
 import { useUiStore } from '@/ui/store';
 import './missions.css';
 
-function CaptureConsole({
+export function CaptureConsole({
   snapshot: s,
   locale,
   send,
@@ -82,9 +86,7 @@ function CaptureConsole({
         {s.evidence.length > 0 && (
           <ul>
             {s.evidence.map((e) => (
-              <li key={e.code}>
-                {e.type} · {e.code}
-              </li>
+              <li key={e.code}>{evidenceText(locale, e.type, e.code)}</li>
             ))}
           </ul>
         )}
@@ -139,9 +141,15 @@ function CaptureConsole({
         {p.challenge === 'rhythm' && (
           <>
             <p>
-              {t('assisted')} · {p.beats}/{s.rules.rhythmBeats}
+              {t('assisted')} · {p.beats}/{s.rules.rhythmBeats} ·{' '}
+              {Math.max(0, (s.nextBeatAt ?? 0) - s.time).toFixed(1)} s
             </p>
-            <button onClick={() => send({ type: 'beat' })}>{t('tap')}</button>
+            <button
+              disabled={s.nextBeatAt !== null && s.time < s.nextBeatAt}
+              onClick={() => send({ type: 'beat' })}
+            >
+              {t('tap')}
+            </button>
           </>
         )}
         {p.challenge === 'cooperative' && (
@@ -207,8 +215,15 @@ export function MissionSessionView({
       )
       .replace('{hold}', String(catalog.rules.launchHoldSeconds))
       .replace('{countdown}', String(catalog.rules.countdownSeconds));
+  const ux = (k: Parameters<typeof experienceTranslate>[1]) => experienceTranslate(locale, k);
+  const [leaving, setLeaving] = useState(false);
   const [confirmation, setConfirmation] = useState<number | null>(null);
-  if (!s) return <p role="status">{t(view.status)}</p>;
+  if (!s)
+    return (
+      <p role={view.status === 'error' ? 'alert' : 'status'}>
+        {view.status === 'error' ? ux('connectionError') : t(view.status)}
+      </p>
+    );
   const me = s.actors.find((a) => a.id === view.actorId);
   const busy = s.channels.some((c) => c.actorId === view.actorId);
   const disabled = view.status !== 'active' || view.pending;
@@ -239,6 +254,27 @@ export function MissionSessionView({
         : '\u00a0';
   return (
     <>
+      {view.status === 'disconnected' && <p role="alert">{ux('disconnected')}</p>}
+      {view.status === 'error' && <p role="alert">{ux('connectionError')}</p>}
+      <aside className="mission-next" aria-label={ux('nextAction')}>
+        <strong>{ux('nextAction')}</strong>
+        <p>
+          {ux(
+            playing
+              ? s.phase === 'Extraction'
+                ? 'extraction'
+                : 'exploring'
+              : s.manifest
+                ? reward
+                  ? 'returnBase'
+                  : 'pendingSave'
+                : 'prepare',
+          )}
+        </p>
+      </aside>
+      {s.gameMode?.definition.id === 'relaxed' && (
+        <p className="training-instruction">{ux('relaxedActive')}</p>
+      )}
       <div className="mission-status">
         <strong>{t(s.phase)}</strong>
         <span>{s.id}</span>
@@ -451,6 +487,12 @@ export function MissionSessionView({
           </section>
           <section className="mission-card" aria-label={t('cargo')}>
             <h2>{t('cargo')}</h2>
+            {!s.cargo.some(
+              (c) =>
+                c.custody === 'escrow' ||
+                c.owner === me?.id ||
+                (c.custody === 'world' && c.nodeId === me?.nodeId),
+            ) && <p>{ux('emptyCargo')}</p>}
             <div className="mission-items">
               {s.cargo
                 .filter(
@@ -551,12 +593,24 @@ export function MissionSessionView({
             )}
           </section>
           {!serverManaged && (
-            <button disabled={disabled} onClick={() => send({ type: 'leave' })}>
+            <button disabled={disabled} onClick={() => setLeaving(true)}>
               {t('leave')}
             </button>
           )}
         </>
       )}
+      <ConfirmDialog
+        open={leaving}
+        title={ux('leave')}
+        description={ux('leaveHint')}
+        confirmLabel={ux('confirm')}
+        cancelLabel={ux('cancel')}
+        onConfirm={() => {
+          send({ type: 'leave' });
+          setLeaving(false);
+        }}
+        onClose={() => setLeaving(false)}
+      />
       {s.manifest && (
         <section className="mission-card" aria-label={t('results')}>
           <h2>
@@ -618,10 +672,12 @@ export default function MissionOperations({
   onExit,
   initialDefinitionId = 'collection',
   initialMode = 'solo',
+  onBase,
 }: {
   serverUrl: string;
   initialDefinitionId?: string;
   initialMode?: 'solo' | 'host';
+  onBase?(): void;
   onExit(): void;
 }) {
   const locale = useUiStore((s) => s.locale),
@@ -643,11 +699,26 @@ export default function MissionOperations({
     createStore<{ controller: MissionController | null }>(() => ({ controller: null })),
   );
   const controller = useStore(connection, (s) => s.controller);
+  const [pendingChange, setPendingChange] = useState<(() => void) | null>(null);
+  const ux = (k: Parameters<typeof experienceTranslate>[1]) => experienceTranslate(locale, k);
+  const requestChange = (action: () => void) => {
+    const s = controller?.store.getState().snapshot;
+    if (
+      s &&
+      (['Preparing', 'Loading', 'Exploring', 'Extraction'].includes(s.phase) ||
+        (s.manifest && !s.rewards.some((r) => r.playerId === controller?.store.getState().actorId)))
+    )
+      setPendingChange(() => action);
+    else action();
+  };
   useEffect(() => {
-    const current = new MissionController();
+    const current = new MissionController(
+      session.mode === 'solo' && useUiStore.getState().relaxed ? { modeId: 'relaxed' } : undefined,
+    );
     connection.setState({ controller: current });
-    if (session.mode === 'solo') current.startSolo(initialDefinitionId);
-    else
+    if (session.mode === 'solo') {
+      current.startSolo(initialDefinitionId);
+    } else
       void current.startOnline(
         serverUrl,
         session.mode === 'join' ? session.roomId : undefined,
@@ -660,6 +731,7 @@ export default function MissionOperations({
     <main className="mission-operations">
       <header>
         <h1>{t('title')}</h1>
+        <SessionSettings serverUrl={serverUrl} />
         <label>
           {t('language')}
           <select value={locale} onChange={(e) => setLocale(e.target.value === 'en' ? 'en' : 'vi')}>
@@ -667,14 +739,22 @@ export default function MissionOperations({
             <option value="en">EN</option>
           </select>
         </label>
-        <button onClick={onExit}>{t('back')}</button>
+        <button onClick={() => requestChange(onExit)}>{t('back')}</button>
       </header>
       <p>{t('scope')}</p>
       <div className="mission-toolbar">
-        <button onClick={() => setSession((s) => ({ mode: 'solo', key: s.key + 1, roomId: '' }))}>
+        <button
+          onClick={() =>
+            requestChange(() => setSession((s) => ({ mode: 'solo', key: s.key + 1, roomId: '' })))
+          }
+        >
           {t('solo')}
         </button>
-        <button onClick={() => setSession((s) => ({ mode: 'host', key: s.key + 1, roomId: '' }))}>
+        <button
+          onClick={() =>
+            requestChange(() => setSession((s) => ({ mode: 'host', key: s.key + 1, roomId: '' })))
+          }
+        >
           {t('host')}
         </button>
         <label>
@@ -684,7 +764,9 @@ export default function MissionOperations({
         <button
           disabled={!roomCode.trim()}
           onClick={() =>
-            setSession((s) => ({ mode: 'join', key: s.key + 1, roomId: roomCode.trim() }))
+            requestChange(() =>
+              setSession((s) => ({ mode: 'join', key: s.key + 1, roomId: roomCode.trim() })),
+            )
           }
         >
           {t('join')}
@@ -700,6 +782,36 @@ export default function MissionOperations({
           </>
         )}
       </div>
+      {pendingChange && (
+        <ConfirmDialog
+          open
+          title={ux('leave')}
+          description={
+            view.snapshot?.manifest &&
+            !view.snapshot.rewards.some((r) => r.playerId === view.actorId)
+              ? ux('pendingSave')
+              : ux('leaveHint')
+          }
+          confirmLabel={ux('confirm')}
+          cancelLabel={ux('cancel')}
+          onConfirm={() => {
+            pendingChange();
+            setPendingChange(null);
+          }}
+          onClose={() => setPendingChange(null)}
+        />
+      )}
+      {view.status === 'error' && (
+        <button onClick={() => setSession((s) => ({ ...s, key: s.key + 1 }))}>{ux('retry')}</button>
+      )}
+      {view.snapshot?.manifest && onBase && (
+        <button
+          disabled={view.pending || !view.snapshot.rewards.some((r) => r.playerId === view.actorId)}
+          onClick={() => requestChange(onBase)}
+        >
+          {ux('returnBase')}
+        </button>
+      )}
       {controller && <Session key={session.key} controller={controller} locale={locale} />}
     </main>
   );

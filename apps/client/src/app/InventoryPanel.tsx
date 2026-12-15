@@ -1,3 +1,4 @@
+import { experienceTranslate } from '@/i18n/experience';
 import { useEffect, useRef, useState, type PointerEvent, type DragEvent } from 'react';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
@@ -32,7 +33,7 @@ const symbols = {
   cell: '▥',
 };
 
-function InventorySession({ controller }: { controller: InventoryController }) {
+export function InventorySession({ controller }: { controller: InventoryController }) {
   const view = useStore(controller.store);
   const locale = useUiStore((s) => s.locale);
   const t = (key: InventoryKey) => inventoryTranslate(locale, key);
@@ -392,7 +393,10 @@ function InventorySession({ controller }: { controller: InventoryController }) {
             </div>
           </section>
         </div>
-        <aside className="inventory-details" aria-label={t('detail')}>
+        <aside
+          className={`inventory-details${selected ? ' has-selection' : ''}`}
+          aria-label={t('detail')}
+        >
           <h2>{t('detail')}</h2>
           {selected && d ? (
             <>
@@ -567,6 +571,9 @@ function InventorySession({ controller }: { controller: InventoryController }) {
       )}
       <section aria-label={t('world')}>
         <h2>{t('world')}</h2>
+        {!snapshot.items.some((i) => i.location.kind === 'world') && (
+          <p>{experienceTranslate(locale, 'groundEmpty')}</p>
+        )}
         <div className="inventory-grid">
           {snapshot.items
             .filter((i) => i.location.kind === 'world')
@@ -603,6 +610,7 @@ export default function InventoryPanel({ serverUrl }: { serverUrl: string }) {
   return (
     <div className="inventory-workbench">
       <p className="inventory-scope">{t('scope')}</p>
+      <p>{experienceTranslate(locale, 'equipmentScope')}</p>
       <div className="inventory-toolbar">
         <button onClick={() => setSession((s) => ({ mode: 'solo', roomId: '', key: s.key + 1 }))}>
           {t('solo')}

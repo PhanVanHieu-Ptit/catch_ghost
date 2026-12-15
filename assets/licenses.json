@@ -466,6 +466,27 @@
       "createdOrAcquiredOn": "2026-12-14",
       "provenanceNotes": "No external samples, recordings, compositions, voice or other game assets imported. Procedural runtime audio for playtesting; not a final loudness master. Web Audio implementation references are API documentation, not imported audio assets.",
       "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-interactive-training-001",
+      "paths": [
+        "apps/client/src/app/Tutorial.tsx",
+        "apps/client/src/app/SessionSettings.tsx",
+        "apps/client/src/app/experience.css",
+        "apps/client/src/i18n/experience.ts",
+        "apps/client/src/i18n/evidence.ts"
+      ],
+      "kind": "original-bilingual-interface-and-tutorial-text",
+      "title": "Station 13 interactive training, experience guidance and localized evidence labels",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#interactive-training--dh-des-ux-002",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#interactive-training--dh-des-ux-002",
+      "attribution": "",
+      "modifications": "Original bilingual guidance and CSS layout; evidence labels paraphrase internal dossiers. Reuses original training geometry and simulation; no external assets imported.",
+      "createdOrAcquiredOn": "2026-12-15",
+      "provenanceNotes": "Isolated tutorial fixtures and prototype UX, not approved new canon or user-tested balance.",
+      "status": "prototype-in-use"
     }
   ]
 }

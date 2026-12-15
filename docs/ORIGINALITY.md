@@ -316,3 +316,11 @@ sinh từ oscillator math/noise seed; không nhập sample, recording, melody, g
 nói hoặc âm thanh từ IP khác. Chỉ báo/phụ đề VI/EN được viết riêng cho Dạ Hành.
 Đây là procedural runtime để playtest, chưa mix production hoặc canon mới.
 Manifest `dh-audio-system-001`; giấy phép nội bộ, chưa gán giấy phép mở riêng.
+
+## Interactive training — DH-DES-UX-002
+
+Ngày 15/12/2026, Codex viết mới hướng dẫn tám bài, nhãn UX VI/EN, diễn giải dấu
+hiệu từ hồ sơ linh thể nội bộ, layout tutorial và điều khiển cảm ứng. Dùng lại
+các buồng thử, simulation, glyph, màu và âm thanh nội bộ; không nhập asset hoặc
+nội dung từ IP khác. Đây là lời hướng dẫn cho prototype hiện tại, không bổ sung
+canon hay balance đã playtest. Manifest `dh-interactive-training-001`.

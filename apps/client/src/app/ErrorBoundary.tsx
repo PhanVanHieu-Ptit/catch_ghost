@@ -16,7 +16,20 @@ export class ErrorBoundary extends Component<
   }
   override render() {
     return this.state.failed ? (
-      <main role="alert">{translate(useUiStore.getState().locale, 'error')}</main>
+      <main role="alert">
+        <p>{translate(useUiStore.getState().locale, 'error')}</p>
+        <button onClick={() => window.location.reload()}>
+          {translate(useUiStore.getState().locale, 'reload')}
+        </button>
+        <button
+          onClick={() => {
+            location.hash = '';
+            location.reload();
+          }}
+        >
+          {translate(useUiStore.getState().locale, 'returnStation')}
+        </button>
+      </main>
     ) : (
       this.props.children
     );

@@ -44,6 +44,10 @@ test('briefing → tracker → spatial research → extraction → results uses 
   await expect(page.getByRole('region', { name: 'Kết quả nhiệm vụ', exact: true })).toContainText(
     '135 Tín dụng · 5 Nghiên cứu',
   );
+  await page.getByRole('button', { name: 'Về căn cứ', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Trạm Điều Tra Số 13', exact: true, level: 1 }),
+  ).toBeVisible();
 });
 test.describe('touch mission operations', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });

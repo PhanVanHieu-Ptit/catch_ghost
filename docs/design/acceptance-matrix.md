@@ -383,3 +383,15 @@ GameplayAudio unit tests, preference migration và `audio-system.spec.ts`;
 regression engine/artifact/ghost/capture/mission/network/inventory/base.
 Không thay AS/UX acceptance về loudness, screen reader, mobile/đa browser thật
 hoặc nghiệm thu full P0/P1.
+
+## UX iteration — 15/12/2026
+
+| ID | Acceptance bổ sung | Bằng chứng |
+| --- | --- | --- |
+| UX-T01 | Tám bài có gate dựa thao tác thật; bỏ qua không hoàn tất, replay/reset không grant tài nguyên thật | TutorialSession tests, experience E2E |
+| UX-T02 | Phím trùng bị từ chối; preference cũ/corrupt phục hồi; sensitivity/FOV clamp và lưu qua reload | gamepad/preference tests, experience E2E |
+| UX-T03 | 390 portrait, 844 landscape, tablet 768; VI/EN và 150% chữ không overflow; rà soát ảnh để phát hiện chữ bị ép dù không overflow | experience E2E + ảnh |
+| UX-T04 | Hủy rời/đổi phiên giữ session; cargo rỗng có gợi ý; disconnect khóa điều khiển; retry settlement không grant hai lần | experience/mission/multiplayer regression |
+
+Chi tiết và giới hạn trong [UX review](../UX_REVIEW.md). Không nâng các bằng
+chứng automation thành chứng nhận thiết bị/accessibility hoặc playtest người thật.

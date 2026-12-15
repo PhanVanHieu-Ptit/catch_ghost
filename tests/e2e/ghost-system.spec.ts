@@ -78,6 +78,7 @@ test('pause freezes simulation; 3D blockout renders and archive is bilingual', a
   await page.getByRole('button', { name: 'Trở về trạm', exact: true }).click();
   await page.getByRole('button', { name: 'Trở về trạm', exact: true }).click();
   await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
+  await page.getByText('Test facilities', { exact: true }).click();
   await page.getByRole('button', { name: 'Spirit testing', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Ghost Lab · Station 13', exact: true }),

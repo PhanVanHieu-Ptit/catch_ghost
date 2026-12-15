@@ -1,3 +1,4 @@
+import { experienceTranslate } from '@/i18n/experience';
 import { visualTranslate } from '@/i18n/visuals';
 import { storyTranslate } from '@/i18n/story';
 import { economyTranslate } from '@/i18n/economy';
@@ -26,7 +27,6 @@ import { checkServerHealth } from '@/networking/health';
 import { translate, type MessageKey } from '@/i18n';
 import { captureTranslate } from '@/i18n/capture';
 import { anomalyTranslate } from '@/i18n/anomaly';
-import { missionTranslate } from '@/i18n/missions';
 import { useUiStore, type Screen } from '@/ui/store';
 import { professions } from '@/ui/catalog';
 import { StationScene } from '@/ui/StationScene';
@@ -35,6 +35,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 
+const Tutorial = lazy(() => import('./Tutorial'));
 const VisualWorkshop = lazy(() => import('./VisualWorkshop'));
 const StoryOperations = lazy(() => import('./StoryOperations'));
 const MultiplayerLobby = lazy(() => import('./MultiplayerLobby'));
@@ -68,6 +69,8 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
   loading: ['loadingTitle', 'loadingDemoDesc'],
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
+  const [facilities, setFacilities] = useState(false);
+  const [tutorial, setTutorial] = useState(() => location.hash === '#tutorial');
   const [visualWorkshop, setVisualWorkshop] = useState(() => location.hash === '#visuals');
   const [storyOperations, setStoryOperations] = useState(() => location.hash === '#story');
   const [economy, setEconomy] = useState(() => location.hash === '#economy');
@@ -109,6 +112,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const loadingId = useRef(0);
   useEffect(() => {
     const syncLink = () => {
+      setTutorial(location.hash === '#tutorial');
       setVisualWorkshop(location.hash === '#visuals');
       setStoryOperations(location.hash === '#story');
       setBaseHub(location.hash === '#base');
@@ -156,7 +160,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       else if (screen === 'hud') setOverlay('pause');
       else state.back();
     },
-    !visualWorkshop &&
+    !tutorial &&
+      !visualWorkshop &&
       !storyOperations &&
       !prototype &&
       !mapViewer &&
@@ -217,6 +222,18 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (tutorial)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <Tutorial
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setTutorial(false);
+            navigate('main');
+          }}
+        />
+      </Suspense>
+    );
   if (storyOperations)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -283,6 +300,11 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                 : 'collection'
           }
           initialMode={missionInvite ? 'host' : 'solo'}
+          onBase={() => {
+            history.replaceState(null, '', '#base');
+            setMissionOperations(false);
+            setBaseHub(true);
+          }}
           onExit={() => {
             history.replaceState(null, '', location.pathname + location.search);
             setMissionOperations(false);
@@ -474,61 +496,79 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
                     <GameButton
+                      variant="primary"
                       onClick={() => {
-                        history.replaceState(null, '', '#economy');
-                        setEconomy(true);
+                        location.hash = 'missions';
+                        setMissionOperations(true);
                       }}
                     >
-                      {economyTranslate(locale, 'launch')}
+                      {experienceTranslate(locale, 'play')}
+                      <Icon name="arrow" />
                     </GameButton>
                     <GameButton
                       onClick={() => {
-                        history.replaceState(null, '', '#base');
+                        location.hash = 'tutorial';
+                        setTutorial(true);
+                      }}
+                    >
+                      {experienceTranslate(locale, 'tutorial')}
+                    </GameButton>
+                    <GameButton onClick={() => changeScreen('lobby')}>{t('lobby')}</GameButton>
+                    <GameButton
+                      onClick={() => {
+                        location.hash = 'base';
                         setBaseHub(true);
                       }}
                     >
                       {baseTranslate(locale, 'enter')}
                     </GameButton>
-                    <GameButton
-                      onClick={() => {
-                        location.hash = 'story';
-                        setStoryOperations(true);
-                      }}
-                    >
-                      {storyTranslate(locale, 'title')}
-                    </GameButton>
-                    <GameButton onClick={() => setMissionOperations(true)}>
-                      {missionTranslate(locale, 'title')}
-                    </GameButton>
-                    <GameButton onClick={() => setPrototype(true)}>{t('engineLaunch')}</GameButton>
-                    <GameButton
-                      onClick={() => {
-                        location.hash = 'visuals';
-                      }}
-                    >
-                      {visualTranslate(locale, 'launch')}
-                    </GameButton>
-                    <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
-                    <GameButton onClick={() => setAnomalyLab(true)}>
-                      {anomalyTranslate(locale, 'launch')}
-                    </GameButton>
-                    <GameButton onClick={() => setCaptureLab(true)}>
-                      {captureTranslate(locale, 'launch')}
-                    </GameButton>
-                    <GameButton onClick={() => setMapViewer(true)}>{t('mapLaunch')}</GameButton>
-                    <GameButton onClick={() => setArtifactLab(true)}>
-                      {t('artifactLaunch')}
-                    </GameButton>
-                    <GameButton variant="primary" onClick={() => changeScreen('characters')}>
-                      <Icon name="signal" />
-                      {t('start')}
-                      <Icon name="arrow" />
-                    </GameButton>
-                    <GameButton variant="ghost" onClick={() => changeScreen('missions')}>
-                      {t('explore')}
-                      <span aria-hidden="true">↗</span>
-                    </GameButton>
                   </div>
+                  <details
+                    className="home-facilities"
+                    open={facilities}
+                    onToggle={(e) => setFacilities(e.currentTarget.open)}
+                  >
+                    <summary>{experienceTranslate(locale, 'labs')}</summary>
+                    <div className="dh-actions">
+                      <GameButton
+                        onClick={() => {
+                          location.hash = 'economy';
+                          setEconomy(true);
+                        }}
+                      >
+                        {economyTranslate(locale, 'launch')}
+                      </GameButton>
+                      <GameButton
+                        onClick={() => {
+                          location.hash = 'story';
+                          setStoryOperations(true);
+                        }}
+                      >
+                        {storyTranslate(locale, 'title')}
+                      </GameButton>
+                      <GameButton onClick={() => setPrototype(true)}>
+                        {t('engineLaunch')}
+                      </GameButton>
+                      <GameButton
+                        onClick={() => {
+                          location.hash = 'visuals';
+                        }}
+                      >
+                        {visualTranslate(locale, 'launch')}
+                      </GameButton>
+                      <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
+                      <GameButton onClick={() => setAnomalyLab(true)}>
+                        {anomalyTranslate(locale, 'launch')}
+                      </GameButton>
+                      <GameButton onClick={() => setCaptureLab(true)}>
+                        {captureTranslate(locale, 'launch')}
+                      </GameButton>
+                      <GameButton onClick={() => setMapViewer(true)}>{t('mapLaunch')}</GameButton>
+                      <GameButton onClick={() => setArtifactLab(true)}>
+                        {t('artifactLaunch')}
+                      </GameButton>
+                    </div>
+                  </details>
                   <div className="hero-availability">
                     <StatusIndicator>{t('stationReady')}</StatusIndicator>
                     <span>
@@ -635,7 +675,17 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                 </>
               )}
               {screen === 'missions' && (
-                <MissionScreen onSelect={() => setMissionOperations(true)} />
+                <MissionScreen
+                  onSelect={() => {
+                    if (useUiStore.getState().mission === 'orientation') {
+                      location.hash = 'tutorial';
+                      setTutorial(true);
+                    } else {
+                      location.hash = 'missions';
+                      setMissionOperations(true);
+                    }
+                  }}
+                />
               )}
               {screen === 'settings' && (
                 <SettingsScreen

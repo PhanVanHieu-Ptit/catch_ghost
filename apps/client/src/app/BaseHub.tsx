@@ -1,3 +1,5 @@
+import { SessionSettings } from './SessionSettings';
+import { useInputPreferences } from './useInputPreferences';
 import { Component, useCallback, useEffect, useState, type PropsWithChildren } from 'react';
 import { useStore } from 'zustand';
 import { baseCatalog, ghostCatalog, missionCatalog } from '@da-hanh/content';
@@ -323,7 +325,10 @@ function HubSession({
   onExit(): void;
   onMission(invite: boolean): void;
 }) {
+  useInputPreferences(s.input);
+  const fieldOfView = useUiStore((v) => v.fieldOfView);
   const quality = useUiStore((v) => v.quality);
+  const sensitivity = useUiStore((v) => v.sensitivity);
   const setVisualPreferences = useUiStore((v) => v.setPreferences);
   const reducedMotion = useUiStore((v) => v.reducedMotion);
   const locale = useUiStore((v) => v.locale),
@@ -382,6 +387,7 @@ function HubSession({
         <div>
           <p className="dh-eyebrow">DA HANH / 2042</p>
           <h1>{t('title')}</h1>
+          <SessionSettings />
         </div>
         <label>
           {t('language')}
@@ -421,6 +427,7 @@ function HubSession({
           ) : (
             <SceneBoundary onFailure={fail}>
               <BaseScene
+                fieldOfView={fieldOfView}
                 session={s}
                 state={state}
                 locale={locale}
@@ -515,9 +522,9 @@ function HubSession({
             min="0.2"
             max="2"
             step="0.1"
-            defaultValue="1"
+            value={sensitivity}
             onChange={(e) => {
-              s.setSensitivity(Number(e.target.value));
+              setVisualPreferences({ sensitivity: Number(e.target.value) });
             }}
           />
         </label>

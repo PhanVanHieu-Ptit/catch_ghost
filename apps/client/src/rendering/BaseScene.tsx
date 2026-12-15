@@ -12,6 +12,7 @@ import { PlayerAvatar } from './PlayerAvatar';
 import { CameraController } from './CameraController';
 import { baseTranslate } from '../i18n/base';
 interface Props {
+  fieldOfView: number;
   session: BaseSession;
   state: BaseState;
   locale: Locale;
@@ -19,7 +20,15 @@ interface Props {
   thirdPerson: boolean;
   onFailure(): void;
 }
-function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailure }: Props) {
+function World({
+  session: s,
+  state,
+  locale,
+  reducedMotion,
+  thirdPerson,
+  onFailure,
+  fieldOfView,
+}: Props) {
   const frame = useRef({ alpha: 0, paused: false });
   const cameraController = useMemo(() => new CameraController(), []);
   const { gl } = useThree();
@@ -67,7 +76,7 @@ function World({ session: s, state, locale, reducedMotion, thirdPerson, onFailur
         frame={frame}
         reducedMotion={reducedMotion}
       />
-      <PerspectiveCamera makeDefault fov={70} near={0.05} far={65} />
+      <PerspectiveCamera makeDefault fov={fieldOfView} near={0.05} far={65} />
       <Atmosphere far={55} />
       <StationDetails length={22} width={15} z={-7} paused={s.loop.paused} />
       <Dust paused={s.loop.paused} />

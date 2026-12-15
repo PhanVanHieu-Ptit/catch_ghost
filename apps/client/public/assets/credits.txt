@@ -130,3 +130,9 @@ Codex, created for the Dạ Hành project at the project owner’s request
 Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#audio-system--dh-des-audio-001
 prototype-in-use
+
+Station 13 interactive training, experience guidance and localized evidence labels
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#interactive-training--dh-des-ux-002
+prototype-in-use

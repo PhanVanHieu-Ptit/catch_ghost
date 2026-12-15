@@ -25,6 +25,8 @@ export function MultiplayerWorld({
   const controls =
     useRef<{ -readonly [K in keyof MovementInput]: MovementInput[K] }>(neutralInput());
   const reducedMotion = useUiStore((s) => s.reducedMotion);
+  const bindings = useUiStore((s) => s.bindings);
+  const sensitivity = useUiStore((s) => s.sensitivity);
   const t = (key: Parameters<typeof networkTranslate>[1]) => networkTranslate(locale, key);
   const metrics = useStore(connection.network.metrics);
   const playerId = connection.network.playerId,
@@ -55,23 +57,39 @@ export function MultiplayerWorld({
       connection.network.setControls(controls.current);
     };
     const keys = new Set<string>();
+    const held = (action: 'forward' | 'back' | 'left' | 'right' | 'sprint' | 'crouch') =>
+      bindings[action].some((code) => keys.has(code));
     const update = () => {
       const input = controls.current;
-      input.moveX =
-        Number(keys.has('KeyD') || keys.has('ArrowRight')) -
-        Number(keys.has('KeyA') || keys.has('ArrowLeft'));
-      input.moveZ =
-        Number(keys.has('KeyS') || keys.has('ArrowDown')) -
-        Number(keys.has('KeyW') || keys.has('ArrowUp'));
-      input.sprint = keys.has('ShiftLeft') || keys.has('ShiftRight');
-      input.crouch = keys.has('KeyC');
-      if (keys.has('KeyQ')) input.yaw += 0.15;
-      if (keys.has('KeyE')) input.yaw -= 0.15;
+      input.moveX = Number(held('right')) - Number(held('left'));
+      input.moveZ = Number(held('back')) - Number(held('forward'));
+      input.sprint = held('sprint');
+      input.crouch = held('crouch');
+      if (
+        keys.has('KeyQ') &&
+        !['forward', 'back', 'left', 'right', 'sprint', 'crouch'].some((a) =>
+          bindings[a as 'forward'].includes('KeyQ'),
+        )
+      )
+        input.yaw += 0.15;
+      if (
+        keys.has('KeyE') &&
+        !['forward', 'back', 'left', 'right', 'sprint', 'crouch'].some((a) =>
+          bindings[a as 'forward'].includes('KeyE'),
+        )
+      )
+        input.yaw -= 0.15;
       input.yaw = Math.atan2(Math.sin(input.yaw), Math.cos(input.yaw));
       connection.network.setControls(input);
     };
     const down = (event: KeyboardEvent) => {
-      if ((event.code === 'KeyP' || event.code === 'KeyH') && !event.repeat) {
+      if (
+        (event.code === 'KeyP' || event.code === 'KeyH') &&
+        !event.repeat &&
+        !['forward', 'back', 'left', 'right', 'sprint', 'crouch'].some((a) =>
+          bindings[a as 'forward'].includes(event.code),
+        )
+      ) {
         event.preventDefault();
         connection.team({ type: 'ping', kind: event.code === 'KeyP' ? 'here' : 'help' });
         return;
@@ -79,19 +97,14 @@ export function MultiplayerWorld({
       if (!canMove) return;
       if (
         ![
-          'KeyW',
-          'KeyA',
-          'KeyS',
-          'KeyD',
+          ...bindings.forward,
+          ...bindings.back,
+          ...bindings.left,
+          ...bindings.right,
+          ...bindings.sprint,
+          ...bindings.crouch,
           'KeyQ',
           'KeyE',
-          'KeyC',
-          'ShiftLeft',
-          'ShiftRight',
-          'ArrowUp',
-          'ArrowDown',
-          'ArrowLeft',
-          'ArrowRight',
         ].includes(event.code)
       )
         return;
@@ -110,12 +123,12 @@ export function MultiplayerWorld({
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' || event.buttons !== 1) return;
       controls.current.yaw = Math.atan2(
-        Math.sin(controls.current.yaw - event.movementX * 0.006),
-        Math.cos(controls.current.yaw - event.movementX * 0.006),
+        Math.sin(controls.current.yaw - event.movementX * 0.006 * sensitivity),
+        Math.cos(controls.current.yaw - event.movementX * 0.006 * sensitivity),
       );
       controls.current.pitch = Math.max(
         -Math.PI / 2,
-        Math.min(Math.PI / 2, controls.current.pitch - event.movementY * 0.006),
+        Math.min(Math.PI / 2, controls.current.pitch - event.movementY * 0.006 * sensitivity),
       );
       connection.network.setControls(controls.current);
     };
@@ -135,7 +148,7 @@ export function MultiplayerWorld({
       window.removeEventListener('blur', blur);
       document.removeEventListener('visibilitychange', blur);
     };
-  }, [connection, canMove]);
+  }, [connection, canMove, bindings, sensitivity]);
   if (!world || !me) return null;
   const door = world.doors[me.nodeId];
   return (
