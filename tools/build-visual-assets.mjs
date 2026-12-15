@@ -130,10 +130,8 @@ await emit(
   );
   await emit(
     'decoders/basis/LICENSE',
-    license.slice(
-      0,
-      license.indexOf('END OF TERMS AND CONDITIONS') + 'END OF TERMS AND CONDITIONS'.length,
-    ) + '\n',
+    license.replace(/\r\n/g, '\n').split('END OF TERMS AND CONDITIONS')[0] +
+      'END OF TERMS AND CONDITIONS\n',
   );
 }
 console.log(`Visual GLB/glTF, LOD and local Basis decoders ${check ? 'verified' : 'generated'}.`);

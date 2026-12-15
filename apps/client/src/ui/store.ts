@@ -1,3 +1,5 @@
+import { parseBindings } from '../config/controls.js';
+import { defaultBindings, type Bindings } from '../config/controls.js';
 import { audioDefaults, parseAudioVolumes, type AudioVolumes } from '../audio/config.js';
 import { visualDefaults, type VisualPreferences } from '../config/visual.js';
 import { create } from 'zustand';
@@ -14,6 +16,10 @@ export type Screen =
   | 'results'
   | 'loading';
 export interface Preferences extends VisualPreferences {
+  bindings: Bindings;
+  sensitivity: number;
+  fieldOfView: number;
+  relaxed: boolean;
   audioVolumes: AudioVolumes;
   locale: Locale;
   reducedMotion: boolean;
@@ -23,6 +29,10 @@ export interface Preferences extends VisualPreferences {
 }
 export const defaultPreferences: Preferences = {
   ...visualDefaults,
+  bindings: structuredClone(defaultBindings),
+  sensitivity: 1,
+  fieldOfView: 70,
+  relaxed: false,
   audioVolumes: { ...audioDefaults },
   locale: 'vi',
   reducedMotion: false,
@@ -34,6 +44,16 @@ export function parsePreferences(value: unknown): Preferences {
   if (!value || typeof value !== 'object') return { ...defaultPreferences };
   const data = value as Record<string, unknown>;
   return {
+    bindings: parseBindings(data.bindings),
+    sensitivity:
+      typeof data.sensitivity === 'number' && Number.isFinite(data.sensitivity)
+        ? Math.min(2, Math.max(0.2, data.sensitivity))
+        : 1,
+    fieldOfView:
+      typeof data.fieldOfView === 'number' && Number.isFinite(data.fieldOfView)
+        ? Math.min(100, Math.max(50, data.fieldOfView))
+        : 70,
+    relaxed: data.relaxed === true,
     audioVolumes: parseAudioVolumes(data.audioVolumes),
     quality: data.quality === 'low' || data.quality === 'high' ? data.quality : 'medium',
     reducedFlashes: data.reducedFlashes !== false,

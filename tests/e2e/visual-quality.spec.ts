@@ -54,7 +54,7 @@ test('honors system motion reduction on touch viewport and keeps settings reacha
   await expect(page.locator('canvas')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await page.getByLabel('Chất lượng hình ảnh', { exact: true }).selectOption('low');
-  await page.getByLabel('Hiệu ứng', { exact: true }).selectOption('anomaly');
+  await page.getByRole('main').getByLabel('Hiệu ứng', { exact: true }).selectOption('anomaly');
   await page.getByLabel('Giảm chuyển động', { exact: true }).check();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('nightshift-390.png'), fullPage: true });

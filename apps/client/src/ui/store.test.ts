@@ -86,3 +86,24 @@ it('migrates and persists independently bounded audio buses', () => {
   useUiStore.getState().setPreferences({ audioVolumes: { ...previous, music: 0.17 } });
   expect(useUiStore.getState().audioVolumes).toEqual({ ...previous, music: 0.17 });
 });
+
+it('migrates and clamps gameplay preferences without losing custom keys when another preference changes', () => {
+  expect(
+    parsePreferences({ sensitivity: NaN, fieldOfView: Infinity, relaxed: 'yes' }),
+  ).toMatchObject({ sensitivity: 1, fieldOfView: 70, relaxed: false });
+  expect(parsePreferences({ sensitivity: -5, fieldOfView: 180, relaxed: true })).toMatchObject({
+    sensitivity: 0.2,
+    fieldOfView: 100,
+    relaxed: true,
+  });
+  const bindings = structuredClone(defaultPreferences.bindings);
+  bindings.jump = ['KeyJ'];
+  useUiStore.getState().setPreferences({ bindings, sensitivity: 1.6, fieldOfView: 95 });
+  useUiStore.getState().setPreferences({ captions: false });
+  expect(useUiStore.getState()).toMatchObject({
+    bindings,
+    sensitivity: 1.6,
+    fieldOfView: 95,
+    captions: false,
+  });
+});

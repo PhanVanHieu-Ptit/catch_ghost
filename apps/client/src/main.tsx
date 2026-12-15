@@ -8,6 +8,7 @@ import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { parseClientEnv } from '@/config/env';
 import { translate } from '@/i18n';
 import '@/ui/tokens.css';
+import '@/app/experience.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Missing application root');

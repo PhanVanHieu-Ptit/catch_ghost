@@ -34,11 +34,11 @@ export class InventoryController {
   private timer: ReturnType<typeof setInterval> | null = null;
   private sequence = 0;
   private disposed = false;
-  startSolo(): void {
+  startSolo(actors: readonly string[] = ['investigator-1', 'investigator-2']): void {
     if (this.disposed || this.store.getState().status !== 'idle') return;
     const bench = new InventoryBench();
     const system = new InventorySystem('equipment-workbench', inventoryCatalog, bench);
-    for (const actor of ['investigator-1', 'investigator-2']) {
+    for (const actor of actors) {
       bench.join(actor);
       system.addActor(actor);
     }

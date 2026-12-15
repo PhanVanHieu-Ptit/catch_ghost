@@ -21,7 +21,7 @@ export function heldGamepadActions(
   return new Set(gamepadActions(buttons, axes, new Set()));
 }
 const focusSelector =
-  'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex="0"]';
+  'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), summary, [tabindex="0"]';
 export function dispatchMenuAction(action: MenuAction, onBack: () => void): void {
   if (action === 'back') {
     onBack();

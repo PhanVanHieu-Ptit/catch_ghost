@@ -1,3 +1,4 @@
+import { evidenceText } from '@/i18n/evidence';
 import { GameplayAudio } from '../audio/GameplayAudio';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
@@ -220,9 +221,7 @@ function SessionPanel({
                 <summary>{t('evidence')}</summary>
                 <ul>
                   {snapshot.evidence.map((e) => (
-                    <li key={e.code}>
-                      {e.type} · {e.code}
-                    </li>
+                    <li key={e.code}>{evidenceText(locale, e.type, e.code)}</li>
                   ))}
                 </ul>
               </details>

@@ -1,3 +1,4 @@
+import { useInputPreferences } from './useInputPreferences';
 import { Component, useCallback, useEffect, useState, type PropsWithChildren } from 'react';
 import { useStore } from 'zustand';
 import { prototypeDefinition } from '@da-hanh/content';
@@ -40,6 +41,7 @@ function Session({
   onExit(): void;
   onFailure(): void;
 }) {
+  useInputPreferences(session.input);
   const locale = useUiStore((state) => state.locale);
   const reducedMotion = useUiStore((state) => state.reducedMotion);
   const captions = useUiStore((state) => state.captions);
@@ -47,14 +49,16 @@ function Session({
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const [paused, setPaused] = useState(false);
   const [debug, setDebug] = useState(false);
+  const fieldOfView = useUiStore((s) => s.fieldOfView);
   const quality = useUiStore((s) => s.quality);
+  const sensitivity = useUiStore((s) => s.sensitivity);
   const setVisualPreferences = useUiStore((s) => s.setPreferences);
   const setQuality = (quality: 'low' | 'medium' | 'high') => setVisualPreferences({ quality });
   const [lockDenied, setLockDenied] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
   const [thirdPerson, setThirdPerson] = useState(false);
   const [bobbing, setBobbing] = useState(false);
-  const [bindings, setBindings] = useState(() => structuredClone(session.input.bindings));
+  const bindings = useUiStore((s) => s.bindings);
   const [bindingError, setBindingError] = useState(false);
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -121,6 +125,7 @@ function Session({
     <div className={`engine-session${session.artifacts ? ' artifact-mode' : ''}`}>
       <CanvasBoundary onFailure={onFailure}>
         <GameCanvas
+          fieldOfView={fieldOfView}
           registry={session.simulation.registry}
           config={session.simulation.config}
           artifact={session.artifacts}
@@ -186,7 +191,10 @@ function Session({
           <span>{Math.round(snapshot.stamina)}</span>
         </label>
       </div>
-      <aside className="engine-cargo" aria-label={t('cargoHeld')}>
+      <details className="engine-cargo" aria-label={t('cargoHeld')}>
+        <summary>
+          {t('cargoHeld')} · {snapshot.loadKg.toFixed(1)} kg
+        </summary>
         <div data-testid="cargo-load">
           {t('cargoLoad')}: {snapshot.loadKg.toFixed(1)} kg
         </div>
@@ -210,7 +218,7 @@ function Session({
               </>
             );
           })()}
-        {snapshot.target === 'door' && (
+        {(snapshot.target === 'door' || snapshot.doorOpen) && (
           <p data-testid="door-state">
             {t(snapshot.doorOpen ? 'cargoDoorOpen' : 'cargoDoorClosed')}
           </p>
@@ -232,7 +240,7 @@ function Session({
           </div>
         )}
         {snapshot.held && <p>{t('cargoPlacement')}</p>}
-      </aside>
+      </details>
       {snapshot.inspected && (
         <section className="engine-inspection" aria-label={t('cargoInspection')}>
           <strong>
@@ -292,107 +300,114 @@ function Session({
           <p>{t('engineControls')}</p>
           <p>{t(session.artifacts ? 'artifactScope' : 'engineScope')}</p>
         </div>
-        <div className="engine-settings">
-          <label>
-            <input
-              type="checkbox"
-              checked={thirdPerson}
-              onChange={(event) => setThirdPerson(event.target.checked)}
-            />
-            {t('engineThirdPerson')}
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={bobbing}
-              disabled={reducedMotion || systemReduced}
-              onChange={(event) => setBobbing(event.target.checked)}
-            />
-            {t('engineBobbing')}
-          </label>
-          <details className="engine-bindings">
-            <summary>{t('engineBindings')}</summary>
-            <div>
-              {(Object.keys(defaultBindings) as InputAction[]).map((action) => (
-                <label key={action}>
-                  {t(`input${action}`)}
+        <details className="engine-settings">
+          <summary>{t('settings')}</summary>
+          <div className="engine-settings-content">
+            <label>
+              <input
+                type="checkbox"
+                checked={thirdPerson}
+                onChange={(event) => setThirdPerson(event.target.checked)}
+              />
+              {t('engineThirdPerson')}
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={bobbing}
+                disabled={reducedMotion || systemReduced}
+                onChange={(event) => setBobbing(event.target.checked)}
+              />
+              {t('engineBobbing')}
+            </label>
+            <details className="engine-bindings">
+              <summary>{t('engineBindings')}</summary>
+              <div>
+                {(Object.keys(defaultBindings) as InputAction[]).map((action) => (
+                  <label key={action}>
+                    {t(`input${action}`)}
+                    <input
+                      aria-label={t(`input${action}`)}
+                      value={bindings[action].join(' / ')}
+                      readOnly
+                      onKeyDown={(event) => {
+                        if (event.code === 'Tab' || event.code === 'Escape') return;
+                        event.preventDefault();
+                        event.stopPropagation();
+                        const accepted = session.input.rebind(action, event.code);
+                        setBindingError(!accepted);
+                        if (accepted) {
+                          setVisualPreferences({
+                            bindings: structuredClone(session.input.bindings),
+                          });
+                        }
+                      }}
+                    />
+                  </label>
+                ))}
+                <p>{t(bindingError ? 'engineBindingError' : 'engineBindingHint')}</p>
+                <label>
                   <input
-                    aria-label={t(`input${action}`)}
-                    value={bindings[action].join(' / ')}
-                    readOnly
-                    onKeyDown={(event) => {
-                      if (event.code === 'Tab' || event.code === 'Escape') return;
-                      event.preventDefault();
-                      event.stopPropagation();
-                      const accepted = session.input.rebind(action, event.code);
-                      setBindingError(!accepted);
-                      if (accepted) setBindings(structuredClone(session.input.bindings));
+                    type="checkbox"
+                    onChange={(event) => {
+                      session.input.setToggle('sprint', event.target.checked);
                     }}
                   />
+                  {t('engineSprintToggle')}
                 </label>
-              ))}
-              <p>{t(bindingError ? 'engineBindingError' : 'engineBindingHint')}</p>
-              <label>
-                <input
-                  type="checkbox"
-                  onChange={(event) => {
-                    session.input.setToggle('sprint', event.target.checked);
-                  }}
-                />
-                {t('engineSprintToggle')}
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  onChange={(event) => {
-                    session.input.setToggle('crouch', event.target.checked);
-                  }}
-                />
-                {t('engineCrouchToggle')}
-              </label>
-            </div>
-          </details>
-          <label>
-            {t('engineQuality')}
-            <select
-              value={quality}
-              onChange={(event) =>
-                setQuality(
-                  event.target.value === 'low'
-                    ? 'low'
-                    : event.target.value === 'high'
-                      ? 'high'
-                      : 'medium',
-                )
-              }
-            >
-              <option value="medium">{t('visualmedium')}</option>
-              <option value="high">{t('engineHigh')}</option>
-              <option value="low">{t('engineLow')}</option>
-            </select>
-          </label>
-          <label>
-            {t('engineSensitivity')}
-            <input
-              aria-label={t('engineSensitivity')}
-              type="range"
-              min=".2"
-              max="2"
-              step=".1"
-              defaultValue="1"
-              onChange={(event) => {
-                session.input.setSensitivity(Number(event.target.value));
+                <label>
+                  <input
+                    type="checkbox"
+                    onChange={(event) => {
+                      session.input.setToggle('crouch', event.target.checked);
+                    }}
+                  />
+                  {t('engineCrouchToggle')}
+                </label>
+              </div>
+            </details>
+            <label>
+              {t('engineQuality')}
+              <select
+                value={quality}
+                onChange={(event) =>
+                  setQuality(
+                    event.target.value === 'low'
+                      ? 'low'
+                      : event.target.value === 'high'
+                        ? 'high'
+                        : 'medium',
+                  )
+                }
+              >
+                <option value="medium">{t('visualmedium')}</option>
+                <option value="high">{t('engineHigh')}</option>
+                <option value="low">{t('engineLow')}</option>
+              </select>
+            </label>
+            <label>
+              {t('engineSensitivity')}
+              <input
+                aria-label={t('engineSensitivity')}
+                type="range"
+                min=".2"
+                max="2"
+                step=".1"
+                value={sensitivity}
+                onChange={(event) => {
+                  setVisualPreferences({ sensitivity: Number(event.target.value) });
+                }}
+              />
+            </label>
+            <GameButton
+              onClick={() => {
+                void session.input.lock().then((ok) => setLockDenied(!ok));
               }}
-            />
-          </label>
-          <GameButton
-            onClick={() => {
-              void session.input.lock().then((ok) => setLockDenied(!ok));
-            }}
-          >
-            {t('engineLock')}
-          </GameButton>
-        </div>
+            >
+              {t('engineLock')}
+            </GameButton>
+          </div>
+        </details>
         {lockDenied && <p role="status">{t('engineDrag')}</p>}
         {captions && (
           <p className="engine-caption" role="status">

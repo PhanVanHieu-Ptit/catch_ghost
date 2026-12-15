@@ -88,8 +88,10 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
     await expect(second.getByRole('region', { name: 'Operations map', exact: true })).toBeVisible();
     await expect(page.locator('.multiplayer-roster li')).toHaveCount(2);
     await second.getByRole('button', { name: 'Leave room', exact: true }).click();
+    await second.getByRole('button', { name: 'Leave session', exact: true }).click();
     await expect(page.locator('.multiplayer-roster')).toContainText('Disconnected');
     await page.getByRole('button', { name: 'Leave room', exact: true }).click();
+    await page.getByRole('button', { name: 'Leave session', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Create room', exact: true })).toBeVisible();
     expect(errors).toEqual([]);
   } finally {
@@ -116,8 +118,10 @@ test('public room browser refreshes, joins and removes a room after the last del
     await entry.getByRole('button', { name: 'Join room' }).click();
     await expect(second.locator('.multiplayer-roster li')).toHaveCount(2);
     await page.getByRole('button', { name: 'Leave room', exact: true }).click();
+    await page.getByRole('button', { name: 'Leave session', exact: true }).click();
     await expect(second.locator('.multiplayer-roster')).toContainText('Visitor · Host');
     await second.getByRole('button', { name: 'Leave room', exact: true }).click();
+    await second.getByRole('button', { name: 'Leave session', exact: true }).click();
     await second.getByRole('button', { name: 'Refresh rooms' }).click();
     await expect(rooms).not.toContainText('PublicHost');
   } finally {
@@ -164,5 +168,6 @@ test.describe('mobile lobby', () => {
     );
     await page.screenshot({ path: testInfo.outputPath('crew-touch.png'), fullPage: true });
     await page.getByRole('button', { name: 'Rời phòng', exact: true }).tap();
+    await page.getByRole('button', { name: 'Rời phiên', exact: true }).tap();
   });
 });

@@ -443,3 +443,129 @@
     padding: 5px;
   }
 }
+
+.engine-settings {
+  display: block;
+}
+.engine-settings > summary {
+  padding: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.engine-settings-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  max-height: 40dvh;
+  overflow: auto;
+}
+.engine-cargo summary {
+  cursor: pointer;
+  pointer-events: auto;
+  min-height: 32px;
+}
+.engine-cargo[open] {
+  pointer-events: auto;
+  max-height: 35dvh;
+  overflow: auto;
+}
+@media (max-width: 700px), (max-height: 600px) {
+  .engine-shell {
+    min-height: 0;
+    height: 100dvh;
+  }
+  .engine-top {
+    inset: max(8px, env(safe-area-inset-top)) 8px auto;
+    flex-wrap: nowrap;
+  }
+  .engine-top h1 {
+    font-size: 0.9rem;
+  }
+  .engine-top p {
+    display: none;
+  }
+  .engine-top button {
+    min-height: 44px;
+  }
+  .engine-top .dh-actions {
+    flex-wrap: nowrap;
+  }
+
+  .engine-objective {
+    top: 72px;
+    left: 8px;
+    right: 8px;
+    font-size: 0.8rem;
+    padding: 6px 8px;
+  }
+  .engine-player-status {
+    top: 126px;
+    right: 8px;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+  .engine-cargo {
+    top: 176px;
+    right: 8px;
+    width: auto;
+    max-width: 58vw;
+    font-size: 0.8rem;
+  }
+  .engine-bottom {
+    inset: auto 8px max(8px, env(safe-area-inset-bottom));
+  }
+  .engine-instructions {
+    display: none;
+  }
+  .engine-settings[open] {
+    max-width: calc(100vw - 16px);
+  }
+  .engine-settings-content {
+    max-height: 25dvh;
+  }
+  .engine-settings input {
+    min-height: 32px;
+  }
+  .engine-object-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .engine-object-actions button {
+    flex-shrink: 0;
+    min-height: 44px;
+    font-size: 0.75rem;
+  }
+  .engine-touch-actions {
+    max-width: 150px;
+  }
+  .engine-touch-actions button {
+    width: auto;
+    min-height: 44px;
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+  .engine-caption {
+    max-width: 100%;
+    font-size: 0.8rem;
+  }
+}
+@media (max-height: 500px) {
+  .engine-objective {
+    max-width: 45%;
+    top: 64px;
+  }
+  .engine-player-status {
+    top: 70px;
+  }
+  .engine-cargo {
+    top: 115px;
+  }
+  .engine-touch-actions {
+    flex-wrap: nowrap;
+    max-width: none;
+  }
+}
+.engine-bottom {
+  bottom: max(4.5rem, calc(env(safe-area-inset-bottom) + 3.5rem));
+}

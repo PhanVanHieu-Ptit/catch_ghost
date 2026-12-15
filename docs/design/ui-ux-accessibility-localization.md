@@ -108,3 +108,13 @@ chứng nhận thiết bị/accessibility. Các yêu cầu sản phẩm ở trê
 trong phạm vi scene/lab đang chạy: opt-in, bus volumes lưu, chỉ báo có hướng và
 phụ đề VI/EN cho cue quan trọng. Tắt captions vẫn có tên hành vi và hướng;
 master=0/autoplay bị chặn không tắt chỉ báo. Không thay QA screen reader/thiết bị thật.
+
+## Runtime UX — 15/12/2026
+
+[Rà soát UX và user journeys](../UX_REVIEW.md) ghi phạm vi từng màn, tutorial
+8 bài dùng authority thật trong fixture độc lập, skip/checkpoint/replay,
+remap/sensitivity/FOV lưu, preference mở mode Relaxed thực sự, Settings trong phiên, confirmation
+rời/đổi phiên và cải thiện mobile/capture/recovery VI/EN. Không đổi balance,
+reward policy hoặc authority. Mode Relaxed và Training dùng policy an toàn/không thưởng đã có.
+Bằng chứng automation không thay playtest có người tham gia/thiết bị thật;
+không nghiệm thu toàn bộ UX-01…05 hoặc P0/P1.

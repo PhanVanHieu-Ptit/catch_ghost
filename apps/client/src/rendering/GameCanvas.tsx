@@ -36,6 +36,7 @@ export interface RenderFrame {
   paused: boolean;
 }
 interface GameCanvasProps {
+  fieldOfView?: number;
   artifact?: ArtifactVisualState | undefined;
   fallbackMessage: string;
   registry: EntityRegistry;
@@ -115,13 +116,15 @@ function WorldView(props: GameCanvasProps) {
   const { onReady, onFailure, reducedMotion } = props;
   useEffect(() => {
     onReady(gl.domElement);
+  }, [gl, onReady]);
+  useEffect(() => {
     const failed = (event: Event) => {
       event.preventDefault();
       onFailure();
     };
     gl.domElement.addEventListener('webglcontextlost', failed);
     return () => gl.domElement.removeEventListener('webglcontextlost', failed);
-  }, [gl, onReady, onFailure]);
+  }, [gl, onFailure]);
   useEffect(
     () => () => {
       debugGeometry.dispose();
@@ -207,7 +210,13 @@ function WorldView(props: GameCanvasProps) {
         frame={renderFrame}
         reducedMotion={reducedMotion}
       />
-      <PerspectiveCamera makeDefault fov={70} near={0.05} far={60} position={[0, 1.55, 3.5]} />
+      <PerspectiveCamera
+        makeDefault
+        fov={props.fieldOfView ?? 70}
+        near={0.05}
+        far={60}
+        position={[0, 1.55, 3.5]}
+      />
       <Atmosphere far={30} reservedLights={props.artifact ? 1 : 0} />
       <ambientLight ref={ambient} intensity={0.3} />
       <StationDetails paused={props.paused} />

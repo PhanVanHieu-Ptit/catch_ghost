@@ -1,8 +1,8 @@
-import { gameModes, localStory } from './StoryController';
+import { gameModes, localStory } from './StoryController.js';
 import type { CustomRoomRules, GameModeId } from '@da-hanh/shared';
-import { localEconomy, ACCOUNT_TOKEN_KEY } from './EconomyController';
-import { localBase, baseGrantFromMission } from './BaseController';
-import { localCharacters } from './CharacterProgression';
+import { localEconomy, ACCOUNT_TOKEN_KEY } from './EconomyController.js';
+import { localBase, baseGrantFromMission } from './BaseController.js';
+import { localCharacters } from './CharacterProgression.js';
 import { createStore } from 'zustand/vanilla';
 import { Client, type Room } from '@colyseus/sdk';
 import { FixedStepRunner, MissionSystem } from '@da-hanh/game-core';

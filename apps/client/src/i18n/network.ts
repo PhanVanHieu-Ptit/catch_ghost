@@ -2,7 +2,7 @@ import type { Locale } from '@da-hanh/shared';
 const vi = {
   title: 'Thế giới đồng bộ',
   instructions:
-    'Chọn khung nhìn để điều khiển: WASD / phím mũi tên di chuyển, Q/E xoay, Shift chạy, C cúi. Kéo chuột để nhìn. Di chuyển giữa buồng và tương tác qua bảng nhiệm vụ bên dưới.',
+    'Chọn khung nhìn để điều khiển: Phím di chuyển/chạy/cúi theo cài đặt (mặc định WASD, Shift, Ctrl); Q/E xoay nếu chưa gán cho di chuyển. Kéo chuột để nhìn. Di chuyển giữa buồng và tương tác qua bảng nhiệm vụ bên dưới.',
   view: 'Thế giới multiplayer 3D',
   forward: 'Tiến',
   back: 'Lùi',
@@ -29,7 +29,7 @@ export type NetworkCopyKey = keyof typeof vi;
 const en: Record<NetworkCopyKey, string> = {
   title: 'Replicated world',
   instructions:
-    'Focus the view: WASD / arrows move, Q/E turn, Shift runs, C crouches. Drag to look. Travel between chambers and interact using the mission board below.',
+    'Focus the view: Movement/sprint/crouch use your saved bindings (default WASD, Shift, Ctrl); Q/E turn when not assigned to movement. Drag to look. Travel between chambers and interact using the mission board below.',
   view: '3D multiplayer world',
   forward: 'Forward',
   back: 'Backward',
