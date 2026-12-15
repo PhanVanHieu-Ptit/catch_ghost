@@ -1,0 +1,95 @@
+{
+  "phase": "baseline",
+  "scenario": "12 independent matches, 300 fixed ticks each; first 2 matches warmup; default extraction spawn and awake ghost.",
+  "fixedStepHz": 30,
+  "snapshotHz": 10,
+  "inputHz": 20,
+  "aiTuning": {
+    "targetWeights": {
+      "distance": 0.4,
+      "noise": 0.3,
+      "artifact": 0.2,
+      "resonance": 0.1
+    },
+    "utility": {
+      "target": 3,
+      "stimulus": 1,
+      "ability": 0.6,
+      "patrol": 0.1
+    },
+    "darknessSpeedBoost": 0.5,
+    "maxStep": 0.1,
+    "activeLimit": 6,
+    "spawnDistance": 8,
+    "spawnWarning": 2,
+    "alertSeconds": 1.5,
+    "windupSeconds": 1.5,
+    "recoverSeconds": 2,
+    "idleSeconds": 2,
+    "memorySeconds": 8,
+    "hearingMemory": 6,
+    "noiseTransmission": 0.7,
+    "retargetMargin": 0.2,
+    "attackRange": 1.5,
+    "attackDamage": 18,
+    "navTimeout": 6,
+    "nearDistance": 15,
+    "farDistance": 35,
+    "activeInterval": 0.05,
+    "nearInterval": 0.1,
+    "farInterval": 0.5,
+    "dormantInterval": 1,
+    "captureRange": 5,
+    "frequencyTolerance": 0.08,
+    "captureGain": 12.5,
+    "captureDecay": 8,
+    "captureGrace": 0.5,
+    "weakenedAt": 40,
+    "capturableAt": 80,
+    "coherenceMax": 100
+  },
+  "results": [
+    {
+      "members": 1,
+      "simulationStepMs": {
+        "samples": 3000,
+        "mean": 0.13142882400000028,
+        "p95": 0.2011249999999336,
+        "max": 0.6425839999999994
+      },
+      "aiStepMs": {
+        "samples": 3000,
+        "mean": 0.0036269840000008363,
+        "p95": 0.021917000000030384,
+        "max": 0.15645899999992707
+      },
+      "snapshotMs": {
+        "samples": 1000,
+        "mean": 0.04404661899999837,
+        "p95": 0.053625000000010914,
+        "max": 0.37991599999998016
+      }
+    },
+    {
+      "members": 4,
+      "simulationStepMs": {
+        "samples": 3000,
+        "mean": 0.20743296333333072,
+        "p95": 0.24808299999995143,
+        "max": 0.618750000000091
+      },
+      "aiStepMs": {
+        "samples": 3000,
+        "mean": 0.0049657246666681655,
+        "p95": 0.03483400000004622,
+        "max": 0.30816600000002836
+      },
+      "snapshotMs": {
+        "samples": 1000,
+        "mean": 0.06866883400000211,
+        "p95": 0.0750829999999496,
+        "max": 0.2919999999999163
+      }
+    }
+  ]
+}

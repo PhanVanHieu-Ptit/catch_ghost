@@ -1,0 +1,10 @@
+{
+  "phase": "review-high-audio-initial",
+  "status": "incomplete",
+  "quality": "high",
+  "audioEnabled": true,
+  "completedRoundsIncludingWarmup": 6,
+  "failure": "locator.click timeout waiting for .audio-dock > details > summary when closing the audio dock on a subsequent round",
+  "evidence": "Observed in the first terminal run; that version of the harness did not persist partial JSON or a failure screen. Root cause was not captured.",
+  "repeat": "review-high-audio-soak.json completed warmup + 8 rounds with failure=null and no page errors. This does not establish the initial failure cause."
+}

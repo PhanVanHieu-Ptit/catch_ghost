@@ -6,6 +6,7 @@ import type { PlayerState } from '@da-hanh/game-core';
 import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { CharacterRig } from './visual/CharacterRig';
 import { SpiritModel } from './visual/SpiritModel';
+import { StaticInstances, type InstanceTransform } from './visual/StaticInstances';
 import { FixtureDetails } from './visual/FixtureDetails';
 import { StationDetails } from './visual/StationDetails';
 import { SignalEffect, Dust } from './visual/SignalEffects';
@@ -54,6 +55,9 @@ function Character({ animation, paused }: { animation: PlayerState; paused: bool
     </group>
   );
 }
+const doorSlats: readonly InstanceTransform[] = [-0.6, -0.3, 0, 0.3, 0.6].map((y) => ({
+  position: [0, y, -0.1],
+}));
 function Door({ open, paused }: { open: boolean; paused: boolean }) {
   const leaf = useRef<Group>(null),
     { reducedMotion } = useVisuals();
@@ -78,12 +82,10 @@ function Door({ open, paused }: { open: boolean; paused: boolean }) {
           <boxGeometry args={[1.9, 2.5, 0.16]} />
           <meshStandardMaterial color={palette.wall} roughness={0.95} />
         </mesh>
-        {[-0.6, -0.3, 0, 0.3, 0.6].map((y) => (
-          <mesh key={y} position={[0, y, -0.1]}>
-            <boxGeometry args={[1.7, 0.035, 0.035]} />
-            <meshStandardMaterial color={palette.ink} />
-          </mesh>
-        ))}
+        <StaticInstances transforms={doorSlats}>
+          <boxGeometry args={[1.7, 0.035, 0.035]} />
+          <meshStandardMaterial color={palette.ink} />
+        </StaticInstances>
         <mesh position={[0, 0.8, -0.1]} userData={{ bloom: true }}>
           <boxGeometry args={[0.6, 0.05, 0.03]} />
           <meshStandardMaterial

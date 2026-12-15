@@ -1,3 +1,4 @@
+import { parseVisualQuality, qualityLevels } from '../config/visual';
 import { SessionSettings } from './SessionSettings';
 import { useInputPreferences } from './useInputPreferences';
 import { Component, useCallback, useEffect, useState, type PropsWithChildren } from 'react';
@@ -433,6 +434,7 @@ function HubSession({
                 locale={locale}
                 reducedMotion={reducedMotion}
                 thirdPerson={third}
+                paused={paused || Boolean(world.opened) || view.corrupt || view.conflict || failed}
                 onFailure={fail}
               />
             </SceneBoundary>
@@ -501,14 +503,15 @@ function HubSession({
             value={quality}
             onChange={(e) =>
               setVisualPreferences({
-                quality:
-                  e.target.value === 'low' ? 'low' : e.target.value === 'high' ? 'high' : 'medium',
+                quality: parseVisualQuality(e.target.value),
               })
             }
           >
-            <option value="medium">{t('medium')}</option>
-            <option value="low">{t('low')}</option>
-            <option value="high">{t('high')}</option>
+            {qualityLevels.map((q) => (
+              <option key={q} value={q}>
+                {t(q)}
+              </option>
+            ))}
           </select>
         </label>
         <label>

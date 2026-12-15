@@ -1,7 +1,8 @@
 import { FixtureDetails } from './visual/FixtureDetails';
+import { audit, auditEnabled } from '../performance/metrics';
 import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { ArtifactEffects, type ArtifactVisualState } from './ArtifactEffects';
-import { useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Grid, PerspectiveCamera } from '@react-three/drei';
 import {
@@ -76,24 +77,7 @@ function updateTransforms(
     );
   }
 }
-function WorldView(props: GameCanvasProps) {
-  const visuals = useVisuals();
-  const ambient = useRef<AmbientLight>(null);
-  const primitive = props.artifact?.definition.model.primitive;
-  const artifactGeometry = useMemo(
-    () =>
-      primitive === 'sphere'
-        ? new SphereGeometry(0.5, 8, 6)
-        : primitive === 'cylinder'
-          ? new CylinderGeometry(0.5, 0.5, 1, 8)
-          : null,
-    [primitive],
-  );
-  useEffect(() => () => artifactGeometry?.dispose(), [artifactGeometry]);
-  const meshes = useRef(new Map<string, Mesh>());
-  const renderFrame = useRef<RenderFrame>({ alpha: 0, input: props.input, paused: props.paused });
-  const cameraController = useMemo(() => new CameraController(), []);
-  const preview = useRef<Mesh>(null);
+function PhysicsDebug({ getDebug }: Pick<GameCanvasProps, 'getDebug'>) {
   const debugGeometry = useMemo(() => {
     const geometry = new BufferGeometry();
     geometry.setAttribute('position', new BufferAttribute(new Float32Array(65536 * 3), 3));
@@ -112,6 +96,56 @@ function WorldView(props: GameCanvasProps) {
     [],
   );
   const debugClock = useRef(1);
+  useEffect(
+    () => () => {
+      debugGeometry.dispose();
+      debugMaterial.dispose();
+    },
+    [debugGeometry, debugMaterial],
+  );
+  useFrame((_, delta) => {
+    debugClock.current += delta;
+    if (debugClock.current >= 0.25) {
+      debugClock.current = 0;
+      const data = getDebug();
+      const position = debugGeometry.getAttribute('position') as BufferAttribute;
+      const color = debugGeometry.getAttribute('color') as BufferAttribute;
+      const count = Math.min(data.vertices.length / 3, position.count);
+      (position.array as Float32Array).set(data.vertices.subarray(0, count * 3));
+      (color.array as Float32Array).set(data.colors.subarray(0, count * 4));
+      position.needsUpdate = true;
+      color.needsUpdate = true;
+      debugGeometry.setDrawRange(0, count);
+    }
+  });
+  return (
+    <lineSegments
+      geometry={debugGeometry}
+      material={debugMaterial}
+      frustumCulled={false}
+      renderOrder={10}
+      dispose={null}
+    />
+  );
+}
+function WorldView(props: GameCanvasProps) {
+  const visuals = useVisuals();
+  const ambient = useRef<AmbientLight>(null);
+  const primitive = props.artifact?.definition.model.primitive;
+  const artifactGeometry = useMemo(
+    () =>
+      primitive === 'sphere'
+        ? new SphereGeometry(0.5, 8, 6)
+        : primitive === 'cylinder'
+          ? new CylinderGeometry(0.5, 0.5, 1, 8)
+          : null,
+    [primitive],
+  );
+  useEffect(() => () => artifactGeometry?.dispose(), [artifactGeometry]);
+  const meshes = useRef(new Map<string, Mesh>());
+  const renderFrame = useRef<RenderFrame>({ alpha: 0, input: props.input, paused: props.paused });
+  const cameraController = useMemo(() => new CameraController(), []);
+  const preview = useRef<Mesh>(null);
   const { gl } = useThree();
   const { onReady, onFailure, reducedMotion } = props;
   useEffect(() => {
@@ -125,15 +159,11 @@ function WorldView(props: GameCanvasProps) {
     gl.domElement.addEventListener('webglcontextlost', failed);
     return () => gl.domElement.removeEventListener('webglcontextlost', failed);
   }, [gl, onFailure]);
-  useEffect(
-    () => () => {
-      debugGeometry.dispose();
-      debugMaterial.dispose();
-    },
-    [debugGeometry, debugMaterial],
-  );
   useFrame(({ camera }, delta) => {
-    const frame = props.onFrame(delta, gl.info.render.calls);
+    const frame = props.onFrame(
+      delta,
+      auditEnabled ? (audit.latest('drawCalls') ?? 0) : gl.info.render.calls,
+    );
     renderFrame.current = frame;
     cameraController.update(
       camera,
@@ -151,11 +181,14 @@ function WorldView(props: GameCanvasProps) {
       props.clipCamera,
     );
     updateTransforms(meshes.current, props.registry, frame.alpha);
-    const dim = props.artifact
-      ? [...props.artifact.effects.values()].find(
-          (e) => e.behavior.type === 'environment' && e.behavior.event === 'lightDim',
-        )
-      : undefined;
+    let dim;
+    if (props.artifact)
+      for (const effect of props.artifact.effects.values()) {
+        if (effect.behavior.type === 'environment' && effect.behavior.event === 'lightDim') {
+          dim = effect;
+          break;
+        }
+      }
     if (ambient.current) {
       const nearby = props.artifact && camera.position.distanceTo(props.artifact.instance.position);
       const target =
@@ -179,21 +212,6 @@ function WorldView(props: GameCanvasProps) {
       }
     }
     props.assets.setInteractionTarget(props.interaction.target);
-    if (props.debug) {
-      debugClock.current += delta;
-      if (debugClock.current >= 0.25) {
-        debugClock.current = 0;
-        const data = props.getDebug();
-        const position = debugGeometry.getAttribute('position') as BufferAttribute;
-        const color = debugGeometry.getAttribute('color') as BufferAttribute;
-        const count = Math.min(data.vertices.length / 3, position.count);
-        (position.array as Float32Array).set(data.vertices.subarray(0, count * 3));
-        (color.array as Float32Array).set(data.colors.subarray(0, count * 4));
-        position.needsUpdate = true;
-        color.needsUpdate = true;
-        debugGeometry.setDrawRange(0, count);
-      }
-    }
   }, -2);
   return (
     <>
@@ -266,22 +284,14 @@ function WorldView(props: GameCanvasProps) {
         <boxGeometry args={[0.08, 0.2, 0.06]} />
         <meshStandardMaterial color="#172c2c" />
       </mesh>
-      {props.debug && (
-        <lineSegments
-          geometry={debugGeometry}
-          material={debugMaterial}
-          frustumCulled={false}
-          renderOrder={10}
-          dispose={null}
-        />
-      )}
+      {props.debug && <PhysicsDebug getDebug={props.getDebug} />}
     </>
   );
 }
-export function GameCanvas(props: GameCanvasProps) {
+export const GameCanvas = memo(function GameCanvas(props: GameCanvasProps) {
   return (
     <ArtCanvas aria-label="3D" fallback={<span>{props.fallbackMessage}</span>}>
       <WorldView {...props} />
     </ArtCanvas>
   );
-}
+});

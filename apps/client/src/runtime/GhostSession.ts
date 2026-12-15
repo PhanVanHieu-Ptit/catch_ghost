@@ -1,4 +1,5 @@
 import { createStore } from 'zustand/vanilla';
+import { audit, auditEnabled } from '../performance/metrics.js';
 import { ghostCatalog, defaultSimulationConfig, anomalyTuning } from '@da-hanh/content';
 import {
   AnomalyDirector,
@@ -424,7 +425,9 @@ export class GhostSession implements GhostWorld {
       }
     }
     this.anomalyDirector.step(dt, this.anomalyContext);
+    const aiStart = auditEnabled ? performance.now() : 0;
     this.system.step(dt);
+    if (auditEnabled) audit.record('aiStepMs', performance.now() - aiStart);
     if (this.channeling && (this.reservation === null || !this.actor.active)) {
       this.channeling = false;
       this.actor.resonance = false;

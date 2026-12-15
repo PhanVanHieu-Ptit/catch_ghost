@@ -21,7 +21,7 @@ test('reviews original art, all quality tiers, animation layers and VFX without 
   await expect(page.locator('canvas')).toBeVisible();
   await Promise.all([modelResponse, lowResponse]);
   await page.getByLabel('Ngôn ngữ', { exact: true }).selectOption('en');
-  for (const quality of ['low', 'medium', 'high']) {
+  for (const quality of ['low', 'medium', 'high', 'ultra']) {
     await page.getByLabel('Visual quality', { exact: true }).selectOption(quality);
     await page.getByLabel('Animation', { exact: true }).selectOption('Carrying');
     await page.getByLabel('Effect', { exact: true }).selectOption('capture');
@@ -35,8 +35,10 @@ test('reviews original art, all quality tiers, animation layers and VFX without 
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await page.getByRole('button', { name: 'Pause motion', exact: true }).click();
   await page.getByRole('button', { name: 'Resume motion', exact: true }).click();
+  await page.getByLabel('Adaptive resolution', { exact: true }).check();
   await page.reload();
-  await expect(page.getByLabel('Visual quality', { exact: true })).toHaveValue('high');
+  await expect(page.getByLabel('Adaptive resolution', { exact: true })).toBeChecked();
+  await expect(page.getByLabel('Visual quality', { exact: true })).toHaveValue('ultra');
   await expect(page.getByLabel('Reduced motion', { exact: true })).toBeChecked();
   await expect(page.getByLabel('Reduce flashes', { exact: true })).not.toBeChecked();
   await page.getByRole('button', { name: 'Return to station', exact: true }).click();

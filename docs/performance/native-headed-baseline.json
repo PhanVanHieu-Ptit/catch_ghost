@@ -1,0 +1,1623 @@
+{
+  "phase": "native-baseline",
+  "recordedAt": "2026-12-15T15:16:55.619Z",
+  "commit": "3893721a34b6f47ac206a8271cdf8ea2b6f437b3",
+  "environment": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 34359738368,
+    "node": "v22.22.3",
+    "browser": "159.0.8154.6",
+    "headless": false,
+    "viewport": [1280, 800],
+    "mobileEmulation": false,
+    "realMobileDevice": false
+  },
+  "adaptiveResolution": false,
+  "seconds": 6,
+  "warmupSeconds": 3,
+  "results": [
+    {
+      "scene": "main",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 444.3715000000002,
+      "initialTransferBytes": 213988,
+      "elapsedSeconds": 6.001575040999999,
+      "warmRender": null,
+      "measurementMode": "ui-idle",
+      "fps": null,
+      "series": {},
+      "gauges": {},
+      "renderer": null,
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 229.40000000596046,
+        "navigationId": 9143,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.5999999940395355,
+        "domainLookupStart": 0.5999999940395355,
+        "domainLookupEnd": 0.5999999940395355,
+        "connectStart": 0.5999999940395355,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.5999999940395355,
+        "requestStart": 8.099999994039536,
+        "responseStart": 54.20000000298023,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 54.20000000298023,
+        "responseEnd": 55.400000005960464,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 69.90000000596046,
+        "domContentLoadedEventStart": 229.09999999403954,
+        "domContentLoadedEventEnd": 229.20000000298023,
+        "domComplete": 229.40000000596046,
+        "loadEventStart": 229.40000000596046,
+        "loadEventEnd": 229.40000000596046,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 0.6289682248763543,
+      "cpuTaskPercentOfOneCore": 0.3487251239386774,
+      "jsHeapBytes": 10995516,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 585,
+      "eventListeners": 273,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "visuals",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 634.7777910000004,
+      "initialTransferBytes": 552255,
+      "elapsedSeconds": 6.002113084,
+      "warmRender": {
+        "series": {
+          "frameMs": {
+            "samples": 364,
+            "mean": 8.553021978054728,
+            "p50": 8.300000011920929,
+            "p95": 8.899999991059303,
+            "max": 86.79999999701977
+          },
+          "frameCpuMs": {
+            "samples": 364,
+            "mean": 1.839285713917279,
+            "p50": 1.7000000029802322,
+            "p95": 2.3999999910593033,
+            "max": 78.90000000596046
+          },
+          "drawCalls": {
+            "samples": 364,
+            "mean": 284.97802197802196,
+            "p50": 285,
+            "p95": 285,
+            "max": 285
+          },
+          "triangles": {
+            "samples": 364,
+            "mean": 5521.780219780219,
+            "p50": 5526,
+            "p95": 5526,
+            "max": 5526
+          },
+          "gpuMs": {
+            "samples": 358,
+            "mean": 0.9676092569832404,
+            "p50": 0.810583,
+            "p95": 1.809208,
+            "max": 3.910958
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 113,
+          "textures": 5,
+          "programs": 15,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0
+        },
+        "fps": 116.91774001818207
+      },
+      "measurementMode": "continuous",
+      "series": {
+        "frameMs": {
+          "samples": 721,
+          "mean": 8.333425797491067,
+          "p50": 8.299999997019768,
+          "p95": 9,
+          "max": 9.400000005960464
+        },
+        "gpuMs": {
+          "samples": 718,
+          "mean": 0.8129612576601674,
+          "p50": 0.718999,
+          "p95": 1.30975,
+          "max": 2.478875
+        },
+        "frameCpuMs": {
+          "samples": 721,
+          "mean": 2.0155339810206723,
+          "p50": 2,
+          "p95": 2.7000000029802322,
+          "max": 3.5
+        },
+        "drawCalls": {
+          "samples": 721,
+          "mean": 285,
+          "p50": 285,
+          "p95": 285,
+          "max": 285
+        },
+        "triangles": {
+          "samples": 721,
+          "mean": 5526,
+          "p50": 5526,
+          "p95": 5526,
+          "max": 5526
+        }
+      },
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 113,
+        "textures": 5,
+        "programs": 15,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 0
+      },
+      "fps": 119.99866853090222,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf#visuals",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 81,
+        "navigationId": 5525,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.20000000298023224,
+        "domainLookupStart": 0.20000000298023224,
+        "domainLookupEnd": 0.20000000298023224,
+        "connectStart": 0.20000000298023224,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.20000000298023224,
+        "requestStart": 0.6000000089406967,
+        "responseStart": 3.800000011920929,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 3.800000011920929,
+        "responseEnd": 4.100000008940697,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 10.700000002980232,
+        "domContentLoadedEventStart": 80.90000000596046,
+        "domContentLoadedEventEnd": 80.90000000596046,
+        "domComplete": 80.90000000596046,
+        "loadEventStart": 80.90000000596046,
+        "loadEventEnd": 81,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 34.21664955754772,
+      "cpuTaskPercentOfOneCore": 27.878848275295173,
+      "jsHeapBytes": 20954056,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 564,
+      "eventListeners": 276,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "prototype",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 1198.7983750000021,
+      "initialTransferBytes": 2171155,
+      "elapsedSeconds": 6.000679042,
+      "warmRender": {
+        "series": {
+          "frameMs": {
+            "samples": 365,
+            "mean": 8.436712328783454,
+            "p50": 8.299999997019768,
+            "p95": 9.200000002980232,
+            "max": 54.099999994039536
+          },
+          "frameCpuMs": {
+            "samples": 365,
+            "mean": 1.4243835612110896,
+            "p50": 1.2999999970197678,
+            "p95": 2.1000000089406967,
+            "max": 53
+          },
+          "drawCalls": {
+            "samples": 365,
+            "mean": 104,
+            "p50": 104,
+            "p95": 104,
+            "max": 104
+          },
+          "triangles": {
+            "samples": 365,
+            "mean": 2130,
+            "p50": 2130,
+            "p95": 2130,
+            "max": 2130
+          },
+          "physicsStepMs": {
+            "samples": 92,
+            "mean": 0.16521739149871079,
+            "p50": 0.10000000894069672,
+            "p95": 0.20000000298023224,
+            "max": 1.6000000089406967
+          },
+          "gpuMs": {
+            "samples": 361,
+            "mean": 0.7538503047091409,
+            "p50": 0.645666,
+            "p95": 1.376625,
+            "max": 2.763833
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 56,
+          "textures": 4,
+          "programs": 10,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 87381.33333333333
+        },
+        "fps": 118.52958368490404
+      },
+      "measurementMode": "continuous",
+      "series": {
+        "frameMs": {
+          "samples": 721,
+          "mean": 8.333148404976532,
+          "p50": 8.299999997019768,
+          "p95": 9,
+          "max": 9.400000005960464
+        },
+        "gpuMs": {
+          "samples": 704,
+          "mean": 0.8216595383522723,
+          "p50": 0.723916,
+          "p95": 1.429958,
+          "max": 2.447458
+        },
+        "frameCpuMs": {
+          "samples": 721,
+          "mean": 1.5613037451750362,
+          "p50": 1.5999999940395355,
+          "p95": 2.199999988079071,
+          "max": 2.7999999970197678
+        },
+        "drawCalls": {
+          "samples": 721,
+          "mean": 104,
+          "p50": 104,
+          "p95": 104,
+          "max": 104
+        },
+        "triangles": {
+          "samples": 721,
+          "mean": 2130,
+          "p50": 2130,
+          "p95": 2130,
+          "max": 2130
+        },
+        "physicsStepMs": {
+          "samples": 180,
+          "mean": 0.12888888832595613,
+          "p50": 0.10000000894069672,
+          "p95": 0.20000000298023224,
+          "max": 0.4000000059604645
+        }
+      },
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 56,
+        "textures": 4,
+        "programs": 10,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "fps": 120.00266302743427,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 79.70000000298023,
+        "navigationId": 8386,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.30000001192092896,
+        "domainLookupStart": 0.30000001192092896,
+        "domainLookupEnd": 0.30000001192092896,
+        "connectStart": 0.30000001192092896,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.30000001192092896,
+        "requestStart": 0.800000011920929,
+        "responseStart": 2.2000000029802322,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 2.2000000029802322,
+        "responseEnd": 2.5,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 7,
+        "domContentLoadedEventStart": 79.5,
+        "domContentLoadedEventEnd": 79.6000000089407,
+        "domComplete": 79.70000000298023,
+        "loadEventStart": 79.70000000298023,
+        "loadEventEnd": 79.70000000298023,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 32.69366660454026,
+      "cpuTaskPercentOfOneCore": 23.80860549281816,
+      "jsHeapBytes": 27939748,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 414,
+      "eventListeners": 618,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "artifacts",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 1174.6460000000006,
+      "initialTransferBytes": 2172678,
+      "elapsedSeconds": 6.002537250000001,
+      "warmRender": {
+        "series": {
+          "frameMs": {
+            "samples": 365,
+            "mean": 8.45890410958904,
+            "p50": 8.299999997019768,
+            "p95": 9,
+            "max": 53.29999999701977
+          },
+          "frameCpuMs": {
+            "samples": 365,
+            "mean": 1.2882191784169577,
+            "p50": 1.0999999940395355,
+            "p95": 1.9000000059604645,
+            "max": 51.70000000298023
+          },
+          "drawCalls": {
+            "samples": 365,
+            "mean": 101,
+            "p50": 101,
+            "p95": 101,
+            "max": 101
+          },
+          "triangles": {
+            "samples": 365,
+            "mean": 2094,
+            "p50": 2094,
+            "p95": 2094,
+            "max": 2094
+          },
+          "physicsStepMs": {
+            "samples": 92,
+            "mean": 0.13586956537936046,
+            "p50": 0.09999999403953552,
+            "p95": 0.3999999910593033,
+            "max": 1.4000000059604645
+          },
+          "gpuMs": {
+            "samples": 362,
+            "mean": 0.7178264254143646,
+            "p50": 0.630416,
+            "p95": 1.055125,
+            "max": 2.068499
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 56,
+          "textures": 4,
+          "programs": 10,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 87381.33333333333
+        },
+        "fps": 118.21862348178138
+      },
+      "measurementMode": "continuous",
+      "series": {
+        "frameMs": {
+          "samples": 721,
+          "mean": 8.333148404997198,
+          "p50": 8.299999997019768,
+          "p95": 9,
+          "max": 9.5
+        },
+        "gpuMs": {
+          "samples": 720,
+          "mean": 0.7483661583333336,
+          "p50": 0.688249,
+          "p95": 1.116833,
+          "max": 1.961125
+        },
+        "frameCpuMs": {
+          "samples": 721,
+          "mean": 1.5055478506833935,
+          "p50": 1.5,
+          "p95": 2.0999999940395355,
+          "max": 3.2999999970197678
+        },
+        "drawCalls": {
+          "samples": 721,
+          "mean": 101,
+          "p50": 101,
+          "p95": 101,
+          "max": 101
+        },
+        "triangles": {
+          "samples": 721,
+          "mean": 2094,
+          "p50": 2094,
+          "p95": 2094,
+          "max": 2094
+        },
+        "physicsStepMs": {
+          "samples": 180,
+          "mean": 0.11111111160781649,
+          "p50": 0.10000000894069672,
+          "p95": 0.20000000298023224,
+          "max": 0.29999999701976776
+        }
+      },
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 56,
+        "textures": 4,
+        "programs": 10,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "fps": 120.00266302713663,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf#artifacts",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 82.40000000596046,
+        "navigationId": 5262,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.20000000298023224,
+        "domainLookupStart": 0.20000000298023224,
+        "domainLookupEnd": 0.20000000298023224,
+        "connectStart": 0.20000000298023224,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.20000000298023224,
+        "requestStart": 0.7000000029802322,
+        "responseStart": 1.9000000059604645,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 1.9000000059604645,
+        "responseEnd": 2.0999999940395355,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 7.5999999940395355,
+        "domContentLoadedEventStart": 82.29999999701977,
+        "domContentLoadedEventEnd": 82.29999999701977,
+        "domComplete": 82.40000000596046,
+        "loadEventStart": 82.40000000596046,
+        "loadEventEnd": 82.40000000596046,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 31.348110334508952,
+      "cpuTaskPercentOfOneCore": 22.749446494480306,
+      "jsHeapBytes": 33119844,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 468,
+      "eventListeners": 762,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "ghosts",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 1487.9100839999955,
+      "initialTransferBytes": 505552,
+      "elapsedSeconds": 6.0010014169999994,
+      "warmRender": {
+        "series": {
+          "aiStepMs": {
+            "samples": 102,
+            "mean": 0.028431373191814796,
+            "p50": 0,
+            "p95": 0.10000000894069672,
+            "max": 0.3999999910593033
+          },
+          "frameMs": {
+            "samples": 603,
+            "mean": 5.4502487562189055,
+            "p50": 5,
+            "p95": 5.600000008940697,
+            "max": 277.09999999403954
+          },
+          "frameCpuMs": {
+            "samples": 603,
+            "mean": 0.910447763566354,
+            "p50": 0.4000000059604645,
+            "p95": 1,
+            "max": 275.09999999403954
+          },
+          "drawCalls": {
+            "samples": 603,
+            "mean": 57,
+            "p50": 57,
+            "p95": 57,
+            "max": 57
+          },
+          "triangles": {
+            "samples": 603,
+            "mean": 780,
+            "p50": 780,
+            "p95": 780,
+            "max": 780
+          },
+          "gpuMs": {
+            "samples": 584,
+            "mean": 0.4592836061643843,
+            "p50": 0.457166,
+            "p95": 0.670291,
+            "max": 2.161416
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 40,
+          "textures": 3,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0
+        },
+        "fps": 183.47786398904609
+      },
+      "measurementMode": "continuous",
+      "series": {
+        "frameMs": {
+          "samples": 1191,
+          "mean": 5.041981528127624,
+          "p50": 5,
+          "p95": 5.600000008940697,
+          "max": 53.5
+        },
+        "gpuMs": {
+          "samples": 1135,
+          "mean": 0.41628087224669597,
+          "p50": 0.369499,
+          "p95": 0.623625,
+          "max": 3.330958
+        },
+        "frameCpuMs": {
+          "samples": 1191,
+          "mean": 0.5960537376872238,
+          "p50": 0.5,
+          "p95": 1.0999999940395355,
+          "max": 53.1000000089407
+        },
+        "drawCalls": {
+          "samples": 1191,
+          "mean": 57.63643996641478,
+          "p50": 58,
+          "p95": 58,
+          "max": 59
+        },
+        "triangles": {
+          "samples": 1191,
+          "mean": 817.8102434928632,
+          "p50": 844,
+          "p95": 844,
+          "max": 850
+        },
+        "aiStepMs": {
+          "samples": 180,
+          "mean": 0.03555555567145348,
+          "p50": 0,
+          "p95": 0.10000000894069672,
+          "max": 0.9000000059604645
+        }
+      },
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 41,
+        "textures": 3,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 0
+      },
+      "fps": 198.33472106577852,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf#ghosts",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 101.40000000596046,
+        "navigationId": 2489,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.20000000298023224,
+        "domainLookupStart": 0.20000000298023224,
+        "domainLookupEnd": 0.20000000298023224,
+        "connectStart": 0.20000000298023224,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.20000000298023224,
+        "requestStart": 1,
+        "responseStart": 6.100000008940697,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 6.100000008940697,
+        "responseEnd": 6.600000008940697,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 15.5,
+        "domContentLoadedEventStart": 101.30000001192093,
+        "domContentLoadedEventEnd": 101.40000000596046,
+        "domComplete": 101.40000000596046,
+        "loadEventStart": 101.40000000596046,
+        "loadEventEnd": 101.40000000596046,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 32.16633134816005,
+      "cpuTaskPercentOfOneCore": 19.69634595738673,
+      "jsHeapBytes": 18476192,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 791,
+      "eventListeners": 1443,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "base",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 722.5452500000029,
+      "initialTransferBytes": 2220990,
+      "elapsedSeconds": 6.0015602920000015,
+      "warmRender": {
+        "series": {
+          "frameMs": {
+            "samples": 604,
+            "mean": 5.28692052979639,
+            "p50": 5,
+            "p95": 5.4000000059604645,
+            "max": 162.5
+          },
+          "frameCpuMs": {
+            "samples": 604,
+            "mean": 0.9097682137955103,
+            "p50": 0.5,
+            "p95": 1.5999999940395355,
+            "max": 153.3999999910593
+          },
+          "drawCalls": {
+            "samples": 604,
+            "mean": 84.99337748344371,
+            "p50": 85,
+            "p95": 85,
+            "max": 85
+          },
+          "triangles": {
+            "samples": 604,
+            "mean": 2554.41059602649,
+            "p50": 2556,
+            "p95": 2556,
+            "max": 2556
+          },
+          "physicsStepMs": {
+            "samples": 95,
+            "mean": 0.14210526488329234,
+            "p50": 0.10000000894069672,
+            "p95": 0.4000000059604645,
+            "max": 0.7000000029802322
+          },
+          "gpuMs": {
+            "samples": 577,
+            "mean": 0.9253935632582323,
+            "p50": 0.925625,
+            "p95": 1.290791,
+            "max": 2.056958
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 60,
+          "textures": 3,
+          "programs": 11,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0
+        },
+        "fps": 189.1460244889499
+      },
+      "measurementMode": "continuous",
+      "series": {
+        "frameMs": {
+          "samples": 1202,
+          "mean": 5.000166389353561,
+          "p50": 5,
+          "p95": 5.300000011920929,
+          "max": 6.5999999940395355
+        },
+        "gpuMs": {
+          "samples": 1136,
+          "mean": 0.9073539049295773,
+          "p50": 0.871958,
+          "p95": 1.311291,
+          "max": 2.147541
+        },
+        "frameCpuMs": {
+          "samples": 1202,
+          "mean": 0.7537437607092587,
+          "p50": 0.5,
+          "p95": 1.6000000089406967,
+          "max": 2.1000000089406967
+        },
+        "drawCalls": {
+          "samples": 1202,
+          "mean": 85,
+          "p50": 85,
+          "p95": 85,
+          "max": 85
+        },
+        "triangles": {
+          "samples": 1202,
+          "mean": 2556,
+          "p50": 2556,
+          "p95": 2556,
+          "max": 2556
+        },
+        "physicsStepMs": {
+          "samples": 181,
+          "mean": 0.10552486275111772,
+          "p50": 0.10000000894069672,
+          "p95": 0.20000000298023224,
+          "max": 0.29999999701976776
+        }
+      },
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 60,
+        "textures": 3,
+        "programs": 11,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 0
+      },
+      "fps": 199.99334464733352,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf#base",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 76.5,
+        "navigationId": 4558,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.29999999701976776,
+        "domainLookupStart": 0.29999999701976776,
+        "domainLookupEnd": 0.29999999701976776,
+        "connectStart": 0.29999999701976776,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.29999999701976776,
+        "requestStart": 1,
+        "responseStart": 2.7999999970197678,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 2.7999999970197678,
+        "responseEnd": 3.2999999970197678,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 8.5,
+        "domContentLoadedEventStart": 76.3999999910593,
+        "domContentLoadedEventEnd": 76.5,
+        "domComplete": 76.5,
+        "loadEventStart": 76.5,
+        "loadEventEnd": 76.5,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 34.68612991816293,
+      "cpuTaskPercentOfOneCore": 22.288937124952575,
+      "jsHeapBytes": 29048200,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 708,
+      "eventListeners": 2904,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "map",
+      "quality": "medium",
+      "members": null,
+      "firstFrameMs": 1342.307584000002,
+      "initialTransferBytes": 495175,
+      "elapsedSeconds": 6.0008275,
+      "warmRender": {
+        "series": {
+          "frameMs": {
+            "samples": 2,
+            "mean": 24.049999997019768,
+            "p50": 15.399999991059303,
+            "p95": 15.399999991059303,
+            "max": 32.70000000298023
+          },
+          "frameCpuMs": {
+            "samples": 2,
+            "mean": 16.25,
+            "p50": 1.5,
+            "p95": 1.5,
+            "max": 31
+          },
+          "drawCalls": {
+            "samples": 2,
+            "mean": 198,
+            "p50": 198,
+            "p95": 198,
+            "max": 198
+          },
+          "triangles": {
+            "samples": 2,
+            "mean": 3504,
+            "p50": 3504,
+            "p95": 3504,
+            "max": 3504
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 125,
+          "textures": 3,
+          "programs": 4,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0
+        },
+        "fps": 41.5800415851941
+      },
+      "measurementMode": "demand-idle",
+      "series": {},
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 125,
+        "textures": 3,
+        "programs": 4,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 0
+      },
+      "fps": null,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf#map=audit-seed",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 73.09999999403954,
+        "navigationId": 4983,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.29999999701976776,
+        "domainLookupStart": 0.29999999701976776,
+        "domainLookupEnd": 0.29999999701976776,
+        "connectStart": 0.29999999701976776,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.29999999701976776,
+        "requestStart": 1.0999999940395355,
+        "responseStart": 1.8999999910593033,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 1.8999999910593033,
+        "responseEnd": 2.199999988079071,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 8,
+        "domContentLoadedEventStart": 73,
+        "domContentLoadedEventEnd": 73,
+        "domComplete": 73.09999999403954,
+        "loadEventStart": 73.09999999403954,
+        "loadEventEnd": 73.09999999403954,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 0.573570895014063,
+      "cpuTaskPercentOfOneCore": 0.345868965571832,
+      "jsHeapBytes": 16600612,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 861,
+      "eventListeners": 328,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    },
+    {
+      "scene": "multiplayer",
+      "quality": "medium",
+      "members": 1,
+      "firstFrameMs": 4400.771416000003,
+      "initialTransferBytes": 592565,
+      "elapsedSeconds": 6.001847000000009,
+      "warmRender": {
+        "series": {
+          "frameMs": {
+            "samples": 380,
+            "mean": 8.4,
+            "p50": 8.299999997019768,
+            "p95": 9.299999997019768,
+            "max": 41.29999999701977
+          },
+          "frameCpuMs": {
+            "samples": 380,
+            "mean": 1.059210525806013,
+            "p50": 0.9000000059604645,
+            "p95": 1.6000000089406967,
+            "max": 36
+          },
+          "drawCalls": {
+            "samples": 380,
+            "mean": 74,
+            "p50": 74,
+            "p95": 74,
+            "max": 74
+          },
+          "triangles": {
+            "samples": 380,
+            "mean": 1646,
+            "p50": 1646,
+            "p95": 1646,
+            "max": 1646
+          },
+          "gpuMs": {
+            "samples": 375,
+            "mean": 0.4872537173333335,
+            "p50": 0.369958,
+            "p95": 1.258375,
+            "max": 2.373875
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 55,
+          "textures": 3,
+          "programs": 8,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0
+        },
+        "fps": 119.04761904761905
+      },
+      "measurementMode": "continuous",
+      "series": {
+        "frameMs": {
+          "samples": 720,
+          "mean": 8.333333333333334,
+          "p50": 8.299999997019768,
+          "p95": 9,
+          "max": 10
+        },
+        "gpuMs": {
+          "samples": 716,
+          "mean": 0.4704985642458104,
+          "p50": 0.335874,
+          "p95": 1.308208,
+          "max": 1.899499
+        },
+        "frameCpuMs": {
+          "samples": 720,
+          "mean": 1.0908333332174354,
+          "p50": 1.0999999940395355,
+          "p95": 1.5,
+          "max": 1.7999999970197678
+        },
+        "drawCalls": {
+          "samples": 720,
+          "mean": 74,
+          "p50": 74,
+          "p95": 74,
+          "max": 74
+        },
+        "triangles": {
+          "samples": 720,
+          "mean": 1646,
+          "p50": 1646,
+          "p95": 1646,
+          "max": 1646
+        }
+      },
+      "gauges": {
+        "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+        "gpuMs": null,
+        "geometries": 55,
+        "textures": 3,
+        "programs": 8,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 0
+      },
+      "fps": 120,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "navigation": {
+        "name": "http://127.0.0.1:4174/?perf#lobby",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 66.90000000596046,
+        "navigationId": 7461,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.10000000894069672,
+        "domainLookupStart": 0.10000000894069672,
+        "domainLookupEnd": 0.10000000894069672,
+        "connectStart": 0.10000000894069672,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.10000000894069672,
+        "requestStart": 0.6000000089406967,
+        "responseStart": 1.5,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 1.5,
+        "responseEnd": 1.7000000029802322,
+        "transferSize": 745,
+        "encodedBodySize": 445,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 5.9000000059604645,
+        "domContentLoadedEventStart": 66.90000000596046,
+        "domContentLoadedEventEnd": 66.90000000596046,
+        "domComplete": 66.90000000596046,
+        "loadEventStart": 66.90000000596046,
+        "loadEventEnd": 66.90000000596046,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 29.866506093874058,
+      "cpuTaskPercentOfOneCore": 21.454345637267966,
+      "jsHeapBytes": 23153408,
+      "audioDiagnostics": "Concurrent sounds: 0 / 24 · Music / ambience layers: 0 / 5 · PCM memory: 0 B",
+      "domNodes": 1059,
+      "eventListeners": 3646,
+      "network": {
+        "payloadRxBytesPerSecond": 7492.1936530537905,
+        "payloadTxBytesPerSecond": 2300.4585088556873,
+        "rxMessagesPerSecond": 10.663384121587889,
+        "txMessagesPerSecond": 16.828153066880887
+      },
+      "errors": []
+    }
+  ],
+  "bundle": [
+    {
+      "name": "AnomalyHud-BtdbT6QZ.js",
+      "bytes": 5812,
+      "gzipBytes": 2364
+    },
+    {
+      "name": "AnomalyHud-D0l_kuu7.css",
+      "bytes": 1293,
+      "gzipBytes": 547
+    },
+    {
+      "name": "AnomalyLab-DyF2sqIG.js",
+      "bytes": 11893,
+      "gzipBytes": 3997
+    },
+    {
+      "name": "ArtifactLab-D4SxSTQd.js",
+      "bytes": 2627,
+      "gzipBytes": 1156
+    },
+    {
+      "name": "BaseHub-DZdAlMO0.js",
+      "bytes": 27327,
+      "gzipBytes": 9348
+    },
+    {
+      "name": "BaseHub-Djekwz-Y.css",
+      "bytes": 3395,
+      "gzipBytes": 1144
+    },
+    {
+      "name": "CaptureLab-DVoeq-r5.css",
+      "bytes": 6951,
+      "gzipBytes": 2036
+    },
+    {
+      "name": "CaptureLab-QTfS3q8k.js",
+      "bytes": 16369,
+      "gzipBytes": 5176
+    },
+    {
+      "name": "CharacterRig-W3n9ktio.js",
+      "bytes": 6289,
+      "gzipBytes": 2007
+    },
+    {
+      "name": "CharacterScreen-Dh5-5I0x.js",
+      "bytes": 17644,
+      "gzipBytes": 6300
+    },
+    {
+      "name": "CharacterScreen-Du8xBOpc.css",
+      "bytes": 5680,
+      "gzipBytes": 1478
+    },
+    {
+      "name": "EconomyController-Dv37dLY5.js",
+      "bytes": 10283,
+      "gzipBytes": 3633
+    },
+    {
+      "name": "EconomyScreen-BrtHH6dW.js",
+      "bytes": 6758,
+      "gzipBytes": 2475
+    },
+    {
+      "name": "EconomyScreen-DIf9h-mR.css",
+      "bytes": 2206,
+      "gzipBytes": 800
+    },
+    {
+      "name": "FixtureDetails-DiRgIUCi.js",
+      "bytes": 1285,
+      "gzipBytes": 502
+    },
+    {
+      "name": "GameplayAudio-Dl5DuGiB.js",
+      "bytes": 3253,
+      "gzipBytes": 1346
+    },
+    {
+      "name": "GhostLab-C2WVZkae.css",
+      "bytes": 2122,
+      "gzipBytes": 725
+    },
+    {
+      "name": "GhostLab-r4zMv-TU.js",
+      "bytes": 39070,
+      "gzipBytes": 12027
+    },
+    {
+      "name": "GhostScene-DCOKeKMD.js",
+      "bytes": 2929,
+      "gzipBytes": 1203
+    },
+    {
+      "name": "GltfFixture-Dv07a_h9.js",
+      "bytes": 135835,
+      "gzipBytes": 47042
+    },
+    {
+      "name": "HudScreen-DFd5smq5.js",
+      "bytes": 1912,
+      "gzipBytes": 741
+    },
+    {
+      "name": "InventoryPanel-DZEJUASc.js",
+      "bytes": 30883,
+      "gzipBytes": 10579
+    },
+    {
+      "name": "InventoryPanel-jEljYDZ0.css",
+      "bytes": 3587,
+      "gzipBytes": 1012
+    },
+    {
+      "name": "Line-DVC0SQ4W.js",
+      "bytes": 19899,
+      "gzipBytes": 6118
+    },
+    {
+      "name": "MapDebugViewer-AWSaTwlU.css",
+      "bytes": 3738,
+      "gzipBytes": 1142
+    },
+    {
+      "name": "MapDebugViewer-DcRuO4b9.js",
+      "bytes": 19991,
+      "gzipBytes": 7237
+    },
+    {
+      "name": "MapPreview-BSx8hO1V.js",
+      "bytes": 2204,
+      "gzipBytes": 1068
+    },
+    {
+      "name": "MissionOperations-Iruqomot.js",
+      "bytes": 60000,
+      "gzipBytes": 18232
+    },
+    {
+      "name": "MissionOperations-dFjtc8BT.css",
+      "bytes": 2627,
+      "gzipBytes": 872
+    },
+    {
+      "name": "MultiplayerLobby-Bc1hTdQg.css",
+      "bytes": 2432,
+      "gzipBytes": 870
+    },
+    {
+      "name": "MultiplayerLobby-Crybpvky.js",
+      "bytes": 46872,
+      "gzipBytes": 15633
+    },
+    {
+      "name": "OrbitControls-B4ibGZoH.js",
+      "bytes": 15541,
+      "gzipBytes": 4777
+    },
+    {
+      "name": "PlayerAnimations-H6nAQ7FP.js",
+      "bytes": 7993,
+      "gzipBytes": 2920
+    },
+    {
+      "name": "PrototypeGame-BnDYaM_P.js",
+      "bytes": 15130,
+      "gzipBytes": 4595
+    },
+    {
+      "name": "PrototypeGame-DlZtp2E2.css",
+      "bytes": 1538,
+      "gzipBytes": 608
+    },
+    {
+      "name": "SessionSettings-Cg9RQaXD.js",
+      "bytes": 849,
+      "gzipBytes": 490
+    },
+    {
+      "name": "SpiritModel-LdAEL3bu.js",
+      "bytes": 2253,
+      "gzipBytes": 938
+    },
+    {
+      "name": "StoryOperations-CHEOv2A0.css",
+      "bytes": 604,
+      "gzipBytes": 322
+    },
+    {
+      "name": "StoryOperations-D2iI8yYk.js",
+      "bytes": 7373,
+      "gzipBytes": 2500
+    },
+    {
+      "name": "Tutorial-i78BXJud.js",
+      "bytes": 10340,
+      "gzipBytes": 4079
+    },
+    {
+      "name": "VirtualJoystick-BG0aEzNp.js",
+      "bytes": 4369909,
+      "gzipBytes": 1656603
+    },
+    {
+      "name": "VisualWorkshop-C05IygPL.js",
+      "bytes": 11448,
+      "gzipBytes": 3736
+    },
+    {
+      "name": "VisualWorkshop-CrmLuc3i.css",
+      "bytes": 1758,
+      "gzipBytes": 709
+    },
+    {
+      "name": "basis_transcoder-o4Hde_L7.js",
+      "bytes": 57529,
+      "gzipBytes": 15169
+    },
+    {
+      "name": "capture-bench-CfOVsPVD.js",
+      "bytes": 769,
+      "gzipBytes": 375
+    },
+    {
+      "name": "evidence-C5YEvtYd.js",
+      "bytes": 10295,
+      "gzipBytes": 3727
+    },
+    {
+      "name": "extends-Bzj53C2d.js",
+      "bytes": 955417,
+      "gzipBytes": 255967
+    },
+    {
+      "name": "index-CXi4m3rK.js",
+      "bytes": 703835,
+      "gzipBytes": 204404
+    },
+    {
+      "name": "index-CrtMVfzB.js",
+      "bytes": 175633,
+      "gzipBytes": 55566
+    },
+    {
+      "name": "index-DOHbg83S.css",
+      "bytes": 40549,
+      "gzipBytes": 8784
+    },
+    {
+      "name": "index-JPjWEEeX.js",
+      "bytes": 974,
+      "gzipBytes": 478
+    },
+    {
+      "name": "metrics-D78sQWmv.js",
+      "bytes": 839,
+      "gzipBytes": 494
+    },
+    {
+      "name": "navigation-Bb1Dz_ck.js",
+      "bytes": 3374,
+      "gzipBytes": 1499
+    },
+    {
+      "name": "prototype-Bf0rbG2u.css",
+      "bytes": 8315,
+      "gzipBytes": 2157
+    },
+    {
+      "name": "prototype-D5Q8fZ3T.js",
+      "bytes": 34137,
+      "gzipBytes": 11584
+    },
+    {
+      "name": "seed-DvtXdubY.js",
+      "bytes": 1015,
+      "gzipBytes": 606
+    },
+    {
+      "name": "useSceneAudio-8lIpp-Z1.js",
+      "bytes": 295,
+      "gzipBytes": 238
+    }
+  ]
+}

@@ -2,8 +2,13 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Detailed } from '@react-three/drei';
 import { Object3D, type Group, type InstancedMesh } from 'three';
+import { StaticInstances, type InstanceTransform } from './StaticInstances';
 import { palette } from '../../config/visual';
 import { useVisuals } from './VisualContext';
+const louvers: readonly InstanceTransform[] = [-0.2, -0.1, 0, 0.1, 0.2].map((y) => ({
+  position: [-0.065, y, 0],
+  rotation: [0, 0, -0.18],
+}));
 /** Shared repeated geometry, two LOD levels and no additional light sources/colliders. */
 export function StationDetails({
   length = 12,
@@ -34,7 +39,10 @@ export function StationDetails({
         trims.current?.setMatrixAt(i * 2 + j, dummy.matrix);
       }
     });
-    if (trims.current) trims.current.instanceMatrix.needsUpdate = true;
+    if (trims.current) {
+      trims.current.instanceMatrix.needsUpdate = true;
+      trims.current.computeBoundingSphere();
+    }
   }, [positions, width]);
   useFrame((_, dt) => {
     if (!paused && !reducedMotion) phase.current += Math.min(dt, 0.1) * 1.4;
@@ -61,12 +69,10 @@ export function StationDetails({
                   <boxGeometry args={[0.1, 0.56, 0.72]} />
                   <meshStandardMaterial color={palette.ink} />
                 </mesh>
-                {[-0.2, -0.1, 0, 0.1, 0.2].map((y) => (
-                  <mesh key={y} position={[-0.065, y, 0]} rotation={[0, 0, -0.18]}>
-                    <boxGeometry args={[0.08, 0.045, 0.6]} />
-                    <meshStandardMaterial color={palette.wall} />
-                  </mesh>
-                ))}
+                <StaticInstances transforms={louvers}>
+                  <boxGeometry args={[0.08, 0.045, 0.6]} />
+                  <meshStandardMaterial color={palette.wall} />
+                </StaticInstances>
               </group>
               <mesh>
                 <boxGeometry args={[0.1, 0.56, 0.72]} />
