@@ -256,3 +256,13 @@ Artifact lab: chọn **Hồ sơ cổ vật** tại trạm hoặc mở `/#artifac
 9 behavior, Codex local và extraction cargo; xem [contract và phạm vi](docs/ARTIFACT_SYSTEM.md).
 Cân bằng trong `packages/content/src/artifacts.default.json`, rồi chạy
 `pnpm content:artifacts:sync`; `pnpm content:artifacts:check` kiểm tra mirror/schema.
+
+## Performance audit
+
+Xem [báo cáo baseline/before-after](docs/PERFORMANCE_AUDIT.md). Sau `pnpm build`,
+chạy server và client preview, rồi dùng `pnpm perf:audit --phase=local --seconds=30`.
+`pnpm perf:soak --phase=local --rounds=30` đo lifecycle nhiều phiên;
+`pnpm perf:simulation local` đo simulation server riêng. Kết quả ghi vào
+`docs/performance/`. Lệnh pnpm mặc định dùng full Chromium headless mới; luôn kiểm tra renderer trong JSON, dùng `--channel=shell` để lặp chế độ SwiftShader nếu phù hợp môi trường. Benchmark và test/build nên chạy riêng, không đồng thời.
+Bốn graphics presets có sẵn; adaptive resolution là tùy chọn ở thiết lập hiển thị.
+Các mục tiêu 60 FPS desktop / 30 FPS mobile chưa phải kết quả đã đạt.

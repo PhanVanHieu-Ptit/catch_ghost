@@ -63,7 +63,7 @@ it('migrates old preferences safely and persists visual quality and independent 
     cameraShake: false,
   });
   expect(
-    parsePreferences({ quality: 'ultra', cameraShake: 'yes', reducedFlashes: null }),
+    parsePreferences({ quality: 'unknown', cameraShake: 'yes', reducedFlashes: null }),
   ).toMatchObject({ quality: 'medium', cameraShake: false, reducedFlashes: true });
   useUiStore
     .getState()
@@ -106,4 +106,13 @@ it('migrates and clamps gameplay preferences without losing custom keys when ano
     fieldOfView: 95,
     captions: false,
   });
+});
+
+it('persists Ultra and opt-in adaptive resolution without enabling adaptation for old saves', () => {
+  expect(parsePreferences({ quality: 'ultra' })).toMatchObject({
+    quality: 'ultra',
+    adaptiveResolution: false,
+  });
+  useUiStore.getState().setPreferences({ quality: 'ultra', adaptiveResolution: true });
+  expect(useUiStore.getState()).toMatchObject({ quality: 'ultra', adaptiveResolution: true });
 });

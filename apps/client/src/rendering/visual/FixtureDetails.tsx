@@ -1,4 +1,12 @@
+import { StaticInstances, type InstanceTransform } from './StaticInstances';
 import { palette } from '../../config/visual';
+const screws: readonly InstanceTransform[] = [-1, 1].flatMap((x) =>
+  [-1, 1].map((y) => ({ position: [x * 0.32, y * 0.32, -0.51] as const })),
+);
+const knobs: readonly InstanceTransform[] = [-0.2, 0.2].map((x) => ({
+  position: [x, -0.25, -0.51],
+  rotation: [Math.PI / 2, 0, 0],
+}));
 /** Fits within the normalized authored collider; no decorative geometry becomes an interactable. */
 export function FixtureDetails({ kind }: { kind: string }) {
   const device = kind === 'device' || kind === 'door-switch';
@@ -18,12 +26,10 @@ export function FixtureDetails({ kind }: { kind: string }) {
               emissiveIntensity={1.2}
             />
           </mesh>
-          {[-0.2, 0.2].map((x) => (
-            <mesh key={x} position={[x, -0.25, -0.51]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.09, 0.09, 0.04, 6]} />
-              <meshStandardMaterial color={palette.brass} flatShading />
-            </mesh>
-          ))}
+          <StaticInstances transforms={knobs}>
+            <cylinderGeometry args={[0.09, 0.09, 0.04, 6]} />
+            <meshStandardMaterial color={palette.brass} flatShading />
+          </StaticInstances>
         </>
       ) : (
         <>
@@ -37,14 +43,10 @@ export function FixtureDetails({ kind }: { kind: string }) {
           </mesh>
         </>
       )}
-      {[-1, 1].flatMap((x) =>
-        [-1, 1].map((y) => (
-          <mesh key={`${x}${y}`} position={[x * 0.32, y * 0.32, -0.51]}>
-            <boxGeometry args={[0.04, 0.04, 0.025]} />
-            <meshStandardMaterial color={palette.brass} />
-          </mesh>
-        )),
-      )}
+      <StaticInstances transforms={screws}>
+        <boxGeometry args={[0.04, 0.04, 0.025]} />
+        <meshStandardMaterial color={palette.brass} />
+      </StaticInstances>
     </group>
   );
 }

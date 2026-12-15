@@ -47,3 +47,19 @@ manifest/credits và kiểm tra provenance/usage status. CLI kiểm byte tái t�
 GLB parse/COLOR_0/bounds và LOD ranges. Runtime KTX2/Meshopt nằm ở ModelPipeline;
 chưa có batch texture encoder hoặc production model optimizer. Xem
 [contract đầy đủ](../docs/VISUAL_DIRECTION.md).
+
+## Performance
+
+- `performance-audit.mjs`: Chromium production scenes, CDP CPU/heap/WebSocket,
+  opt-in renderer/physics/AI metrics qua `?perf`; `--channel=chromium` để dùng full Chromium headless mới; `--headed=true` để thử có cửa sổ. Luôn xem renderer trong JSON.
+- `performance-soak.mjs`: vào/ra prototype nhiều lần trong cùng trang, GC sau
+  cleanup, theo dõi heap/DOM/listeners/resources; `--snapshots=true` lưu heap
+  snapshots cục bộ trong `/private/tmp`, không commit blob.
+- `apps/server/tools/performance-simulation.mjs`: active authority fixed ticks
+  cho roster 1/4 người, tách AI và snapshot time. Chạy qua `pnpm perf:simulation`.
+- `performance-report.mjs`: tổng hợp raw baseline/render/final JSON vào
+  `docs/PERFORMANCE_AUDIT.md`; chỉ chạy khi các lượt đo cần thiết đã có.
+
+Không có timer GPU thì ghi unavailable; texture byte estimate không phải VRAM.
+Emulation cảm ứng không thay đo mobile thật; chi tiết phương pháp và giới hạn ở
+[báo cáo](../docs/PERFORMANCE_AUDIT.md). Công cụ không đổi rules hoặc nhịp networking.

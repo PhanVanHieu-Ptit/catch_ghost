@@ -1,3 +1,4 @@
+import { parseVisualQuality, qualityLevels } from '../config/visual';
 import { useInputPreferences } from './useInputPreferences';
 import { Component, useCallback, useEffect, useState, type PropsWithChildren } from 'react';
 import { useStore } from 'zustand';
@@ -53,7 +54,8 @@ function Session({
   const quality = useUiStore((s) => s.quality);
   const sensitivity = useUiStore((s) => s.sensitivity);
   const setVisualPreferences = useUiStore((s) => s.setPreferences);
-  const setQuality = (quality: 'low' | 'medium' | 'high') => setVisualPreferences({ quality });
+  const setQuality = (quality: ReturnType<typeof parseVisualQuality>) =>
+    setVisualPreferences({ quality });
   const [lockDenied, setLockDenied] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
   const [thirdPerson, setThirdPerson] = useState(false);
@@ -370,19 +372,13 @@ function Session({
               {t('engineQuality')}
               <select
                 value={quality}
-                onChange={(event) =>
-                  setQuality(
-                    event.target.value === 'low'
-                      ? 'low'
-                      : event.target.value === 'high'
-                        ? 'high'
-                        : 'medium',
-                  )
-                }
+                onChange={(event) => setQuality(parseVisualQuality(event.target.value))}
               >
-                <option value="medium">{t('visualmedium')}</option>
-                <option value="high">{t('engineHigh')}</option>
-                <option value="low">{t('engineLow')}</option>
+                {qualityLevels.map((q) => (
+                  <option key={q} value={q}>
+                    {t(`visual${q}`)}
+                  </option>
+                ))}
               </select>
             </label>
             <label>

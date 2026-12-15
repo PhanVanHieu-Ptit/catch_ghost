@@ -1,3 +1,4 @@
+import { parseVisualQuality, qualityLevels } from '../config/visual';
 import { useState } from 'react';
 import { GameButton, GamePanel } from '@da-hanh/ui';
 import { playerStates, type PlayerState } from '@da-hanh/game-core';
@@ -8,8 +9,16 @@ import { visualTranslate } from '../i18n/visuals';
 import { palette } from '../config/visual';
 import './visuals.css';
 export default function VisualWorkshop({ onExit }: { onExit(): void }) {
-  const { locale, quality, reducedMotion, reducedFlashes, cameraShake, setPreferences, setLocale } =
-    useUiStore();
+  const {
+    locale,
+    quality,
+    reducedMotion,
+    reducedFlashes,
+    cameraShake,
+    adaptiveResolution,
+    setPreferences,
+    setLocale,
+  } = useUiStore();
   const [animation, setAnimation] = useState<PlayerState>('Idle'),
     [paused, setPaused] = useState(false),
     [doorOpen, setDoorOpen] = useState(false),
@@ -57,16 +66,11 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
                 value={quality}
                 onChange={(e) =>
                   setPreferences({
-                    quality:
-                      e.target.value === 'low'
-                        ? 'low'
-                        : e.target.value === 'high'
-                          ? 'high'
-                          : 'medium',
+                    quality: parseVisualQuality(e.target.value),
                   })
                 }
               >
-                {(['low', 'medium', 'high'] as const).map((q) => (
+                {qualityLevels.map((q) => (
                   <option value={q} key={q}>
                     {common(`visual${q}`)}
                   </option>
@@ -109,11 +113,13 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
               />
               {t('door')}
             </label>
-            {(['reducedMotion', 'reducedFlashes', 'cameraShake'] as const).map((key) => (
+            {(
+              ['reducedMotion', 'reducedFlashes', 'cameraShake', 'adaptiveResolution'] as const
+            ).map((key) => (
               <label className="visual-toggle" key={key}>
                 <input
                   type="checkbox"
-                  checked={{ reducedMotion, reducedFlashes, cameraShake }[key]}
+                  checked={{ reducedMotion, reducedFlashes, cameraShake, adaptiveResolution }[key]}
                   onChange={(e) => setPreferences({ [key]: e.target.checked })}
                 />
                 {common(key)}

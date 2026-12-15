@@ -1,0 +1,181 @@
+{
+  "phase": "baseline",
+  "rounds": 8,
+  "scene": "prototype",
+  "quality": "low",
+  "note": "Explicit GC after scene exit. Repeated sessions; not full mission completion. Includes warmup separately.",
+  "samples": [
+    {
+      "round": 0,
+      "warmup": true,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 15921460,
+      "nodes": 862,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 16494172,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 16760056,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 17036124,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 4,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 17200440,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 279,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 5,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 17250120,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 6,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 17317612,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 7,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 17490460,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    },
+    {
+      "round": 8,
+      "warmup": false,
+      "live": {
+        "gpuTimer": "unavailable",
+        "gpuMs": null,
+        "geometries": 51,
+        "textures": 2,
+        "programs": 6,
+        "dpr": 1,
+        "sourceTextureBytesEstimate": 87381.33333333333
+      },
+      "jsHeapBytes": 17925576,
+      "nodes": 863,
+      "documents": 2,
+      "listeners": 278,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "canvases": 0
+    }
+  ],
+  "errors": []
+}

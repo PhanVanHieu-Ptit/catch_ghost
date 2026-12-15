@@ -1,4 +1,5 @@
 import RAPIER from '@dimforge/rapier3d-compat';
+import { audit, auditEnabled } from '../performance/metrics.js';
 import type {
   EnginePhysics,
   EntityDefinition,
@@ -602,6 +603,7 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     return impact;
   }
   step(seconds: number): void {
+    const start = auditEnabled ? performance.now() : 0;
     for (const [id, body] of this.bodies) this.velocities.set(id, body.linvel());
     this.world.timestep = seconds;
     this.world.step(this.events);
@@ -616,6 +618,7 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
       for (const id of [a, b])
         if (this.cargo.has(id)) this.impacts.set(id, Math.max(this.impacts.get(id) ?? 0, speed));
     });
+    if (auditEnabled) audit.record('physicsStepMs', performance.now() - start);
   }
   debug() {
     return this.world.debugRender();

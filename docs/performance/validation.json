@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "command": "pnpm lint",
+      "result": "Pass",
+      "note": "ESLint 0 warnings; module/dependency boundaries pass."
+    },
+    {
+      "command": "pnpm typecheck",
+      "result": "Pass",
+      "note": "Strict workspace và tools/e2e TypeScript."
+    },
+    {
+      "command": "pnpm format:check",
+      "result": "Pass",
+      "note": "Định dạng toàn repository."
+    },
+    {
+      "command": "pnpm test",
+      "result": "527 pass, 7 skipped; asset/tool tests pass",
+      "note": "7 PostgreSQL tests không có database cấu hình; không báo DB pass."
+    },
+    {
+      "command": "pnpm build",
+      "result": "Pass",
+      "note": "Vite còn cảnh báo chunk >500 kB; lớn nhất Rapier WASM-bearing ~4.33 MB, không giấu cảnh báo."
+    },
+    {
+      "command": "Playwright: engine/map/multiplayer/audio/base/visual/performance, --workers=1",
+      "result": "Lượt đầu 27 pass, 1 skipped, 1 test thất bại",
+      "note": "Test mới so Y tuyệt đối gặp Rapier settling 1 cm. Engine native pointer lock skip khi trình duyệt từ chối; fallback vẫn test."
+    },
+    {
+      "command": "Playwright: base-system + performance, sau sửa test/pause và build mới",
+      "result": "7 pass",
+      "note": "Giữ X/Z đúng nguyên giá trị, Y cho phép lệch <3 cm; kiểm tra world không reset, collider 24, lazy bloom và prefs thật."
+    },
+    {
+      "command": "Playwright: performance.spec.ts, bản build cuối",
+      "result": "3 pass",
+      "note": "Bổ sung regression HUD drawCalls >0 trong ?perf; preset giữ world và lazy bloom đều pass."
+    }
+  ],
+  "notes": [
+    "Tổng hợp các ca unique: 29 pass và 1 pointer-lock skipped. Đây là kết quả của lượt rộng cùng lượt kiểm tra lại có phạm vi, không gọi lượt đầu toàn pass. Không đổi physics để làm test qua.",
+    "BaseScene memo nhận paused rõ ràng từ UI để bụi/quạt dừng khi pause/mở console; kiểm tra lại 5 ca căn cứ trên build cuối. Lượt đo final-base-pause.json xác nhận lại steady scene sau thay đổi này.",
+    "Đã xem ảnh căn cứ và kiểm tra đường dẫn báo cáo, JSON, định dạng và git diff --check. Không thêm dependency, asset, dịch vụ, DB giả hoặc thay gameplay contract.",
+    "Bổ sung giữ drawCalls của HUD prototype đúng trong chế độ audit: lấy số hoàn tất frame trước, thay vì đọc counter vừa reset. metrics unit tests pass; performance E2E xác nhận lại trên bản build cuối."
+  ]
+}

@@ -1,3 +1,4 @@
+import { parseVisualQuality, qualityLevels } from '../config/visual';
 import { experienceTranslate } from '@/i18n/experience';
 import { inputActions, rebindKeys } from '@/config/controls';
 import { AudioMixer } from './AudioMixer';
@@ -87,21 +88,24 @@ export function SettingsScreen({
                   value={state.quality}
                   onChange={(e) =>
                     state.setPreferences({
-                      quality:
-                        e.target.value === 'low'
-                          ? 'low'
-                          : e.target.value === 'high'
-                            ? 'high'
-                            : 'medium',
+                      quality: parseVisualQuality(e.target.value),
                     })
                   }
                 >
-                  {(['low', 'medium', 'high'] as const).map((q) => (
+                  {qualityLevels.map((q) => (
                     <option key={q} value={q}>
                       {t(`visual${q}`)}
                     </option>
                   ))}
                 </select>
+              </label>
+              <label className="setting-row">
+                <strong>{t('adaptiveResolution')}</strong>
+                <input
+                  type="checkbox"
+                  checked={state.adaptiveResolution}
+                  onChange={(e) => state.setPreferences({ adaptiveResolution: e.target.checked })}
+                />
               </label>
               <label className="setting-row">
                 <span>

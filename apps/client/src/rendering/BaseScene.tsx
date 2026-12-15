@@ -2,7 +2,7 @@ import { StationDetails } from './visual/StationDetails';
 import { Dust } from './visual/SignalEffects';
 import { GltfFixture } from './visual/GltfFixture';
 import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
-import { useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html, PerspectiveCamera } from '@react-three/drei';
 import { baseCatalog } from '@da-hanh/content';
@@ -18,6 +18,7 @@ interface Props {
   locale: Locale;
   reducedMotion: boolean;
   thirdPerson: boolean;
+  paused: boolean;
   onFailure(): void;
 }
 function World({
@@ -26,6 +27,7 @@ function World({
   locale,
   reducedMotion,
   thirdPerson,
+  paused,
   onFailure,
   fieldOfView,
 }: Props) {
@@ -78,8 +80,8 @@ function World({
       />
       <PerspectiveCamera makeDefault fov={fieldOfView} near={0.05} far={65} />
       <Atmosphere far={55} />
-      <StationDetails length={22} width={15} z={-7} paused={s.loop.paused} />
-      <Dust paused={s.loop.paused} />
+      <StationDetails length={22} width={15} z={-7} paused={paused} />
+      <Dust paused={paused} />
       <GltfFixture position={[2, 1.1, -1]} />
       {[...s.registry.entities.values()]
         .filter(
@@ -184,7 +186,7 @@ function World({
     </>
   );
 }
-export function BaseScene(props: Props) {
+export const BaseScene = memo(function BaseScene(props: Props) {
   return (
     <ArtCanvas
       aria-label="3D"
@@ -193,4 +195,4 @@ export function BaseScene(props: Props) {
       <World {...props} />
     </ArtCanvas>
   );
-}
+});

@@ -278,3 +278,11 @@ phân biệt placeholder và decoder phần mềm. Chưa nghiệm thu art produc
 mọi loài/map, baked GI toàn cảnh, texture authoring/compression batch hoặc QA
 GPU/thiết bị thật. Không đánh dấu milestone gameplay/co-op hoàn tất vì nâng
 cấp presentation này.
+
+## Performance audit — 15/12/2026
+
+[Performance audit](PERFORMANCE_AUDIT.md) bổ sung baseline và số đo sau từng nhóm
+render/quality, presets Low/Medium/High/Ultra và adaptive DPR tùy chọn.
+Có số đo Chromium SwiftShader và native Metal trên Apple M4; touch là emulation, chưa nghiệm thu
+60 FPS GPU desktop / 30 FPS thiết bị mobile thật hoặc memory plateau qua mission đầy đủ.
+Raw số đo và cách tái hiện ở `docs/performance/`; không thay gameplay/authority.

@@ -1,9 +1,18 @@
-import { useEffect, useState, type PropsWithChildren } from 'react';
+import { useEffect, useMemo, useState, type PropsWithChildren } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { useUiStore } from '../ui/store';
 import { VisualContext } from '../rendering/visual/VisualContext';
 import { resolveVisuals } from '../config/visual';
 export function VisualPreferences({ children }: PropsWithChildren) {
-  const { quality, reducedMotion, reducedFlashes, cameraShake } = useUiStore();
+  const { quality, reducedMotion, reducedFlashes, cameraShake, adaptiveResolution } = useUiStore(
+    useShallow((s) => ({
+      quality: s.quality,
+      adaptiveResolution: s.adaptiveResolution,
+      reducedMotion: s.reducedMotion,
+      reducedFlashes: s.reducedFlashes,
+      cameraShake: s.cameraShake,
+    })),
+  );
   const [systemReduced, setSystemReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -17,11 +26,13 @@ export function VisualPreferences({ children }: PropsWithChildren) {
     document.documentElement.dataset.flashes = reducedFlashes ? 'reduced' : 'normal';
     document.documentElement.dataset.motion = reducedMotion || systemReduced ? 'reduced' : 'system';
   }, [reducedFlashes, reducedMotion, systemReduced]);
-  return (
-    <VisualContext
-      value={resolveVisuals({ quality, reducedMotion, reducedFlashes, cameraShake }, systemReduced)}
-    >
-      {children}
-    </VisualContext>
+  const value = useMemo(
+    () =>
+      resolveVisuals(
+        { quality, reducedMotion, reducedFlashes, cameraShake, adaptiveResolution },
+        systemReduced,
+      ),
+    [quality, reducedMotion, reducedFlashes, cameraShake, adaptiveResolution, systemReduced],
   );
+  return <VisualContext value={value}>{children}</VisualContext>;
 }

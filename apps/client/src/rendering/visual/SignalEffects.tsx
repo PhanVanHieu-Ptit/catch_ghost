@@ -1,30 +1,56 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Object3D, type Group, type InstancedMesh, type Mesh } from 'three';
+import {
+  Sphere,
+  Vector3,
+  DynamicDrawUsage,
+  Object3D,
+  type Group,
+  type InstancedMesh,
+  type Mesh,
+} from 'three';
 import { palette } from '../../config/visual';
 import { useVisuals } from './VisualContext';
 export function Dust({ paused = false }: { paused?: boolean }) {
   const { budget, reducedMotion } = useVisuals();
   const mesh = useRef<InstancedMesh>(null),
     time = useRef(0);
+  const dirty = useRef(true);
   const dummy = useMemo(() => new Object3D(), []);
+  const bounds = useMemo(() => new Sphere(new Vector3(0, 1.6, -3), 9), []);
+  const seeds = useMemo(
+    () =>
+      Array.from({ length: budget.particles }, (_, i) => ({
+        x: Math.sin(i * 127.1) * 3.2,
+        z: Math.cos(i * 311.7) * 8 - 3,
+        phase: i * 0.618,
+        scale: 0.008 + (i % 3) * 0.004,
+      })),
+    [budget.particles],
+  );
+  useLayoutEffect(() => {
+    dirty.current = true;
+    mesh.current?.instanceMatrix.setUsage(DynamicDrawUsage);
+  }, [paused, reducedMotion, budget.particles]);
   useFrame((_, dt) => {
-    if (!mesh.current) return;
+    if (!mesh.current || ((paused || reducedMotion) && !dirty.current)) return;
+    dirty.current = false;
     if (!paused && !reducedMotion) time.current += Math.min(dt, 0.1);
     for (let i = 0; i < budget.particles; i++) {
-      dummy.position.set(
-        Math.sin(i * 127.1) * 3.2,
-        0.3 + ((i * 0.618 + time.current * 0.025) % 1) * 2.6,
-        Math.cos(i * 311.7) * 8 - 3,
-      );
-      dummy.scale.setScalar(0.008 + (i % 3) * 0.004);
+      const seed = seeds[i]!;
+      dummy.position.set(seed.x, 0.3 + ((seed.phase + time.current * 0.025) % 1) * 2.6, seed.z);
+      dummy.scale.setScalar(seed.scale);
       dummy.updateMatrix();
       mesh.current.setMatrixAt(i, dummy.matrix);
     }
     mesh.current.instanceMatrix.needsUpdate = true;
   });
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, budget.particles]} frustumCulled={false}>
+    <instancedMesh
+      ref={mesh}
+      args={[undefined, undefined, budget.particles]}
+      boundingSphere={bounds}
+    >
       <octahedronGeometry args={[1, 0]} />
       <meshBasicMaterial color={palette.brass} transparent opacity={0.28} depthWrite={false} />
     </instancedMesh>
@@ -47,12 +73,20 @@ export function SignalEffect({
     motes = useRef<InstancedMesh>(null),
     ring = useRef<Mesh>(null),
     time = useRef(0);
+  const dirty = useRef(true);
   const dummy = useMemo(() => new Object3D(), []);
   const count = Math.floor(budget.particles / 4);
+  const bounds = useMemo(() => new Sphere(new Vector3(0, 0.8, 0), 1.6), []);
+  useLayoutEffect(() => {
+    dirty.current = true;
+    motes.current?.instanceMatrix.setUsage(DynamicDrawUsage);
+  }, [paused, reducedMotion, reducedFlashes, kind, count]);
   useLayoutEffect(() => {
     if (root.current) root.current.position.set(...position);
   }, [position]);
   useFrame((_, dt) => {
+    if ((paused || reducedMotion) && !dirty.current) return;
+    dirty.current = false;
     if (!paused && !reducedMotion) time.current += Math.min(dt, 0.1);
     const t = time.current;
     if (ring.current) {
@@ -94,7 +128,7 @@ export function SignalEffect({
         ref={motes}
         args={[undefined, undefined, count]}
         userData={{ bloom: true }}
-        frustumCulled={false}
+        boundingSphere={bounds}
       >
         <octahedronGeometry args={[1]} />
         <meshBasicMaterial

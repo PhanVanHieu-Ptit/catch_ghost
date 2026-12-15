@@ -1,0 +1,157 @@
+{
+  "fromRound": 8,
+  "toRound": 30,
+  "note": "Shallow heap-node differences, not retained-size proof. Names minified in production.",
+  "topGrowth": [
+    {
+      "name": "code: system / InstructionStream",
+      "count": 158,
+      "bytes": 232544
+    },
+    {
+      "name": "code: system / TrustedByteArray",
+      "count": 363,
+      "bytes": 76000
+    },
+    {
+      "name": "native: system / WeakArrayList",
+      "count": 235,
+      "bytes": 41572
+    },
+    {
+      "name": "code: system / ProtectedFixedArray",
+      "count": 138,
+      "bytes": 40980
+    },
+    {
+      "name": "native: PerformanceEventTiming",
+      "count": 105,
+      "bytes": 26880
+    },
+    {
+      "name": "native: blink::NetworkResourcesData::ResourceData",
+      "count": 44,
+      "bytes": 13024
+    },
+    {
+      "name": "code: system / Code",
+      "count": 158,
+      "bytes": 11376
+    },
+    {
+      "name": "native: DOMRectReadOnly",
+      "count": 176,
+      "bytes": 9856
+    },
+    {
+      "name": "native: LargestContentfulPaint",
+      "count": 66,
+      "bytes": 8448
+    },
+    {
+      "name": "native: InteractionContentfulPaint",
+      "count": 66,
+      "bytes": 6864
+    },
+    {
+      "name": "code: system / LoadHandler",
+      "count": 414,
+      "bytes": 6704
+    },
+    {
+      "name": "native: LayoutShift",
+      "count": 44,
+      "bytes": 6688
+    },
+    {
+      "name": "native: blink::ScriptTimingInfo",
+      "count": 44,
+      "bytes": 5984
+    },
+    {
+      "name": "native: TaskAttributionTiming",
+      "count": 44,
+      "bytes": 5280
+    },
+    {
+      "name": "native: PerformanceScriptTiming",
+      "count": 44,
+      "bytes": 5280
+    },
+    {
+      "name": "code: system / TrustedWeakFixedArray",
+      "count": 138,
+      "bytes": 4912
+    },
+    {
+      "name": "native: PerformanceLongTaskTiming",
+      "count": 44,
+      "bytes": 4576
+    },
+    {
+      "name": "object: Object",
+      "count": 144,
+      "bytes": 3888
+    },
+    {
+      "name": "native: PerformanceLongAnimationFrameTiming",
+      "count": 22,
+      "bytes": 3872
+    },
+    {
+      "name": "object shape: system / Map",
+      "count": 90,
+      "bytes": 3600
+    },
+    {
+      "name": "native: LayoutShiftAttribution",
+      "count": 88,
+      "bytes": 3520
+    },
+    {
+      "name": "native: PerformanceResourceTiming",
+      "count": 22,
+      "bytes": 3168
+    },
+    {
+      "name": "code: system / AllocationSite",
+      "count": 176,
+      "bytes": 2816
+    },
+    {
+      "name": "object shape: system / DescriptorArray",
+      "count": 41,
+      "bytes": 2300
+    },
+    {
+      "name": "native: system / ProtectedFixedArray",
+      "count": 138,
+      "bytes": 2056
+    },
+    {
+      "name": "native: blink::HeapHashTableBacking<blink::HashTable<blink::String, blink::KeyValuePair<blink::String, cppgc::internal::BasicMember<blink::NetworkResourcesData::ResourceData, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>, blink::KeyValuePairExtractor, blink::HashMapValueTraits<blink::HashTraits<String>, blink::HashTraits<cppgc::internal::BasicMember<blink::NetworkResourcesData::ResourceData, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>>, blink::HashTraits<String>, blink::HeapAllocator>>",
+      "count": 0,
+      "bytes": 2048
+    },
+    {
+      "name": "native: blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::PerformanceEntry, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>",
+      "count": 0,
+      "bytes": 1432
+    },
+    {
+      "name": "code: system / CodeWrapper",
+      "count": 158,
+      "bytes": 1264
+    },
+    {
+      "name": "native: system / SharedFunctionInfoWrapper",
+      "count": 138,
+      "bytes": 1104
+    },
+    {
+      "name": "native: blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::TaskAttributionTiming, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>",
+      "count": 44,
+      "bytes": 1056
+    }
+  ]
+}

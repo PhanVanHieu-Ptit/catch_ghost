@@ -14,8 +14,12 @@ export function ArtifactEffects({ state }: { state: ArtifactVisualState }) {
   const light = useRef<PointLight>(null),
     decoys = useRef(new Map<number, Mesh>());
   useFrame((_frame, delta) => {
-    const effects = [...state.effects.values()],
-      glow = effects.find((e) => e.behavior.type === 'light');
+    let glow;
+    for (const effect of state.effects.values())
+      if (effect.behavior.type === 'light') {
+        glow = effect;
+        break;
+      }
     if (light.current) {
       light.current.position.copy(state.instance.position);
       const target = glow?.behavior.type === 'light' ? glow.behavior.intensity : 0;
@@ -25,11 +29,18 @@ export function ArtifactEffects({ state }: { state: ArtifactVisualState }) {
         light.current.distance = glow.behavior.radius;
       }
     }
-    const points = effects.filter((e) => e.behavior.type === 'illusion').flatMap((e) => e.points);
-    for (const [i, mesh] of decoys.current) {
-      mesh.visible = Boolean(points[i]);
-      if (points[i]) mesh.position.copy(points[i]!);
+    let index = 0;
+    for (const effect of state.effects.values()) {
+      if (effect.behavior.type !== 'illusion') continue;
+      for (const point of effect.points) {
+        const mesh = decoys.current.get(index++);
+        if (mesh) {
+          mesh.visible = true;
+          mesh.position.copy(point);
+        }
+      }
     }
+    for (const [i, mesh] of decoys.current) if (i >= index) mesh.visible = false;
   });
   return (
     <>

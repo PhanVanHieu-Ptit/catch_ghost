@@ -1,5 +1,6 @@
 import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
-import { Component, type PropsWithChildren } from 'react';
+import { StaticInstances, type InstanceTransform } from './visual/StaticInstances';
+import { Component, useMemo, type PropsWithChildren } from 'react';
 import { Line, OrbitControls } from '@react-three/drei';
 import type { GeneratedMap } from '@da-hanh/shared';
 
@@ -42,6 +43,31 @@ export default function MapPreview({
     const n = map.navigation.nodes.find((n) => n.id === id);
     return n ? [[n.position.x, 0.25, n.position.z] as [number, number, number]] : [];
   });
+  const clusters = useMemo(() => {
+    const groups = new Map<
+      string,
+      { color: string; wireframe: boolean; transforms: InstanceTransform[] }
+    >();
+    for (const c of map.colliders) {
+      const color =
+        c.kind === 'floor'
+          ? c.roomId === selected
+            ? '#406c65'
+            : '#243c40'
+          : c.kind === 'wall'
+            ? '#85a7a1'
+            : '#ba9465';
+      const wireframe = colliders && c.kind !== 'floor';
+      const key = `${c.roomId}/${color}/${wireframe}`;
+      let cluster = groups.get(key);
+      if (!cluster) groups.set(key, (cluster = { color, wireframe, transforms: [] }));
+      cluster.transforms.push({
+        position: [c.position.x, c.position.y, c.position.z],
+        scale: [c.size.x, c.size.y, c.size.z],
+      });
+    }
+    return [...groups.entries()];
+  }, [map, selected, colliders]);
   return (
     <PreviewBoundary message={failureMessage}>
       <ArtCanvas
@@ -55,29 +81,16 @@ export default function MapPreview({
         fallback={<p role="alert">{failureMessage}</p>}
       >
         <Atmosphere far={span * 8} lights={false} />
-        {map.colliders.map((c) => (
-          <mesh
-            castShadow
-            receiveShadow
-            key={c.id}
-            position={[c.position.x, c.position.y, c.position.z]}
-          >
-            <boxGeometry args={[c.size.x, c.size.y, c.size.z]} />
+        {clusters.map(([key, cluster]) => (
+          <StaticInstances key={key} transforms={cluster.transforms} castShadow receiveShadow>
+            <boxGeometry />
             <meshStandardMaterial
-              color={
-                c.kind === 'floor'
-                  ? c.roomId === selected
-                    ? '#406c65'
-                    : '#243c40'
-                  : c.kind === 'wall'
-                    ? '#85a7a1'
-                    : '#ba9465'
-              }
+              color={cluster.color}
+              wireframe={cluster.wireframe}
               flatShading
               roughness={0.95}
-              wireframe={colliders && c.kind !== 'floor'}
             />
-          </mesh>
+          </StaticInstances>
         ))}
         {navigation &&
           map.navigation.edges.map((e, i) => {

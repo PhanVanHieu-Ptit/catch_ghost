@@ -1,0 +1,307 @@
+{
+  "phase": "validated-build",
+  "generatedAt": "2026-12-15T15:35:13.518Z",
+  "note": "Bundle inventory of the final validated build; no new timing measurement.",
+  "bundle": [
+    {
+      "name": "AnomalyHud-D0l_kuu7.css",
+      "bytes": 1293,
+      "gzipBytes": 547
+    },
+    {
+      "name": "AnomalyHud-Da2Pj36B.js",
+      "bytes": 5812,
+      "gzipBytes": 2362
+    },
+    {
+      "name": "AnomalyLab-DgGOldVy.js",
+      "bytes": 11893,
+      "gzipBytes": 3997
+    },
+    {
+      "name": "ArtifactLab-CamLf6Pg.js",
+      "bytes": 2702,
+      "gzipBytes": 1193
+    },
+    {
+      "name": "BaseHub-CUmI_vLd.js",
+      "bytes": 27313,
+      "gzipBytes": 9385
+    },
+    {
+      "name": "BaseHub-Djekwz-Y.css",
+      "bytes": 3395,
+      "gzipBytes": 1144
+    },
+    {
+      "name": "CaptureLab-DVoeq-r5.css",
+      "bytes": 6951,
+      "gzipBytes": 2036
+    },
+    {
+      "name": "CaptureLab-Dw5F6eWX.js",
+      "bytes": 16369,
+      "gzipBytes": 5176
+    },
+    {
+      "name": "CharacterRig-DglCcCvy.js",
+      "bytes": 6822,
+      "gzipBytes": 2194
+    },
+    {
+      "name": "CharacterScreen-Bu2ljllU.js",
+      "bytes": 17644,
+      "gzipBytes": 6296
+    },
+    {
+      "name": "CharacterScreen-Du8xBOpc.css",
+      "bytes": 5680,
+      "gzipBytes": 1478
+    },
+    {
+      "name": "EconomyController-C8nivKDt.js",
+      "bytes": 10285,
+      "gzipBytes": 3633
+    },
+    {
+      "name": "EconomyScreen-8g_FcQF7.js",
+      "bytes": 6753,
+      "gzipBytes": 2472
+    },
+    {
+      "name": "EconomyScreen-DIf9h-mR.css",
+      "bytes": 2206,
+      "gzipBytes": 800
+    },
+    {
+      "name": "FixtureDetails-DoyCtV3x.js",
+      "bytes": 1356,
+      "gzipBytes": 543
+    },
+    {
+      "name": "GameplayAudio-Dl5DuGiB.js",
+      "bytes": 3253,
+      "gzipBytes": 1346
+    },
+    {
+      "name": "GhostLab-ALgRobeP.js",
+      "bytes": 39070,
+      "gzipBytes": 12024
+    },
+    {
+      "name": "GhostLab-C2WVZkae.css",
+      "bytes": 2122,
+      "gzipBytes": 725
+    },
+    {
+      "name": "GhostScene-CrUT-8kr.js",
+      "bytes": 2929,
+      "gzipBytes": 1202
+    },
+    {
+      "name": "GltfFixture-BJsWZHFK.js",
+      "bytes": 135835,
+      "gzipBytes": 47042
+    },
+    {
+      "name": "HudScreen--mVr7m_h.js",
+      "bytes": 1912,
+      "gzipBytes": 744
+    },
+    {
+      "name": "InventoryPanel-e5RkBn_q.js",
+      "bytes": 30883,
+      "gzipBytes": 10580
+    },
+    {
+      "name": "InventoryPanel-jEljYDZ0.css",
+      "bytes": 3587,
+      "gzipBytes": 1012
+    },
+    {
+      "name": "Line-BPAeTFOB.js",
+      "bytes": 19899,
+      "gzipBytes": 6118
+    },
+    {
+      "name": "MapDebugViewer-AWSaTwlU.css",
+      "bytes": 3738,
+      "gzipBytes": 1142
+    },
+    {
+      "name": "MapDebugViewer-B08w58zZ.js",
+      "bytes": 20030,
+      "gzipBytes": 7256
+    },
+    {
+      "name": "MapPreview-BSBgupyE.js",
+      "bytes": 2499,
+      "gzipBytes": 1242
+    },
+    {
+      "name": "MissionOperations-CPCsZDpr.js",
+      "bytes": 60000,
+      "gzipBytes": 18228
+    },
+    {
+      "name": "MissionOperations-dFjtc8BT.css",
+      "bytes": 2627,
+      "gzipBytes": 872
+    },
+    {
+      "name": "MultiplayerLobby-9ss1EyxD.js",
+      "bytes": 46910,
+      "gzipBytes": 15653
+    },
+    {
+      "name": "MultiplayerLobby-Bc1hTdQg.css",
+      "bytes": 2432,
+      "gzipBytes": 870
+    },
+    {
+      "name": "OrbitControls-D2RkIqT0.js",
+      "bytes": 15541,
+      "gzipBytes": 4773
+    },
+    {
+      "name": "PlayerAnimations-MJqQM6aK.js",
+      "bytes": 8089,
+      "gzipBytes": 2973
+    },
+    {
+      "name": "PrototypeGame-B7KFWfve.js",
+      "bytes": 15062,
+      "gzipBytes": 4596
+    },
+    {
+      "name": "PrototypeGame-DlZtp2E2.css",
+      "bytes": 1538,
+      "gzipBytes": 608
+    },
+    {
+      "name": "SelectiveBloom-CTNlEnSO.js",
+      "bytes": 20813,
+      "gzipBytes": 5271
+    },
+    {
+      "name": "SessionSettings-moCyAqTL.js",
+      "bytes": 849,
+      "gzipBytes": 490
+    },
+    {
+      "name": "SpiritModel-dL4ncGpe.js",
+      "bytes": 2253,
+      "gzipBytes": 939
+    },
+    {
+      "name": "StaticInstances-kF54LGES.js",
+      "bytes": 606,
+      "gzipBytes": 393
+    },
+    {
+      "name": "StoryOperations-CHEOv2A0.css",
+      "bytes": 604,
+      "gzipBytes": 322
+    },
+    {
+      "name": "StoryOperations-PWaliJkm.js",
+      "bytes": 7373,
+      "gzipBytes": 2498
+    },
+    {
+      "name": "Tutorial-e5FwgNcB.js",
+      "bytes": 10415,
+      "gzipBytes": 4110
+    },
+    {
+      "name": "VirtualJoystick-BvMEPUAi.js",
+      "bytes": 35463,
+      "gzipBytes": 11335
+    },
+    {
+      "name": "VisualWorkshop-B19NbGsA.js",
+      "bytes": 11528,
+      "gzipBytes": 3776
+    },
+    {
+      "name": "VisualWorkshop-CrmLuc3i.css",
+      "bytes": 1758,
+      "gzipBytes": 709
+    },
+    {
+      "name": "basis_transcoder-o4Hde_L7.js",
+      "bytes": 57529,
+      "gzipBytes": 15169
+    },
+    {
+      "name": "capture-bench-CfOVsPVD.js",
+      "bytes": 769,
+      "gzipBytes": 375
+    },
+    {
+      "name": "evidence-C5YEvtYd.js",
+      "bytes": 10295,
+      "gzipBytes": 3727
+    },
+    {
+      "name": "extends-DOMxvZsP.js",
+      "bytes": 937104,
+      "gzipBytes": 251971
+    },
+    {
+      "name": "index-BnC8BscZ.js",
+      "bytes": 175633,
+      "gzipBytes": 55566
+    },
+    {
+      "name": "index-DMUkAcfe.js",
+      "bytes": 705582,
+      "gzipBytes": 204944
+    },
+    {
+      "name": "index-DOHbg83S.css",
+      "bytes": 40549,
+      "gzipBytes": 8784
+    },
+    {
+      "name": "index-_bJKtbD3.js",
+      "bytes": 974,
+      "gzipBytes": 476
+    },
+    {
+      "name": "metrics-BwvLQtQu.js",
+      "bytes": 883,
+      "gzipBytes": 511
+    },
+    {
+      "name": "navigation-Bb1Dz_ck.js",
+      "bytes": 3374,
+      "gzipBytes": 1499
+    },
+    {
+      "name": "physics-rapier-OnF19VgH.js",
+      "bytes": 4334395,
+      "gzipBytes": 1644491
+    },
+    {
+      "name": "prototype-Bf0rbG2u.css",
+      "bytes": 8315,
+      "gzipBytes": 2157
+    },
+    {
+      "name": "prototype-CUpmp2gi.js",
+      "bytes": 34374,
+      "gzipBytes": 11669
+    },
+    {
+      "name": "seed-CKUEek3p.js",
+      "bytes": 1015,
+      "gzipBytes": 605
+    },
+    {
+      "name": "useSceneAudio-GPIVclw_.js",
+      "bytes": 295,
+      "gzipBytes": 236
+    }
+  ]
+}

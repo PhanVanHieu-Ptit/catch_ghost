@@ -30,9 +30,24 @@ export const qualityPresets = {
     contactShadows: true,
     lod: 1.35,
   },
+  ultra: {
+    dpr: 2,
+    shadows: true,
+    shadowMap: 4096,
+    bloom: true,
+    particles: 192,
+    lights: 3,
+    contactShadows: true,
+    lod: 1.65,
+  },
 } as const;
 export type VisualQuality = keyof typeof qualityPresets;
+export const qualityLevels = ['low', 'medium', 'high', 'ultra'] as const;
+export function parseVisualQuality(value: unknown): VisualQuality {
+  return qualityLevels.includes(value as VisualQuality) ? (value as VisualQuality) : 'medium';
+}
 export interface VisualPreferences {
+  adaptiveResolution: boolean;
   quality: VisualQuality;
   reducedMotion: boolean;
   reducedFlashes: boolean;
@@ -40,6 +55,7 @@ export interface VisualPreferences {
 }
 export const visualDefaults: VisualPreferences = {
   quality: 'medium',
+  adaptiveResolution: false,
   reducedMotion: false,
   reducedFlashes: true,
   cameraShake: false,

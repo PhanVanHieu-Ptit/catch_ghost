@@ -1,7 +1,7 @@
 import { parseBindings } from '../config/controls.js';
 import { defaultBindings, type Bindings } from '../config/controls.js';
 import { audioDefaults, parseAudioVolumes, type AudioVolumes } from '../audio/config.js';
-import { visualDefaults, type VisualPreferences } from '../config/visual.js';
+import { parseVisualQuality, visualDefaults, type VisualPreferences } from '../config/visual.js';
 import { create } from 'zustand';
 import type { Locale } from '@da-hanh/shared';
 export type ConnectionStatus = 'idle' | 'checking' | 'online' | 'offline';
@@ -55,7 +55,8 @@ export function parsePreferences(value: unknown): Preferences {
         : 70,
     relaxed: data.relaxed === true,
     audioVolumes: parseAudioVolumes(data.audioVolumes),
-    quality: data.quality === 'low' || data.quality === 'high' ? data.quality : 'medium',
+    quality: parseVisualQuality(data.quality),
+    adaptiveResolution: data.adaptiveResolution === true,
     reducedFlashes: data.reducedFlashes !== false,
     cameraShake: data.cameraShake === true,
     locale: data.locale === 'en' ? 'en' : 'vi',
