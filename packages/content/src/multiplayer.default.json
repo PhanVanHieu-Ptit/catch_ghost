@@ -46,5 +46,16 @@
     "launchRetrySeconds": 5,
     "doorLeaseSeconds": 4,
     "doorReopenGrace": 2
+  },
+  "safety": {
+    "communicationDefault": "off",
+    "discoverableDefault": false,
+    "reportRetentionDays": 7,
+    "maxReports": 10000,
+    "reportsPerMinute": 3,
+    "maxSessions": 10000,
+    "maxRelations": 100,
+    "commandBurst": 10,
+    "commandsPerSecond": 2
   }
 }

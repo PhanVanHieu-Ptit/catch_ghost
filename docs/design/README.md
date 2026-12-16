@@ -1,5 +1,14 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Security 16/12/2026:** [Audit và remediation](../SECURITY_REMEDIATION_REPORT.md),
+[threat model](../SECURITY_THREAT_MODEL.md), [checklist](../SECURITY_CHECKLIST.md) và
+[privacy/retention](../SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,
+report giới hạn, lobby moderation, default communication off, nickname opt-in,
+account deletion và hardening authority/settlement. Capture/Inventory/Diagnostics
+và standalone `mission` chỉ đăng ký development/test; `nightshift` vẫn settlement
+trong bộ nhớ. Chưa nghiệm thu public production, durable co-op hoặc M1/M2/M3.
+
+
 **Runtime 15/12/2026 — UX & tutorial:** [Rà soát 12 màn và user journeys](../UX_REVIEW.md)
 ghi tutorial tương tác tám bài có skip/replay/checkpoint, điều khiển lưu, Settings
 trong phiên, VI/EN và cải thiện mobile/recovery. Kiểm chứng bằng automation và

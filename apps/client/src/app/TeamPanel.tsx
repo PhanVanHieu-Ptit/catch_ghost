@@ -39,7 +39,7 @@ export function TeamPanel({
     member = team.members[id];
   if (!me || !member) return null;
   const live = !s.manifest && ['Playing', 'Extracting'].includes(state.phase);
-  const canSignal = live && me.connected && ['Active', 'Downed'].includes(me.status);
+  const canSignal = receive && live && me.connected && ['Active', 'Downed'].includes(me.status);
   const active = live && me.connected && me.status === 'Active';
   const targets = s.actors.filter(
     (a) => a.connected && a.status === 'Active' && (a.id !== id || member.role === 'scout'),
@@ -102,7 +102,7 @@ export function TeamPanel({
           ))}
         </div>
       </fieldset>
-      <fieldset disabled={!active}>
+      <fieldset disabled={!active || !receive}>
         <legend>{t('emotes')}</legend>
         <div className="multiplayer-actions">
           {teamEmotes.map((emote) => (

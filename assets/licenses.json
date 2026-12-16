@@ -487,6 +487,21 @@
       "createdOrAcquiredOn": "2026-12-15",
       "provenanceNotes": "Isolated tutorial fixtures and prototype UX, not approved new canon or user-tested balance.",
       "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-safety-interface-001",
+      "paths": ["apps/client/src/app/SafetyPanel.tsx", "apps/client/src/i18n/safety.ts"],
+      "kind": "original-bilingual-interface-and-text",
+      "title": "Station 13 guest safety and privacy controls",
+      "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#safety-and-privacy--dh-des-safety-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#safety-and-privacy--dh-des-safety-001",
+      "attribution": "",
+      "modifications": "Original VI/EN safety, moderation, privacy, retention and deletion copy; existing HTML controls and internal design tokens reused.",
+      "createdOrAcquiredOn": "2026-12-16",
+      "provenanceNotes": "No external media, icons, recordings, fonts or other game IP imported. Technical controls for the existing guest prototype.",
+      "status": "prototype-in-use"
     }
   ]
 }

@@ -24,6 +24,7 @@ export default defineConfig({
         HOST: '127.0.0.1',
         PORT: serverPort,
         NODE_ENV: 'test',
+        ALLOWED_ORIGINS: `http://127.0.0.1:${clientPort}`,
         ...(process.env.ECONOMY_E2E_DATABASE_URL
           ? { DATABASE_URL: process.env.ECONOMY_E2E_DATABASE_URL }
           : {}),

@@ -7,6 +7,7 @@ import { localEconomy, OnlineEconomyController } from '../runtime/EconomyControl
 import { useUiStore } from '../ui/store';
 import { economyTranslate, type EconomyCopyKey } from '../i18n/economy';
 import './economy.css';
+import { safetyTranslate } from '@/i18n/safety';
 
 export default function EconomyScreen({
   onExit,
@@ -27,6 +28,8 @@ export default function EconomyScreen({
   const [quantity, setQuantity] = useState(1),
     [raw, setRaw] = useState('');
   const [busy, setBusy] = useState(false);
+  const [deletion, setDeletion] = useState('');
+  const safety = (key: Parameters<typeof safetyTranslate>[1]) => safetyTranslate(locale, key);
   useEffect(() => {
     online.activate();
     void localEconomy.load();
@@ -296,6 +299,28 @@ export default function EconomyScreen({
             </small>
           </section>
         </>
+      )}
+      {mode === 'online' && (
+        <section className="economy-card" aria-label={safety('deleteAccount')}>
+          <h2>{safety('deleteAccount')}</h2>
+          <p>{safety('accountRetention')}</p>
+          <p>{safety('deleteHint')}</p>
+          <label>
+            {safety('confirmation')}
+            <input
+              autoComplete="off"
+              value={deletion}
+              onChange={(e) => setDeletion(e.target.value)}
+            />
+          </label>
+          <button
+            disabled={!remote.connected || remote.pending || deletion !== 'DELETE'}
+            onClick={() => online.deleteAccount(deletion)}
+          >
+            {safety('deleteAccount')}
+          </button>
+          {remote.deleted && <p role="status">{safety('deleted')}</p>}
+        </section>
       )}
       {mode === 'solo' && (
         <details className="economy-card">

@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-16",
+  "source": "pnpm audit --json; npm advisory database",
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 3,
+      "moderate": 9,
+      "high": 3,
+      "critical": 1
+    },
+    "dependencies": 441,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 441
+  },
+  "advisories": [
+    {
+      "package": "vite",
+      "severity": "moderate",
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "affected": ">=7.0.0 <=7.3.1",
+      "patched": ">=7.3.2",
+      "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9"
+    },
+    {
+      "package": "vite",
+      "severity": "high",
+      "id": "GHSA-v2wj-q39q-566r",
+      "affected": ">=7.1.0 <=7.3.1",
+      "patched": ">=7.3.2",
+      "url": "https://github.com/advisories/GHSA-v2wj-q39q-566r"
+    },
+    {
+      "package": "vite",
+      "severity": "high",
+      "id": "GHSA-p9ff-h696-f583",
+      "affected": ">=7.0.0 <=7.3.1",
+      "patched": ">=7.3.2",
+      "url": "https://github.com/advisories/GHSA-p9ff-h696-f583"
+    },
+    {
+      "package": "esbuild",
+      "severity": "low",
+      "id": "GHSA-g7r4-m6w7-qqqr",
+      "affected": ">=0.27.3 <0.28.1",
+      "patched": ">=0.28.1",
+      "url": "https://github.com/advisories/GHSA-g7r4-m6w7-qqqr"
+    },
+    {
+      "package": "vite",
+      "severity": "moderate",
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "affected": ">=7.0.0 <=7.3.4",
+      "patched": ">=7.3.5",
+      "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3"
+    },
+    {
+      "package": "vitest",
+      "severity": "critical",
+      "id": "GHSA-5xrq-8626-4rwp",
+      "affected": ">=4.0.0 <4.1.0",
+      "patched": ">=4.1.0",
+      "url": "https://github.com/advisories/GHSA-5xrq-8626-4rwp"
+    },
+    {
+      "package": "vitest",
+      "severity": "moderate",
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "affected": ">=2.1.0 <4.1.11",
+      "patched": ">=4.1.11",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    {
+      "package": "@vitest/mocker",
+      "severity": "moderate",
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "affected": ">=2.1.0 <4.1.11",
+      "patched": ">=4.1.11",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    {
+      "package": "vite",
+      "severity": "moderate",
+      "id": "GHSA-698v-4r3x-3vcv",
+      "affected": ">=7.0.0 <=7.3.6",
+      "patched": ">=7.3.7",
+      "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv"
+    },
+    {
+      "package": "vite",
+      "severity": "moderate",
+      "id": "GHSA-r825-w8mm-5pxw",
+      "affected": ">=7.0.0 <=7.3.6",
+      "patched": ">=7.3.7",
+      "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw"
+    },
+    {
+      "package": "vite",
+      "severity": "high",
+      "id": "GHSA-587h-7wmj-h5pm",
+      "affected": ">=7.0.0 <=7.3.6",
+      "patched": ">=7.3.7",
+      "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm"
+    },
+    {
+      "package": "vite",
+      "severity": "low",
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "affected": ">=7.0.0 <=7.3.6",
+      "patched": ">=7.3.7",
+      "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw"
+    },
+    {
+      "package": "vite",
+      "severity": "moderate",
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "affected": ">=7.0.0 <=7.3.6",
+      "patched": ">=7.3.7",
+      "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22"
+    },
+    {
+      "package": "@vitest/mocker",
+      "severity": "moderate",
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "affected": ">=2.1.0-beta.7 <4.1.12",
+      "patched": ">=4.1.12",
+      "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8"
+    },
+    {
+      "package": "vite",
+      "severity": "moderate",
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "affected": ">=7.0.0 <=7.3.4",
+      "patched": ">=7.3.5",
+      "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff"
+    },
+    {
+      "package": "minimatch",
+      "severity": "low",
+      "id": "GHSA-3924-r96c-gp9w",
+      "affected": ">=11.0.6 <=11.0.9",
+      "patched": ">=11.0.10",
+      "url": "https://github.com/advisories/GHSA-3924-r96c-gp9w"
+    }
+  ]
+}

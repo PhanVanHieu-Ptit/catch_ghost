@@ -27,6 +27,7 @@ import type {
   GhostWorld,
   AnomalyContext,
 } from '@da-hanh/shared';
+import { inputBatchSchema, doorCommandSchema } from '@da-hanh/protocol';
 
 /** World ownership remains with the mission ledger; this adapter adds continuous chamber poses. */
 export class WorldSimulation {
@@ -168,6 +169,7 @@ export class WorldSimulation {
     this.sync();
   }
   input(id: string, batch: InputBatch, activity?: () => void): boolean {
+    if (!inputBatchSchema.safeParse(batch).success) return false;
     const p = this.players.get(id),
       snapshot = this.mission.snapshot();
     if (
@@ -206,6 +208,7 @@ export class WorldSimulation {
     return accepted;
   }
   door(id: string, c: DoorCommand): boolean {
+    if (!doorCommandSchema.safeParse(c).success) return false;
     if (c.sequence <= (this.lastDoor.get(id) ?? 0)) return false;
     this.lastDoor.set(id, c.sequence);
     const p = this.players.get(id),

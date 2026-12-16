@@ -7,6 +7,7 @@ services:
     environment:
       NODE_ENV: development
       HOST: 0.0.0.0
+      CLIENT_DEV_HOST: 0.0.0.0
       PORT: 2567
       LOG_LEVEL: info
       VITE_SERVER_URL: http://localhost:2567

@@ -22,13 +22,24 @@ try {
       throw error;
     }
     await persistence.recoverPending().catch(() => log('error', 'persistence.retry_failed'));
+    await persistence.purgeRetention().catch(() => log('error', 'persistence.retention_failed'));
   }
   const worker = persistence
     ? setInterval(() => {
         void persistence.recoverPending().catch(() => log('error', 'persistence.retry_failed'));
       }, 5000)
     : undefined;
-  const server = createGameServer(env.NODE_ENV !== 'production', persistence);
+  const retentionWorker = persistence
+    ? setInterval(() => {
+        void persistence.purgeRetention().catch(() => log('error', 'persistence.retention_failed'));
+      }, 3600000)
+    : undefined;
+  const server = createGameServer(
+    env.NODE_ENV !== 'production',
+    persistence,
+    undefined,
+    env.ALLOWED_ORIGINS,
+  );
   let stopping = false;
   const shutdown = async (reason: string, failed = false) => {
     if (stopping) return;
@@ -37,6 +48,7 @@ try {
     const deadline = setTimeout(() => process.exit(1), 10_000);
     deadline.unref();
     if (worker) clearInterval(worker);
+    if (retentionWorker) clearInterval(retentionWorker);
     await server.gracefullyShutdown(false);
     await persistence?.close();
     clearTimeout(deadline);
@@ -68,6 +80,6 @@ try {
     await shutdown('listenFailed', true);
   }
 } catch (error) {
-  bootstrapLog('error', 'server.bootstrap_failed', { message: toError(error).message });
+  bootstrapLog('error', 'server.bootstrap_failed', { name: toError(error).name });
   process.exitCode = 1;
 }

@@ -6,6 +6,17 @@ export const multiplayerTuningSchema = z
   .strictObject({
     version: z.literal('multiplayer-1'),
     cooperation: cooperativeTuningSchema,
+    safety: z.strictObject({
+      communicationDefault: z.literal('off'),
+      discoverableDefault: z.literal(false),
+      reportRetentionDays: z.number().int().min(1).max(7),
+      maxReports: z.number().int().min(1).max(10000),
+      reportsPerMinute: z.number().int().min(1).max(10),
+      maxSessions: z.number().int().min(1).max(10000),
+      maxRelations: z.number().int().min(1).max(100),
+      commandBurst: z.number().int().min(1).max(10),
+      commandsPerSecond: z.number().positive().max(2),
+    }),
     fixedStepHz: z.number().int().min(10).max(60),
     snapshotHz: z.number().int().min(1).max(20),
     inputHz: z.number().int().min(5).max(30),

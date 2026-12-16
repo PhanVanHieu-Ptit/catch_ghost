@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@colyseus/sdk": "0.18.10",
     "@da-hanh/content": "workspace:*",
     "@da-hanh/game-core": "workspace:*",
     "@da-hanh/protocol": "workspace:*",
@@ -22,14 +23,13 @@
     "react-dom": "^19.2.0",
     "three": "0.187.0",
     "zod": "^4.3.6",
-    "zustand": "^5.0.9",
-    "@colyseus/sdk": "0.18.10"
+    "zustand": "^5.0.9"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/three": "0.187.0",
     "@vitejs/plugin-react": "^5.1.2",
-    "vite": "7.3.1"
+    "vite": "7.3.7"
   }
 }

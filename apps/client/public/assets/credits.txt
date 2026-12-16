@@ -136,3 +136,9 @@ Codex, created for the Dạ Hành project at the project owner’s request
 Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#interactive-training--dh-des-ux-002
 prototype-in-use
+
+Station 13 guest safety and privacy controls
+Codex, created for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#safety-and-privacy--dh-des-safety-001
+prototype-in-use

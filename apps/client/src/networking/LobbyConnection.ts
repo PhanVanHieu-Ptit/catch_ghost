@@ -19,11 +19,15 @@ import {
   type MultiplayerServerMessages,
   type PlayerSession,
   type RoomListResponse,
+  type SafetyState,
+  type SafetyCommand,
 } from '@da-hanh/protocol';
 
 type Status =
   'idle' | 'connecting' | 'connected' | 'reconnecting' | 'disconnected' | 'closed' | 'error';
 interface LobbyView {
+  safety: SafetyState;
+  safetyStatus: 'saved' | 'error' | null;
   teamError: TeamReceipt['error'];
   status: Status;
   snapshot: MatchState | null;
@@ -35,6 +39,13 @@ interface LobbyView {
 /** Owns transport, timers and per-tab capabilities. React only consumes snapshots. */
 export class LobbyConnection {
   readonly store = createStore<LobbyView>(() => ({
+    safety: {
+      settings: { communication: 'off', discoverable: false },
+      muted: [],
+      blocked: [],
+      reports: [],
+    },
+    safetyStatus: null,
     teamError: null,
     status: 'idle',
     snapshot: null,
@@ -200,6 +211,8 @@ export class LobbyConnection {
       this.pingPending = null;
     });
     on('team-receipt', (r) => this.store.setState({ teamError: r.error }));
+    on('safety-state', (safety) => this.store.setState({ safety }));
+    on('safety-receipt', (r) => this.store.setState({ safetyStatus: r.ok ? 'saved' : 'error' }));
     on('door-receipt', (r) => {
       if (!r.ok) this.store.setState({ error: 'actionError' });
     });
@@ -299,6 +312,13 @@ export class LobbyConnection {
   team(action: TeamAction): void {
     const s = this.store.getState().snapshot;
     if (s) this.transmit('team-command', { roomId: s.id, sequence: ++this.sequence, action });
+  }
+  safety(action: SafetyCommand['action']): void {
+    const s = this.store.getState().snapshot;
+    if (s) {
+      this.store.setState({ safetyStatus: null });
+      this.transmit('safety-command', { roomId: s.id, sequence: ++this.sequence, action });
+    }
   }
   private stopNetwork(): void {
     if (this.pumpTimer) clearInterval(this.pumpTimer);

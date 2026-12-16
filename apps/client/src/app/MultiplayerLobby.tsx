@@ -17,6 +17,7 @@ import { multiplayerTranslate, type MultiplayerCopyKey } from '@/i18n/multiplaye
 import { MissionSessionView } from './MissionOperations';
 import { MultiplayerWorld } from './MultiplayerWorld';
 import './multiplayer.css';
+import { SafetyPanel } from './SafetyPanel';
 
 export default function MultiplayerLobby({
   serverUrl,
@@ -428,6 +429,7 @@ function LobbySession({ connection, onExit }: { connection: LobbyConnection; onE
               )}
             </div>
           </section>
+          <SafetyPanel connection={connection} state={s} locale={locale} />
           {s.world && <MultiplayerWorld connection={connection} state={s} locale={locale} />}
           {s.mission && (
             <div className="mission-shell">

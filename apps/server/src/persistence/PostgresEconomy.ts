@@ -68,7 +68,7 @@ export class PostgresEconomy {
         throw new Error('Invalid account token');
       const hash = createHash('sha256').update(token).digest('hex');
       const r = await this.pool.query<{ id: string }>(
-        'SELECT id FROM economy_accounts WHERE token_hash=$1',
+        'UPDATE economy_accounts SET updated_at=now() WHERE token_hash=$1 RETURNING id',
         [hash],
       );
       if (!r.rows[0]) throw new Error('Invalid account token');
@@ -156,6 +156,11 @@ export class PostgresEconomy {
   async enterMission(id: string, missionId: string): Promise<void> {
     await this.atomic(async (db) => {
       const row = await this.row(db, id);
+      const pending = await db.query(
+        'SELECT 1 FROM economy_mission_jobs, jsonb_each_text(recipients) r WHERE NOT completed AND r.value=$1 AND mission_id<>$2 LIMIT 1',
+        [id, missionId],
+      );
+      if (pending.rows.length) throw new EconomyFailure('locked');
       if (row.active_mission && row.locked && row.active_mission !== missionId)
         throw new EconomyFailure('locked');
       await db.query(
@@ -182,19 +187,43 @@ export class PostgresEconomy {
     recipients: Record<string, string>,
   ): Promise<MissionReward[]> {
     if (
+      manifest.players.length < 1 ||
+      manifest.players.length > 4 ||
+      new Set(manifest.players.map((p) => p.id)).size !== manifest.players.length ||
       manifest.players.some((p) => !recipients[p.id]) ||
       Object.keys(recipients).some((id) => !manifest.players.some((p) => p.id === id)) ||
       new Set(Object.values(recipients)).size !== manifest.players.length
     )
       throw new EconomyFailure('invalid');
-    await this.pool.query(
-      'INSERT INTO economy_mission_jobs(mission_id,manifest,recipients) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
-      [manifest.missionId, JSON.stringify(manifest), JSON.stringify(recipients)],
-    );
+    await this.atomic(async (db) => {
+      await db.query('SELECT pg_advisory_xact_lock(13132043)');
+      const existing = await db.query<{ same: boolean }>(
+        'SELECT (manifest=$2::jsonb AND recipients=$3::jsonb) AS same FROM economy_mission_jobs WHERE mission_id=$1',
+        [manifest.missionId, JSON.stringify(manifest), JSON.stringify(recipients)],
+      );
+      if (existing.rows[0]) {
+        if (!existing.rows[0].same) throw new EconomyFailure('duplicate');
+        return;
+      }
+      for (const account of Object.values(recipients).sort()) {
+        const row = await this.row(db, account);
+        const save = await this.validSave(db, row);
+        if (
+          row.active_mission !== manifest.missionId &&
+          !save.economy.ledger.some((e) => e.id === `reward:${manifest.missionId}`)
+        )
+          throw new EconomyFailure('invalid');
+      }
+      await db.query(
+        'INSERT INTO economy_mission_jobs(mission_id,manifest,recipients) VALUES ($1,$2,$3)',
+        [manifest.missionId, JSON.stringify(manifest), JSON.stringify(recipients)],
+      );
+    });
     return this.processJob(manifest.missionId);
   }
   private async processJob(missionId: string): Promise<MissionReward[]> {
     return this.atomic(async (db) => {
+      await db.query('SELECT pg_advisory_xact_lock(13132043)');
       const job = await db.query<Job>(
         'SELECT manifest,recipients FROM economy_mission_jobs WHERE mission_id=$1 FOR UPDATE',
         [missionId],
@@ -222,6 +251,62 @@ export class PostgresEconomy {
         missionId,
       ]);
       return rewards;
+    });
+  }
+  /** Delete the guest capability, wallet, backups and all journal copies in one transaction. */
+  async deleteAccount(id: string): Promise<void> {
+    await this.atomic(async (db) => {
+      await db.query('SELECT pg_advisory_xact_lock(13132043)');
+      const row = await this.row(db, id);
+      if (row.active_mission && row.locked) throw new EconomyFailure('locked');
+      const pending = await db.query(
+        'SELECT 1 FROM economy_mission_jobs, jsonb_each_text(recipients) r WHERE NOT completed AND r.value=$1 LIMIT 1',
+        [id],
+      );
+      if (pending.rows.length) throw new EconomyFailure('locked');
+      // Completed manifests contain room actor IDs; discard the whole completed job.
+      // Other participants retain their immutable reward receipt in their own ledgers.
+      await db.query(
+        'DELETE FROM economy_mission_jobs WHERE completed AND EXISTS (SELECT 1 FROM jsonb_each_text(recipients) r WHERE r.value=$1)',
+        [id],
+      );
+      await db.query('DELETE FROM economy_quarantine WHERE account_id=$1', [id]);
+      await db.query('DELETE FROM economy_transactions WHERE account_id=$1', [id]);
+      await db.query('DELETE FROM economy_accounts WHERE id=$1', [id]);
+    });
+  }
+  async purgeRetention(): Promise<void> {
+    await this.pool.query(
+      "DELETE FROM economy_quarantine WHERE created_at < now()-interval '7 days'",
+    );
+    const expired = await this.pool.query<{ id: string }>(
+      "SELECT id FROM economy_accounts WHERE updated_at < now()-interval '180 days' ORDER BY id LIMIT 100",
+    );
+    for (const { id } of expired.rows) {
+      // Recheck inactivity under the same row lock used by authentication and writes.
+      await this.deleteInactiveAccount(id);
+    }
+  }
+  private async deleteInactiveAccount(id: string): Promise<void> {
+    await this.atomic(async (db) => {
+      await db.query('SELECT pg_advisory_xact_lock(13132043)');
+      const r = await db.query(
+        "SELECT id FROM economy_accounts WHERE id=$1 AND updated_at < now()-interval '180 days' AND (active_mission IS NULL OR mission_lock_until < now()) FOR UPDATE",
+        [id],
+      );
+      if (!r.rows.length) return;
+      const pending = await db.query(
+        'SELECT 1 FROM economy_mission_jobs, jsonb_each_text(recipients) r WHERE NOT completed AND r.value=$1 LIMIT 1',
+        [id],
+      );
+      if (pending.rows.length) return;
+      await db.query(
+        'DELETE FROM economy_mission_jobs WHERE completed AND EXISTS (SELECT 1 FROM jsonb_each_text(recipients) r WHERE r.value=$1)',
+        [id],
+      );
+      await db.query('DELETE FROM economy_quarantine WHERE account_id=$1', [id]);
+      await db.query('DELETE FROM economy_transactions WHERE account_id=$1', [id]);
+      await db.query('DELETE FROM economy_accounts WHERE id=$1', [id]);
     });
   }
   async recoverPending(): Promise<void> {

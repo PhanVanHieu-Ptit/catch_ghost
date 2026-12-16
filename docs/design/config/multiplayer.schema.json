@@ -110,6 +110,66 @@
       ],
       "additionalProperties": false
     },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "communicationDefault": {
+          "type": "string",
+          "const": "off"
+        },
+        "discoverableDefault": {
+          "type": "boolean",
+          "const": false
+        },
+        "reportRetentionDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "maxReports": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "reportsPerMinute": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "maxSessions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "maxRelations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "commandBurst": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "commandsPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2
+        }
+      },
+      "required": [
+        "communicationDefault",
+        "discoverableDefault",
+        "reportRetentionDays",
+        "maxReports",
+        "reportsPerMinute",
+        "maxSessions",
+        "maxRelations",
+        "commandBurst",
+        "commandsPerSecond"
+      ],
+      "additionalProperties": false
+    },
     "fixedStepHz": {
       "type": "integer",
       "minimum": 10,
@@ -235,6 +295,7 @@
   "required": [
     "version",
     "cooperation",
+    "safety",
     "fixedStepHz",
     "snapshotHz",
     "inputHz",

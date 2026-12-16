@@ -3,7 +3,7 @@ import { Client, type Room } from '@colyseus/sdk';
 import { CAPTURE_ROOM } from '@da-hanh/protocol';
 import type { CaptureAction, CaptureSnapshot } from '@da-hanh/shared';
 import { createGameServer, listen } from '../server.js';
-const server = createGameServer(false);
+const server = createGameServer(true);
 let endpoint: string;
 beforeAll(async () => {
   await listen(server, 0, '127.0.0.1');

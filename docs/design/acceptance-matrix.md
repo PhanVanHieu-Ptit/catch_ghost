@@ -1,5 +1,23 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Security & fairness runtime — 16/12/2026
+
+Contract: [audit](../SECURITY_REMEDIATION_REPORT.md), [privacy](../SECURITY_PRIVACY.md).
+Safety tuning: `config/multiplayer.default.json` / `multiplayer.schema.json`, sync
+`content:multiplayer:check`. Không đổi reward formula hoặc completion milestone.
+
+| ID | Hành vi | Bằng chứng |
+| --- | --- | --- |
+| SEC-01 | Forged/expired session không auth, live socket/reconnect bị chấm dứt khi TTL hết | SessionManager, SessionExpiry, MultiplayerRoom tests |
+| SEC-02 | HTTP/WS Origin, body/byte/rate bounds; forwarded spoof không tăng quota | HttpBoundary.test.ts |
+| SEC-03 | Movement không nhận client pose/delta; một input/tick; NaN/epoch/replay/ownership/seal giả không grant | CooperativeInteractions + network + room tests |
+| SEC-04 | Reward chỉ authoritative registered roster; manifest/recipient mismatch reject; SQL race/rollback/retry một lần | PostgresEconomy.test.ts |
+| SEC-05 | Communication off/nickname private mặc định; mute/block lọc server; report private với TTL/quota | SafetyService + MultiplayerRoom + security-safety browser tests |
+| SEC-06 | Host kick chỉ lobby; bị kick không reconnect/rejoin cùng identity; block có thể xóa | Room + browser tests |
+| SEC-07 | Xóa economy account cần capability/confirmation; active/pending giữ nguyên; purge và token revocation; solo không mất | PostgreSQL + security-safety.spec.ts |
+| SEC-08 | Public VITE canary bị từ chối, không echo value; advisory/license/asset evidence | ../security/evidence + CI audit/license gates |
+
+
 ## Network synchronization runtime — 11/12/2026
 
 | ID | Hành vi | Bằng chứng |

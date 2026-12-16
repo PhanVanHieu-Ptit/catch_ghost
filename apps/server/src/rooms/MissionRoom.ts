@@ -17,8 +17,6 @@ import type { MissionManifest, MissionReward } from '@da-hanh/shared';
 import type { PostgresEconomy } from '../persistence/PostgresEconomy.js';
 import { missionCommandSchema, missionRoomOptionsSchema } from '@da-hanh/protocol';
 
-// Explicit ephemeral fallback when DATABASE_URL is absent.
-const settlement = new MemoryMissionSettlement();
 export class MissionRoom extends Room {
   override maxClients = 4;
   override maxMessagesPerSecond = 30;
@@ -76,7 +74,7 @@ export class MissionRoom extends Room {
         definitionId,
         ...(run ? { gameMode: run.mode } : {}),
       },
-      this.persistence ? { settle: (m) => this.durableSettle(m) } : settlement,
+      this.persistence ? { settle: (m) => this.durableSettle(m) } : new MemoryMissionSettlement(),
       new CharacterAuthority(characterCatalog),
     );
     let publish = 0;

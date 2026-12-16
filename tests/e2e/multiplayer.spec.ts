@@ -30,6 +30,12 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
     await expect(page.locator('.multiplayer-roster')).toContainText('Minh');
     await second.getByRole('combobox', { name: 'Role', exact: true }).selectOption('researcher');
     await expect(page.locator('.multiplayer-roster')).toContainText('Researcher');
+    await page
+      .getByRole('checkbox', { name: 'Receive and send preset signals', exact: true })
+      .click();
+    await second
+      .getByRole('checkbox', { name: 'Receive and send preset signals', exact: true })
+      .click();
     await page.getByRole('button', { name: 'Prepare crew' }).click();
     await expect(second.getByRole('button', { name: 'Ready', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Start match', exact: true })).toBeDisabled();
@@ -43,6 +49,17 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
     await expect(page.getByRole('region', { name: 'Operations map', exact: true })).toBeVisible();
     const crew = page.getByRole('region', { name: 'Crew coordination', exact: true });
     const otherCrew = second.getByRole('region', { name: 'Crew coordination', exact: true });
+    const communication = crew.getByRole('checkbox', {
+      name: 'Send and receive preset communications',
+      exact: true,
+    });
+    await communication.click();
+    await expect(communication).not.toBeChecked();
+    await expect(
+      crew.getByRole('group', { name: 'Quick chat', exact: true }).getByRole('button').first(),
+    ).toBeDisabled();
+    await communication.click();
+    await expect(communication).toBeChecked();
     await crew
       .getByRole('group', { name: 'Team pings', exact: true })
       .getByRole('button', { name: 'Danger', exact: true })
@@ -53,9 +70,12 @@ test('two browsers use private invite, ready indicators, frozen match roster, re
       .getByRole('button', { name: 'Follow me', exact: true })
       .click();
     await expect(page.getByTestId('team-feed')).toContainText('Minh · Follow me');
-    await crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }).check();
+    await crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }).click();
     await expect(page.getByTestId('team-feed')).not.toContainText('Minh · Follow me');
-    await crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }).uncheck();
+    await expect(
+      crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }),
+    ).toBeChecked();
+    await crew.getByRole('checkbox', { name: 'Mute signals Minh', exact: true }).click();
     await expect(page.getByTestId('team-feed')).toContainText('Minh · Follow me');
     await expect(page.getByTestId('team-status')).toContainText('Battery');
     await expect(page.getByTestId('network-debug')).toBeVisible();
@@ -110,6 +130,12 @@ test('public room browser refreshes, joins and removes a room after the last del
       .selectOption('public');
     await page.getByRole('button', { name: 'Create room', exact: true }).click();
     await expect(page.getByTestId('invite-code')).toBeVisible();
+    const discoverable = page.getByRole('checkbox', {
+      name: 'Show my nickname in the public room list',
+      exact: true,
+    });
+    await discoverable.click();
+    await expect(discoverable).toBeChecked();
     await open(second, 'Visitor');
     const rooms = second.getByRole('region', { name: 'Public rooms', exact: true });
     await second.getByRole('button', { name: 'Refresh rooms' }).click();
@@ -137,6 +163,12 @@ test.describe('mobile lobby', () => {
     await page.getByRole('combobox', { name: 'Player capacity' }).selectOption('1');
     await page.getByRole('button', { name: 'Create room', exact: true }).tap();
     await expect(page.getByTestId('invite-code')).toBeVisible();
+    const communication = page.getByRole('checkbox', {
+      name: 'Receive and send preset signals',
+      exact: true,
+    });
+    await communication.tap();
+    await expect(communication).toBeChecked();
     const emitter = page.getByRole('checkbox', { name: 'Audio emitter', exact: true });
     await emitter.tap();
     await expect(emitter).not.toBeChecked();

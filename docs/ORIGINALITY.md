@@ -324,3 +324,10 @@ hiệu từ hồ sơ linh thể nội bộ, layout tutorial và điều khiển 
 các buồng thử, simulation, glyph, màu và âm thanh nội bộ; không nhập asset hoặc
 nội dung từ IP khác. Đây là lời hướng dẫn cho prototype hiện tại, không bổ sung
 canon hay balance đã playtest. Manifest `dh-interactive-training-001`.
+
+## Safety and privacy — DH-DES-SAFETY-001
+
+Ngày 16/12/2026, Codex viết mới SafetyPanel, nhãn và hướng dẫn VI/EN cho
+mute/block/report, lobby moderation, privacy, retention và account deletion.
+Dùng lại HTML controls và design tokens nội bộ; không nhập asset, icon, font,
+audio hoặc nội dung từ IP khác. Manifest `dh-safety-interface-001`.
