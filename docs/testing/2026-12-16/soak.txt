@@ -1,0 +1,4 @@
+round 0: heap 16094908; listeners 278
+round 1: heap 16545824; listeners 278
+round 2: heap 16849352; listeners 278
+round 3: heap 17119856; listeners 278

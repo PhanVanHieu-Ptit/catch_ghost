@@ -168,6 +168,34 @@ describe.skipIf(!databaseUrl)('PostgreSQL economy integration', () => {
     await repo.leaveMission(a.id, 'mission-b');
     expect((await repo.command(a.id, cmd(s))).economy.stock['field-cell']).toBe(1);
   });
+  it('preserves unsupported content versions instead of overwriting them with an older journal snapshot', async () => {
+    for (const patch of [
+      { contentVersion: 'economy-future' },
+      { contentVersion: 'economy-unknown' },
+    ]) {
+      const account = await repo.authenticate(undefined);
+      const initial = await repo.load(account.id);
+      const future = { ...initial, ...patch };
+      await repo.pool.query('UPDATE economy_accounts SET save=$2 WHERE id=$1', [
+        account.id,
+        JSON.stringify(future),
+      ]);
+      await expect(repo.load(account.id)).rejects.toThrow('Unsupported save version');
+      await expect(repo.command(account.id, cmd(initial))).rejects.toThrow(
+        'Unsupported save version',
+      );
+      const row = await repo.pool.query<{ save: unknown }>(
+        'SELECT save FROM economy_accounts WHERE id=$1',
+        [account.id],
+      );
+      expect(row.rows[0]!.save).toEqual(future);
+      const quarantine = await repo.pool.query<{ count: string }>(
+        'SELECT count(*) FROM economy_quarantine WHERE account_id=$1',
+        [account.id],
+      );
+      expect(quarantine.rows[0]!.count).toBe('0');
+    }
+  });
   it('uses real WebSockets for an authenticated wallet and commits mission rewards before publishing Settlement', async () => {
     const server = createGameServer(false, repo);
     await listen(server, 0, '127.0.0.1');

@@ -1,0 +1,34 @@
+
+ RUN  v4.0.18 /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+
+ ❯ apps/server/src/persistence/PostgresEconomy.test.ts (8 tests | 1 failed) 7689ms
+     ✓ issues secret guest capabilities and rejects spoofed or unknown tokens 3ms
+     ✓ serializes racing purchases, replays the same transaction once and prevents underflow 8ms
+     ✓ rolls back wallet, stock and receipt when SQL rejects a transaction record 4ms
+     ✓ settles the entire roster atomically, retains failed jobs, and retries without duplicate rewards after restart 17ms
+     ✓ recovers a corrupt wallet from the latest committed journal snapshot rather than rolling back a purchase 3ms
+     ✓ locks purchases during missions, rejects a second active mission, and expires abandoned leases 3ms
+     × preserves unsupported saves instead of overwriting them with an older journal snapshot 3ms
+     ✓ uses real WebSockets for an authenticated wallet and commits mission rewards before publishing Settlement  7627ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/server/src/persistence/PostgresEconomy.test.ts > PostgreSQL economy integration > preserves unsupported saves instead of overwriting them with an older journal snapshot
+error: new row for relation "economy_accounts" violates check constraint "economy_accounts_save_check"
+ ❯ node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.1/node_modules/pg-pool/index.js:45:11
+ ❯ apps/server/src/persistence/PostgresEconomy.test.ts:176:7
+    174|       const initial = await repo.load(account.id);
+    175|       const future = { ...initial, ...patch };
+    176|       await repo.pool.query('UPDATE economy_accounts SET save=$2 WHERE…
+       |       ^
+    177|         account.id,
+    178|         JSON.stringify(future),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:35:51
+   Duration  8.87s (transform 582ms, setup 0ms, import 1.07s, tests 7.69s, environment 0ms)
+

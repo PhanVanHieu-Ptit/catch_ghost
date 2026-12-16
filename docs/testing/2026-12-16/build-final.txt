@@ -1,0 +1,97 @@
+
+> da-hanh@0.0.0 build /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && pnpm --filter @da-hanh/client build
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+
+> @da-hanh/client@0.0.0 build /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client
+> tsc --noEmit && vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 974 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.45 kB │ gzip:     0.29 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.53 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip:   247.62 kB
+dist/assets/StoryOperations-CHEOv2A0.css        0.60 kB │ gzip:     0.32 kB
+dist/assets/AnomalyHud-D0l_kuu7.css             1.29 kB │ gzip:     0.55 kB
+dist/assets/PrototypeGame-DlZtp2E2.css          1.54 kB │ gzip:     0.61 kB
+dist/assets/VisualWorkshop-CrmLuc3i.css         1.76 kB │ gzip:     0.71 kB
+dist/assets/GhostLab-C2WVZkae.css               2.12 kB │ gzip:     0.73 kB
+dist/assets/EconomyScreen-DIf9h-mR.css          2.21 kB │ gzip:     0.80 kB
+dist/assets/MultiplayerLobby-Bc1hTdQg.css       2.43 kB │ gzip:     0.87 kB
+dist/assets/MissionOperations-dFjtc8BT.css      2.63 kB │ gzip:     0.87 kB
+dist/assets/BaseHub-Djekwz-Y.css                3.40 kB │ gzip:     1.14 kB
+dist/assets/InventoryPanel-jEljYDZ0.css         3.59 kB │ gzip:     1.01 kB
+dist/assets/MapDebugViewer-AWSaTwlU.css         3.74 kB │ gzip:     1.14 kB
+dist/assets/CharacterScreen-Du8xBOpc.css        5.68 kB │ gzip:     1.48 kB
+dist/assets/CaptureLab-DVoeq-r5.css             6.95 kB │ gzip:     2.04 kB
+dist/assets/prototype-Bf0rbG2u.css              8.32 kB │ gzip:     2.16 kB
+dist/assets/index-DOHbg83S.css                 40.55 kB │ gzip:     8.78 kB
+dist/assets/useSceneAudio-BRLiwstJ.js           0.30 kB │ gzip:     0.24 kB
+dist/assets/StaticInstances-BnOiO7a6.js         0.61 kB │ gzip:     0.40 kB
+dist/assets/capture-bench-CfOVsPVD.js           0.77 kB │ gzip:     0.38 kB
+dist/assets/SessionSettings-CUUW8WgM.js         0.85 kB │ gzip:     0.49 kB
+dist/assets/metrics-BwvLQtQu.js                 0.88 kB │ gzip:     0.51 kB
+dist/assets/index-DTqprrkw.js                   0.97 kB │ gzip:     0.48 kB
+dist/assets/seed-DdcSwycE.js                    1.02 kB │ gzip:     0.61 kB
+dist/assets/FixtureDetails-D19-WFCO.js          1.36 kB │ gzip:     0.54 kB
+dist/assets/HudScreen-BUa9iMWp.js               1.91 kB │ gzip:     0.74 kB
+dist/assets/SpiritModel-BhPSavIf.js             2.25 kB │ gzip:     0.94 kB
+dist/assets/MapPreview-7ZLcxQPx.js              2.50 kB │ gzip:     1.24 kB
+dist/assets/ArtifactLab-w9VgpcJE.js             2.70 kB │ gzip:     1.19 kB
+dist/assets/GhostScene-C5edxrRT.js              2.93 kB │ gzip:     1.20 kB
+dist/assets/GameplayAudio-Dl5DuGiB.js           3.25 kB │ gzip:     1.35 kB
+dist/assets/navigation-Bb1Dz_ck.js              3.37 kB │ gzip:     1.50 kB
+dist/assets/AnomalyHud-DwRhnscY.js              5.81 kB │ gzip:     2.36 kB
+dist/assets/EconomyScreen-8eDC-QTa.js           6.75 kB │ gzip:     2.48 kB
+dist/assets/CharacterRig-CTz0EUpX.js            6.82 kB │ gzip:     2.20 kB
+dist/assets/StoryOperations-HuTo7zXo.js         7.37 kB │ gzip:     2.50 kB
+dist/assets/PlayerAnimations-2qEVZI20.js        8.09 kB │ gzip:     2.97 kB
+dist/assets/evidence-C5YEvtYd.js               10.30 kB │ gzip:     3.73 kB
+dist/assets/EconomyController-CZ_d4B8s.js      10.40 kB │ gzip:     3.68 kB
+dist/assets/Tutorial-ZzxeGrDZ.js               10.42 kB │ gzip:     4.12 kB
+dist/assets/VisualWorkshop-BLens-E3.js         11.53 kB │ gzip:     3.78 kB
+dist/assets/AnomalyLab-gzXSbw6U.js             11.89 kB │ gzip:     4.00 kB
+dist/assets/PrototypeGame-D5xLcAI_.js          15.06 kB │ gzip:     4.60 kB
+dist/assets/OrbitControls-D0R1oGp-.js          15.54 kB │ gzip:     4.77 kB
+dist/assets/CaptureLab-DWe1IMft.js             16.37 kB │ gzip:     5.18 kB
+dist/assets/CharacterScreen-Ca4hTRaN.js        17.64 kB │ gzip:     6.30 kB
+dist/assets/Line-9Qi5t5Fw.js                   19.90 kB │ gzip:     6.12 kB
+dist/assets/MapDebugViewer-D8fFftZe.js         20.03 kB │ gzip:     7.26 kB
+dist/assets/SelectiveBloom-BqyC1JAz.js         20.81 kB │ gzip:     5.27 kB
+dist/assets/BaseHub-DGvXYyRi.js                27.31 kB │ gzip:     9.38 kB
+dist/assets/InventoryPanel-CL3iaFYJ.js         30.88 kB │ gzip:    10.58 kB
+dist/assets/prototype-BxB2aN7s.js              34.37 kB │ gzip:    11.67 kB
+dist/assets/VirtualJoystick-CdO0yyAj.js        35.46 kB │ gzip:    11.34 kB
+dist/assets/GhostLab-D_AMopTP.js               39.07 kB │ gzip:    12.02 kB
+dist/assets/MultiplayerLobby-BiL_ti6H.js       46.91 kB │ gzip:    15.66 kB
+dist/assets/MissionOperations-ChVHeEjg.js      60.00 kB │ gzip:    18.23 kB
+dist/assets/GltfFixture-BlB2Yh1w.js           135.84 kB │ gzip:    47.04 kB
+dist/assets/index-DW9RPlNH.js                 175.63 kB │ gzip:    55.57 kB
+dist/assets/index-B161cGHh.js                 706.02 kB │ gzip:   205.07 kB
+dist/assets/extends-CBEiEmWT.js               937.10 kB │ gzip:   251.97 kB
+dist/assets/physics-rapier-OnF19VgH.js      4,334.40 kB │ gzip: 1,644.49 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.79s

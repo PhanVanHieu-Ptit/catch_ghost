@@ -1,0 +1,134 @@
+
+ RUN  v4.0.18 /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+
+ ❯ apps/client/src/persistence/SaveGameService.test.ts (9 tests | 6 failed) 32ms
+     × preserves an incompatible main save instead of rolling back to backup: {"schemaVersion":3} 7ms
+     × rejects an incompatible imported bundle without replacing current data: {"schemaVersion":3} 1ms
+     × preserves an incompatible main save instead of rolling back to backup: {"schemaVersion":99} 1ms
+     × rejects an incompatible imported bundle without replacing current data: {"schemaVersion":99} 1ms
+     × preserves an incompatible main save instead of rolling back to backup: {"contentVersion":"economy-future"} 1ms
+     × rejects an incompatible imported bundle without replacing current data: {"contentVersion":"economy-future"} 0ms
+     ✓ replays seeded v1 migrations without granting starter funds or migrating twice 20ms
+     ✓ rolls back all slots when a change is invalid after recovering a damaged main 1ms
+     ✓ recovers a damaged main from an imported bundle while retaining the current save as backup 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/client/src/persistence/SaveGameService.test.ts > save compatibility and atomic recovery > preserves an incompatible main save instead of rolling back to backup: {"schemaVersion":3}
+ FAIL  apps/client/src/persistence/SaveGameService.test.ts > save compatibility and atomic recovery > preserves an incompatible main save instead of rolling back to backup: {"schemaVersion":99}
+ FAIL  apps/client/src/persistence/SaveGameService.test.ts > save compatibility and atomic recovery > preserves an incompatible main save instead of rolling back to backup: {"contentVersion":"economy-future"}
+AssertionError: promise resolved "{ …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "recovered": true,
++   "save": {
++     "contentVersion": "economy-1.0.0",
++     "economy": {
++       "collections": [],
++       "display": null,
++       "ledger": [
++         {
++           "delta": {
++             "credits": 60,
++             "fragments": 0,
++             "materials": 6,
++             "research": 0,
++           },
++           "fingerprint": "starter",
++           "id": "starter",
++           "revision": 1,
++           "reward": null,
++         },
++       ],
++       "paidDiscoveries": [],
++       "stock": {},
++       "upgrades": {},
++       "wallet": {
++         "credits": 60,
++         "fragments": 0,
++         "materials": 6,
++         "research": 0,
++       },
++     },
++     "revision": 1,
++     "schemaVersion": 2,
++   },
+  }
+
+ ❯ apps/client/src/persistence/SaveGameService.test.ts:32:55
+     30|       const store = new TransactionStore(main, current());
+     31|       const before = structuredClone(store.slots);
+     32|       await expect(new SaveGameService(store).update()).rejects.toThro…
+       |                                                       ^
+     33|       expect(store.slots).toEqual(before);
+     34|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  apps/client/src/persistence/SaveGameService.test.ts > save compatibility and atomic recovery > rejects an incompatible imported bundle without replacing current data: {"schemaVersion":3}
+ FAIL  apps/client/src/persistence/SaveGameService.test.ts > save compatibility and atomic recovery > rejects an incompatible imported bundle without replacing current data: {"schemaVersion":99}
+ FAIL  apps/client/src/persistence/SaveGameService.test.ts > save compatibility and atomic recovery > rejects an incompatible imported bundle without replacing current data: {"contentVersion":"economy-future"}
+AssertionError: promise resolved "{ …(2) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "recovered": false,
++   "save": {
++     "contentVersion": "economy-1.0.0",
++     "economy": {
++       "collections": [],
++       "display": null,
++       "ledger": [
++         {
++           "delta": {
++             "credits": 60,
++             "fragments": 0,
++             "materials": 6,
++             "research": 0,
++           },
++           "fingerprint": "starter",
++           "id": "starter",
++           "revision": 1,
++           "reward": null,
++         },
++       ],
++       "paidDiscoveries": [],
++       "stock": {},
++       "upgrades": {},
++       "wallet": {
++         "credits": 60,
++         "fragments": 0,
++         "materials": 6,
++         "research": 0,
++       },
++     },
++     "revision": 1,
++     "schemaVersion": 2,
++   },
+  }
+
+ ❯ apps/client/src/persistence/SaveGameService.test.ts:43:78
+     41|         quarantine: null,
+     42|       };
+     43|       await expect(new SaveGameService(store).restore(JSON.stringify(b…
+       |                                                                              ^
+     44|       expect(store.slots).toEqual(before);
+     45|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  06:34:46
+   Duration  820ms (transform 500ms, setup 0ms, import 693ms, tests 32ms, environment 0ms)
+

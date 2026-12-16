@@ -80,3 +80,56 @@ test('prototype diagnostics retain draw counts when the audit resets renderer co
     .poll(async () => Number(await page.getByTestId('engine-calls').textContent()))
     .toBeGreaterThan(0);
 });
+
+test('low preset remains playable under 4x CPU throttling and live viewport resize', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  try {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'dh.interface.preferences.v1',
+        JSON.stringify({ quality: 'low', reducedMotion: true }),
+      ),
+    );
+    await page.goto('/');
+    await page.getByText('Phòng thử nghiệm', { exact: true }).click();
+    await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
+    await expect(page.locator('canvas')).toBeVisible();
+    await page.getByRole('button', { name: 'Chẩn đoán', exact: true }).click();
+    const position = () => page.getByTestId('engine-position').textContent();
+    const initial = await position();
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 844, height: 390 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await expect(page.locator('canvas')).toBeVisible();
+      await expect(page.getByTestId('engine-colliders')).toHaveText('24');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      const before = initial!.split(',').map(Number);
+      const after = (await position())!.split(',').map(Number);
+      expect(after[0]).toBe(before[0]);
+      expect(after[2]).toBe(before[2]);
+    }
+    await page.locator('canvas').focus();
+    await page.keyboard.down('d');
+    await expect.poll(async () => Number((await position())?.split(',')[0])).toBeGreaterThan(0.5);
+    // A visibility event must clear a held movement even if keyup is never delivered.
+    // Synthetic event: native OS tab suspension remains a manual device check.
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(page.getByTestId('player-state')).toHaveText('Đứng yên');
+    await page.keyboard.up('d');
+    expect(errors).toEqual([]);
+  } finally {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    await cdp.detach();
+  }
+});

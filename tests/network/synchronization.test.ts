@@ -60,96 +60,97 @@ type Packet =
   | { actor: number; type: 'delta'; delta: RoomDelta };
 
 describe('authoritative network simulation', () => {
-  for (const profile of [
-    { rtt: 0, jitter: 0, loss: 0, duplicate: 0 },
-    { rtt: 100, jitter: 20, loss: 0.02, duplicate: 0.02 },
-    { rtt: 200, jitter: 50, loss: 0.02, duplicate: 0.05 },
-    { rtt: 400, jitter: 100, loss: 0.1, duplicate: 0.1 },
-  ])
-    it(`converges with 4 peers at RTT ${profile.rtt} ms, jitter ${profile.jitter} ms, loss ${profile.loss * 100}%`, () => {
-      const { controller } = match(4);
-      let now = 1,
-        simulationAt = 1,
-        snapshotAt = 1,
-        maximumX = 0;
-      const link = new SimulatedLink<Packet>(profile);
-      const streams = Array.from({ length: 4 }, () => new ReplicationStream());
-      const clients = streams.map((stream, actor) => {
-        const client = new NetworkSynchronization(() => now);
-        client.playerId = `p${actor}`;
-        const initial = stream.next(controller.snapshot(), `p${actor}`, 0);
-        if (initial.type !== 'room-keyframe') throw new Error('Expected keyframe');
-        client.keyframe(initial.payload);
-        client.enable(true);
-        return client;
-      });
-      for (now = 11; now < 12000; now += 10) {
-        for (const [actor, client] of clients.entries()) {
-          client.setControls({
-            ...neutralInput(),
-            moveX: now < 2000 ? 1 : now < 4000 ? -1 : 0,
-            yaw: actor * 0.3,
-            pitch: 0.1,
-          });
-          client.pump(
-            (batch) => {
-              client.measure('tx', 'movement-input', batch);
-              link.send(now, { actor, type: 'input', batch });
-            },
-            () => link.send(now, { actor, type: 'resync' }),
-          );
-        }
-        link.drain(now, (packet) => {
-          const client = clients[packet.actor]!;
-          if (packet.type === 'input') {
-            const parsed = inputBatchSchema.safeParse(packet.batch);
-            if (parsed.success) controller.input(`p${packet.actor}`, parsed.data);
-          } else if (packet.type === 'resync') streams[packet.actor]!.reset();
-          else if (packet.type === 'keyframe') {
-            client.measure('rx', 'room-keyframe', packet.frame);
-            client.keyframe(packet.frame);
-          } else {
-            client.measure('rx', 'room-delta', packet.delta);
-            client.delta(packet.delta, () =>
-              link.send(now, { actor: packet.actor, type: 'resync' }),
-            );
-          }
+  for (const seed of [12345, 2042, 13])
+    for (const profile of [
+      { rtt: 0, jitter: 0, loss: 0, duplicate: 0 },
+      { rtt: 100, jitter: 20, loss: 0.02, duplicate: 0.02 },
+      { rtt: 200, jitter: 50, loss: 0.02, duplicate: 0.05 },
+      { rtt: 400, jitter: 100, loss: 0.1, duplicate: 0.1 },
+    ])
+      it(`converges with 4 peers, seed ${seed}, RTT ${profile.rtt} ms, jitter ${profile.jitter} ms, loss ${profile.loss * 100}%`, () => {
+        const { controller } = match(4);
+        let now = 1,
+          simulationAt = 1,
+          snapshotAt = 1,
+          maximumX = 0;
+        const link = new SimulatedLink<Packet>(profile, seed);
+        const streams = Array.from({ length: 4 }, () => new ReplicationStream());
+        const clients = streams.map((stream, actor) => {
+          const client = new NetworkSynchronization(() => now);
+          client.playerId = `p${actor}`;
+          const initial = stream.next(controller.snapshot(), `p${actor}`, 0);
+          if (initial.type !== 'room-keyframe') throw new Error('Expected keyframe');
+          client.keyframe(initial.payload);
+          client.enable(true);
+          return client;
         });
-        while (now - simulationAt >= 1000 / 30) {
-          controller.step(1 / 30);
-          simulationAt += 1000 / 30;
-        }
-        maximumX = Math.max(maximumX, controller.snapshot().world!.players.p0!.position.x);
-        if (now - snapshotAt >= 100) {
-          snapshotAt = now;
-          for (let actor = 0; actor < clients.length; actor++) {
-            const message = streams[actor]!.next(controller.snapshot(), `p${actor}`, now / 1000);
-            link.send(
-              now,
-              message.type === 'room-keyframe'
-                ? { actor, type: 'keyframe', frame: message.payload }
-                : { actor, type: 'delta', delta: message.payload },
+        for (now = 11; now < 12000; now += 10) {
+          for (const [actor, client] of clients.entries()) {
+            client.setControls({
+              ...neutralInput(),
+              moveX: now < 2000 ? 1 : now < 4000 ? -1 : 0,
+              yaw: actor * 0.3,
+              pitch: 0.1,
+            });
+            client.pump(
+              (batch) => {
+                client.measure('tx', 'movement-input', batch);
+                link.send(now, { actor, type: 'input', batch });
+              },
+              () => link.send(now, { actor, type: 'resync' }),
             );
           }
+          link.drain(now, (packet) => {
+            const client = clients[packet.actor]!;
+            if (packet.type === 'input') {
+              const parsed = inputBatchSchema.safeParse(packet.batch);
+              if (parsed.success) controller.input(`p${packet.actor}`, parsed.data);
+            } else if (packet.type === 'resync') streams[packet.actor]!.reset();
+            else if (packet.type === 'keyframe') {
+              client.measure('rx', 'room-keyframe', packet.frame);
+              client.keyframe(packet.frame);
+            } else {
+              client.measure('rx', 'room-delta', packet.delta);
+              client.delta(packet.delta, () =>
+                link.send(now, { actor: packet.actor, type: 'resync' }),
+              );
+            }
+          });
+          while (now - simulationAt >= 1000 / 30) {
+            controller.step(1 / 30);
+            simulationAt += 1000 / 30;
+          }
+          maximumX = Math.max(maximumX, controller.snapshot().world!.players.p0!.position.x);
+          if (now - snapshotAt >= 100) {
+            snapshotAt = now;
+            for (let actor = 0; actor < clients.length; actor++) {
+              const message = streams[actor]!.next(controller.snapshot(), `p${actor}`, now / 1000);
+              link.send(
+                now,
+                message.type === 'room-keyframe'
+                  ? { actor, type: 'keyframe', frame: message.payload }
+                  : { actor, type: 'delta', delta: message.payload },
+              );
+            }
+          }
         }
-      }
-      expect(maximumX).toBeGreaterThan(1);
-      for (const [actor, client] of clients.entries()) {
-        expect(
-          poseDistance(client.predicted!, controller.snapshot().world!.players[`p${actor}`]!),
-        ).toBeLessThan(0.03);
-        expect(client.metrics.getState().pendingInputs).toBeLessThanOrEqual(
-          multiplayerTuning.maxPendingInputs,
-        );
-        expect(client.metrics.getState().incomingBytes).toBeGreaterThan(0);
-        expect(client.state!.mission!.cargo).toEqual(controller.snapshot().mission!.cargo);
-      }
-      if (profile.loss) {
-        expect(link.dropped).toBeGreaterThan(0);
-        expect(clients.some((c) => c.metrics.getState().resyncs > 0)).toBe(true);
-      }
-      controller.dispose();
-    });
+        expect(maximumX).toBeGreaterThan(1);
+        for (const [actor, client] of clients.entries()) {
+          expect(
+            poseDistance(client.predicted!, controller.snapshot().world!.players[`p${actor}`]!),
+          ).toBeLessThan(0.03);
+          expect(client.metrics.getState().pendingInputs).toBeLessThanOrEqual(
+            multiplayerTuning.maxPendingInputs,
+          );
+          expect(client.metrics.getState().incomingBytes).toBeGreaterThan(0);
+          expect(client.state!.mission!.cargo).toEqual(controller.snapshot().mission!.cargo);
+        }
+        if (profile.loss) {
+          expect(link.dropped).toBeGreaterThan(0);
+          expect(clients.some((c) => c.metrics.getState().resyncs > 0)).toBe(true);
+        }
+        controller.dispose();
+      });
 });
 
 it('bounds movement by server time despite duplicate inputs, sequence floods, and forged state', () => {

@@ -112,6 +112,11 @@ semantic validation runtime vẫn bắt buộc.
 v2 thêm fragments=0 và một migration receipt cho số dư. Không đoán version,
 không tự chuyển từ save module khác, không tự cấp starter lần nữa. Unknown
 version/contentVersion bị reject. Bản cũ giữ ở backup trước khi overwrite.
+Kiểm tra QA 16/12/2026 bổ sung phân biệt save không tương thích với dữ liệu hỏng:
+`UnsupportedSaveVersionError` phải truyền ra khỏi recovery, không fallback về
+backup/journal cũ rồi overwrite. Áp dụng cho autosave, restore bundle và SQL load/
+command; giữ nguyên main/backup/quarantine khi từ chối. Corruption ở phiên bản
+được hỗ trợ vẫn được recovery như dưới đây. Không đổi schema hoặc balance.
 SQL schema có bảng `economy_schema`, append-only migration và advisory transaction
 lock để nhiều startup không chạy DDL trùng; version DB mới hơn runtime bị reject.
 

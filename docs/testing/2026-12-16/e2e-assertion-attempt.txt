@@ -1,0 +1,144 @@
+[WebServer] (node:36068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36114) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 86 tests using 2 workers
+
+(node:36193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › tests/e2e/anomaly-system.spec.ts:41:1 › 100 ends the cycle and blocks further actions; a new cycle resets all state (1.1s)
+  ✓   1 [chromium] › tests/e2e/anomaly-system.spec.ts:3:1 › HUD reflects real commits, telegraphs events, freezes on pause and keeps the extraction route usable (1.3s)
+  ✓   3 [chromium] › tests/e2e/anomaly-system.spec.ts:67:1 › does not round a chaotic reading up to terminal 100 before the cycle actually ends (660ms)
+  ✓   4 [chromium] › tests/e2e/anomaly-system.spec.ts:90:3 › English touch HUD › supports native touch controls, English warnings and a narrow viewport (1.2s)
+  ✓   6 [chromium] › tests/e2e/artifact-system.spec.ts:54:1 › catalog is bilingual and unknown Codex entries reveal no dossier text (653ms)
+  ✓   7 [chromium] › tests/e2e/artifact-system.spec.ts:73:3 › artifact touch layout › opens the archive and lab controls within the viewport (2.2s)
+  ✓   8 [chromium] › tests/e2e/audio-system.spec.ts:3:1 › audio stays lazy, opts in from a gesture, persists buses and cleans up on leaving a scene (5.5s)
+  ✓   9 [chromium] › tests/e2e/audio-system.spec.ts:59:1 › blocked autoplay still gives localized visual signals with subtitles disabled (625ms)
+  ✓   5 [chromium] › tests/e2e/artifact-system.spec.ts:18:1 › discovers, deposits and extracts a real artifact; persists Codex without replay duplicates (14.9s)
+  ✓  10 [chromium] › tests/e2e/base-system.spec.ts:16:1 › 3D operations upgrades, decorates, selects a real mission and restores local state (9.3s)
+  ✓  12 [chromium] › tests/e2e/base-system.spec.ts:98:1 › invites a teammate with a real Colyseus room link from operations (4.0s)
+  ✓  13 [chromium] › tests/e2e/base-system.spec.ts:127:1 › invalid saves remain untouched and explicit JSON recovery works (9.5s)
+  ✓  14 [chromium] › tests/e2e/base-system.spec.ts:146:3 › touch hub › fits a narrow screen and provides touch interaction (3.4s)
+  ✓  11 [chromium] › tests/e2e/base-system.spec.ts:59:1 › walks with the existing motor to research, unlocks a recipe and crafts into saved base storage (26.6s)
+  ✓  15 [chromium] › tests/e2e/capture-system.spec.ts:50:1 › solo keyboard completes seven steps and five locks without audio and reports pending extraction (13.2s)
+  ✓  17 [chromium] › tests/e2e/capture-system.spec.ts:106:3 › touch capture › touch setup, pause, cancellation and retry fit the screen (3.8s)
+  ✓  16 [chromium] › tests/e2e/capture-system.spec.ts:68:1 › two browser clients synchronize independently and a helper disconnect does not block capture (15.4s)
+  ✓  18 [chromium] › tests/e2e/character-system.spec.ts:38:1 › earned mission XP → upgrade → respec → reload; online never imports the local profile (3.9s)
+  ✓  20 [chromium] › tests/e2e/character-system.spec.ts:101:1 › corrupt saves stay intact until an explicit reset confirmation (381ms)
+  ✓  19 [chromium] › tests/e2e/character-system.spec.ts:77:1 › role selection, cosmetic gates, keyboard tabs and language changes are usable (657ms)
+  ✓  21 [chromium] › tests/e2e/character-system.spec.ts:130:3 › touch personnel files › selection, detail, skill tree and progression fit 390 px (540ms)
+  ✓  23 [chromium] › tests/e2e/design-system.spec.ts:34:1 › dialog traps focus, closes with Escape and restores its trigger (236ms)
+  ✓  24 [chromium] › tests/e2e/design-system.spec.ts:48:1 › persists accessible preferences and supports tab keyboard selection (464ms)
+  ✓  25 [chromium] › tests/e2e/design-system.spec.ts:71:1 › HUD captions and overlays respond to settings without resetting selection (398ms)
+  ✓  26 [chromium] › tests/e2e/design-system.spec.ts:86:1 › inventory has an honest empty state and reports distinguish all three outcomes (338ms)
+  ✓  27 [chromium] › tests/e2e/design-system.spec.ts:101:1 › reduced motion disables indeterminate animation and never invents a percentage (180ms)
+  ✓  22 [chromium] › tests/e2e/design-system.spec.ts:7:1 › character choices and mission briefing remain available alongside the separate HUD preview (3.3s)
+  ✓  28 [chromium] › tests/e2e/design-system.spec.ts:111:1 › standard controller can navigate, confirm and cancel without repeating held input (1.7s)
+  ✓  29 [chromium] › tests/e2e/design-system.spec.ts:193:3 › responsive menu and screens at 1440px (771ms)
+  ✓  30 [chromium] › tests/e2e/design-system.spec.ts:193:3 › responsive menu and screens at 768px (713ms)
+  ✓  31 [chromium] › tests/e2e/design-system.spec.ts:193:3 › responsive menu and screens at 390px (700ms)
+  ✓  33 [chromium] › tests/e2e/design-system.spec.ts:250:1 › recovers a failed HUD chunk by reloading, without inventing loading progress (437ms)
+  ✓  32 [chromium] › tests/e2e/design-system.spec.ts:229:3 › touch interaction › prepares a shift, changes equipment and dismisses overlays using taps (2.3s)
+  ✓  34 [chromium] › tests/e2e/economy-system.spec.ts:8:1 › buys, crafts, upgrades the actual cabinet and restores the IndexedDB save after reload (1.6s)
+  ✓  36 [chromium] › tests/e2e/economy-system.spec.ts:75:1 › has usable narrow layouts and never enables purchases beyond the available budget (502ms)
+  ✓  35 [chromium] › tests/e2e/economy-system.spec.ts:42:1 › exports/imports a backup bundle and quarantines damaged IndexedDB data (1.5s)
+  ✓  37 [chromium] › tests/e2e/economy-system.spec.ts:86:1 › online wallet persists across reconnect and remains separate from solo save (1.6s)
+  ✓  39 [chromium] › tests/e2e/engine.spec.ts:80:1 › reports an asset failure and retries without retaining an old world (2.6s)
+  ✓  40 [chromium] › tests/e2e/engine.spec.ts:93:1 › recovers from WebGL context loss and leaves while assets are loading (6.3s)
+  ✓  38 [chromium] › tests/e2e/engine.spec.ts:21:1 › renders a real scene, completes the route, pauses and starts a clean session (17.7s)
+  ✓  41 [chromium] › tests/e2e/engine.spec.ts:117:3 › touch sandbox › moves with touch, uses a drag to look, and keeps controls in the viewport (9.5s)
+  ✓  42 [chromium] › tests/e2e/engine.spec.ts:151:3 › touch sandbox › keeps joystick, look and interaction pointers independent (5.8s)
+  ✓  43 [chromium] › tests/e2e/engine.spec.ts:209:1 › runs, spends stamina, crouches, jumps with remapped input and switches cameras (13.3s)
+  ✓  44 [chromium] › tests/e2e/engine.spec.ts:244:1 › keeps drag-look and keyboard movement available when pointer lock is rejected (9.4s)
+  -  45 [chromium] › tests/e2e/engine.spec.ts:267:1 › locks the pointer on a user gesture and clears held movement when released
+  ✓  46 [chromium] › tests/e2e/engine.spec.ts:304:1 › clears held input on pointer-lock loss events and window blur (7.6s)
+  ✓  47 [chromium] › tests/e2e/engine.spec.ts:320:1 › carries a real object, inspects its record, places it and clears the weight (11.8s)
+  ✓  49 [chromium] › tests/e2e/experience.spec.ts:142:1 › settings persist key remaps, sensitivity, FOV and relaxed difficulty; conflicts and leaving are recoverable (1.4s)
+  ✓  50 [chromium] › tests/e2e/experience.spec.ts:182:3 › touch training and 150% text fit at 390x844 (816ms)
+  ✓  51 [chromium] › tests/e2e/experience.spec.ts:182:3 › touch training and 150% text fit at 844x390 (732ms)
+  ✓  52 [chromium] › tests/e2e/experience.spec.ts:182:3 › touch training and 150% text fit at 768x1024 (717ms)
+  ✓  53 [chromium] › tests/e2e/experience.spec.ts:219:1 › tutorial recovers an asset failure and context loss, and remains skippable (2.5s)
+  ✓  54 [chromium] › tests/e2e/experience.spec.ts:238:1 › standard gamepad moves and looks only while the training canvas owns focus (2.9s)
+  ✓  55 [chromium] › tests/e2e/foundation.spec.ts:7:1 › checks a real server and switches language (323ms)
+  ✓  56 [chromium] › tests/e2e/foundation.spec.ts:15:1 › shows a recoverable failure when the server cannot be reached (356ms)
+  ✓  57 [chromium] › tests/e2e/ghost-system.spec.ts:19:1 › solo lab scans, identifies and captures a real spirit with warning and capsule custody (1.3s)
+  ✓  58 [chromium] › tests/e2e/ghost-system.spec.ts:66:1 › pause freezes simulation; 3D blockout renders and archive is bilingual (2.2s)
+  ✓  59 [chromium] › tests/e2e/ghost-system.spec.ts:93:3 › touch Ghost Lab › controls fit viewport and pointer cancellation releases movement (1.2s)
+  ✓  60 [chromium] › tests/e2e/inventory-system.spec.ts:2:1 › keyboard equips, uses, binds, drops and picks up the same device; state survives navigation (1.3s)
+  ✓  61 [chromium] › tests/e2e/inventory-system.spec.ts:54:1 › desktop drag and drop equips; stack splitting, merging and cross-character transfers are validated (1.4s)
+  ✓  62 [chromium] › tests/e2e/inventory-system.spec.ts:98:3 › touch inventory › tap selection and destination equips and transfers without overflow (1.4s)
+  ✓  63 [chromium] › tests/e2e/inventory-system.spec.ts:143:1 › two browser clients transfer with server custody and clear references on disconnect (2.2s)
+  ✓  64 [chromium] › tests/e2e/map-system.spec.ts:4:1 › recreates Station Zero, inspects rooms/layers, exports and reloads its seed (3.2s)
+  ✓  65 [chromium] › tests/e2e/map-system.spec.ts:70:1 › handles invalid/versioned seeds and allows correction without a page reload (1.1s)
+  ✓  66 [chromium] › tests/e2e/map-system.spec.ts:85:1 › follows a new map link while the app is already open (521ms)
+  ✓  67 [chromium] › tests/e2e/map-system.spec.ts:103:1 › localizes diagnostics in English (1.0s)
+  ✓  68 [chromium] › tests/e2e/map-system.spec.ts:115:3 › map diagnostics touch viewport › keeps all controls reachable and recreates a seed on mobile (598ms)
+  ✓  69 [chromium] › tests/e2e/mission-system.spec.ts:39:1 › briefing → tracker → spatial research → extraction → results uses actual simulation and retry is idempotent (1.9s)
+  ✓  70 [chromium] › tests/e2e/mission-system.spec.ts:54:3 › touch mission operations › mission flow fits a narrow viewport and shows settled results (1.6s)
+  ✓  48 [chromium] › tests/e2e/experience.spec.ts:12:1 › new investigator completes eight interactive lessons and can replay without changing real progress (46.3s)
+  ✓  71 [chromium] › tests/e2e/mission-system.spec.ts:68:1 › two browsers join, ready, load and perform a partial server-authoritative extraction (12.2s)
+  ✓  73 [chromium] › tests/e2e/multiplayer.spec.ts:101:1 › public room browser refreshes, joins and removes a room after the last deliberate leave (1.9s)
+  ✓  72 [chromium] › tests/e2e/multiplayer.spec.ts:8:1 › two browsers use private invite, ready indicators, frozen match roster, reload reconnect and graceful leave (10.5s)
+  ✓  74 [chromium] › tests/e2e/multiplayer.spec.ts:133:3 › mobile lobby › prepares a solo room with touch, language switching and no horizontal overflow (5.3s)
+  ✓  76 [chromium] › tests/e2e/performance.spec.ts:39:1 › opt-in diagnostics count real render passes and lazy bloom loads only when requested (6.6s)
+  ✓  77 [chromium] › tests/e2e/performance.spec.ts:68:1 › prototype diagnostics retain draw counts when the audit resets renderer counters (1.9s)
+  ✓  75 [chromium] › tests/e2e/performance.spec.ts:3:1 › changing every graphics preset preserves the live physics world and player position (12.1s)
+  ✓  78 [chromium] › tests/e2e/performance.spec.ts:84:1 › low preset remains playable under 4x CPU throttling and live viewport resize (5.2s)
+  ✘  79 [chromium] › tests/e2e/persistence-safety.spec.ts:37:1 › migrates a v1 fixture in real IndexedDB and retains the original backup after reload (6.3s)
+(node:37214) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  80 [chromium] › tests/e2e/persistence-safety.spec.ts:61:1 › does not overwrite a future-version save with a stale backup on reload or retry (2.1s)
+  ✓  81 [chromium] › tests/e2e/persistence-safety.spec.ts:78:1 › serializes two tabs buying at the same revision without losing or duplicating inventory (3.6s)
+  ✓  82 [chromium] › tests/e2e/story-system.spec.ts:12:1 › story briefing, skippable dialogue, cursor resume and successful chapter-stage continuation (3.3s)
+  ✓  84 [chromium] › tests/e2e/story-system.spec.ts:68:3 › touch archives and safe exploration › chooses independent relaxed rules and fits the viewport (690ms)
+  ✓  83 [chromium] › tests/e2e/story-system.spec.ts:88:1 › creates a Custom Room and a joiner receives its rules rather than the locally selected mode (1.7s)
+  ✓  86 [chromium] › tests/e2e/visual-quality.spec.ts:49:1 › honors system motion reduction on touch viewport and keeps settings reachable after model failure (1.1s)
+  ✓  85 [chromium] › tests/e2e/visual-quality.spec.ts:3:1 › reviews original art, all quality tiers, animation layers and VFX without renderer errors (28.0s)
+
+
+  1) [chromium] › tests/e2e/persistence-safety.spec.ts:37:1 › migrates a v1 fixture in real IndexedDB and retains the original backup after reload 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('balance-research')
+    Expected: "2042"
+    Received: "2,042"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('balance-research') with timeout 5000ms
+      - waiting for getByTestId('balance-research')
+        14 × locator resolved to <dd data-testid="balance-research">2,042</dd>
+           - unexpected value "2,042"
+
+
+      49 |   await page.reload();
+      50 |   await expect(page.getByTestId('balance-credits')).toHaveText(String(wallet.credits));
+    > 51 |   await expect(page.getByTestId('balance-research')).toHaveText(String(wallet.research));
+         |                                                      ^
+      52 |   const migrated = await slots(page);
+      53 |   expect(JSON.parse(migrated.main!).schemaVersion).toBe(2);
+      54 |   expect(JSON.parse(migrated.main!).economy.wallet).toEqual({ ...wallet, fragments: 0 });
+        at /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/tests/e2e/persistence-safety.spec.ts:51:54
+
+    Error Context: test-results/persistence-safety-migrate-c32cb-riginal-backup-after-reload-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/persistence-safety-migrate-c32cb-riginal-backup-after-reload-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/persistence-safety-migrate-c32cb-riginal-backup-after-reload-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/e2e/persistence-safety.spec.ts:37:1 › migrates a v1 fixture in real IndexedDB and retains the original backup after reload 
+  1 skipped
+  84 passed (3.6m)

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-16T06:50:39.344070+07:00",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "baseCommit": "84a454604ea648022d4a0c3b5203f03b9a11decf",
+  "workingTreeModified": true,
+  "environment": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 34359738368,
+    "node": "v22.22.3",
+    "browser": "159.0.8154.6",
+    "channel": "chromium",
+    "headless": true,
+    "viewport": [1280, 800],
+    "mobileEmulation": false,
+    "realMobileDevice": false,
+    "pnpm": "10.33.0",
+    "playwright": "1.65.1",
+    "postgres": "18.3",
+    "database": "temporary local PostgreSQL; isolated Vitest schemas; no user database"
+  },
+  "checks": [
+    {
+      "name": "lint",
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "log": "lint-final.txt"
+    },
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "log": "typecheck-final.txt"
+    },
+    {
+      "name": "tests",
+      "command": "ECONOMY_TEST_DATABASE_URL=<temporary local PostgreSQL> pnpm test",
+      "exitCode": 0,
+      "log": "tests-final.txt"
+    },
+    {
+      "name": "e2e",
+      "command": "ECONOMY_E2E_DATABASE_URL=<temporary local PostgreSQL> pnpm exec playwright test --workers=2 --reporter=list,json",
+      "exitCode": 0,
+      "log": "e2e-final.txt"
+    },
+    {
+      "name": "build",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "log": "build-final.txt"
+    },
+    {
+      "name": "format",
+      "command": "pnpm format:check",
+      "exitCode": 0,
+      "log": "format-final.txt"
+    },
+    {
+      "name": "assets",
+      "command": "pnpm assets:visual:check",
+      "exitCode": 0,
+      "log": "assets.txt"
+    },
+    {
+      "name": "content",
+      "command": "pnpm content:packs:check",
+      "exitCode": 0,
+      "log": "content.txt"
+    },
+    {
+      "name": "config",
+      "command": "node tools/sync-<artifact,ghost,capture,anomaly,inventory,mission,character,base,economy,multiplayer,story>-config.mjs --check (each)",
+      "exitCode": 0,
+      "log": "config-validation.txt"
+    }
+  ],
+  "vitest": {
+    "filesPassed": 71,
+    "testsPassed": 552,
+    "testsSkipped": 0,
+    "testsFailed": 0
+  },
+  "nodeTestGroups": [2, 2],
+  "nodeTestsPassed": 4,
+  "e2e": {
+    "startTime": "2026-12-15T23:42:46.362Z",
+    "duration": 211271.861,
+    "expected": 85,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "skippedE2E": [
+    {
+      "file": "engine.spec.ts",
+      "title": "locks the pointer on a user gesture and clears held movement when released",
+      "status": "skipped",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This Chromium headless runtime rejects native Pointer Lock on a connected canvas."
+        }
+      ],
+      "durationMs": 6014
+    }
+  ],
+  "network": {
+    "seeds": [12345, 2042, 13],
+    "peers": 4,
+    "rttProfilesMs": [0, 100, 200, 400],
+    "maxJitterMs": 100,
+    "maxApplicationLoss": 0.1,
+    "maxDuplicateRate": 0.1,
+    "note": "Simulated application datagrams, not TCP packet loss; real WebSocket tests run separately."
+  },
+  "migration": {
+    "seed": "qa-save-migration-2042",
+    "stream": "wallets",
+    "walletCases": 64
+  },
+  "performance": {
+    "render": "../../performance/qa-2026-12-16.json",
+    "simulation": "../../performance/qa-2026-12-16-simulation.json",
+    "startupSimulation": "../../performance/qa-2026-12-16-startup-simulation.json",
+    "soak": "../../performance/qa-2026-12-16-soak.json",
+    "commands": [
+      "node tools/performance-audit.mjs --phase=qa-2026-12-16 --channel=chromium --scenes=main,prototype,ghosts,base,multiplayer --qualities=low --seconds=4 --members=4",
+      "node apps/server/tools/performance-simulation.mjs qa-2026-12-16",
+      "node tools/performance-soak.mjs --phase=qa-2026-12-16 --channel=chromium --rounds=3 --quality=low"
+    ],
+    "exitCodes": [0, 0, 0],
+    "realLowEndDeviceTested": false,
+    "note": "Short samples; retained heap grows across 3 rounds; startup simulation spike preserved; no claim of leak-free or full-game performance."
+  },
+  "findings": [
+    {
+      "id": "QA-001",
+      "severity": "High",
+      "kind": "reproduced product bug",
+      "status": "fixed",
+      "title": "Incompatible saves silently overwritten by older recovery snapshot",
+      "beforeRegression": {
+        "failed": 6,
+        "passed": 3
+      }
+    },
+    {
+      "id": "QA-002",
+      "severity": "Low",
+      "kind": "build warning",
+      "status": "open",
+      "title": "Large lazy dependency chunks"
+    }
+  ],
+  "coverageGapsDocument": "../../QA_REPORT.md",
+  "cleanup": {
+    "temporaryServerStopped": true,
+    "temporaryPreviewStopped": true,
+    "temporaryPostgresStopped": true
+  }
+}
