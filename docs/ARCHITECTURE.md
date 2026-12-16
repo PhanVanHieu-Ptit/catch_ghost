@@ -353,3 +353,16 @@ material/fog và budgets. GLB/glTF loader có KTX2/Meshopt, local decoder, LOD,
 instancing và baked vertex lighting trên mẫu đèn nội bộ. `/#visuals` là art
 review bench. Không đổi simulation/network authority hoặc thêm dependency;
 chưa full-map baked GI/production rig/full content pack art.
+
+## Security boundaries — 16/12/2026
+
+`apps/server/src/security/HttpBoundary.ts` kiểm soát request/upgrade trước
+Colyseus body pre-reader; payload/rate/origin limits không dựa vào header IP từ
+client. `SafetyService` giữ guest preferences/report có TTL và lọc social signals
+trước per-client replication. Identity/expiry/permission ở room adapter, luật
+movement/custody/capture/extraction ở simulation, atomic settlement/delete ở DB.
+
+[Threat model](SECURITY_THREAT_MODEL.md) và [remediation](SECURITY_REMEDIATION_REPORT.md)
+ghi các trust boundaries/rủi ro còn mở. `nightshift` chưa gắn durable economy;
+standalone mission/labs được giới hạn development/test. Không thêm Redis, TLS proxy
+hoặc moderation service giả. Safety JSON/schema được đồng bộ bởi gate multiplayer.

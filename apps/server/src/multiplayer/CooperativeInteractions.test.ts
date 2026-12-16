@@ -552,3 +552,69 @@ describe('cooperative interaction integration: mission + world + team authority'
     f.match.dispose();
   });
 });
+
+it('rejects forged movement, sequence jumps and cross-actor cargo or capture claims', () => {
+  const f = fixture(['scout', 'carrier']);
+  const world = f.match.world.snapshot(),
+    p = world.players.p0!;
+  const batch = {
+    roomId: 'coop',
+    epoch: p.epoch,
+    serverTick: world.tick,
+    inputs: [{ ...neutralInput(1), moveX: 1 }],
+  };
+  expect(f.match.input('p0', { ...batch, position: { x: 999, y: 0, z: 0 } } as typeof batch)).toBe(
+    false,
+  );
+  expect(f.match.input('p0', { ...batch, inputs: [{ ...batch.inputs[0]!, moveX: NaN }] })).toBe(
+    false,
+  );
+  expect(
+    f.match.input('p0', { ...batch, inputs: [{ ...batch.inputs[0]!, sequence: 999999 }] }),
+  ).toBe(false);
+  expect(f.match.input('p0', { ...batch, epoch: p.epoch + 1 })).toBe(false);
+  expect(f.match.input('p0', { ...batch, roomId: 'other' })).toBe(false);
+  expect(f.match.world.snapshot().players.p0).toEqual(p);
+  expect(f.capture('p0', { type: 'seal' }).ok).toBe(false);
+  expect(f.snapshot().cargo.some((c) => c.kind === 'spirit')).toBe(false);
+  f.travel(['p0', 'p1'], 'platform');
+  expect(f.act('p0', { type: 'pickup', itemId: 'bell' }).ok).toBe(true);
+  expect(f.act('p1', { type: 'drop', itemId: 'bell' }).error).toBe('custody');
+  expect(f.act('p1', { type: 'deposit', itemId: 'bell' }).error).toBe('custody');
+  expect(f.act('p1', { type: 'carryOffer', itemId: 'bell' }).error).toBe('custody');
+  expect(f.act('p0', { type: 'launch', confirmedRevision: f.snapshot().revision }).ok).toBe(false);
+  expect(f.act('p0', { type: 'settle' }).ok).toBe(false);
+  expect(f.snapshot().rewards).toEqual([]);
+  expect(f.snapshot().cargo.find((c) => c.id === 'bell')?.owner).toBe('p0');
+  f.match.dispose();
+});
+
+it('consumes at most one movement input per server tick under repeated batches', () => {
+  const f = fixture(['scout']);
+  const w = f.match.world.snapshot(),
+    p = w.players.p0!;
+  const batch = {
+    roomId: 'coop',
+    epoch: p.epoch,
+    serverTick: w.tick,
+    inputs: Array.from({ length: 8 }, (_, i) => ({
+      ...neutralInput(i + 1),
+      moveX: 1,
+      moveZ: 1,
+      sprint: true,
+    })),
+  };
+  expect(f.match.input('p0', batch)).toBe(true);
+  for (let i = 0; i < 50; i++) expect(f.match.input('p0', batch)).toBe(false);
+  f.tick(1 / 30);
+  const next = f.match.world.snapshot().players.p0!;
+  expect(next.acknowledgedInput).toBe(1);
+  expect(
+    Math.hypot(next.position.x - p.position.x, next.position.z - p.position.z),
+  ).toBeLessThanOrEqual(
+    (multiplayerTuning.movementSpeed * multiplayerTuning.sprintMultiplier) /
+      multiplayerTuning.fixedStepHz +
+      1e-8,
+  );
+  f.match.dispose();
+});

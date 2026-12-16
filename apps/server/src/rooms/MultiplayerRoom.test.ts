@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Client, type Room } from '@colyseus/sdk';
 import { multiplayerTuning } from '@da-hanh/content';
 import {
@@ -7,6 +7,9 @@ import {
   type LobbyAction,
   type LobbyReceipt,
   type PlayerSession,
+  type SafetyCommand,
+  type SafetyState,
+  type SafetyReceipt,
 } from '@da-hanh/protocol';
 import {
   PROTOCOL_VERSION,
@@ -20,22 +23,24 @@ import { applyStatePatches } from '@da-hanh/game-core';
 import type { RoomKeyframe, RoomDelta } from '@da-hanh/shared';
 import { createGameServer, listen } from '../server.js';
 
-const server = createGameServer(false, undefined, {
+let server: ReturnType<typeof createGameServer>;
+const testTuning = {
   ...multiplayerTuning,
   readyCountdownSeconds: 0.25,
   reconnectSeconds: 1,
   abandonedRoomSeconds: 1.5,
   idleRoomSeconds: 4,
   resultsSeconds: 1.5,
-});
+};
 let endpoint: string;
-beforeAll(async () => {
+beforeEach(async () => {
+  server = createGameServer(false, undefined, testTuning);
   await listen(server, 0, '127.0.0.1');
   const address = server.transport.server!.address();
   if (!address || typeof address === 'string') throw new Error('Missing listener');
   endpoint = `http://127.0.0.1:${address.port}`;
 });
-afterAll(async () => {
+afterEach(async () => {
   await server.gracefullyShutdown(false);
 });
 const version = { protocolVersion: PROTOCOL_VERSION, multiplayerVersion: MULTIPLAYER_VERSION };
@@ -59,6 +64,12 @@ function observe(room: Room) {
   const lobby: LobbyReceipt[] = [],
     match: MissionReceipt[] = [],
     team: TeamReceipt[] = [];
+  const safetyReceipts: SafetyReceipt[] = [];
+  let safetyState: SafetyState | null = null;
+  room.onMessage<SafetyState>('safety-state', (s) => {
+    safetyState = s;
+  });
+  room.onMessage<SafetyReceipt>('safety-receipt', (r) => safetyReceipts.push(r));
   let snapshotSequence = 0;
   room.onMessage<RoomKeyframe>('room-keyframe', (s) => {
     state = s.state;
@@ -80,6 +91,17 @@ function observe(room: Room) {
   });
   return {
     room,
+    get safetyState() {
+      return safetyState;
+    },
+    async safety(action: SafetyCommand['action']) {
+      const n = ++sequence;
+      room.send('safety-command', { roomId: room.roomId, sequence: n, action });
+      await vi.waitFor(() => expect(safetyReceipts.some((r) => r.sequence === n)).toBe(true), {
+        interval: 10,
+      });
+      return safetyReceipts.find((r) => r.sequence === n)!;
+    },
     get state() {
       if (!state) throw new Error('No state');
       return state;
@@ -480,6 +502,14 @@ it('replicates safe team communication and consensual pair custody over real soc
   try {
     await a.wait((s) => s.players.length === 2);
     await b.wait((s) => s.players.length === 2);
+    await a.safety({
+      type: 'settings',
+      settings: { communication: 'preset', discoverable: false },
+    });
+    await b.safety({
+      type: 'settings',
+      settings: { communication: 'preset', discoverable: false },
+    });
     expect((await a.send({ type: 'prepare' })).ok).toBe(true);
     await b.wait((s) => s.phase === 'Preparing');
     expect((await a.send({ type: 'ready', ready: true })).ok).toBe(true);
@@ -495,6 +525,7 @@ it('replicates safe team communication and consensual pair custody over real soc
     await a.wait((s) => s.phase === 'Playing');
     await b.wait((s) => s.phase === 'Playing');
     const revision = a.state.mission!.revision;
+    expect((await a.safety({ type: 'kick', targetId: b.room.sessionId })).error).toBe('phase');
     expect((await a.team({ type: 'ping', kind: 'danger' })).ok).toBe(true);
     await b.wait((s) =>
       s.cooperation!.signals.some((p) => p.actorId === a.room.sessionId && p.key === 'danger'),
@@ -508,6 +539,11 @@ it('replicates safe team communication and consensual pair custody over real soc
     await a.wait((s) =>
       s.cooperation!.signals.some((p) => p.actorId === b.room.sessionId && p.key === 'ready'),
     );
+    await a.safety({ type: 'mute', targetId: b.room.sessionId, enabled: true });
+    await a.wait((s) => !s.cooperation!.signals.some((p) => p.actorId === b.room.sessionId));
+    expect(b.state.cooperation!.signals.some((p) => p.actorId === b.room.sessionId)).toBe(true);
+    await a.safety({ type: 'mute', targetId: b.room.sessionId, enabled: false });
+    await a.wait((s) => s.cooperation!.signals.some((p) => p.actorId === b.room.sessionId));
     b.room.send('team-command', {
       roomId: b.room.roomId,
       sequence: 999999,
@@ -542,3 +578,49 @@ it('replicates safe team communication and consensual pair custody over real soc
     if (b.room.connection.isOpen) await b.room.leave();
   }
 }, 20000);
+
+it('enforces privacy, report access, host moderation and session bans at the socket boundary', async () => {
+  const a = await host('public');
+  const auth = await session('Peer');
+  const b = await join(a.room.roomId, undefined, auth);
+  try {
+    await a.wait((s) => s.players.length === 2);
+    await b.wait((s) => s.players.length === 2);
+    expect(a.safetyState?.settings.communication).toBe('off');
+    expect((await b.safety({ type: 'kick', targetId: a.room.sessionId })).error).toBe('host');
+    expect(
+      (await b.safety({ type: 'report', targetId: a.room.sessionId, reason: 'griefing' })).ok,
+    ).toBe(true);
+    await vi.waitFor(() => expect(a.safetyState?.reports).toHaveLength(1));
+    expect(b.safetyState?.reports).toEqual([]);
+    const response = await fetch(`${endpoint}/multiplayer/rooms`);
+    const listing = (await response.json()) as { rooms: { id: string; host: string }[] };
+    expect(listing.rooms.find((r) => r.id === a.room.roomId)?.host).toBe('Trạm 13');
+    expect((await a.safety({ type: 'kick', targetId: b.room.sessionId })).ok).toBe(true);
+    await a.wait((s) => s.players.length === 1);
+    await expect(join(a.room.roomId, undefined, auth)).rejects.toThrow();
+    await expect(new Client(endpoint).reconnect(b.room.reconnectionToken)).rejects.toThrow();
+  } finally {
+    if (b.room.connection.isOpen) await b.room.leave();
+    await a.room.leave();
+  }
+});
+
+it('keeps block effective on rejoin and defaults to disabling social signals', async () => {
+  const a = await host('public');
+  const auth = await session('Peer');
+  const b = await join(a.room.roomId, undefined, auth);
+  try {
+    await a.wait((s) => s.players.length === 2);
+    await b.wait((s) => s.players.length === 2);
+    await a.safety({ type: 'block', targetId: b.room.sessionId, enabled: true });
+    await b.room.leave();
+    await a.wait((s) => s.players.length === 1);
+    await expect(join(a.room.roomId, undefined, auth)).rejects.toThrow();
+    await soloStart(a);
+    expect((await a.team({ type: 'chat', message: 'thanks' })).ok).toBe(false);
+  } finally {
+    if (b.room.connection.isOpen) await b.room.leave();
+    await a.room.leave();
+  }
+});

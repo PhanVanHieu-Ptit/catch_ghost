@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-16",
+  "scope": "Authorized local development only; no production/external security testing",
+  "lockfileSha256": "adb3ccee35e36576f81873acbe7914a9a1036ad8786540745117520697a13a5b",
+  "checks": {
+    "format": {
+      "command": "pnpm format:check",
+      "status": "passed"
+    },
+    "lint": {
+      "command": "pnpm lint",
+      "status": "passed"
+    },
+    "typecheck": {
+      "command": "pnpm typecheck",
+      "status": "passed"
+    },
+    "unitIntegration": {
+      "command": "ECONOMY_TEST_DATABASE_URL=<isolated local fixture> pnpm test",
+      "status": "passed",
+      "vitestFiles": 74,
+      "vitestPassed": 569,
+      "vitestSkipped": 0,
+      "nodeAssetTestsPassed": 4,
+      "postgresVersion": "18.3",
+      "postgresScope": "New temporary cluster, loopback only, isolated per-suite schema"
+    },
+    "build": {
+      "command": "pnpm build",
+      "status": "passed",
+      "warning": "Existing chunks exceed 500 KiB; not a security check failure"
+    },
+    "multiplayerConfig": {
+      "command": "pnpm content:multiplayer:check",
+      "status": "passed"
+    },
+    "economyConfig": {
+      "command": "pnpm content:economy:check",
+      "status": "passed"
+    },
+    "assets": {
+      "command": "pnpm assets:visual:build && pnpm assets:visual:check",
+      "status": "passed",
+      "note": "Regenerated public manifest/credits after adding original UI provenance; deterministic decoder/model bytes unchanged"
+    },
+    "contentPacks": {
+      "command": "pnpm content:packs:check",
+      "status": "passed"
+    },
+    "dependencies": {
+      "command": "pnpm audit --json",
+      "status": "passed",
+      "advisoriesBefore": 16,
+      "advisoriesAfter": 0,
+      "source": "npm advisory database"
+    },
+    "licenses": {
+      "command": "node tools/audit-installed-licenses.mjs",
+      "status": "passed",
+      "summary": {
+        "inspected": 378,
+        "missingDeclaration": 0,
+        "copyleftReview": 0,
+        "unavailableOptional": 55
+      },
+      "limitation": "Metadata/license-file inventory for installed packages; optional platform packages and distribution legal clearance remain separate"
+    },
+    "compose": {
+      "command": "docker compose config --quiet",
+      "status": "passed",
+      "limitation": "Docker image not rebuilt or deployed during this audit"
+    },
+    "chromium": {
+      "command": "ECONOMY_E2E_DATABASE_URL=<isolated local fixture schema> pnpm exec playwright test tests/e2e/security-safety.spec.ts tests/e2e/multiplayer.spec.ts tests/e2e/economy-system.spec.ts tests/e2e/persistence-safety.spec.ts --workers=2",
+      "status": "passed",
+      "scope": "Two browser peers, desktop and mobile viewport emulation; no physical device claim",
+      "passed": 12
+    },
+    "secretEnv": {
+      "command": "Tracked-source signature scan and VITE_AUDIT_CANARY build rejection",
+      "status": "passed",
+      "evidence": "secrets-and-env.json"
+    },
+    "localLinks": {
+      "status": "passed",
+      "missingLocalLinks": 0
+    }
+  },
+  "initialEnvironmentFailures": [
+    "Sandbox denied loopback listen and PostgreSQL shared memory; reruns explicitly authorized and confined to new local fixtures",
+    "pnpm licenses list failed because store package-index missing; resolved-tree/license-file scanner used instead"
+  ],
+  "cleanup": {
+    "postgresFixture": "stopped_and_removed",
+    "publishedOrDeployed": false
+  }
+}

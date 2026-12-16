@@ -18,6 +18,7 @@ import type {
   TeamReceipt,
 } from '@da-hanh/shared';
 import { WorldSimulation } from './WorldSimulation.js';
+import { missionCommandSchema } from '@da-hanh/protocol';
 
 /** Transport-free adapter around the existing authoritative mission rules. */
 export class MatchSimulation {
@@ -79,7 +80,8 @@ export class MatchSimulation {
       error,
       revision: this.snapshot().revision,
     });
-    if (command.missionId !== this.mission.id) return fail('invalid');
+    if (!missionCommandSchema.safeParse(command).success || command.missionId !== this.mission.id)
+      return fail('invalid');
     if (
       ['prepare', 'configure', 'ready', 'deploy', 'character', 'leave', 'settle'].includes(
         command.action.type,
@@ -89,6 +91,19 @@ export class MatchSimulation {
     // Cargo already committed to the team cannot be removed to sabotage extraction.
     if (command.action.type === 'withdraw') return fail('custody');
     const snapshot = this.snapshot();
+    if (
+      ['deposit', 'drop', 'carryOffer'].includes(command.action.type) &&
+      'itemId' in command.action
+    ) {
+      const itemId = command.action.itemId;
+      const item = snapshot.cargo.find((c) => c.id === itemId);
+      if (
+        !item ||
+        item.custody !== 'carried' ||
+        (item.owner !== actor && !(command.action.type === 'drop' && item.partnerId === actor))
+      )
+        return fail('custody');
+    }
     const launchOperator =
       snapshot.launch?.operator ?? snapshot.channels.find((c) => c.type === 'launch')?.actorId;
     if (command.action.type === 'launch' && snapshot.time < (this.launchRetry.get(actor) ?? 0))

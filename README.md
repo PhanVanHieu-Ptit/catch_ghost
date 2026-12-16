@@ -1,5 +1,13 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Security 16/12/2026:** [Audit và remediation](docs/SECURITY_REMEDIATION_REPORT.md),
+[threat model](docs/SECURITY_THREAT_MODEL.md), [checklist](docs/SECURITY_CHECKLIST.md) và
+[privacy/retention](docs/SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,
+report giới hạn, lobby moderation, default communication off, nickname opt-in,
+account deletion và hardening authority/settlement. Capture/Inventory/Diagnostics
+và standalone `mission` chỉ đăng ký development/test; `nightshift` vẫn settlement
+trong bộ nhớ. Chưa nghiệm thu public production, durable co-op hoặc M1/M2/M3.
+
 Story & Game Modes: mở `/#story` để chơi sáu chương, chọn bảy chế độ và đọc lại
 hồ sơ Việt/Anh. [Phạm vi, luật thưởng và save](docs/STORY_GAME_MODES_SYSTEM.md).
 Campaign hiện dùng bản đồ node; Story lưu solo, các mode khác có room Colyseus.

@@ -1,5 +1,5 @@
 import { useSceneAudio } from '../audio/useSceneAudio';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useStore } from 'zustand';
 import { missionCatalog } from '@da-hanh/content';
 import type { Locale, MatchState, MovementInput } from '@da-hanh/shared';
@@ -19,8 +19,20 @@ export function MultiplayerWorld({
   state: MatchState;
   locale: Locale;
 }) {
-  const [receive, setReceive] = useState(true);
-  const [muted, setMuted] = useState<readonly string[]>([]);
+  const safety = useStore(connection.store, (s) => s.safety);
+  const receive = safety.settings.communication === 'preset';
+  const muted = safety.muted;
+  const setReceive = (value: boolean) =>
+    connection.safety({
+      type: 'settings',
+      settings: { ...safety.settings, communication: value ? 'preset' : 'off' },
+    });
+  const setMuted = (value: readonly string[]) => {
+    for (const id of new Set([...value, ...muted])) {
+      if (value.includes(id) !== muted.includes(id))
+        connection.safety({ type: 'mute', targetId: id, enabled: value.includes(id) });
+    }
+  };
   const surface = useRef<HTMLDivElement>(null);
   const controls =
     useRef<{ -readonly [K in keyof MovementInput]: MovementInput[K] }>(neutralInput());
@@ -91,6 +103,7 @@ export function MultiplayerWorld({
         )
       ) {
         event.preventDefault();
+        if (connection.store.getState().safety.settings.communication !== 'preset') return;
         connection.team({ type: 'ping', kind: event.code === 'KeyP' ? 'here' : 'help' });
         return;
       }

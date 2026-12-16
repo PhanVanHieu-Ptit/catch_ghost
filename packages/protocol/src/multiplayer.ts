@@ -12,9 +12,10 @@ import {
   type RoomKeyframe,
 } from '@da-hanh/shared';
 import type { missionCommandSchema } from './missions.js';
+import type { SafetyCommand, SafetyReceipt, SafetyState } from './safety.js';
 
 export const MULTIPLAYER_ROOM = 'nightshift';
-export const MULTIPLAYER_VERSION = 3;
+export const MULTIPLAYER_VERSION = 4;
 export const roomCodeSchema = z.string().regex(/^[A-HJ-NP-Z2-9]{8}$/);
 export const sessionRequestSchema = z.strictObject({
   protocolVersion: z.literal(PROTOCOL_VERSION),
@@ -74,6 +75,7 @@ export interface LobbyReceipt {
 }
 /** These maps are the shared message contract; identity never comes from a message payload. */
 export interface MultiplayerClientMessages {
+  'safety-command': SafetyCommand;
   'team-command': TeamCommand;
   'movement-input': InputBatch;
   'door-command': DoorCommand;
@@ -83,6 +85,8 @@ export interface MultiplayerClientMessages {
   'match-command': z.infer<typeof missionCommandSchema>;
 }
 export interface MultiplayerServerMessages {
+  'safety-state': SafetyState;
+  'safety-receipt': SafetyReceipt;
   'team-receipt': TeamReceipt;
   'room-keyframe': RoomKeyframe;
   'room-delta': RoomDelta;

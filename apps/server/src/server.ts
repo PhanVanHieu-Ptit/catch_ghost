@@ -22,19 +22,34 @@ import { multiplayerTuning, type MultiplayerTuning } from '@da-hanh/content';
 import { multiplayerRoom } from './rooms/MultiplayerRoom.js';
 import { SessionManager } from './multiplayer/SessionManager.js';
 import { RoomDirectory } from './multiplayer/RoomDirectory.js';
+import { HttpBoundary, developmentOrigins } from './security/HttpBoundary.js';
+import { SafetyService } from './security/SafetyService.js';
 
 /** PostgreSQL persistence is opt-in; without it mission rooms remain explicitly ephemeral. */
 export function createGameServer(
   diagnosticsEnabled: boolean,
   persistence?: PostgresEconomy,
   roomTuning: MultiplayerTuning = multiplayerTuning,
+  allowedOrigins: readonly string[] = developmentOrigins,
 ): Server {
-  const sessions = new SessionManager(roomTuning.sessionTtlSeconds);
+  const sessions = new SessionManager(
+    roomTuning.sessionTtlSeconds,
+    new SafetyService(roomTuning.safety),
+  );
   const directory = new RoomDirectory();
   const server = new Server({
-    transport: new WebSocketTransport({ maxPayload: 4096 }),
+    transport: new WebSocketTransport({
+      maxPayload: 4096,
+      server: new HttpBoundary(allowedOrigins),
+    }),
     gracefullyShutdown: false,
     greet: false,
+  });
+  const safetyCleanup = setInterval(() => sessions.safety.prune(true), 60000);
+  safetyCleanup.unref();
+  server.onShutdown(() => {
+    clearInterval(safetyCleanup);
+    sessions.safety.clear();
   });
   server.router = createRouter(
     {
@@ -77,19 +92,22 @@ export function createGameServer(
     },
     { openapi: { disabled: true } },
   );
-  if (diagnosticsEnabled) server.define(DIAGNOSTICS_ROOM, DiagnosticsRoom);
+  if (diagnosticsEnabled) {
+    server.define(DIAGNOSTICS_ROOM, DiagnosticsRoom);
+    server.define(CAPTURE_ROOM, CaptureRoom);
+    server.define(INVENTORY_ROOM, InventoryRoom);
+  }
   server.define(MULTIPLAYER_ROOM, multiplayerRoom(sessions, directory, roomTuning));
-  server.define(CAPTURE_ROOM, CaptureRoom);
-  server.define(INVENTORY_ROOM, InventoryRoom);
   if (persistence) {
     server.define(ECONOMY_ROOM, economyRoom(persistence));
-    server.define(
-      MISSION_ROOM,
-      class extends MissionRoom {
-        protected override persistence = persistence;
-      },
-    );
-  } else server.define(MISSION_ROOM, MissionRoom);
+    if (diagnosticsEnabled)
+      server.define(
+        MISSION_ROOM,
+        class extends MissionRoom {
+          protected override persistence = persistence;
+        },
+      );
+  } else if (diagnosticsEnabled) server.define(MISSION_ROOM, MissionRoom);
   return server;
 }
 

@@ -106,7 +106,15 @@ describe.skipIf(!databaseUrl)('PostgreSQL economy integration', () => {
       JSON.stringify(full),
     ]);
     const m = manifest(['a', 'b']);
+    await repo.enterMission(a.id, m.missionId);
+    await repo.enterMission(b.id, m.missionId);
     await expect(repo.settle(m, { a: a.id, b: b.id })).rejects.toThrow('capacity');
+    await repo.pool.query(
+      "UPDATE economy_accounts SET mission_lock_until=now()-interval '1 second' WHERE id=$1",
+      [a.id],
+    );
+    await expect(repo.deleteAccount(a.id)).rejects.toThrow('locked');
+    await expect(repo.enterMission(a.id, 'different-mission')).rejects.toThrow('locked');
     expect(await repo.load(a.id)).toEqual(beforeA);
     expect(
       (
@@ -130,6 +138,7 @@ describe.skipIf(!databaseUrl)('PostgreSQL economy integration', () => {
       expect(rewards).toHaveLength(2);
       expect(await restarted.load(a.id)).toEqual(paid);
       const later = manifest(['a']);
+      await restarted.enterMission(a.id, later.missionId);
       await restarted.settle(later, { a: a.id });
       expect((await restarted.load(a.id)).economy.wallet.research).toBe(
         paid.economy.wallet.research,
@@ -196,8 +205,68 @@ describe.skipIf(!databaseUrl)('PostgreSQL economy integration', () => {
       expect(quarantine.rows[0]!.count).toBe('0');
     }
   });
+  it('rejects settlement for unregistered accounts and changed manifests sharing a mission ID', async () => {
+    const a = await repo.authenticate(undefined),
+      b = await repo.authenticate(undefined);
+    const m = manifest(['actor']);
+    const initial = await repo.load(a.id);
+    await expect(repo.settle(m, { actor: a.id })).rejects.toThrow('invalid');
+    expect(await repo.load(a.id)).toEqual(initial);
+    await repo.enterMission(a.id, m.missionId);
+    await repo.settle(m, { actor: a.id });
+    const paid = await repo.load(a.id);
+    await expect(repo.settle({ ...m, returned: 0 }, { actor: a.id })).rejects.toThrow('duplicate');
+    await expect(repo.settle(m, { actor: b.id })).rejects.toThrow('duplicate');
+    expect(await repo.load(a.id)).toEqual(paid);
+  });
+  it('deletes guest credentials and all owned persistence copies atomically, refusing active or pending settlement', async () => {
+    const a = await repo.authenticate(undefined);
+    const m = manifest(['actor']);
+    await repo.enterMission(a.id, m.missionId);
+    await expect(repo.deleteAccount(a.id)).rejects.toThrow('locked');
+    await repo.settle(m, { actor: a.id });
+    await repo.pool.query('INSERT INTO economy_quarantine(account_id,data) VALUES ($1,$2)', [
+      a.id,
+      '{}',
+    ]);
+    await repo.deleteAccount(a.id);
+    await expect(repo.authenticate(a.token)).rejects.toThrow('Invalid account');
+    await expect(repo.load(a.id)).rejects.toThrow('invalid');
+    for (const table of ['economy_transactions', 'economy_quarantine']) {
+      const result = await repo.pool.query(`SELECT count(*) FROM ${table} WHERE account_id=$1`, [
+        a.id,
+      ]);
+      expect(result.rows[0].count).toBe('0');
+    }
+    const jobs = await repo.pool.query(
+      'SELECT count(*) FROM economy_mission_jobs WHERE mission_id=$1',
+      [m.missionId],
+    );
+    expect(jobs.rows[0].count).toBe('0');
+    await expect(repo.settle(m, { actor: a.id })).rejects.toThrow('invalid');
+  });
+  it('purges inactive guest accounts and old quarantine while retaining active accounts', async () => {
+    const expired = await repo.authenticate(undefined),
+      active = await repo.authenticate(undefined);
+    await repo.pool.query(
+      "UPDATE economy_accounts SET updated_at=now()-interval '181 days' WHERE id=$1",
+      [expired.id],
+    );
+    await repo.pool.query(
+      "INSERT INTO economy_quarantine(account_id,data,created_at) VALUES ($1,'{}',now()-interval '8 days')",
+      [active.id],
+    );
+    await repo.purgeRetention();
+    await expect(repo.authenticate(expired.token)).rejects.toThrow('Invalid account');
+    expect(await repo.authenticate(active.token)).toEqual(active);
+    const rows = await repo.pool.query(
+      'SELECT count(*) FROM economy_quarantine WHERE account_id=$1',
+      [active.id],
+    );
+    expect(rows.rows[0].count).toBe('0');
+  });
   it('uses real WebSockets for an authenticated wallet and commits mission rewards before publishing Settlement', async () => {
-    const server = createGameServer(false, repo);
+    const server = createGameServer(true, repo);
     await listen(server, 0, '127.0.0.1');
     const address = server.transport.server?.address();
     if (!address || typeof address === 'string') throw new Error('Missing listener');

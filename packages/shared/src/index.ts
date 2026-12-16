@@ -57,7 +57,11 @@ export function createLogger(
     const safeFields = Object.fromEntries(
       Object.entries(fields).map(([key, value]) => [
         key,
-        /password|secret|token|authorization|cookie/i.test(key) ? '[REDACTED]' : value,
+        /password|secret|token|authorization|cookie|database|dsn|payload|message|email|session|ipaddress/i.test(
+          key,
+        )
+          ? '[REDACTED]'
+          : value,
       ]),
     );
     sink({ level, scope, event, fields: safeFields });

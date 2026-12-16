@@ -124,10 +124,11 @@ export const ACCOUNT_TOKEN_KEY = 'da-hanh.account-token';
 export class OnlineEconomyController {
   readonly store = createStore<{
     save: SaveGame | null;
+    deleted: boolean;
     pending: boolean;
     error: EconomyError | null;
     connected: boolean;
-  }>(() => ({ save: null, pending: false, error: null, connected: false }));
+  }>(() => ({ save: null, deleted: false, pending: false, error: null, connected: false }));
   private room: Room | null = null;
   private pendingCommand: { id: string; expectedRevision: number; action: EconomyAction } | null =
     null;
@@ -136,7 +137,7 @@ export class OnlineEconomyController {
     this.disposed = false;
   }
   async connect(url: string): Promise<void> {
-    this.store.setState({ pending: true });
+    this.store.setState({ pending: true, deleted: false });
     try {
       const token = localStorage.getItem(ACCOUNT_TOKEN_KEY);
       const room = await new Client(url).joinOrCreate(ECONOMY_ROOM, token ? { token } : {});
@@ -145,6 +146,21 @@ export class OnlineEconomyController {
         return;
       }
       this.room = room;
+      room.onMessage('account-deleted', () => {
+        try {
+          localStorage.removeItem(ACCOUNT_TOKEN_KEY);
+        } catch {
+          /* Revoked on the server already. */
+        }
+        this.pendingCommand = null;
+        this.store.setState({
+          save: null,
+          deleted: true,
+          connected: false,
+          pending: false,
+          error: null,
+        });
+      });
       room.onMessage<string>('account-token', (t) => {
         try {
           localStorage.setItem(ACCOUNT_TOKEN_KEY, t);
@@ -200,6 +216,11 @@ export class OnlineEconomyController {
   }
   refresh(): void {
     this.room?.send('economy-refresh');
+  }
+  deleteAccount(confirm: string): void {
+    if (confirm !== 'DELETE' || !this.room || this.store.getState().pending) return;
+    this.store.setState({ pending: true, error: null });
+    this.room.send('account-delete', { confirm });
   }
   dispose(): void {
     this.disposed = true;

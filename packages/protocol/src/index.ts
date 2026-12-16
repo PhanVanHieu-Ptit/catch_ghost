@@ -28,3 +28,4 @@ export * from './multiplayer.js';
 export * from './network.js';
 
 export * from './cooperation.js';
+export * from './safety.js';

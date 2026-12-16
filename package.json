@@ -9,6 +9,8 @@
     "pnpm": ">=10 <11"
   },
   "scripts": {
+    "security:audit": "pnpm audit --audit-level=low",
+    "security:licenses": "node tools/audit-installed-licenses.mjs",
     "dev": "pnpm build:runtime && concurrently --kill-others -n types,client,server \"tsc -b tsconfig.build.json --watch --preserveWatchOutput\" \"pnpm --filter @da-hanh/client dev\" \"pnpm --filter @da-hanh/server dev\"",
     "build:runtime": "tsc -b tsconfig.build.json",
     "build": "pnpm build:runtime && pnpm --filter @da-hanh/client build",
@@ -68,6 +70,6 @@
     "prettier": "^3.7.4",
     "typescript": "5.9.3",
     "typescript-eslint": "^8.50.0",
-    "vitest": "4.0.18"
+    "vitest": "4.1.12"
   }
 }

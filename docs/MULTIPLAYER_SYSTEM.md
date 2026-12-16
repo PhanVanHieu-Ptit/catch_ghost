@@ -1,5 +1,13 @@
 # Multiplayer synchronization — 11/12/2026
 
+**Security 16/12/2026:** [Audit và remediation](SECURITY_REMEDIATION_REPORT.md),
+[threat model](SECURITY_THREAT_MODEL.md), [checklist](SECURITY_CHECKLIST.md) và
+[privacy/retention](SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,
+report giới hạn, lobby moderation, default communication off, nickname opt-in,
+account deletion và hardening authority/settlement. Capture/Inventory/Diagnostics
+và standalone `mission` chỉ đăng ký development/test; `nightshift` vẫn settlement
+trong bộ nhớ. Chưa nghiệm thu public production, durable co-op hoặc M1/M2/M3.
+
 **Runtime 12/12/2026 — Cooperative gameplay:** [Contract](COOPERATIVE_GAMEPLAY_SYSTEM.md)
 đã nối ping/quick chat ưu tiên, shared objectives, mang đôi có lời mời, cộng
 hưởng/cứu hộ, shared extraction, HUD đội, spectator, bốn kỹ năng hỗ trợ và
@@ -29,7 +37,7 @@ thiết bị và ready. Host khởi hành sau countdown ổn định. Mỗi clie
   10 Hz. Node travel, hazard, task, custody, capture, extraction và settlement
   được quyết định trên server. Mission revisions và lobby revisions độc lập.
 - `PlayerState`, `EntityState`, `MatchState`: shared contracts. Protocol có typed
-  client/server message maps và phiên bản riêng `MULTIPLAYER_VERSION = 3`.
+  client/server message maps và phiên bản riêng `MULTIPLAYER_VERSION = 4`.
 - `LobbyConnection`: sở hữu SDK, sessionStorage theo tab/endpoint, reconnect
   token, request cancellation, pending timeout, listeners và cleanup; Zustand
   cung cấp snapshot cho React. VI/EN, keyboard/touch, status bằng chữ.

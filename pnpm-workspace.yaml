@@ -5,3 +5,8 @@ packages:
 minimumReleaseAge: 1440
 onlyBuiltDependencies:
   - esbuild
+
+# Security fixes for transitive development tooling; validated by build and tests.
+overrides:
+  esbuild@>=0.27.3 <0.28.1: 0.28.1
+  minimatch@>=11.0.6 <=11.0.9: 11.0.10
