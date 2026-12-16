@@ -51,6 +51,7 @@ Tuning: [economy.default.json](config/economy.default.json).
 | EP-08 | Client không gửi amount/accountId/save online; guest token được kiểm; WebSocket mission settlement bền vững | PostgresEconomy.test.ts, economy-system.spec.ts |
 | EP-09 | Shop/Craft/Collection VI/EN, ownership/display/cabinet upgrades, stock thật, reload/import/export | economy-system.spec.ts |
 | EP-10 | Giá cố định, không paid loot box/login streak/offline decay; baseline mission vẫn free | Economy contract + catalog review |
+| EP-11 | Unknown schema/content version không bị xem là corruption: reject, giữ nguyên main/backup/quarantine và SQL state, không rollback về bản cũ | SaveGameService.test.ts, persistence-safety.spec.ts, PostgresEconomy.test.ts |
 
 Test viewport 390px chỉ chứng minh browser layout; chưa QA thiết bị thật/WAN.
 Chưa hợp nhất ví Character/Base hoặc chuyển supply stock vào mission loadout;

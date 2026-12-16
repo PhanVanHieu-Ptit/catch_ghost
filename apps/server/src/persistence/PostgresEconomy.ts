@@ -1,6 +1,11 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { Pool, type PoolClient } from 'pg';
-import { economyCatalog, parseSaveGame, SaveMigration } from '@da-hanh/content';
+import {
+  economyCatalog,
+  parseSaveGame,
+  SaveMigration,
+  UnsupportedSaveVersionError,
+} from '@da-hanh/content';
 import { createSaveGame, EconomyFailure, ResourceTransactions } from '@da-hanh/game-core';
 import type { EconomyCommand, MissionManifest, MissionReward, SaveGame } from '@da-hanh/shared';
 import { migrations } from './schema.js';
@@ -92,7 +97,8 @@ export class PostgresEconomy {
   private async validSave(db: PoolClient, row: AccountRow): Promise<SaveGame> {
     try {
       return SaveMigration.migrate(row.save);
-    } catch {
+    } catch (error) {
+      if (error instanceof UnsupportedSaveVersionError) throw error;
       // Recover from the latest committed transaction snapshot; a previous wallet could allow double spending.
       const r = await db.query<{ save: unknown }>(
         'SELECT save FROM economy_transactions WHERE account_id=$1 ORDER BY sequence DESC LIMIT 1',

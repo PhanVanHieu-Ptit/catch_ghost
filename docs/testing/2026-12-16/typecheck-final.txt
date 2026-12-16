@@ -1,0 +1,23 @@
+
+> da-hanh@0.0.0 typecheck /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Scope: 7 of 8 workspace projects
+packages/shared typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/shared typecheck: Done
+packages/ui typecheck: Done
+packages/content typecheck$ tsc -p tsconfig.json --noEmit
+packages/game-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/protocol typecheck$ tsc -p tsconfig.json --noEmit
+packages/game-core typecheck: Done
+packages/protocol typecheck: Done
+packages/content typecheck: Done
+apps/client typecheck$ tsc --noEmit
+apps/server typecheck$ tsc -p tsconfig.json --noEmit
+apps/server typecheck: Done
+apps/client typecheck: Done

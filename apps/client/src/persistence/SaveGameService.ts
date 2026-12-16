@@ -1,4 +1,9 @@
-import { economyCatalog, parseSaveGame, SaveMigration } from '@da-hanh/content';
+import {
+  economyCatalog,
+  parseSaveGame,
+  SaveMigration,
+  UnsupportedSaveVersionError,
+} from '@da-hanh/content';
 import { createSaveGame, EconomyFailure } from '@da-hanh/game-core';
 import type { SaveGame } from '@da-hanh/shared';
 
@@ -42,11 +47,13 @@ export class SaveGameService {
       else {
         try {
           save = SaveMigration.migrate(JSON.parse(slots.main ?? 'null'));
-        } catch {
+        } catch (error) {
+          if (error instanceof UnsupportedSaveVersionError) throw error;
           if (!slots.backup) throw new EconomyFailure('corrupt');
           try {
             save = SaveMigration.migrate(JSON.parse(slots.backup));
-          } catch {
+          } catch (error) {
+            if (error instanceof UnsupportedSaveVersionError) throw error;
             throw new EconomyFailure('corrupt');
           }
           recovered = true;
@@ -72,7 +79,8 @@ export class SaveGameService {
       const slots = parseSaveSlots(input);
       try {
         save = SaveMigration.migrate(JSON.parse(slots.main ?? 'null'));
-      } catch {
+      } catch (error) {
+        if (error instanceof UnsupportedSaveVersionError) throw error;
         save = SaveMigration.migrate(JSON.parse(slots.backup ?? 'null'));
       }
     } else save = SaveMigration.migrate(input);
@@ -80,7 +88,8 @@ export class SaveGameService {
       let backup = s.main;
       try {
         SaveMigration.migrate(JSON.parse(backup ?? 'null'));
-      } catch {
+      } catch (error) {
+        if (error instanceof UnsupportedSaveVersionError) throw error;
         backup = JSON.stringify(save);
       }
       return { main: JSON.stringify(save), backup, quarantine: s.main };

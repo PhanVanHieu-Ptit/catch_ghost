@@ -157,6 +157,10 @@ Server xử lý SIGINT/SIGTERM và lỗi process bằng graceful shutdown có de
 
 ## Kiểm tra
 
+[Test matrix](docs/TEST_MATRIX.md) bao phủ 16 module, tám loại kiểm thử và edge
+cases; [báo cáo QA 16/12/2026](docs/QA_REPORT.md) ghi kết quả thực chạy, lỗi đã
+tái hiện/sửa và giới hạn chưa kiểm chứng.
+
 ```sh
 pnpm check           # format, lint + architecture, typecheck, Vitest, production build
 pnpm test:watch      # Vitest watch; chạy pnpm dev cùng lúc nếu sửa shared packages

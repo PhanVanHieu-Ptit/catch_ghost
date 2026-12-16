@@ -1,0 +1,39 @@
+
+> da-hanh@0.0.0 content:packs:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/validate-content-packs.mjs --complete --schema
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+PASS pack-01-station-zero v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-02-unnamed-school v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-03-endless-market v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-04-floor-thirteen v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-05-dry-puppet-theatre v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-06-fog-village v1.0.0 — references, rules, assets, eight generated layouts
+{
+  "counts": {
+    "maps": 6,
+    "ghosts": 24,
+    "artifacts": 100,
+    "equipment": 20,
+    "roles": 4,
+    "regularMissions": 40,
+    "storyMissions": 12,
+    "events": 30,
+    "decorations": 50
+  },
+  "targets": {
+    "maps": 6,
+    "ghosts": 24,
+    "artifacts": 100,
+    "equipment": 20,
+    "roles": 4,
+    "regularMissions": 40,
+    "storyMissions": 12,
+    "events": 30,
+    "decorations": 50
+  },
+  "readiness": "headless simulation + map blockout; not mission-world integration"
+}

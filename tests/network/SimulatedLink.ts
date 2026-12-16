@@ -1,11 +1,16 @@
 /** Seeded application-datagram impairment; WebSocket/TCP itself retransmits rather than losing messages. */
 export class SimulatedLink<T> {
   private serial = 0;
-  private seed = 12345;
+  private seed: number;
   private queue: { at: number; order: number; payload: T }[] = [];
   dropped = 0;
   delivered = 0;
-  constructor(readonly profile: { rtt: number; jitter: number; loss: number; duplicate: number }) {}
+  constructor(
+    readonly profile: { rtt: number; jitter: number; loss: number; duplicate: number },
+    seed = 12345,
+  ) {
+    this.seed = seed >>> 0;
+  }
   private random(): number {
     this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
     return this.seed / 4294967296;

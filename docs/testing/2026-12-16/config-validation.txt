@@ -1,0 +1,11 @@
+artifact PASS Artifact runtime/design config matches. 
+ghost PASS Ghost runtime/design config matches. 
+capture PASS Capture runtime/design config matches. 
+anomaly PASS Anomaly runtime/design config matches. 
+inventory PASS Inventory runtime/design config matches. 
+mission PASS Mission runtime/design config matches. 
+character PASS Character runtime/design config matches. 
+base PASS Base runtime/design config matches. 
+economy PASS Economy runtime/design config matches. 
+multiplayer PASS Multiplayer runtime/design config matches. 
+story PASS Story and game mode runtime/design config matches. 

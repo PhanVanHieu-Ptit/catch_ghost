@@ -1,0 +1,5 @@
+
+> da-hanh@0.0.0 lint /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> eslint . --max-warnings 0 && node tools/check-boundaries.mjs
+
+Workspace dependency and client layer boundaries passed.

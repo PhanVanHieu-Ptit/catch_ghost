@@ -1,0 +1,619 @@
+{
+  "stats": {
+    "startTime": "2026-12-15T23:42:46.362Z",
+    "duration": 211271.861,
+    "expected": 85,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "file": "anomaly-system.spec.ts",
+      "title": "HUD reflects real commits, telegraphs events, freezes on pause and keeps the extraction route usable",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1201
+    },
+    {
+      "file": "anomaly-system.spec.ts",
+      "title": "100 ends the cycle and blocks further actions; a new cycle resets all state",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1011
+    },
+    {
+      "file": "anomaly-system.spec.ts",
+      "title": "does not round a chaotic reading up to terminal 100 before the cycle actually ends",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1134
+    },
+    {
+      "file": "anomaly-system.spec.ts",
+      "title": "supports native touch controls, English warnings and a narrow viewport",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1087
+    },
+    {
+      "file": "artifact-system.spec.ts",
+      "title": "discovers, deposits and extracts a real artifact; persists Codex without replay duplicates",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 10931
+    },
+    {
+      "file": "artifact-system.spec.ts",
+      "title": "catalog is bilingual and unknown Codex entries reveal no dossier text",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 600
+    },
+    {
+      "file": "artifact-system.spec.ts",
+      "title": "opens the archive and lab controls within the viewport",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2226
+    },
+    {
+      "file": "audio-system.spec.ts",
+      "title": "audio stays lazy, opts in from a gesture, persists buses and cleans up on leaving a scene",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 5384
+    },
+    {
+      "file": "audio-system.spec.ts",
+      "title": "blocked autoplay still gives localized visual signals with subtitles disabled",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 634
+    },
+    {
+      "file": "base-system.spec.ts",
+      "title": "3D operations upgrades, decorates, selects a real mission and restores local state",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 8490
+    },
+    {
+      "file": "base-system.spec.ts",
+      "title": "walks with the existing motor to research, unlocks a recipe and crafts into saved base storage",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 26038
+    },
+    {
+      "file": "base-system.spec.ts",
+      "title": "invites a teammate with a real Colyseus room link from operations",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 4202
+    },
+    {
+      "file": "base-system.spec.ts",
+      "title": "invalid saves remain untouched and explicit JSON recovery works",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 9107
+    },
+    {
+      "file": "base-system.spec.ts",
+      "title": "fits a narrow screen and provides touch interaction",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2576
+    },
+    {
+      "file": "capture-system.spec.ts",
+      "title": "solo keyboard completes seven steps and five locks without audio and reports pending extraction",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 13612
+    },
+    {
+      "file": "capture-system.spec.ts",
+      "title": "two browser clients synchronize independently and a helper disconnect does not block capture",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 14893
+    },
+    {
+      "file": "capture-system.spec.ts",
+      "title": "touch setup, pause, cancellation and retry fit the screen",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3845
+    },
+    {
+      "file": "character-system.spec.ts",
+      "title": "earned mission XP → upgrade → respec → reload; online never imports the local profile",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3601
+    },
+    {
+      "file": "character-system.spec.ts",
+      "title": "role selection, cosmetic gates, keyboard tabs and language changes are usable",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1109
+    },
+    {
+      "file": "character-system.spec.ts",
+      "title": "corrupt saves stay intact until an explicit reset confirmation",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 389
+    },
+    {
+      "file": "character-system.spec.ts",
+      "title": "selection, detail, skill tree and progression fit 390 px",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 544
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "character choices and mission briefing remain available alongside the separate HUD preview",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3380
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "dialog traps focus, closes with Escape and restores its trigger",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 243
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "persists accessible preferences and supports tab keyboard selection",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 484
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "HUD captions and overlays respond to settings without resetting selection",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 426
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "inventory has an honest empty state and reports distinguish all three outcomes",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 325
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "reduced motion disables indeterminate animation and never invents a percentage",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 181
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "standard controller can navigate, confirm and cancel without repeating held input",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1641
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "responsive menu and screens at 1440px",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 762
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "responsive menu and screens at 768px",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 630
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "responsive menu and screens at 390px",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 636
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "recovers a failed HUD chunk by reloading, without inventing loading progress",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 450
+    },
+    {
+      "file": "design-system.spec.ts",
+      "title": "prepares a shift, changes equipment and dismisses overlays using taps",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2416
+    },
+    {
+      "file": "economy-system.spec.ts",
+      "title": "buys, crafts, upgrades the actual cabinet and restores the IndexedDB save after reload",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1440
+    },
+    {
+      "file": "economy-system.spec.ts",
+      "title": "exports/imports a backup bundle and quarantines damaged IndexedDB data",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1545
+    },
+    {
+      "file": "economy-system.spec.ts",
+      "title": "has usable narrow layouts and never enables purchases beyond the available budget",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 910
+    },
+    {
+      "file": "economy-system.spec.ts",
+      "title": "online wallet persists across reconnect and remains separate from solo save",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1831
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "renders a real scene, completes the route, pauses and starts a clean session",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 15964
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "reports an asset failure and retries without retaining an old world",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3550
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "recovers from WebGL context loss and leaves while assets are loading",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3149
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "runs, spends stamina, crouches, jumps with remapped input and switches cameras",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 15166
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "keeps drag-look and keyboard movement available when pointer lock is rejected",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 9771
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "locks the pointer on a user gesture and clears held movement when released",
+      "status": "skipped",
+      "annotations": [
+        {
+          "type": "skip",
+          "description": "This Chromium headless runtime rejects native Pointer Lock on a connected canvas."
+        }
+      ],
+      "durationMs": 6014
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "clears held input on pointer-lock loss events and window blur",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 6881
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "carries a real object, inspects its record, places it and clears the weight",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 10912
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "moves with touch, uses a drag to look, and keeps controls in the viewport",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 6618
+    },
+    {
+      "file": "engine.spec.ts",
+      "title": "keeps joystick, look and interaction pointers independent",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 6310
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "new investigator completes eight interactive lessons and can replay without changing real progress",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 45892
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "settings persist key remaps, sensitivity, FOV and relaxed difficulty; conflicts and leaving are recoverable",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1303
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "touch training and 150% text fit at 390x844",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 810
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "touch training and 150% text fit at 844x390",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 717
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "touch training and 150% text fit at 768x1024",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1184
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "tutorial recovers an asset failure and context loss, and remains skippable",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2530
+    },
+    {
+      "file": "experience.spec.ts",
+      "title": "standard gamepad moves and looks only while the training canvas owns focus",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2749
+    },
+    {
+      "file": "foundation.spec.ts",
+      "title": "checks a real server and switches language",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 303
+    },
+    {
+      "file": "foundation.spec.ts",
+      "title": "shows a recoverable failure when the server cannot be reached",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 350
+    },
+    {
+      "file": "ghost-system.spec.ts",
+      "title": "solo lab scans, identifies and captures a real spirit with warning and capsule custody",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1327
+    },
+    {
+      "file": "ghost-system.spec.ts",
+      "title": "pause freezes simulation; 3D blockout renders and archive is bilingual",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2090
+    },
+    {
+      "file": "ghost-system.spec.ts",
+      "title": "controls fit viewport and pointer cancellation releases movement",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1163
+    },
+    {
+      "file": "inventory-system.spec.ts",
+      "title": "keyboard equips, uses, binds, drops and picks up the same device; state survives navigation",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1276
+    },
+    {
+      "file": "inventory-system.spec.ts",
+      "title": "desktop drag and drop equips; stack splitting, merging and cross-character transfers are validated",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1373
+    },
+    {
+      "file": "inventory-system.spec.ts",
+      "title": "two browser clients transfer with server custody and clear references on disconnect",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2232
+    },
+    {
+      "file": "inventory-system.spec.ts",
+      "title": "tap selection and destination equips and transfers without overflow",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1442
+    },
+    {
+      "file": "map-system.spec.ts",
+      "title": "recreates Station Zero, inspects rooms/layers, exports and reloads its seed",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3162
+    },
+    {
+      "file": "map-system.spec.ts",
+      "title": "handles invalid/versioned seeds and allows correction without a page reload",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1079
+    },
+    {
+      "file": "map-system.spec.ts",
+      "title": "follows a new map link while the app is already open",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 541
+    },
+    {
+      "file": "map-system.spec.ts",
+      "title": "localizes diagnostics in English",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1078
+    },
+    {
+      "file": "map-system.spec.ts",
+      "title": "keeps all controls reachable and recreates a seed on mobile",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 639
+    },
+    {
+      "file": "mission-system.spec.ts",
+      "title": "briefing → tracker → spatial research → extraction → results uses actual simulation and retry is idempotent",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1551
+    },
+    {
+      "file": "mission-system.spec.ts",
+      "title": "two browsers join, ready, load and perform a partial server-authoritative extraction",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 11930
+    },
+    {
+      "file": "mission-system.spec.ts",
+      "title": "mission flow fits a narrow viewport and shows settled results",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1600
+    },
+    {
+      "file": "multiplayer.spec.ts",
+      "title": "two browsers use private invite, ready indicators, frozen match roster, reload reconnect and graceful leave",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 13282
+    },
+    {
+      "file": "multiplayer.spec.ts",
+      "title": "public room browser refreshes, joins and removes a room after the last deliberate leave",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1876
+    },
+    {
+      "file": "multiplayer.spec.ts",
+      "title": "prepares a solo room with touch, language switching and no horizontal overflow",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 5899
+    },
+    {
+      "file": "performance.spec.ts",
+      "title": "changing every graphics preset preserves the live physics world and player position",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 12831
+    },
+    {
+      "file": "performance.spec.ts",
+      "title": "opt-in diagnostics count real render passes and lazy bloom loads only when requested",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 6807
+    },
+    {
+      "file": "performance.spec.ts",
+      "title": "prototype diagnostics retain draw counts when the audit resets renderer counters",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1733
+    },
+    {
+      "file": "performance.spec.ts",
+      "title": "low preset remains playable under 4x CPU throttling and live viewport resize",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 4502
+    },
+    {
+      "file": "persistence-safety.spec.ts",
+      "title": "migrates a v1 fixture in real IndexedDB and retains the original backup after reload",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2120
+    },
+    {
+      "file": "persistence-safety.spec.ts",
+      "title": "does not overwrite a future-version save with a stale backup on reload or retry",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 2110
+    },
+    {
+      "file": "persistence-safety.spec.ts",
+      "title": "serializes two tabs buying at the same revision without losing or duplicating inventory",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3539
+    },
+    {
+      "file": "story-system.spec.ts",
+      "title": "story briefing, skippable dialogue, cursor resume and successful chapter-stage continuation",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 3305
+    },
+    {
+      "file": "story-system.spec.ts",
+      "title": "creates a Custom Room and a joiner receives its rules rather than the locally selected mode",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1675
+    },
+    {
+      "file": "story-system.spec.ts",
+      "title": "chooses independent relaxed rules and fits the viewport",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 685
+    },
+    {
+      "file": "visual-quality.spec.ts",
+      "title": "reviews original art, all quality tiers, animation layers and VFX without renderer errors",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 27597
+    },
+    {
+      "file": "visual-quality.spec.ts",
+      "title": "honors system motion reduction on touch viewport and keeps settings reachable after model failure",
+      "status": "expected",
+      "annotations": [],
+      "durationMs": 1202
+    }
+  ]
+}

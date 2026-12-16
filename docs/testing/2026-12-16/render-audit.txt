@@ -1,0 +1,6 @@
+qa-2026-12-16 main/low: undefined FPS; calls undefined
+qa-2026-12-16 prototype/low: 60.0 FPS; calls 53.0
+qa-2026-12-16 ghosts/low: 60.0 FPS; calls 39.4
+qa-2026-12-16 base/low: 60.0 FPS; calls 56.0
+qa-2026-12-16 multiplayer/low: 60.0 FPS; calls 128.0
+docs/performance/qa-2026-12-16.json 31580

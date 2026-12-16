@@ -144,9 +144,32 @@ const legacySchema = z.strictObject({
   research: amount,
   materials: amount,
 });
+/** Incompatibility must not trigger corruption recovery from an older snapshot. */
+export class UnsupportedSaveVersionError extends Error {
+  constructor() {
+    super('Unsupported save version');
+    this.name = 'UnsupportedSaveVersionError';
+  }
+}
+
 /** No version guessing or silent reset. The adapter preserves the original before migration. */
 export class SaveMigration {
   static migrate(input: unknown): SaveGame {
+    if (typeof input === 'object' && input !== null) {
+      if (
+        ('schemaVersion' in input &&
+          typeof input.schemaVersion === 'number' &&
+          Number.isInteger(input.schemaVersion) &&
+          input.schemaVersion > 0 &&
+          input.schemaVersion !== 1 &&
+          input.schemaVersion !== 2) ||
+        ('contentVersion' in input &&
+          typeof input.contentVersion === 'string' &&
+          input.contentVersion.length > 0 &&
+          input.contentVersion !== defaults.version)
+      )
+        throw new UnsupportedSaveVersionError();
+    }
     if (
       typeof input === 'object' &&
       input !== null &&
