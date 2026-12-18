@@ -1,5 +1,11 @@
 # Kiến trúc mục tiêu
 
+**Web Lite 17/12/2026:** [Contract](LITE_GAMEPLAY.md) bổ sung `LiteRun` thuần
+TypeScript, layout seeded, một result/custody authority; `LiteSession` nối motor,
+GhostSystem, input/audio và cùng world Rapier. Renderer chỉ đọc refs, HUD snapshot
+10 Hz, simulation 30 Hz. UI vào bằng `/#lite`, có preparation/recovery/results.
+Profile solo độc lập, không ghi account/economy và không là server authority.
+
 **Runtime 14/12/2026 — Audio System:** [Contract](AUDIO_SYSTEM.md) bổ sung Web Audio
 buses, motif/ambience original, spatial/occlusion và cues theo sự kiện thật trong
 sandbox/labs/mission/chambers/base; volume lưu, autoplay opt-in, chỉ báo/phụ đề

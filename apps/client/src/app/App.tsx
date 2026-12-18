@@ -34,7 +34,9 @@ import { SettingsScreen } from '@/ui/SettingsScreen';
 import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
+import { liteTranslate } from '@/i18n/lite';
 
+const LiteGame = lazy(() => import('./LiteGame'));
 const Tutorial = lazy(() => import('./Tutorial'));
 const VisualWorkshop = lazy(() => import('./VisualWorkshop'));
 const StoryOperations = lazy(() => import('./StoryOperations'));
@@ -70,6 +72,7 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const [facilities, setFacilities] = useState(false);
+  const [liteGame, setLiteGame] = useState(() => location.hash === '#lite');
   const [tutorial, setTutorial] = useState(() => location.hash === '#tutorial');
   const [visualWorkshop, setVisualWorkshop] = useState(() => location.hash === '#visuals');
   const [storyOperations, setStoryOperations] = useState(() => location.hash === '#story');
@@ -112,6 +115,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const loadingId = useRef(0);
   useEffect(() => {
     const syncLink = () => {
+      setLiteGame(location.hash === '#lite');
       setTutorial(location.hash === '#tutorial');
       setVisualWorkshop(location.hash === '#visuals');
       setStoryOperations(location.hash === '#story');
@@ -161,6 +165,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       else state.back();
     },
     !tutorial &&
+      !liteGame &&
       !visualWorkshop &&
       !storyOperations &&
       !prototype &&
@@ -222,6 +227,17 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     navigate(next);
   };
 
+  if (liteGame)
+    return (
+      <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
+        <LiteGame
+          onExit={() => {
+            history.replaceState(null, '', location.pathname + location.search);
+            setLiteGame(false);
+          }}
+        />
+      </Suspense>
+    );
   if (tutorial)
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
@@ -495,6 +511,15 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <h2>{t('heroLine2')}</h2>
                   <p className="hero-description">{t('heroDescription')}</p>
                   <div className="hero-actions">
+                    <GameButton
+                      variant="primary"
+                      onClick={() => {
+                        location.hash = 'lite';
+                        setLiteGame(true);
+                      }}
+                    >
+                      {liteTranslate(locale, 'launch')}
+                    </GameButton>
                     <GameButton
                       variant="primary"
                       onClick={() => {

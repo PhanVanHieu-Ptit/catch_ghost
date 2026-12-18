@@ -1,0 +1,222 @@
+{
+  "version": "lite-1",
+  "fixedStepHz": 30,
+  "deadlineSeconds": 240,
+  "health": 100,
+  "quota": 70,
+  "reach": 2.3,
+  "channelDrift": 0.2,
+  "dropDistance": 1.25,
+  "unlitVisibility": 0.15,
+  "glowVisibility": 0.55,
+  "pickupSeconds": 0.65,
+  "extractionSeconds": 4,
+  "extractionRadius": 2,
+  "hideSeconds": 14,
+  "batteryDrain": 0.7,
+  "damageGrace": 1.5,
+  "movement": {
+    "walkSpeed": 3.2,
+    "sprintSpeed": 5.2,
+    "crouchSpeed": 1.65,
+    "softLoad": 3.5,
+    "hardLoad": 7,
+    "minLoadSpeed": 0.7
+  },
+  "noise": {
+    "walk": 4,
+    "sprint": 10,
+    "crouch": 1.2,
+    "door": 8,
+    "pickup": 5,
+    "drop": 6,
+    "expiry": 2,
+    "pulseSeconds": 12
+  },
+  "enemy": {
+    "definitionId": "ma-chuong",
+    "visionRange": 10,
+    "patrolSpeed": 1.2,
+    "chaseSpeed": 3.9,
+    "attackDamage": 25,
+    "windupSeconds": 1.1,
+    "alertSeconds": 1.2,
+    "wakeSeconds": 12,
+    "spawnDistance": 10,
+    "hearingMultiplier": 1,
+    "memorySeconds": 6,
+    "radius": 0.34,
+    "height": 1.4
+  },
+  "kits": {
+    "carrier": { "slots": 4, "maxWeight": 6.5, "noiseMultiplier": 1 },
+    "quiet": { "slots": 3, "maxWeight": 5, "noiseMultiplier": 0.6 }
+  },
+  "artifacts": [
+    {
+      "definitionId": "chuong_lech",
+      "value": 25,
+      "weight": 1.2,
+      "behavior": "rattle",
+      "color": "#dab06a"
+    },
+    {
+      "definitionId": "ve_chua_bam",
+      "value": 35,
+      "weight": 1.55,
+      "behavior": "glow",
+      "color": "#85c9b6"
+    },
+    {
+      "definitionId": "ca_muc_day",
+      "value": 45,
+      "weight": 1.9,
+      "behavior": "quiet",
+      "color": "#bba5ec"
+    }
+  ],
+  "map": {
+    "player": [0, 1, 4],
+    "exit": [0, 0.85, 6.6],
+    "floor": {
+      "id": "floor",
+      "kind": "wall",
+      "position": [0, -0.2, -4],
+      "size": [24, 0.4, 24],
+      "color": "#253e43"
+    },
+    "boxes": [
+      {
+        "id": "wall.west",
+        "kind": "wall",
+        "position": [-12, 1.7, -4],
+        "size": [0.3, 3.4, 24],
+        "color": "#456263"
+      },
+      {
+        "id": "wall.east",
+        "kind": "wall",
+        "position": [12, 1.7, -4],
+        "size": [0.3, 3.4, 24],
+        "color": "#456263"
+      },
+      {
+        "id": "wall.north",
+        "kind": "wall",
+        "position": [0, 1.7, -16],
+        "size": [24, 3.4, 0.3],
+        "color": "#456263"
+      },
+      {
+        "id": "wall.south",
+        "kind": "wall",
+        "position": [0, 1.7, 8],
+        "size": [24, 3.4, 0.3],
+        "color": "#456263"
+      },
+      {
+        "id": "wall.entry-west",
+        "kind": "wall",
+        "position": [-9, 1.7, 0],
+        "size": [6, 3.4, 0.25],
+        "color": "#507271"
+      },
+      {
+        "id": "wall.entry-center",
+        "kind": "wall",
+        "position": [0, 1.7, 0],
+        "size": [8, 3.4, 0.25],
+        "color": "#507271"
+      },
+      {
+        "id": "wall.entry-east",
+        "kind": "wall",
+        "position": [9, 1.7, 0],
+        "size": [6, 3.4, 0.25],
+        "color": "#507271"
+      },
+      {
+        "id": "wall.spine",
+        "kind": "wall",
+        "position": [0, 1.7, -8],
+        "size": [0.3, 3.4, 10],
+        "color": "#507271"
+      },
+      {
+        "id": "door.west",
+        "kind": "door",
+        "position": [-5, 1.5, 0],
+        "size": [1.95, 3, 0.25],
+        "color": "#b09261"
+      },
+      {
+        "id": "door.east",
+        "kind": "door",
+        "position": [5, 1.5, 0],
+        "size": [1.95, 3, 0.25],
+        "color": "#b09261"
+      },
+      {
+        "id": "cover.west-shelf",
+        "kind": "cover",
+        "position": [-7, 1.05, -7],
+        "size": [3.6, 2.1, 1.1],
+        "color": "#594d45"
+      },
+      {
+        "id": "cover.east-shelf",
+        "kind": "cover",
+        "position": [7, 1.05, -7],
+        "size": [3.6, 2.1, 1.1],
+        "color": "#594d45"
+      },
+      {
+        "id": "cover.low-west",
+        "kind": "cover",
+        "position": [-4, 0.65, -10],
+        "size": [2.2, 1.3, 1.2],
+        "color": "#6a755f"
+      },
+      {
+        "id": "cover.low-east",
+        "kind": "cover",
+        "position": [4, 0.65, -10],
+        "size": [2.2, 1.3, 1.2],
+        "color": "#6a755f"
+      },
+      {
+        "id": "cover.hide-west",
+        "kind": "cover",
+        "position": [-10.4, 1.1, -4],
+        "size": [2, 2.2, 0.5],
+        "color": "#38545d"
+      },
+      {
+        "id": "cover.hide-east",
+        "kind": "cover",
+        "position": [10.4, 1.1, -11],
+        "size": [2, 2.2, 0.5],
+        "color": "#38545d"
+      }
+    ],
+    "hiding": [
+      { "id": "hide.west", "position": [-10.4, 0.8, -2.7] },
+      { "id": "hide.east", "position": [10.4, 0.8, -12.3] }
+    ],
+    "lootSockets": [
+      [-3, 0.55, 3],
+      [-7, 0.55, -3],
+      [7, 0.55, -3],
+      [-10, 0.55, -9],
+      [10, 0.55, -9],
+      [-5, 0.55, -13],
+      [5, 0.55, -13],
+      [3, 0.55, -5]
+    ],
+    "ghostSockets": [
+      [-7, -13],
+      [7, -13]
+    ],
+    "navigation": { "min": [-11, -15], "max": [11, 7], "spacing": 2 }
+  }
+}

@@ -1,5 +1,11 @@
 # Lộ trình và hiện trạng
 
+**Web Lite 17/12/2026:** [Profile solo](LITE_GAMEPLAY.md) có đường triển khai
+chuẩn bị → khám phá map 3D → thu thập/túi → tránh linh thể/nấp → rút lui → kết
+quả/replay. Gate LITE-01…08 tách khỏi M1 proposal có capture và M2 co-op. Bước
+tiếp theo là playtest balance, benchmark whole-run và QA thiết bị thật; chưa
+gọi là release mobile hoặc game co-op hoàn chỉnh.
+
 **Security 16/12/2026:** [Audit và remediation](SECURITY_REMEDIATION_REPORT.md),
 [threat model](SECURITY_THREAT_MODEL.md), [checklist](SECURITY_CHECKLIST.md) và
 [privacy/retention](SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,

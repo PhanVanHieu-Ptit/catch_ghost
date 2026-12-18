@@ -1,0 +1,343 @@
+.lite-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  min-height: 100dvh;
+  color: var(--color-text);
+}
+.lite-shell h1 {
+  font-size: clamp(1.7rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+.lite-preparation,
+.lite-settings {
+  display: grid;
+  gap: 1rem;
+}
+.lite-preparation fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+}
+.lite-kit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 0.8rem;
+  background: var(--color-surface);
+  padding: 1rem;
+  border-radius: 8px;
+  flex: 1 1 240px;
+}
+.lite-kit span,
+.lite-kit small {
+  grid-column: 2;
+}
+.lite-seed {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.lite-seed label,
+.lite-settings label {
+  display: grid;
+  gap: 0.5rem;
+}
+.lite-seed input,
+.lite-shell select {
+  max-width: 100%;
+  min-height: 44px;
+}
+.lite-brief {
+  padding: 0 1rem;
+  border-left: 3px solid var(--color-amber);
+}
+.lite-play {
+  min-height: 100dvh;
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  overflow: clip;
+}
+/* Lite provides its own opt-in, captions and threat surface; keep the global dock off touch controls. */
+body:has(.lite-play) .audio-dock {
+  display: none;
+}
+.lite-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  touch-action: none;
+}
+.lite-top,
+.lite-vitals,
+.lite-threat,
+.lite-context,
+.lite-bag,
+.lite-controls {
+  position: relative;
+  z-index: 1;
+}
+.lite-viewport canvas {
+  touch-action: none;
+}
+.lite-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: start;
+}
+.lite-top > div:first-child {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.lite-top strong {
+  overflow-wrap: anywhere;
+}
+.lite-top button,
+.lite-controls button,
+.lite-bag button {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #14252ef0;
+  color: #edf0df;
+  padding: 0.5rem 0.8rem;
+  touch-action: none;
+}
+.lite-top button:disabled,
+.lite-controls button:disabled,
+.lite-bag button:disabled {
+  opacity: 0.5;
+}
+.lite-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: #0c161fd9;
+  max-width: fit-content;
+  pointer-events: none;
+}
+.lite-vitals label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.lite-vitals meter {
+  width: 5rem;
+}
+.lite-vitals strong,
+.lite-vitals output {
+  font-variant-numeric: tabular-nums;
+}
+.lite-threat {
+  width: fit-content;
+  padding: 0.4rem 0.7rem;
+  background: #0c161fd9;
+  border-left: 3px solid #dab06a;
+  pointer-events: none;
+  margin: 0;
+}
+.lite-danger {
+  border-color: #ef957a;
+  color: #ffd2b7;
+}
+.lite-reticle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.6rem;
+  color: #edf0df;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+.lite-context {
+  margin-top: auto;
+  align-self: center;
+  text-align: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  background: #0c161fd9;
+  max-width: min(640px, 100%);
+}
+.lite-context p {
+  margin: 0.3rem 0;
+}
+.lite-context label {
+  display: grid;
+  gap: 0.3rem;
+}
+.lite-context progress {
+  width: 100%;
+}
+.lite-caption {
+  color: #c6dbd0;
+}
+.lite-confirm {
+  padding: 0.5rem;
+}
+.lite-bag {
+  align-self: end;
+  width: min(400px, 100%);
+  background: #0c161feb;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+.lite-bag summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+.lite-bag ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+}
+.lite-bag li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+.lite-bag p {
+  margin: 0.4rem 0;
+  font-size: 0.85rem;
+}
+.lite-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+}
+.lite-move {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+.lite-play .engine-joystick {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #85c9b688;
+  background: #14252ebd;
+  touch-action: none;
+  user-select: none;
+}
+.lite-play .engine-joystick span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #85c9b6b0;
+  color: #14252e;
+  pointer-events: none;
+}
+.lite-dpad {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.25rem;
+}
+.lite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: end;
+  max-width: 300px;
+}
+.lite-settings input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+}
+.lite-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.lite-summary dd {
+  margin: 0.4rem 0;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.lite-loading {
+  padding: 2rem;
+}
+@media (pointer: fine) and (min-width: 1000px) {
+  .lite-move {
+    opacity: 0.55;
+  }
+}
+@media (max-width: 600px) {
+  .lite-play {
+    padding: 0.5rem;
+    gap: 0.35rem;
+  }
+  .lite-top {
+    font-size: 0.8rem;
+  }
+  .lite-top .dh-actions {
+    gap: 0.3rem;
+    flex-wrap: wrap;
+    justify-content: end;
+    max-width: 55%;
+  }
+  .lite-top button {
+    padding: 0.4rem;
+    font-size: 0.78rem;
+  }
+  .lite-vitals {
+    gap: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .lite-vitals meter {
+    width: 3.4rem;
+  }
+  .lite-threat,
+  .lite-context,
+  .lite-bag {
+    font-size: 0.8rem;
+  }
+  .lite-bag {
+    width: 100%;
+  }
+  .lite-dpad {
+    display: none;
+  }
+  .lite-controls {
+    gap: 0.4rem;
+  }
+  .lite-actions {
+    max-width: 230px;
+  }
+  .lite-controls button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .lite-play .engine-joystick {
+    width: 88px;
+    height: 88px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .lite-play {
+    min-height: 520px;
+  }
+  .lite-vitals {
+    max-width: 70%;
+  }
+}

@@ -502,6 +502,28 @@
       "createdOrAcquiredOn": "2026-12-16",
       "provenanceNotes": "No external media, icons, recordings, fonts or other game IP imported. Technical controls for the existing guest prototype.",
       "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-lite-gameplay-001",
+      "paths": [
+        "packages/content/src/lite.default.json",
+        "packages/game-core/src/lite/layout.ts",
+        "apps/client/src/rendering/LiteScene.tsx",
+        "apps/client/src/app/LiteGame.tsx",
+        "apps/client/src/app/lite.css",
+        "apps/client/src/i18n/lite.ts"
+      ],
+      "kind": "original-procedural-map-interface-and-text",
+      "title": "Rain Archive Web Lite blockout, seeded placement, preparation, field HUD and results",
+      "creator": "Codex, created for the project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#web-lite--dh-des-lite-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#web-lite--dh-des-lite-001",
+      "attribution": "",
+      "modifications": "Original archive boxes, two-loop layout, cover, hiding markers, low-cost primitives, VI/EN copy and interface authored directly; reuses documented internal spirits, artifact identities, audio and design tokens.",
+      "createdOrAcquiredOn": "2026-12-17",
+      "provenanceNotes": "No imported Tomb Busters or other game code, map, models, textures, sounds, icons or identifying presentation. Technical solo blockout for playtesting, not approved final art or canon.",
+      "status": "prototype-in-use"
     }
   ]
 }

@@ -142,3 +142,9 @@ Codex, created for the Dạ Hành project at the project owner’s request
 Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#safety-and-privacy--dh-des-safety-001
 prototype-in-use
+
+Rain Archive Web Lite blockout, seeded placement, preparation, field HUD and results
+Codex, created for the project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#web-lite--dh-des-lite-001
+prototype-in-use

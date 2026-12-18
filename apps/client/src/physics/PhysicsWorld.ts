@@ -233,6 +233,89 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     const hit = this.cast(origin, direction, maxDistance, exclude);
     return hit ? (this.ids.get(hit.collider.handle) ?? null) : null;
   }
+  /** Shared world geometry for Lite LOS/navigation. Markers and loot are not opaque architecture. */
+  private architecture = (collider: RAPIER.Collider): boolean => {
+    const id = this.ids.get(collider.handle) ?? '';
+    return (
+      !['loot.', 'hide.', 'switch.'].some((prefix) => id.startsWith(prefix)) &&
+      id !== 'exit' &&
+      id !== 'player'
+    );
+  };
+  lineOfSight(from: Vector3, to: Vector3, ignore?: string): boolean {
+    const length = Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z);
+    if (length < 0.001) return true;
+    const ray = new RAPIER.Ray(from, {
+      x: (to.x - from.x) / length,
+      y: (to.y - from.y) / length,
+      z: (to.z - from.z) / length,
+    });
+    return !this.world.castRay(
+      ray,
+      Math.max(0, length - 0.02),
+      true,
+      undefined,
+      undefined,
+      this.capsule,
+      undefined,
+      (c) => this.architecture(c) && this.ids.get(c.handle) !== ignore,
+    );
+  }
+  segmentClear(
+    from: { x: number; z: number },
+    to: { x: number; z: number },
+    radius: number,
+    height: number,
+  ): boolean {
+    const shape = new RAPIER.Cuboid(radius, height / 2, radius);
+    const origin = { ...from, y: height / 2 + 0.05 };
+    if (
+      this.world.intersectionWithShape(
+        origin,
+        this.identity,
+        shape,
+        undefined,
+        undefined,
+        this.capsule,
+        undefined,
+        this.architecture,
+      )
+    )
+      return false;
+    return !this.world.castShape(
+      origin,
+      this.identity,
+      { x: to.x - from.x, y: 0, z: to.z - from.z },
+      shape,
+      0,
+      1,
+      true,
+      undefined,
+      undefined,
+      this.capsule,
+      undefined,
+      this.architecture,
+    );
+  }
+  /** Validated static pickup socket used for dropping Lite bag items. */
+  addStaticFixture(definition: EntityDefinition): boolean {
+    if (this.disposed || this.bodies.has(definition.id) || definition.kind !== 'solid')
+      return false;
+    const [x, y, z] = definition.position,
+      [sx, sy, sz] = definition.size;
+    const origin = { x, y, z },
+      shape = new RAPIER.Cuboid(sx / 2, sy / 2, sz / 2);
+    if (this.world.intersectionWithShape(origin, this.identity, shape)) return false;
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(x, y, z));
+    const collider = this.world.createCollider(
+      RAPIER.ColliderDesc.cuboid(sx / 2, sy / 2, sz / 2).setCollisionGroups(0x00020007),
+      body,
+    );
+    this.bodies.set(definition.id, body);
+    this.ids.set(collider.handle, definition.id);
+    this.world.propagateModifiedBodyPositionsToColliders();
+    return true;
+  }
   raycast(origin: Vector3, direction: Vector3, maxDistance: number): Vector3 | null {
     const hit = this.cast(origin, direction, maxDistance);
     return hit ? this.ray.pointAt(hit.timeOfImpact) : null;
