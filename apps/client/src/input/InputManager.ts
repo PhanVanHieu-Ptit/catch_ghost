@@ -213,7 +213,7 @@ export class InputManager {
     }
   }
   command(
-    action: 'interact' | 'drop' | 'place' | 'rotate' | 'rotateBack' | 'inspect' | 'use',
+    action: 'interact' | 'drop' | 'place' | 'rotate' | 'rotateBack' | 'inspect' | 'use' | 'jump',
   ): void {
     if (this.enabled) this.state[action] = true;
   }

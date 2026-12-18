@@ -1,0 +1,672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]*$"
+    },
+    "fixedStepHz": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 60
+    },
+    "deadlineSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1800
+    },
+    "health": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+    },
+    "quota": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "reach": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3
+    },
+    "channelDrift": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.5
+    },
+    "dropDistance": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 2
+    },
+    "unlitVisibility": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "glowVisibility": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "pickupSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "extractionSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "extractionRadius": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3
+    },
+    "hideSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "batteryDrain": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "damageGrace": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "movement": {
+      "type": "object",
+      "properties": {
+        "walkSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sprintSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "crouchSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "softLoad": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hardLoad": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minLoadSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "walkSpeed",
+        "sprintSpeed",
+        "crouchSpeed",
+        "softLoad",
+        "hardLoad",
+        "minLoadSpeed"
+      ],
+      "additionalProperties": false
+    },
+    "noise": {
+      "type": "object",
+      "properties": {
+        "walk": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sprint": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "crouch": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "door": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pickup": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "drop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "expiry": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pulseSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "walk",
+        "sprint",
+        "crouch",
+        "door",
+        "pickup",
+        "drop",
+        "expiry",
+        "pulseSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "enemy": {
+      "type": "object",
+      "properties": {
+        "definitionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "visionRange": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "patrolSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "chaseSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "attackDamage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "windupSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alertSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wakeSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spawnDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hearingMultiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "memorySeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "definitionId",
+        "visionRange",
+        "patrolSpeed",
+        "chaseSpeed",
+        "attackDamage",
+        "windupSeconds",
+        "alertSeconds",
+        "wakeSeconds",
+        "spawnDistance",
+        "hearingMultiplier",
+        "memorySeconds",
+        "radius",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "kits": {
+      "type": "object",
+      "properties": {
+        "carrier": {
+          "type": "object",
+          "properties": {
+            "slots": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "maxWeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "noiseMultiplier": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "slots",
+            "maxWeight",
+            "noiseMultiplier"
+          ],
+          "additionalProperties": false
+        },
+        "quiet": {
+          "type": "object",
+          "properties": {
+            "slots": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "maxWeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "noiseMultiplier": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "slots",
+            "maxWeight",
+            "noiseMultiplier"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "carrier",
+        "quiet"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "minItems": 3,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "definitionId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "behavior": {
+            "type": "string",
+            "enum": [
+              "rattle",
+              "glow",
+              "quiet"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          }
+        },
+        "required": [
+          "definitionId",
+          "value",
+          "weight",
+          "behavior",
+          "color"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "map": {
+      "type": "object",
+      "properties": {
+        "player": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "exit": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "floor": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]*$"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "wall",
+                "cover",
+                "door"
+              ]
+            },
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "size": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "position",
+            "size",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "boxes": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "wall",
+                  "cover",
+                  "door"
+                ]
+              },
+              "position": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "size": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "position",
+              "size",
+              "color"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hiding": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              },
+              "position": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "id",
+              "position"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "lootSockets": {
+          "minItems": 6,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "ghostSockets": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "max": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "spacing": {
+              "type": "number",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "spacing"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "player",
+        "exit",
+        "floor",
+        "boxes",
+        "hiding",
+        "lootSockets",
+        "ghostSockets",
+        "navigation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "fixedStepHz",
+    "deadlineSeconds",
+    "health",
+    "quota",
+    "reach",
+    "channelDrift",
+    "dropDistance",
+    "unlitVisibility",
+    "glowVisibility",
+    "pickupSeconds",
+    "extractionSeconds",
+    "extractionRadius",
+    "hideSeconds",
+    "batteryDrain",
+    "damageGrace",
+    "movement",
+    "noise",
+    "enemy",
+    "kits",
+    "artifacts",
+    "map"
+  ],
+  "additionalProperties": false
+}

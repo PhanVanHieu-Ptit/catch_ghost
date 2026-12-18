@@ -1,0 +1,183 @@
+# Tiểu Đội Gọi Ma — Web Lite
+
+Ngày 17/12/2026. Runtime solo `/#lite` trong repository Dạ Hành. Tuning là
+baseline để playtest, chưa được cân bằng thực nghiệm hoặc trở thành canon.
+Không nghiệm thu co-op/capture/base/campaign của GDD cũ từ bản Lite này.
+
+## Vòng chơi và chuẩn bị
+
+**Chuẩn bị → khám phá → thu thập → tránh linh thể → rút lui → kết quả.**
+
+Một lượt 240 s tại **Kho Lưu Trữ Mưa**, địa điểm hư cấu mới. Thu 70 điểm cổ vật,
+quay về vòng xanh ở cửa vào; được rút sớm. Một map liên tục, một quái,
+ba loại cổ vật/sáu instance, hai cửa và hai chỗ nấp. Không cần capture/minigame.
+Lượt Lite không đọc/ghi ví, XP, base, story hoặc tiến trình online.
+
+| Bộ đồ    |   Ô | Kg tối đa | Hệ số tiếng động |
+| -------- | --: | --------: | ---------------: |
+| Túi rộng |   4 |       6,5 |                1 |
+| Đế êm    |   3 |         5 |              0,6 |
+
+Mã ca 1–64 ký tự, không chỉ khoảng trắng; nút tạo mã mới. Kit khóa trong lượt.
+Bắt đầu với HP/pin 100. Clock chỉ chạy khi scene sẵn sàng và đã spawn quái
+an toàn. Không tìm được spawn phải báo lỗi; không âm thầm tạo lượt không quái.
+
+## Movement và input
+
+Tái dùng PlayerController/InputManager/CameraController/Rapier. Walk 3,2 m/s,
+sprint 5,2, crouch 1,65; normalize hướng chéo. Stamina/jump/slope/autostep và
+ceiling clearance dùng motor/config hiện có. Tải >3,5 kg giảm tốc dần đến
+hệ số 0,7 tại hard load 7 kg. Túi luôn có giới hạn nhỏ hơn hard load.
+Bag không dùng rigidbody treo trước camera. First person, không bob/shake.
+
+WASD/arrows, Shift chạy, Ctrl cúi, Space nhảy; E tương tác, U đèn, G bỏ món
+cuối. Áp dụng key binding/sensitivity đã lưu; standard gamepad theo InputManager.
+Kéo view để nhìn; không bắt buộc pointer lock. Touch có joystick trái, ngón
+kéo nhìn độc lập, nút giữ Chạy/Cúi, nút Nhảy, tương tác/đèn. Pointer cancellation
+nhả input. Bỏ từng món qua bag. Không có nút/luồng cấp đồ hoặc thưởng giả.
+
+Pause/blur/tab ẩn dừng clock/input/audio; resume không catch-up thời gian dừng.
+Fixed 30 Hz, max 5 catch-up ticks; render dùng refs/interpolation, HUD 10 Hz.
+
+## Bản đồ, vật cản, cửa và chỗ nấp
+
+Sàn 24 × 24 m: phòng vào phía nam, hai cửa qua vách chuẩn bị; vách giữa kho
+có đường vòng ở đầu và cuối. Các kệ chia đường tiếp cận. Đây là blockout mới
+trong JSON, không promote map Ga tàu số 0 hoặc mô phỏng ngẫu nhiên hình học.
+
+```mermaid
+flowchart BT
+    Entry["Cửa vào / vòng rút lui"] --- WD["Cửa tây"]
+    Entry --- ED["Cửa đông"]
+    WD --- West["Kho tây / cover / chỗ nấp"]
+    ED --- East["Kho đông / cover / chỗ nấp"]
+    West --- Front["Lối ngang trước vách"]
+    Front --- East
+    West --- Rear["Lối vòng cuối kho"]
+    Rear --- East
+```
+
+- Tường/kệ cao chặn movement và LOS; thùng thấp chặn chân, che mắt khi cúi.
+- Một cửa mở ban đầu theo seed. Cửa có công tắc đồng; thao tác phát tiếng.
+  Đóng bị từ chối nếu player/quái ở khẩu độ; không nghiền/đẩy xuyên/teleport.
+- Nav bake từ cùng box cấu trúc; tìm đường và từng đoạn đi kiểm lại Rapier,
+  kể cả cửa động. Movement, interaction và AI dùng cùng world/collider.
+- Loot/marker/switch không làm vật che mắt AI. Pickup có collider chặn chân.
+- Điểm exit cố định, không khóa bởi pin/quota/key/event; rút rỗng hợp lệ.
+- Cúi sau cover thật cắt LOS. Marker xanh là chỗ nấp: phải đến gần, có LOS
+  tới marker và đã thoát cone/range của quái. Đang bị nhìn thấy thì từ chối.
+- Nấp giữ vị trí, tự cúi, ngừng phát sáng/tiếng; clock vẫn chạy. Không nhặt,
+  bỏ đồ, bật đèn hoặc extraction. E ra sớm; tối đa 14 s rồi tự ra, phát tiếng
+  thông thường. Không teleport vào tủ hoặc cho nấp vô hạn.
+
+## Interaction, cổ vật và túi
+
+Ngắm collider đầu tiên trong reach 2,3 m; core kiểm lại reach/LOS/custody.
+Pickup tap bắt đầu channel 0,65 s: giữ vị trí (≤0,2 m), cùng aim/LOS và đủ
+slots/weight đến lúc commit. Di chuyển/đổi aim/bị đánh hủy. Commit `world → bag`
+gỡ collider/render instance; không đếm trùng. Một instance chỉ có một custody.
+
+Drop đặt vật 1,25 m trước mặt ở sàn, kiểm collision trước. Bị chặn giữ nguyên
+bag; không mất đồ. Cửa tương tác trên cánh/công tắc, recheck reach/occlusion.
+Trong exit radius 2 m và có LOS, ưu tiên rút lui, không cần ngắm pixel bảng.
+
+| Runtime ID tái sử dụng      | Điểm |   Kg | Hành vi Lite khi mang                           |
+| --------------------------- | ---: | ---: | ----------------------------------------------- |
+| `chuong_lech` — Chuông Lệch |   25 |  1,2 | Xung tiếng mỗi 12 s; nhiều chuông hợp một xung. |
+| `ve_chua_bam` — Vé Chưa Bấm |   35 | 1,55 | Mức lộ sáng tối thiểu 0,55 dù đèn tắt.          |
+| `ca_muc_day` — Ca Mực Đầy   |   45 |  1,9 | Không xung riêng, nặng hơn.                     |
+
+Một món/ô, không stack. Schema kiểm quota có phương án đạt cho từng kit,
+xét cả slots/weight và hai bản sao mỗi loại. Profile Lite không đổi Artifact Lab.
+Đèn dùng 0,7 pin/s khi bật và không nấp; hết pin tự tắt. Ánh sáng nền còn đủ
+định hướng. Đèn tắt giảm tầm nhìn AI, không cấp bất khả xâm phạm.
+
+Noise radius: walk 4 m, sprint 10, crouch 1,2, cửa/rattle 8, pickup 5, drop 6;
+nhân hệ số kit. Footstep chỉ khi motor di chuyển thật. Stimulus lưu vị trí lúc
+phát, TTL 2 s; tầm nghe có falloff theo GhostSystem, không theo dõi vị trí ẩn.
+
+## AI state machine
+
+Tái dùng GhostSystem/PerceptionSystem/NavigationSystem/safe spawner và Ma Chuông
+nội bộ. Một instance; override tuning qua JSON. Không có damage do đứng ở node,
+capture hoặc topology ability trong Lite.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Dormant
+    Dormant --> Idle: thức sau cảnh báo 12 s
+    Idle --> Patrol: tuần tra
+    Patrol --> Investigate: tiếng động / trí nhớ
+    Patrol --> Alert: thấy player
+    Investigate --> Alert: thấy player
+    Alert --> Chase: sau cảnh báo 1,2 s và còn thấy
+    Alert --> Investigate: mất sight
+    Chase --> Interact: trong khoảng đánh
+    Chase --> Investigate: memory hết hạn
+    Interact --> Retreat: sau windup 1,1 s, trúng/hụt
+    Retreat --> Idle: hồi phục
+    Investigate --> Idle: hết mục tiêu
+```
+
+Patrol 1,2 m/s; chase 3,9, thấp hơn sprint. Vision baseline 10 m, FOV theo loài,
+memory 6 s. Light và LOS ảnh hưởng phát hiện. Đòn range 1,5 m theo core: kiểm
+lại vị trí khóa lúc cảnh báo, khoảng hiện tại và LOS. Có thể né. Mỗi đòn trúng
+mất 25 HP, grace 1,5 s, event ID chống trùng. Thứ tự tick có hạn chế thinker
+interval, nên thời điểm chuyển state có thể trễ tối đa một kỳ nghĩ.
+
+HUD có chữ Alert/Chase/Interact, audio cue từ transition thật; không cần nghe
+để biết nguy hiểm. Không hiện tọa độ quái qua tường hoặc radar.
+
+## Thắng/thua và kết quả
+
+| Outcome   | Điều kiện                                      | Đồ được tính                |
+| --------- | ---------------------------------------------- | --------------------------- |
+| Success   | Sống, trong exit, giữ vị trí 4 s, túi ≥70 điểm | Túi tại commit              |
+| Withdrawn | Xác nhận rút sớm dưới quota và giữ 4 s         | Túi tại commit, có thể rỗng |
+| Dead      | HP về 0 trước commit                           | Không                       |
+| Timeout   | Clock đạt 240 s trước commit                   | Không                       |
+| Abandoned | Xác nhận bỏ lượt                               | Không                       |
+
+Di chuyển >0,2 m, ra exit hoặc bị đánh ngắt channel; tương tác lại tự hủy.
+Quái hoạt động khi countdown; exit không là vùng bất tử. Early confirmation
+hủy khi rời vùng. Thứ tự: physics/pose → deadline → pin/hide/noise → AI/damage
+→ pickup commit → extraction commit. Deadline/death không thể cùng cấp Success.
+Result là receipt detached/frozen, tạo một lần; chỉ bag đã rút được tính.
+Replay có world/input/audio/run ID mới; cùng seed giữ bố trí. Không gửi receipt
+solo này vào reward/account server. Không lưu run đang dở hoặc cấp progression.
+
+## Ngẫu nhiên, HUD và trình bày
+
+RNG dùng version + seed; không Math.random/clock trong core. Geometry/exit cố
+định. Một món onboarding ở phòng vào, năm món còn lại chọn socket/loại theo seed;
+luôn hai món mỗi loại. Đảo thứ tự spawn socket và cửa mở ban đầu. Spawn ngoài
+LOS và cách player ≥10 m. Không random HP/quota/luật giữa lượt.
+
+HUD thật gồm HP, stamina, pin, time, quota/value, slots/kg, prompt, progress,
+hiding lease và threat. VI/EN, captions, sensitivity/mixer/reduced motion lưu
+qua preferences cũ. Lite cap Low + adaptive DPR; không bloom/shadow động/shake.
+Nút touch tối thiểu 44 px; màn ngang thấp có thể cuộn dọc để giữ kích thước nút.
+
+## Module, acceptance và giới hạn
+
+| Module                               | Sở hữu                                                   |
+| ------------------------------------ | -------------------------------------------------------- |
+| `shared/src/lite.ts`                 | Types, result, world port                                |
+| `content/src/lite.*`                 | Tuning/map/kit/ID/schema validation                      |
+| `game-core/src/lite/layout.ts`       | Seeded placement, nav bake                               |
+| `game-core/src/lite/run.ts`          | Custody, AI adapter, interaction, hide, damage, terminal |
+| `client/src/runtime/LiteSession.ts`  | Motor/physics/input/audio/clock lifecycle                |
+| `client/src/rendering/LiteScene.tsx` | Camera/map/loot/ghost presentation                       |
+| `client/src/app/LiteGame.tsx`        | Preparation, HUD, touch, recovery, results               |
+
+Unit/physics: `LiteRun.test.ts`, `LiteSession.test.ts`, `lite.test.ts`. Browser:
+`tests/e2e/lite-game.spec.ts`. Drift: `pnpm content:lite:check`. LITE-01…08 trong
+acceptance matrix. Viewport/gamepad emulation không chứng nhận thiết bị thật.
+Chưa balance playtest hoặc benchmark cả lượt/thiết bị yếu; chưa online authority.
+
+Kết quả chạy và các giới hạn QA được ghi trong [Lite validation](LITE_VALIDATION.md).
+
+Layout, primitive, copy và luật mới được viết riêng cho dự án, dùng lại assets
+nguyên bản có manifest của Dạ Hành. Không nhập model/texture/audio/icon/code,
+map hoặc dấu hiệu nhận diện của Tomb Busters hay IP khác. Provenance:
+`DH-DES-LITE-001` và manifest `dh-lite-gameplay-001`.

@@ -200,5 +200,11 @@
     "contract": "../../CONTENT_PACKS.md",
     "catalogImport": "@da-hanh/content/packs",
     "runtimeIntegration": "Opt-in expansion authoring catalog. Existing lab, board, economy, save and room catalogs are unchanged. Not six playable mission worlds."
+  },
+  "liteRuntime": {
+    "status": "implemented-solo-world-profile",
+    "source": "../../../packages/content/src/lite.default.json",
+    "contract": "../../LITE_GAMEPLAY.md",
+    "scope": "Independent solo 3D run; no account progression or co-op authority; tuning requires playtesting."
   }
 }

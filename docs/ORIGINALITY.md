@@ -331,3 +331,14 @@ Ngày 16/12/2026, Codex viết mới SafetyPanel, nhãn và hướng dẫn VI/EN
 mute/block/report, lobby moderation, privacy, retention và account deletion.
 Dùng lại HTML controls và design tokens nội bộ; không nhập asset, icon, font,
 audio hoặc nội dung từ IP khác. Manifest `dh-safety-interface-001`.
+
+## Web Lite — DH-DES-LITE-001
+
+Ngày 17/12/2026, theo yêu cầu thiết kế lại gameplay Tiểu Đội Gọi Ma Web Lite,
+Codex viết riêng layout Kho Lưu Trữ Mưa (hai đường vòng, kệ/thùng/marker/cửa),
+primitive presentation, giao diện chuẩn bị/HUD/kết quả, copy VI/EN và các luật
+túi/nấp/rút lui. Tái dùng danh tính và geometry/audio/AI nội bộ đã ghi manifest
+của Dạ Hành. Không nhập tài nguyên, mã, bố cục, silhouette, UI hoặc nhận diện
+của Tomb Busters hay IP khác. Đây là blockout chức năng để playtest, chưa art
+final/canon hoặc tuning được cân bằng thực nghiệm. Manifest `dh-lite-gameplay-001`;
+contract [Web Lite](LITE_GAMEPLAY.md).

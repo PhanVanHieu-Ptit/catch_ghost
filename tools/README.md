@@ -1,5 +1,9 @@
 # Tools và asset pipeline
 
+- `sync-lite-config.mjs`: sinh/kiểm `docs/design/config/lite.*` từ profile runtime;
+  `pnpm content:lite:sync` / `pnpm content:lite:check`. Schema kiểm runtime IDs,
+  giới hạn navigation và quota khả thi theo cả slot/kg của từng kit.
+
 - `check-boundaries.mjs`: kiểm tra manifest/import graph và layer imports qua AST
   TypeScript, chạy cùng ESLint. Cập nhật allowlist khi có ADR thay đổi ranh giới.
 - `clean.mjs`: chỉ xóa dist và tsbuildinfo của bảy project có output.

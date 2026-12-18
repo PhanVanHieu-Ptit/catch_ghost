@@ -1,5 +1,12 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Tiểu Đội Gọi Ma — Web Lite:** mở `/#lite` hoặc chọn **Chơi Web Lite** trên
+bàn trực. Lượt solo có chuẩn bị kit/seed, khám phá kho 3D, ba loại cổ vật/túi
+giới hạn, một linh thể có LOS/tiếng động/đòn báo trước, cover/hiding và rút lui
+về kết quả/replay. [Thiết kế, module và giới hạn](docs/LITE_GAMEPLAY.md).
+Đây là profile solo độc lập, chưa cấp tiến trình online hoặc chứng nhận mobile.
+Config drift gate: `pnpm content:lite:check`.
+
 **Security 16/12/2026:** [Audit và remediation](docs/SECURITY_REMEDIATION_REPORT.md),
 [threat model](docs/SECURITY_THREAT_MODEL.md), [checklist](docs/SECURITY_CHECKLIST.md) và
 [privacy/retention](docs/SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,

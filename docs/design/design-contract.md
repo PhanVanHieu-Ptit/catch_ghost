@@ -1,5 +1,26 @@
 # Design contract — luật dùng chung
 
+## Web Lite — contract 17/12/2026
+
+Profile riêng tại `/#lite`: [đặc tả](../LITE_GAMEPLAY.md), tuning/schema
+`config/lite.*`, nguồn `packages/content/src/lite.default.json`.
+
+- Một LiteRun sở hữu HP, clock, custody, extraction và result. Không ghép hai
+  terminal của Prototype/Mission/Artifact Lab; không cấp progression online.
+- Runtime ID cổ vật/quái phải có trong catalog nội bộ. Seed + version tái tạo
+  placement/door/spawn; không dùng clock/Math.random cho gameplay.
+- Player, AI segment, LOS, pickup/drop và cửa dùng cùng world Rapier. Cửa
+  không đóng vào player/quái. Không target/pickup/AI sight xuyên cover.
+- `world → bag → extracted/lost`; bag slot/kg kiểm lại tại commit. Drop bị
+  chặn không thay custody. Result detached/frozen, tạo một lần.
+- Nấp chỉ khi không bị thấy, giữ nguyên vị trí, TTL hữu hạn; không cấp trạng
+  thái vô địch khi đang bị nhìn thấy. Crouch sau cover thật cắt LOS.
+- Deadline và damage trước pickup/extraction commit; death/timeout không cấp
+  Success. Exit không khóa bởi quota/pin; dưới quota cần xác nhận rút sớm.
+- Fixed 30 Hz, HUD 10 Hz, render refs; pause/blur không catch-up. Restart/exit
+  hủy input/listeners/audio/physics/registry. LITE-01…08 là gate riêng;
+  không đánh dấu hoàn tất full P0/P1 hoặc co-op từ phiên solo này.
+
 **Security 16/12/2026:** [Audit và remediation](../SECURITY_REMEDIATION_REPORT.md),
 [threat model](../SECURITY_THREAT_MODEL.md), [checklist](../SECURITY_CHECKLIST.md) và
 [privacy/retention](../SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,

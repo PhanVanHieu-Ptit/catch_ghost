@@ -1,5 +1,22 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Web Lite — 17/12/2026
+
+Contract: [Lite gameplay](../LITE_GAMEPLAY.md), JSON/schema `config/lite.*`.
+
+| ID | Điều kiện đạt | Kiểm chứng |
+| --- | --- | --- |
+| LITE-01 | Preparing → 3D → pickup → extraction → Success/Withdrawn → replay; result chỉ một lần, chỉ bag được rút | LiteRun tests; Lite browser north-map Success + early-extraction/replay |
+| LITE-02 | Reach/LOS/aim/movement/capacity recheck; không pickup trùng/xuyên tường; drop bị chặn giữ custody, drop hợp lệ phục hồi collider | LiteRun + LiteSession Rapier tests |
+| LITE-03 | Cùng wall/low cover/door chặn movement và AI; cửa từ chối đóng trên actor; graph nối các socket, spawn ngoài LOS/safety | LiteSession/LiteRun tests; shared GhostSystem tests |
+| LITE-04 | FSM warning → chase → attack, đòn kiểm lại LOS; hide bị từ chối khi seen, lease hết tự ra, không drop/collect khi hidden | LiteRun tests và GhostSystem regression |
+| LITE-05 | Movement/hit ngắt extraction; damage/deadline trước commit; Death/Timeout/Abandoned không thu đồ | LiteRun tests; browser abandon |
+| LITE-06 | Cùng seed tái lập, khác seed đổi content; 6 instance/2 mỗi loại; mọi kit có cách đạt quota | layout/content tests + content:lite:check |
+| LITE-07 | Touch joystick/look độc lập, cancel nhả; VI/EN; controls trong 390 portrait/844 landscape/768 tablet; pause/recovery/replay thật | lite-game.spec.ts + ảnh Chromium; chưa thiết bị thật |
+| LITE-08 | Scene/input/audio/physics cleanup, abort load và bỏ lượt khi chunk scene còn tải; không sửa ví/profile cũ; new art/copy có manifest | LiteSession/LiteRun tests, E2E, asset/provenance gate |
+
+Chưa nghiệm thu cân bằng người thật, benchmark whole-run/mobile GPU hoặc co-op.
+
 ## Security & fairness runtime — 16/12/2026
 
 Contract: [audit](../SECURITY_REMEDIATION_REPORT.md), [privacy](../SECURITY_PRIVACY.md).

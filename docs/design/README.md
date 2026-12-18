@@ -1,5 +1,11 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Web Lite 17/12/2026:** [Thiết kế và module gameplay](../LITE_GAMEPLAY.md)
+định nghĩa profile solo mới `/#lite`: preparation, map 3D liên tục, cổ vật/túi,
+AI cùng collision/LOS, hiding và extraction/results. Tuning/schema tại
+`config/lite.*`; gate LITE-01…08. Không thay authority hoặc luật các lab/co-op
+cũ, không tự nghiệm thu full P0/P1. Balance và thiết bị thật còn cần playtest.
+
 **Security 16/12/2026:** [Audit và remediation](../SECURITY_REMEDIATION_REPORT.md),
 [threat model](../SECURITY_THREAT_MODEL.md), [checklist](../SECURITY_CHECKLIST.md) và
 [privacy/retention](../SECURITY_PRIVACY.md) bổ sung protocol v4, server mute/block,

@@ -1,0 +1,219 @@
+import { expect, test, type Page } from '@playwright/test';
+async function start(page: Page) {
+  await page.goto('/#lite');
+  await expect(page.getByRole('heading', { name: 'Chuẩn bị ca trực' })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Mã ca trực' }).fill('browser-lite-13');
+  await page.getByRole('button', { name: 'Bắt đầu lượt', exact: true }).click();
+  await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTestId('lite-run')).toHaveAttribute('data-phase', 'Exploring');
+}
+async function axis(page: Page, index: number) {
+  return Number(
+    (await page.getByTestId('lite-run').getAttribute('data-position'))!.split(',')[index],
+  );
+}
+async function walk(page: Page, key: string, check: () => Promise<boolean>) {
+  await page.locator('canvas').focus();
+  await page.keyboard.down(key);
+  try {
+    await expect.poll(check, { timeout: 10000, intervals: [40] }).toBe(true);
+  } finally {
+    await page.keyboard.up(key);
+  }
+}
+async function face(page: Page, x: number, z: number, y?: number) {
+  const px = await axis(page, 0),
+    pz = await axis(page, 2),
+    py = await axis(page, 1);
+  const yaw = Math.atan2(px - x, pz - z),
+    pitch = y === undefined ? 0 : Math.atan2(y - py - 0.6, Math.hypot(px - x, pz - z));
+  const currentYaw = Number(await page.getByTestId('lite-run').getAttribute('data-yaw')),
+    currentPitch = Number(await page.getByTestId('lite-run').getAttribute('data-pitch'));
+  const dx = -Math.atan2(Math.sin(yaw - currentYaw), Math.cos(yaw - currentYaw)) / 0.002,
+    dy = -(pitch - currentPitch) / 0.002;
+  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 180)),
+    box = (await page.locator('canvas').boundingBox())!;
+  for (let i = 0; i < steps; i++) {
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.45);
+    await page.mouse.down();
+    await page.mouse.move(
+      box.x + box.width / 2 + dx / steps,
+      box.y + box.height * 0.45 + dy / steps,
+      { steps: 3 },
+    );
+    await page.mouse.up();
+  }
+  await expect
+    .poll(async () =>
+      Math.abs(Number(await page.getByTestId('lite-run').getAttribute('data-pitch')) - pitch),
+    )
+    .toBeLessThan(0.02);
+  await expect
+    .poll(async () => {
+      const value = Number(await page.getByTestId('lite-run').getAttribute('data-yaw'));
+      return Math.abs(Math.atan2(Math.sin(value - yaw), Math.cos(value - yaw)));
+    })
+    .toBeLessThan(0.02);
+}
+async function go(page: Page, x: number, z: number) {
+  await face(page, x, z);
+  await walk(
+    page,
+    'w',
+    async () => Math.hypot((await axis(page, 0)) - x, (await axis(page, 2)) - z) < 0.35,
+  );
+}
+test('explores through a real doorway, recovers a quota in the north archive and extracts Success', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(120000);
+  await start(page);
+  await go(page, 5, 3);
+  await go(page, 5, -1.6);
+  await go(page, 7, -1.6);
+  await face(page, 7, -3, 0.55);
+  await expect(page.getByRole('button', { name: 'Thu thập', exact: true })).toBeEnabled();
+  await page.keyboard.press('e');
+  await expect(page.getByTestId('lite-value')).toHaveText('45 / 70');
+  await go(page, -7, -1.6);
+  await face(page, -7, -3, 0.55);
+  await expect(page.getByRole('button', { name: 'Thu thập', exact: true })).toBeEnabled();
+  await page.keyboard.press('e');
+  await expect(page.getByTestId('lite-value')).toHaveText('80 / 70');
+  await page.screenshot({ path: testInfo.outputPath('lite-north-recovery.png') });
+  await go(page, 5, -1.6);
+  await go(page, 5, 3);
+  await go(page, 0, 5.2);
+  await page.keyboard.press('e');
+  await expect(page.getByRole('heading', { name: 'Hoàn thành thu hồi', exact: true })).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(page.getByTestId('lite-result-value')).toHaveText('80 / 70');
+});
+test('prepares, walks to real loot, withdraws with it and starts a clean replay', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await start(page);
+  await go(page, -3, 4);
+  await face(page, -3, 3, 0.55);
+  await expect(page.getByRole('button', { name: 'Thu thập', exact: true })).toBeEnabled();
+  await page.keyboard.press('e');
+  await expect(page.getByTestId('lite-value')).toHaveText('25 / 70');
+  await page.screenshot({ path: testInfo.outputPath('lite-collected.png') });
+  await go(page, 0, 5.2);
+  await page.keyboard.press('e');
+  await expect(page.getByRole('button', { name: 'Xác nhận rút sớm', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Xác nhận rút sớm', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Rút sớm an toàn', exact: true })).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(page.getByTestId('lite-result-value')).toHaveText('25 / 70');
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Chơi lại cùng mã', exact: true }).click();
+  await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTestId('lite-value')).toHaveText('0 / 70');
+  await expect(page.getByTestId('lite-health')).toHaveText('100');
+  expect(errors).toEqual([]);
+});
+test('pauses, resumes, confirms abandonment and recovers from WebGL loss', async ({ page }) => {
+  test.setTimeout(60000);
+  await start(page);
+  await page.getByRole('button', { name: 'Bật âm thanh', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Tắt âm thanh', exact: true })).toBeVisible();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.getByRole('button', { name: 'Tạm dừng / Thiết lập', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Ca trực đã tạm dừng' })).toBeVisible();
+  const before = await page.getByTestId('lite-run').getAttribute('data-position');
+  await page.keyboard.down('w');
+  await page.waitForTimeout(400);
+  await page.keyboard.up('w');
+  expect(await page.getByTestId('lite-run').getAttribute('data-position')).toBe(before);
+  await page.getByRole('button', { name: 'Tiếp tục lượt', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page
+    .locator('canvas')
+    .evaluate((canvas) =>
+      canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true })),
+    );
+  await expect(page.getByRole('alert').filter({ hasText: 'Không mở được cảnh 3D' })).toBeVisible();
+  await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
+  await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Kết thúc lượt này', exact: true }).click();
+  await page.getByRole('button', { name: 'Bỏ ca trực', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Đã bỏ ca trực', exact: true })).toBeVisible();
+  await expect(page.getByTestId('lite-result-value')).toHaveText('0 / 70');
+});
+test.describe('Lite touch', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('uses independent joystick/look pointers and keeps VI/EN controls within the viewport', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(60000);
+    await start(page);
+    const before = await axis(page, 0),
+      stick = page.getByTestId('virtual-joystick'),
+      box = (await stick.boundingBox())!;
+    const cdp = await page.context().newCDPSession(page);
+    const finger = { id: 41, x: box.x + box.width - 3, y: box.y + box.height / 2 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger] });
+    await expect.poll(() => axis(page, 0)).toBeGreaterThan(before + 0.25);
+    const initialYaw = Number(await page.getByTestId('lite-run').getAttribute('data-yaw'));
+    const look = { id: 42, x: 235, y: 320 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger, look] });
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [finger, { ...look, x: 260 }],
+    });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await expect
+      .poll(async () =>
+        Math.abs(Number(await page.getByTestId('lite-run').getAttribute('data-yaw')) - initialYaw),
+      )
+      .toBeGreaterThan(0.025);
+    const stopped = await axis(page, 0);
+    await page.waitForTimeout(250);
+    expect(Math.abs((await axis(page, 0)) - stopped)).toBeLessThan(0.15);
+    await page.screenshot({ path: testInfo.outputPath('lite-mobile.png') });
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 844, height: 390 },
+      { width: 768, height: 1024 },
+    ]) {
+      await page.setViewportSize(viewport);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      ).toBe(true);
+      const action = await page.getByRole('button', { name: 'Đèn ●', exact: true }).boundingBox();
+      expect(action!.x).toBeGreaterThanOrEqual(0);
+      expect(action!.x + action!.width).toBeLessThanOrEqual(viewport.width);
+    }
+    await page.getByRole('button', { name: 'Tạm dừng / Thiết lập', exact: true }).tap();
+    await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
+    await page.getByRole('button', { name: 'Resume run', exact: true }).tap();
+    await expect(page.getByRole('button', { name: 'Light ●', exact: true })).toBeVisible();
+  });
+});
+test('can end a run while the 3D renderer chunk is still loading', async ({ page }) => {
+  let release!: () => void;
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/assets/LiteScene-*.js', async (route) => {
+    await waiting;
+    await route.continue().catch(() => {});
+  });
+  try {
+    await page.goto('/#lite');
+    await page.getByRole('button', { name: 'Bắt đầu lượt', exact: true }).click();
+    await expect(page.getByTestId('lite-run')).toHaveAttribute('data-phase', 'Preparing');
+    await page.getByRole('button', { name: 'Kết thúc lượt này', exact: true }).click();
+    await page.getByRole('button', { name: 'Bỏ ca trực', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Đã bỏ ca trực', exact: true })).toBeVisible();
+    await expect(page.locator('canvas')).toHaveCount(0);
+  } finally {
+    release();
+  }
+});
