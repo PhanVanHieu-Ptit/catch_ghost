@@ -14,7 +14,7 @@ hiện tượng Đêm Lệch Pha, thu hồi cổ vật và nghiên cứu linh th
 - `docs/design/README.md`: chỉ mục đặc tả hệ thống, design contract và acceptance.
 - `docs/design/config/`: baseline balance/content và schema đề xuất; chưa có runtime loader.
 - `docs/ARCHITECTURE.md`: kiến trúc mục tiêu và ranh giới module.
-- `docs/ROADMAP.md`: thứ tự triển khai và điều kiện hoàn thành từng mốc.
+- `docs/roadmap.md`: thứ tự triển khai và điều kiện hoàn thành từng mốc.
 - `docs/ORIGINALITY.md`: nguyên tắc thiết kế nguyên bản, nguồn gốc tài sản.
 - `assets/licenses.json`: manifest giấy phép tài sản thực tế.
 

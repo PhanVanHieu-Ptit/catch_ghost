@@ -252,7 +252,7 @@ CI kiểm tra thêm Vite. Không có container PostgreSQL/Redis giả.
 - [Dữ liệu balance đề xuất](docs/design/config/balance.default.json)
 - [Quy ước làm việc và ngữ cảnh cho coding agent](AGENTS.md)
 - [Kiến trúc mục tiêu](docs/ARCHITECTURE.md)
-- [Lộ trình và điều kiện nghiệm thu](docs/ROADMAP.md)
+- [Lộ trình và điều kiện nghiệm thu](docs/roadmap.md)
 - [Hồ sơ nguyên bản và quy tắc provenance](docs/ORIGINALITY.md)
 - [Manifest giấy phép tài sản](assets/licenses.json)
 
