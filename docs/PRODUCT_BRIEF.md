@@ -81,5 +81,5 @@ thống đặc trưng, nội dung nguyên bản, hỗ trợ thiết bị/ngôn n
 đã được kiểm chứng, kiểm thử và quy trình vận hành phù hợp.
 
 Phạm vi từng mốc, các điều kiện nghiệm thu và phần chưa có được theo dõi ở
-`ROADMAP.md`. Tài liệu này giữ yêu cầu sản phẩm; không chứng minh tính năng
+`roadmap.md`. Tài liệu này giữ yêu cầu sản phẩm; không chứng minh tính năng
 đã được triển khai.
