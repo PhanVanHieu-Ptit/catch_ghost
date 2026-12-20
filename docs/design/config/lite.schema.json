@@ -11,6 +11,191 @@
       "minimum": 10,
       "maximum": 60
     },
+    "runtime": {
+      "default": {
+        "maxCatchupSteps": 5,
+        "hudHz": 10
+      },
+      "type": "object",
+      "properties": {
+        "maxCatchupSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "hudHz": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "maxCatchupSteps",
+        "hudHz"
+      ],
+      "additionalProperties": false
+    },
+    "world": {
+      "default": {
+        "doorLift": 3.6,
+        "doorClearanceX": 0.4,
+        "doorClearanceZ": 0.65,
+        "dropHeight": 0.55,
+        "lootSize": [
+          0.5,
+          0.7,
+          0.5
+        ],
+        "hidingSize": [
+          0.25,
+          1.4,
+          0.25
+        ],
+        "switchSize": [
+          0.28,
+          0.4,
+          0.24
+        ],
+        "switchOffset": [
+          -1.3,
+          -0.55,
+          0.25
+        ],
+        "exitSize": [
+          1.2,
+          1.4,
+          0.4
+        ]
+      },
+      "type": "object",
+      "properties": {
+        "doorLift": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "doorClearanceX": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "doorClearanceZ": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dropHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lootSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "hidingSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "switchSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "switchOffset": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "exitSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "doorLift",
+        "doorClearanceX",
+        "doorClearanceZ",
+        "dropHeight",
+        "lootSize",
+        "hidingSize",
+        "switchSize",
+        "switchOffset",
+        "exitSize"
+      ],
+      "additionalProperties": false
+    },
     "deadlineSeconds": {
       "type": "number",
       "exclusiveMinimum": 0,
@@ -647,6 +832,8 @@
   "required": [
     "version",
     "fixedStepHz",
+    "runtime",
+    "world",
     "deadlineSeconds",
     "health",
     "quota",

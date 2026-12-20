@@ -2,22 +2,15 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera } from '@react-three/drei';
 import type { Group, Mesh, SpotLight } from 'three';
-import type { EntityRegistry, EngineInput, LiteRun, PlayerController } from '@da-hanh/game-core';
-import { CameraController, type CameraClip } from './CameraController';
+import type { LiteSceneState } from '../contracts/LiteSession.js';
+import { CameraController } from './CameraController';
 import { ArtCanvas } from './visual/ArtCanvas';
 import { SpiritModel } from './visual/SpiritModel';
 import { StaticInstances } from './visual/StaticInstances';
 import { VisualContext, useVisuals } from './visual/VisualContext';
 import { qualityPresets } from '../config/visual';
 
-interface Props {
-  registry: EntityRegistry;
-  motor: PlayerController;
-  input: EngineInput;
-  run: LiteRun;
-  previousGhost: { x: number; z: number };
-  eyeOffset(): number;
-  clipCamera: CameraClip;
+interface Props extends LiteSceneState {
   onFrame(delta: number): number;
   onReady(canvas: HTMLCanvasElement): void;
   onFailure(): void;
@@ -51,21 +44,14 @@ function World(props: Props) {
       string,
       { position: [number, number, number]; scale: [number, number, number] }[]
     >();
-    for (const entity of props.registry.entities.values()) {
-      if (
-        !entity.definition.id.startsWith('wall.') &&
-        !entity.definition.id.startsWith('cover.') &&
-        entity.definition.id !== 'floor'
-      )
-        continue;
-      const key = entity.definition.color;
+    for (const definition of props.fixtures.geometry) {
+      if (definition.kind === 'door') continue;
+      const key = definition.color;
       if (!result.has(key)) result.set(key, []);
-      result
-        .get(key)!
-        .push({ position: [...entity.definition.position], scale: [...entity.definition.size] });
+      result.get(key)!.push({ position: [...definition.position], scale: [...definition.size] });
     }
     return [...result];
-  }, [props.registry]);
+  }, [props.fixtures]);
   useFrame(({ camera }, delta) => {
     const alpha = props.onFrame(delta),
       player = props.registry.require('player');
@@ -136,7 +122,7 @@ function World(props: Props) {
         </StaticInstances>
       ))}
       {[...props.registry.entities.values()]
-        .filter((e) => e.definition.id.startsWith('door.'))
+        .filter((e) => e.definition.kind === 'door')
         .map((e) => (
           <mesh
             key={e.definition.id}
@@ -175,10 +161,10 @@ function World(props: Props) {
           />
         </mesh>
       ))}
-      {props.run.config.map.hiding.map((h) => (
+      {props.fixtures.hiding.map((h) => (
         <group key={h.id} position={[...h.position]}>
           <mesh>
-            <boxGeometry args={[0.25, 1.4, 0.25]} />
+            <boxGeometry args={[...h.size]} />
             <meshStandardMaterial color="#38545d" />
           </mesh>
           <mesh position={[0, 0.3, 0.14]}>
@@ -187,17 +173,15 @@ function World(props: Props) {
           </mesh>
         </group>
       ))}
-      {props.run.config.map.boxes
-        .filter((b) => b.kind === 'door')
-        .map((b) => (
-          <mesh key={b.id} position={[b.position[0] - 1.3, 0.95, 0.25]}>
-            <boxGeometry args={[0.28, 0.4, 0.24]} />
-            <meshStandardMaterial color="#dab06a" emissive="#dab06a" emissiveIntensity={0.25} />
-          </mesh>
-        ))}
-      <group position={[...props.run.config.map.exit]}>
+      {props.fixtures.switches.map((b) => (
+        <mesh key={b.id} position={[...b.position]}>
+          <boxGeometry args={[...b.size]} />
+          <meshStandardMaterial color="#dab06a" emissive="#dab06a" emissiveIntensity={0.25} />
+        </mesh>
+      ))}
+      <group position={[...props.fixtures.exit.position]}>
         <mesh>
-          <boxGeometry args={[1.2, 1.4, 0.4]} />
+          <boxGeometry args={[...props.fixtures.exit.size]} />
           <meshStandardMaterial color="#38545d" />
         </mesh>
         <mesh position={[0, 0.35, -0.23]}>

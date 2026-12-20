@@ -7,11 +7,22 @@ async function hub(page: Page) {
   ).toBeVisible();
   await expect(page.getByRole('button', { name: /^Interact Operations/ })).toBeEnabled();
 }
-async function move(page: Page, key: string, ms: number) {
+async function move(page: Page, key: string, axis: 0 | 1, target: number) {
+  const position = async () =>
+    Number((await page.getByTestId('base-position').textContent())!.split('/')[axis]);
+  const increasing = target > (await position());
   await page.locator('canvas').focus();
   await page.keyboard.down(key);
-  await page.waitForTimeout(ms);
-  await page.keyboard.up(key);
+  try {
+    await expect
+      .poll(
+        async () => (increasing ? (await position()) >= target : (await position()) <= target),
+        { timeout: 10000, intervals: [20] },
+      )
+      .toBe(true);
+  } finally {
+    await page.keyboard.up(key);
+  }
 }
 test('3D operations upgrades, decorates, selects a real mission and restores local state', async ({
   page,
@@ -60,9 +71,11 @@ test('walks with the existing motor to research, unlocks a recipe and crafts int
   page,
 }) => {
   await hub(page);
-  await move(page, 'KeyD', 450);
-  await move(page, 'KeyW', 1800);
-  await move(page, 'KeyD', 1100);
+  test.setTimeout(45000);
+  // Cross the partition through its actual opening, then aim at the research console.
+  await move(page, 'KeyD', 0, 1.3);
+  await move(page, 'KeyW', 1, -5);
+  await move(page, 'KeyD', 0, 4.8);
   const interact = page.getByRole('button', { name: /^Interact Research lab/ });
   await expect(interact).toBeEnabled();
   await interact.click();
@@ -74,9 +87,9 @@ test('walks with the existing motor to research, unlocks a recipe and crafts int
   await project.getByRole('button', { name: 'Start research', exact: true }).click();
   await expect(project).toContainText('Completed', { timeout: 18000 });
   await page.getByRole('button', { name: 'Close console', exact: true }).click();
-  await move(page, 'KeyA', 1550);
-  await move(page, 'KeyW', 1875);
-  await move(page, 'KeyD', 1550);
+  await move(page, 'KeyA', 0, 1.3);
+  await move(page, 'KeyW', 1, -11);
+  await move(page, 'KeyD', 0, 4.8);
   await page.getByRole('button', { name: /^Interact Workshop/ }).click();
   const workshop = page.getByRole('dialog', { name: 'Workshop', exact: true });
   await workshop

@@ -6,8 +6,7 @@ import {
   type ObjectPhysics,
   type Carrier,
 } from './objects.js';
-import { FixedStepRunner, type StepResult } from './index.js';
-import type { SimulationConfig, Vector3 } from '@da-hanh/shared';
+import type { Vector3 } from '@da-hanh/shared';
 import {
   PlayerController,
   type PlayerConfig,
@@ -395,23 +394,5 @@ export class PrototypeSimulation {
     );
   }
 }
-/** One render clock feeds bounded fixed ticks; renderer receives interpolation alpha. */
-export class GameLoop {
-  private readonly runner: FixedStepRunner;
-  private readonly result: StepResult = { steps: 0, alpha: 0, droppedSeconds: 0 };
-  paused = false;
-  droppedSeconds = 0;
-  constructor(config: SimulationConfig, update: (seconds: number) => void) {
-    this.runner = new FixedStepRunner(config, update);
-  }
-  advance(delta: number): number {
-    if (this.paused) return 1;
-    this.runner.advance(delta, this.result);
-    this.droppedSeconds += this.result.droppedSeconds;
-    return this.result.alpha;
-  }
-  setPaused(value: boolean): void {
-    this.paused = value;
-    this.runner.reset();
-  }
-}
+// Compatibility for existing direct engine imports.
+export { GameLoop } from './core/loop.js';

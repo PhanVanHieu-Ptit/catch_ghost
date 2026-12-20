@@ -3,6 +3,7 @@ import { ghostCatalog, liteConfig } from '@da-hanh/content';
 import type { LiteConfig, LiteKit, LiteWorld } from '@da-hanh/shared';
 import {
   LiteRun,
+  type LiteEvents,
   type LiteFrame,
   createLiteLayout,
   liteSegmentBlocked,
@@ -77,6 +78,31 @@ function setup(overrides: Partial<LiteConfig> = {}, kit: LiteKit = 'carrier') {
   };
 }
 describe('Lite authority and complete run', () => {
+  it('emits ordered detached notices and one terminal receipt; preserves snapshot compatibility', () => {
+    const s = setup();
+    const notices: LiteEvents['notice'][] = [];
+    const results: LiteEvents['finished'][] = [];
+    s.run.events.on('notice', (event) => {
+      notices.push(event);
+    });
+    s.run.events.on('finished', (result) => {
+      results.push(result);
+    });
+    s.run.toggleLight();
+    s.run.toggleLight();
+    expect(notices.map((event) => event.notice)).toEqual(['lightOff', 'lightOn']);
+    expect(notices[1]!.sequence).toBe(notices[0]!.sequence + 1);
+    expect(notices[0]!.runId).toBe('run-1');
+    expect(Object.isFrozen(notices[0])).toBe(true);
+    expect(s.run.snapshot().eventId).toBe(notices[1]!.sequence);
+    s.run.abandon();
+    s.run.abandon();
+    expect(results).toEqual([s.run.result]);
+    expect(Object.isFrozen(results[0])).toBe(true);
+    s.run.dispose();
+    s.run.toggleLight();
+    expect(notices).toHaveLength(2);
+  });
   it('collects distinct cargo, extracts Success once, and freezes the detached receipt', () => {
     const s = setup();
     s.collect(0);

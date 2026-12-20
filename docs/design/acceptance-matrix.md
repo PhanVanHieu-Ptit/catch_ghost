@@ -431,3 +431,15 @@ hoặc nghiệm thu full P0/P1.
 
 Chi tiết và giới hạn trong [UX review](../UX_REVIEW.md). Không nâng các bằng
 chứng automation thành chứng nhận thiết bị/accessibility hoặc playtest người thật.
+
+## Modular architecture — 19/12/2026
+
+| ID | Acceptance | Bằng chứng |
+| --- | --- | --- |
+| MOD-01 | Không runtime circular dependency trong source production; type-only imports không tạo false positive | lint/check-boundaries; dependency-graph Node tests |
+| MOD-02 | Event theo phiên, ordered notices không mất khi cùng tick, một terminal receipt; unsubscribe/destroy idempotent | core lifecycle/event tests; LiteRun/LiteAudioPresenter tests |
+| MOD-03 | Partial init/abort/replay giải phóng resources; late attach/frame/UI command không cập nhật sau destroy | LiteSession/SceneManager tests; Lite E2E |
+| MOD-04 | Shared fixture transforms khớp collider; config lite-1 cũ parse ra baseline, seed/luật/custody không đổi | LiteWorld/LiteSession/content tests; content:lite:check; Lite gameplay regression |
+| MOD-05 | Mute ở Lite sau menu opt-in giữ qua key/click/pause/replay; economy theo hash/back/forward/reload/exit | architecture.spec.ts và audio unit tests |
+
+Không thay gate hiệu năng, thiết bị thật, playtest hoặc authority của LITE/P0/P1.

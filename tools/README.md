@@ -5,7 +5,10 @@
   giới hạn navigation và quota khả thi theo cả slot/kg của từng kit.
 
 - `check-boundaries.mjs`: kiểm tra manifest/import graph và layer imports qua AST
-  TypeScript, chạy cùng ESLint. Cập nhật allowlist khi có ADR thay đổi ranh giới.
+  TypeScript, chạy cùng ESLint. Resolve runtime source imports/re-exports/literal
+  dynamic imports và báo strongly connected components; bỏ erased type-only edges.
+  Kiểm thêm world/runtime/contract seams. Logic đồ thị có Node tests trong `pnpm test`.
+  Cập nhật allowlist khi có ADR thay đổi ranh giới.
 - `clean.mjs`: chỉ xóa dist và tsbuildinfo của bảy project có output.
 - `docker/Dockerfile.dev`: môi trường pnpm/Node Linux cho Compose dev/watch.
 

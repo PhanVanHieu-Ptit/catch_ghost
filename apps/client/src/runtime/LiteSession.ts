@@ -1,87 +1,31 @@
 import { createStore } from 'zustand/vanilla';
-import { liteConfig, prototypeDefinition, ghostCatalog } from '@da-hanh/content';
+import { liteConfig, ghostCatalog } from '@da-hanh/content';
 import {
   EntityRegistry,
   GameLoop,
   LiteRun,
   PlayerController,
   createLiteLayout,
-  type EntityDefinition,
-  type LiteSnapshot,
+  createLiteFixtures,
+  ResourceScope,
   type PrototypeDefinition,
 } from '@da-hanh/game-core';
-import type { LiteConfig, LiteKit, LiteWorld } from '@da-hanh/shared';
+import type { LiteConfig, LiteKit } from '@da-hanh/shared';
 import { InputManager } from '../input/InputManager.js';
 import { PhysicsWorld, preloadPhysics } from '../physics/PhysicsWorld.js';
-import { AudioManager } from '../rendering/AudioManager.js';
+import { AudioManager, setAudioEnabled } from '../audio/AudioManager.js';
+import { LiteAudioPresenter } from '../audio/LiteAudioPresenter.js';
+import { LiteWorldAdapter, liteWorldDefinition } from '../world/LiteWorld.js';
+import type { LiteView, LiteSessionController, LiteSceneState } from '../contracts/LiteSession.js';
 
-export function liteWorldDefinition(
-  config: LiteConfig,
-  layout: ReturnType<typeof createLiteLayout>,
-): PrototypeDefinition {
-  const entities: EntityDefinition[] = [config.map.floor, ...config.map.boxes].map((box) => ({
-    ...box,
-    kind: box.kind === 'door' ? 'door' : 'solid',
-  }));
-  for (const item of layout.loot)
-    entities.push({
-      id: item.id,
-      kind: 'solid',
-      position: [item.position.x, item.position.y, item.position.z],
-      size: [0.5, 0.7, 0.5],
-      color: item.color,
-    });
-  for (const hide of config.map.hiding)
-    entities.push({
-      id: hide.id,
-      kind: 'solid',
-      position: hide.position,
-      size: [0.25, 1.4, 0.25],
-      color: '#85c9b6',
-    });
-  for (const door of config.map.boxes.filter((b) => b.kind === 'door'))
-    entities.push({
-      id: door.id.replace('door.', 'switch.'),
-      kind: 'solid',
-      position: [door.position[0] - 1.3, 0.95, 0.25],
-      size: [0.28, 0.4, 0.24],
-      color: '#dab06a',
-    });
-  entities.push(
-    {
-      id: 'exit',
-      kind: 'solid',
-      position: config.map.exit,
-      size: [1.2, 1.4, 0.4],
-      color: '#85c9b6',
-    },
-    {
-      id: 'player',
-      kind: 'player',
-      position: config.map.player,
-      size: [0.6, 1.8, 0.6],
-      color: '#85c9b6',
-    },
-  );
-  return {
-    ...prototypeDefinition,
-    controller: { ...prototypeDefinition.controller, ...config.movement },
-    reach: config.reach,
-    entities,
-  };
-}
-
-export interface LiteView extends LiteSnapshot {
-  readonly stamina: number;
-  readonly position: string;
-  readonly yaw: number;
-  readonly pitch: number;
-}
+export type { LiteView } from '../contracts/LiteSession.js';
+export { liteWorldDefinition } from '../world/LiteWorld.js';
 
 /** One session owns one real Rapier world, input, clock, core run and audio graph. */
-export class LiteSession {
-  readonly input = new InputManager();
-  readonly audio = new AudioManager();
+export class LiteSession implements LiteSessionController {
+  private readonly resources = new ResourceScope();
+  readonly input = this.resources.own(new InputManager());
+  readonly audio = this.resources.own(new AudioManager());
   readonly physics: PhysicsWorld;
   readonly definition: PrototypeDefinition;
   readonly registry: EntityRegistry;
@@ -89,64 +33,45 @@ export class LiteSession {
   readonly run: LiteRun;
   readonly store;
   readonly loop: GameLoop;
+  readonly render: LiteSceneState;
+  readonly fixtures;
+  private readonly presenter: LiteAudioPresenter;
   readonly previousGhost = { x: 0, z: 0 };
   private publishTime = 0;
-  private lastEvent = 0;
-  private lastEnemyState = 'Dormant';
-  private lastBeat: number | null = null;
-  disposed = false;
+  get disposed(): boolean {
+    return this.resources.disposed;
+  }
+  get seed(): string {
+    return this.run.seed;
+  }
+  get kit(): LiteKit {
+    return this.run.kit;
+  }
+  get maxStamina(): number {
+    return this.motor.config.maxStamina;
+  }
+  get audioRunning(): boolean {
+    return this.audio.running;
+  }
   private constructor(
     seed: string,
     kit: LiteKit,
     readonly config: LiteConfig,
   ) {
-    const layout = createLiteLayout(config, seed);
-    this.definition = liteWorldDefinition(config, layout);
-    this.registry = new EntityRegistry(this.definition.entities);
-    this.motor = new PlayerController(this.definition.controller, this.definition.gravity);
-    let physics: PhysicsWorld | undefined;
     try {
-      this.physics = physics = new PhysicsWorld(this.definition);
-      const world: LiteWorld = {
-        lineOfSight: (a, b, ignore) => this.physics.lineOfSight(a, b, ignore),
-        segmentClear: (a, b) =>
-          this.physics.segmentClear(a, b, config.enemy.radius, config.enemy.height),
-        removeLoot: (id) => {
-          this.physics.remove(id);
-          this.registry.require(id).active = false;
-        },
-        placeLoot: (item, p) => {
-          const entity = this.registry.require(item.id);
-          if (!this.physics.addStaticFixture({ ...entity.definition, position: [p.x, p.y, p.z] }))
-            return false;
-          Object.assign(entity.position, p);
-          Object.assign(entity.previous, p);
-          entity.active = true;
-          return true;
-        },
-        door: (id, open) => {
-          const entity = this.registry.require(id),
-            [x, y, z] = entity.definition.position;
-          if (!open) {
-            const player = this.registry.require('player').position;
-            const occupants = [player, ...this.run.ghosts.ghosts.values()].map((p) =>
-              'position' in p ? p.position : p,
-            );
-            if (
-              occupants.some(
-                (p) =>
-                  Math.abs(p.x - x) < entity.definition.size[0] / 2 + 0.4 &&
-                  Math.abs(p.z - z) < 0.65,
-              )
-            )
-              return false;
-          }
-          entity.position.y = y + (open ? 3.6 : 0);
-          this.physics.moveDoor(id, { x, y: entity.position.y, z });
-          return true;
-        },
-      };
-      this.run = new LiteRun(config, seed, kit, crypto.randomUUID(), world, ghostCatalog);
+      const layout = createLiteLayout(config, seed);
+      this.fixtures = createLiteFixtures(config, layout);
+      this.definition = liteWorldDefinition(config, layout, this.fixtures);
+      this.registry = this.resources.own(new EntityRegistry(this.definition.entities));
+      this.motor = new PlayerController(this.definition.controller, this.definition.gravity);
+      this.physics = this.resources.own(new PhysicsWorld(this.definition));
+      const world = new LiteWorldAdapter(config, this.registry, this.physics, () =>
+        [...this.run.ghosts.ghosts.values()].map((ghost) => ghost.position),
+      ).port;
+      this.run = this.resources.own(
+        new LiteRun(config, seed, kit, crypto.randomUUID(), world, ghostCatalog, layout),
+      );
+      this.presenter = this.resources.own(new LiteAudioPresenter(this.audio, this.run));
       for (const [id, open] of this.run.doors) world.door(id, open);
       const entrance = this.registry.require(this.run.layout.initiallyOpen).position;
       this.input.state.yaw = Math.atan2(
@@ -155,16 +80,26 @@ export class LiteSession {
       );
       this.physics.step(1 / config.fixedStepHz);
       this.physics.readPosition('player', this.registry.require('player').position);
-      this.loop = new GameLoop({ fixedStepHz: config.fixedStepHz, maxCatchupSteps: 5 }, (dt) =>
-        this.step(dt),
+      this.loop = this.resources.own(
+        new GameLoop(
+          { fixedStepHz: config.fixedStepHz, maxCatchupSteps: config.runtime.maxCatchupSteps },
+          (dt) => this.step(dt),
+        ),
       );
       this.store = createStore<LiteView>(() => this.snapshot());
+      this.render = {
+        registry: this.registry,
+        motor: this.motor,
+        input: this.input.state,
+        run: this.run,
+        fixtures: this.fixtures,
+        previousGhost: this.previousGhost,
+        eyeOffset: () => this.eyeOffset,
+        clipCamera: this.physics.clipCamera,
+      };
       this.audio.setOcclusionQuery((a, b) => !this.physics.lineOfSight(a, b));
     } catch (error) {
-      physics?.dispose();
-      this.registry.dispose();
-      this.input.dispose();
-      this.audio.dispose();
+      this.resources.dispose();
       throw error;
     }
   }
@@ -174,11 +109,13 @@ export class LiteSession {
     signal: AbortSignal,
     config = liteConfig,
   ): Promise<LiteSession> {
+    if (signal.aborted) throw new Error('Lite loading canceled');
     await preloadPhysics();
     if (signal.aborted) throw new Error('Lite loading canceled');
     return new LiteSession(seed, kit, config);
   }
   readonly attach = (canvas: HTMLCanvasElement): void => {
+    if (this.disposed) return;
     this.input.attach(canvas);
     this.input.focus();
     if (this.run.phase === 'Preparing') {
@@ -252,44 +189,9 @@ export class LiteSession {
     input.inspect = false;
     input.rotate = false;
     input.rotateBack = false;
-    this.audio.setListener(eye, input.yaw);
-    if (this.motor.footstep) this.audio.footstep('concrete');
-    if (ghost && ghost.state !== this.lastEnemyState) {
-      if (ghost.state === 'Alert')
-        this.audio.play('alert', { position: { ...ghost.position, y: 1.4 } });
-      if (ghost.state === 'Chase')
-        this.audio.play('chase', { position: { ...ghost.position, y: 1.4 } });
-      if (ghost.state === 'Interact')
-        this.audio.play('windup', { position: { ...ghost.position, y: 1.4 } });
-      this.lastEnemyState = ghost.state;
-    }
-    if (this.lastEvent !== this.run.eventId) {
-      this.lastEvent = this.run.eventId;
-      if (this.run.notice === 'collected' || this.run.notice === 'rattle')
-        this.audio.play('artifact');
-      if (this.run.notice === 'door') this.audio.play('door');
-      if (this.run.notice === 'hit') this.audio.play('blocked');
-      if (this.run.notice === 'lightOn' || this.run.notice === 'lightOff')
-        this.audio.play('equipment');
-    }
-    const beat =
-      this.run.phase === 'Extracting'
-        ? Math.ceil((1 - this.run.snapshot().extraction) * this.config.extractionSeconds)
-        : null;
-    if (beat !== null && beat !== this.lastBeat)
-      this.audio.play(this.lastBeat === null ? 'extraction' : 'countdown');
-    this.lastBeat = beat;
-    this.audio.setMusic(
-      this.run.phase === 'Extracting'
-        ? 'extraction'
-        : ghost && ['Chase', 'Interact'].includes(ghost.state)
-          ? 'danger'
-          : ghost && ['Alert', 'Investigate'].includes(ghost.state)
-            ? 'tension'
-            : 'calm',
-    );
+    this.presenter.update(eye, input.yaw, this.motor.footstep);
     this.publishTime += dt;
-    if (this.publishTime >= 0.1 || this.run.phase === 'Results') {
+    if (this.publishTime >= 1 / this.config.runtime.hudHz || this.run.phase === 'Results') {
       this.publishTime = 0;
       this.publish();
     }
@@ -308,33 +210,35 @@ export class LiteSession {
     this.store.setState(this.snapshot());
   }
   confirmEarly(value: boolean): void {
-    if (this.loop.paused) return;
+    if (this.disposed || this.loop.paused) return;
     this.run.confirmEarly(value);
     this.publish();
     this.input.focus();
   }
   drop(id: string): void {
-    if (this.loop.paused) return;
+    if (this.disposed || this.loop.paused) return;
     this.run.drop(id);
     this.publish();
     this.input.focus();
   }
   abandon(): void {
+    if (this.disposed) return;
     this.run.abandon();
     this.publish();
   }
   setPaused(paused: boolean): void {
+    if (this.disposed) return;
     this.loop.setPaused(paused);
     this.input.setEnabled(!paused);
     this.audio.setScenePaused(paused);
   }
-  dispose(): void {
+  toggleAudio(): void {
     if (this.disposed) return;
-    this.disposed = true;
-    this.input.dispose();
-    this.audio.dispose();
-    this.run.dispose();
-    this.physics.dispose();
-    this.registry.dispose();
+    void setAudioEnabled(!this.audio.running, this.audio).then(() => {
+      if (!this.disposed) this.publish();
+    });
+  }
+  dispose(): void {
+    this.resources.dispose();
   }
 }

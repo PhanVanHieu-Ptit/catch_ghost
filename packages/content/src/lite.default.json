@@ -49,8 +49,16 @@
     "height": 1.4
   },
   "kits": {
-    "carrier": { "slots": 4, "maxWeight": 6.5, "noiseMultiplier": 1 },
-    "quiet": { "slots": 3, "maxWeight": 5, "noiseMultiplier": 0.6 }
+    "carrier": {
+      "slots": 4,
+      "maxWeight": 6.5,
+      "noiseMultiplier": 1
+    },
+    "quiet": {
+      "slots": 3,
+      "maxWeight": 5,
+      "noiseMultiplier": 0.6
+    }
   },
   "artifacts": [
     {
@@ -200,8 +208,14 @@
       }
     ],
     "hiding": [
-      { "id": "hide.west", "position": [-10.4, 0.8, -2.7] },
-      { "id": "hide.east", "position": [10.4, 0.8, -12.3] }
+      {
+        "id": "hide.west",
+        "position": [-10.4, 0.8, -2.7]
+      },
+      {
+        "id": "hide.east",
+        "position": [10.4, 0.8, -12.3]
+      }
     ],
     "lootSockets": [
       [-3, 0.55, 3],
@@ -217,6 +231,25 @@
       [-7, -13],
       [7, -13]
     ],
-    "navigation": { "min": [-11, -15], "max": [11, 7], "spacing": 2 }
+    "navigation": {
+      "min": [-11, -15],
+      "max": [11, 7],
+      "spacing": 2
+    }
+  },
+  "runtime": {
+    "maxCatchupSteps": 5,
+    "hudHz": 10
+  },
+  "world": {
+    "doorLift": 3.6,
+    "doorClearanceX": 0.4,
+    "doorClearanceZ": 0.65,
+    "dropHeight": 0.55,
+    "lootSize": [0.5, 0.7, 0.5],
+    "hidingSize": [0.25, 1.4, 0.25],
+    "switchSize": [0.28, 0.4, 0.24],
+    "switchOffset": [-1.3, -0.55, 0.25],
+    "exitSize": [1.2, 1.4, 0.4]
   }
 }

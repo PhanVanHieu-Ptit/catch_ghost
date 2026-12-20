@@ -1,5 +1,6 @@
 import { Vector3, type Camera } from 'three';
-import type { Entity, EngineInput, PlayerController } from '@da-hanh/game-core';
+import type { Entity, EngineInput } from '@da-hanh/game-core';
+import type { CameraMotion } from '../contracts/LiteSession.js';
 import type { Vector3 as Position } from '@da-hanh/shared';
 export type CameraClip = (origin: Position, desired: Position, output: Vector3) => void;
 
@@ -13,11 +14,11 @@ export class CameraController {
   private readonly safe = new Vector3();
   update(
     camera: Camera,
-    player: Entity,
-    input: EngineInput,
+    player: Readonly<Pick<Entity, 'position' | 'previous'>>,
+    input: Readonly<EngineInput>,
     alpha: number,
     eyeOffset: number,
-    motor: PlayerController,
+    motor: Readonly<CameraMotion>,
     delta: number,
     thirdPerson: boolean,
     bobbing: boolean,

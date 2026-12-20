@@ -28,7 +28,8 @@
         "apps/client/public/assets/station-grid.svg",
         "apps/client/src/rendering/GameCanvas.tsx",
         "apps/client/src/rendering/AssetManager.ts",
-        "apps/client/src/rendering/AudioManager.ts"
+        "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/audio/AudioManager.ts"
       ],
       "kind": "procedural-3d-texture-animation-and-audio",
       "title": "Test chamber 13 sandbox kit, tile texture, sample turn and synthesized cues",
@@ -48,6 +49,7 @@
         "apps/client/src/rendering/PlayerAvatar.tsx",
         "apps/client/src/rendering/AnimationManager.ts",
         "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/audio/AudioManager.ts",
         "apps/client/src/rendering/PlayerAnimations.ts"
       ],
       "kind": "procedural-avatar-animation-and-audio",
@@ -69,6 +71,7 @@
         "apps/client/src/rendering/GameCanvas.tsx",
         "apps/client/src/rendering/AssetManager.ts",
         "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/audio/AudioManager.ts",
         "apps/client/src/i18n/index.ts"
       ],
       "kind": "procedural-3d-interface-audio-and-text",
@@ -110,6 +113,7 @@
         "packages/content/src/artifacts.default.json",
         "apps/client/src/rendering/ArtifactEffects.tsx",
         "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/audio/AudioManager.ts",
         "apps/client/src/app/ArtifactLab.tsx",
         "apps/client/src/i18n/artifacts.ts"
       ],
@@ -451,6 +455,7 @@
       "paths": [
         "apps/client/src/audio/config.ts",
         "apps/client/src/rendering/AudioManager.ts",
+        "apps/client/src/audio/AudioManager.ts",
         "apps/client/src/audio/signals.ts",
         "apps/client/src/i18n/audio.ts",
         "apps/client/src/app/audio.css"

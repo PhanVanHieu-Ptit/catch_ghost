@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AudioManager, activeAudio, configureAudio } from '../rendering/AudioManager.js';
+import {
+  AudioManager,
+  activeAudio,
+  configureAudio,
+  setAudioEnabled,
+  audioEnabled,
+  resumeAudio,
+} from '../rendering/AudioManager.js';
 import { audioDefaults, audioLimits, parseAudioVolumes, soundRecipes } from './config.js';
 
 class Param {
@@ -116,9 +123,35 @@ function fixture() {
 afterEach(() => {
   for (const audio of allocated.splice(0)) audio.dispose();
   configureAudio(audioDefaults);
+  void setAudioEnabled(false);
 });
 
 describe('scene audio graph and lifecycle', () => {
+  it('shares mute intent across menu, scene suspension and replay without gesture re-enabling audio', async () => {
+    const menu = fixture();
+    await setAudioEnabled(true, menu.audio);
+    const scene = fixture();
+    resumeAudio(scene.audio);
+    await Promise.resolve();
+    expect(scene.audio.running).toBe(true);
+    scene.audio.setScenePaused(true);
+    await setAudioEnabled(false, scene.audio);
+    scene.audio.setScenePaused(false);
+    await Promise.resolve();
+    expect(audioEnabled()).toBe(false);
+    resumeAudio(scene.audio);
+    scene.audio.setScenePaused(true);
+    scene.audio.setScenePaused(false);
+    await Promise.resolve();
+    expect(scene.audio.running).toBe(false);
+    expect(menu.audio.running).toBe(false);
+    scene.audio.dispose();
+    const replay = fixture();
+    resumeAudio(replay.audio);
+    expect(replay.factory).not.toHaveBeenCalled();
+    await setAudioEnabled(true, replay.audio);
+    expect(replay.audio.running).toBe(true);
+  });
   it('keeps gameplay indicators available without allocating audio before opt-in', () => {
     const { audio, factory } = fixture();
     audio.play('windup', { position: { x: -3, y: 1, z: 0 } });

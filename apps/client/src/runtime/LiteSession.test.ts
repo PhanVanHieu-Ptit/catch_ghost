@@ -1,6 +1,8 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { liteConfig } from '@da-hanh/content';
 import type { LiteConfig } from '@da-hanh/shared';
+import { activeAudio } from '../audio/AudioManager.js';
+import * as physicsModule from '../physics/PhysicsWorld.js';
 import { LiteSession } from './LiteSession.js';
 
 const sessions: LiteSession[] = [];
@@ -20,6 +22,73 @@ async function setup(config: LiteConfig = liteConfig) {
   return { s, tick };
 }
 describe('Lite Rapier world integration', () => {
+  it('cancels a late preload, rolls back failed initialization, and leaves the previous audio owner intact', async () => {
+    const { s } = await setup();
+    let ready = () => {};
+    const preload = vi.spyOn(physicsModule, 'preloadPhysics').mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          ready = resolve;
+        }),
+    );
+    const abort = new AbortController();
+    const pending = LiteSession.load('late', 'quiet', abort.signal);
+    abort.abort();
+    ready();
+    await expect(pending).rejects.toThrow('canceled');
+    preload.mockRestore();
+    await expect(LiteSession.load('', 'quiet', new AbortController().signal)).rejects.toThrow(
+      'identity',
+    );
+    expect(activeAudio()).toBe(s.audio);
+    expect(s.audio.diagnostics.disposed).toBe(false);
+  });
+  it('ignores stale frame, attach and UI commands after destruction without publishing', async () => {
+    const { s } = await setup();
+    const snapshot = s.store.getState(),
+      time = s.run.time;
+    const updates = vi.fn();
+    const stop = s.store.subscribe(updates);
+    s.dispose();
+    s.dispose();
+    s.attach({} as HTMLCanvasElement);
+    s.setPaused(false);
+    s.confirmEarly(true);
+    s.drop('loot.0');
+    s.abandon();
+    s.toggleAudio();
+    expect(s.tick(1)).toBe(1);
+    expect(s.run.time).toBe(time);
+    expect(s.store.getState()).toBe(snapshot);
+    expect(updates).not.toHaveBeenCalled();
+    stop();
+  });
+  it('uses configured catch-up and door transforms while sharing one seeded layout with the authority', async () => {
+    const config = {
+      ...liteConfig,
+      runtime: { maxCatchupSteps: 2, hudHz: 5 },
+      world: { ...liteConfig.world, doorLift: 4.4, switchOffset: [-0.9, -0.3, 0.4] as const },
+    };
+    const { s } = await setup(config);
+    const before = s.run.time;
+    s.tick(1);
+    expect(s.run.time - before).toBeCloseTo(2 / config.fixedStepHz);
+    expect(s.loop.droppedSeconds).toBeCloseTo(1 - 2 / config.fixedStepHz);
+    const door = s.registry.require(s.run.layout.initiallyOpen);
+    expect(door.position.y).toBeCloseTo(door.definition.position[1] + 4.4);
+    const marker = s.fixtures.switches[0]!;
+    expect(
+      s.physics.trace(
+        { x: marker.position[0], y: marker.position[1], z: marker.position[2] + 0.6 },
+        { x: 0, y: 0, z: -1 },
+        1,
+        'player',
+      ),
+    ).toBe(marker.id);
+    expect(s.run.layout.loot.map((item) => item.id)).toEqual(
+      s.fixtures.loot.map((fixture) => fixture.id),
+    );
+  });
   it('shares walls, cover and dynamic doors between movement, AI segment checks and LOS', async () => {
     const { s, tick } = await setup();
     expect(s.physics.lineOfSight({ x: 0, y: 1.45, z: 4 }, { x: 0, y: 1.45, z: -4 })).toBe(false);

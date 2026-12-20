@@ -5,7 +5,10 @@ import {
   activeAudio,
   configureAudio,
   subscribeAudio,
-} from '../rendering/AudioManager';
+  audioEnabled,
+  setAudioEnabled,
+  resumeAudio,
+} from '../audio/AudioManager';
 import { useUiStore } from '../ui/store';
 import { audioTranslate } from '../i18n/audio';
 import './audio.css';
@@ -14,8 +17,7 @@ import './audio.css';
 export function AudioRoot({ children }: PropsWithChildren) {
   const manager = useSyncExternalStore(subscribeAudio, activeAudio, () => undefined);
   const preferences = useUiStore();
-  const enabled = useRef(false),
-    menu = useRef<AudioManager | null>(null);
+  const menu = useRef<AudioManager | null>(null);
   const [failed, setFailed] = useState(false);
   const [, refresh] = useState(0);
   const t = (key: Parameters<typeof audioTranslate>[1]) => audioTranslate(preferences.locale, key);
@@ -28,9 +30,9 @@ export function AudioRoot({ children }: PropsWithChildren) {
       refresh((v) => v + 1);
     }, 200);
     const gesture = (event: Event) => {
-      if (!event.isTrusted || !enabled.current || document.hidden) return;
+      if (!event.isTrusted || !audioEnabled() || document.hidden) return;
       const current = activeAudio() ?? (menu.current = new AudioManager());
-      if (!current.running) void current.unlock();
+      resumeAudio(current);
       if (
         event.type === 'click' &&
         event.target instanceof Element &&
@@ -69,12 +71,10 @@ export function AudioRoot({ children }: PropsWithChildren) {
               e.stopPropagation();
               const current = activeAudio() ?? (menu.current = new AudioManager());
               if (current.running) {
-                enabled.current = false;
-                current.pause();
+                void setAudioEnabled(false, current);
                 setFailed(false);
               } else {
-                enabled.current = true;
-                void current.unlock().then((ok) => {
+                void setAudioEnabled(true, current).then((ok) => {
                   setFailed(!ok);
                   refresh((v) => v + 1);
                 });
