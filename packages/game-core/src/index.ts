@@ -1,4 +1,4 @@
-import { AppError, type Disposable, type SimulationConfig, type Vector3 } from '@da-hanh/shared';
+import { type Disposable, type Vector3 } from '@da-hanh/shared';
 
 /** Rapier belongs in an adapter. Core owns no engine handles or browser resources. */
 export interface PhysicsPort extends Disposable {
@@ -13,59 +13,9 @@ export interface InputIntent {
   readonly moveZ: number;
 }
 
-export interface StepResult {
-  steps: number;
-  alpha: number;
-  droppedSeconds: number;
-}
-
-/** Caller supplies elapsed seconds and systems; no timers, DOM, rendering or transport. */
-export class FixedStepRunner {
-  private accumulator = 0;
-  readonly stepSeconds: number;
-  private readonly maxCatchupSteps: number;
-
-  constructor(
-    config: SimulationConfig,
-    private readonly step: (seconds: number) => void,
-  ) {
-    if (
-      !Number.isInteger(config.fixedStepHz) ||
-      config.fixedStepHz < 1 ||
-      config.fixedStepHz > 240 ||
-      !Number.isInteger(config.maxCatchupSteps) ||
-      config.maxCatchupSteps < 1 ||
-      config.maxCatchupSteps > 20
-    ) {
-      throw new AppError('INVALID_TIMESTEP', 'Invalid fixed timestep configuration');
-    }
-    this.stepSeconds = 1 / config.fixedStepHz;
-    this.maxCatchupSteps = config.maxCatchupSteps;
-  }
-
-  advance(elapsedSeconds: number, output?: StepResult): StepResult {
-    if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) {
-      throw new AppError('INVALID_DELTA', 'Elapsed seconds must be finite and non-negative');
-    }
-    const acceptedSeconds = Math.min(elapsedSeconds, this.stepSeconds * this.maxCatchupSteps);
-    this.accumulator += acceptedSeconds;
-    let steps = 0;
-    while (this.accumulator + Number.EPSILON >= this.stepSeconds && steps < this.maxCatchupSteps) {
-      this.step(this.stepSeconds);
-      this.accumulator = Math.max(0, this.accumulator - this.stepSeconds);
-      steps += 1;
-    }
-    const result = output ?? { steps: 0, alpha: 0, droppedSeconds: 0 };
-    result.steps = steps;
-    result.alpha = this.accumulator / this.stepSeconds;
-    result.droppedSeconds = elapsedSeconds - acceptedSeconds;
-    return result;
-  }
-
-  reset(): void {
-    this.accumulator = 0;
-  }
-}
+export * from './core/loop.js';
+export * from './core/events.js';
+export * from './core/lifecycle.js';
 
 export * from './engine.js';
 export * from './player.js';
@@ -95,3 +45,4 @@ export * from './content-rules.js';
 export * from './story.js';
 export * from './lite/layout.js';
 export * from './lite/run.js';
+export * from './lite/fixtures.js';

@@ -1,6 +1,5 @@
 import type {
   GhostCatalog,
-  GhostState,
   GhostStimulus,
   GhostWorld,
   LiteConfig,
@@ -16,65 +15,17 @@ import { GhostRegistry } from '../ghosts/registry.js';
 import { GhostSystem } from '../ghosts/system.js';
 import { createLiteLayout } from './layout.js';
 
-export type LiteNotice =
-  | 'ready'
-  | 'bagFull'
-  | 'overweight'
-  | 'blocked'
-  | 'seen'
-  | 'collecting'
-  | 'collected'
-  | 'rattle'
-  | 'door'
-  | 'hidden'
-  | 'exposed'
-  | 'dropped'
-  | 'lightOn'
-  | 'lightOff'
-  | 'batteryEmpty'
-  | 'hit'
-  | 'extractionStarted'
-  | 'extractionCanceled'
-  | 'confirmEarly';
-export interface LiteFrame {
-  readonly position: Vector3;
-  readonly eyeY: number;
-  readonly yaw: number;
-  readonly crouched: boolean;
-  readonly running: boolean;
-  readonly footstep: boolean;
-  readonly target: string | null;
-}
-export interface LitePrompt {
-  readonly target: string;
-  readonly action: 'pickup' | 'door' | 'hide' | 'leaveHide' | 'extract';
-  readonly disabled: 'bagFull' | 'overweight' | 'seen' | null;
-}
-export interface LiteSnapshot {
-  readonly phase: LitePhase;
-  readonly health: number;
-  readonly battery: number;
-  readonly flashlight: boolean;
-  readonly remaining: number;
-  readonly value: number;
-  readonly weight: number;
-  readonly bag: readonly { id: string; definitionId: string; weight: number; value: number }[];
-  readonly hidden: boolean;
-  readonly hideRemaining: number;
-  readonly extraction: number;
-  readonly pickup: number;
-  readonly earlyConfirmation: boolean;
-  readonly prompt: LitePrompt | null;
-  readonly notice: LiteNotice;
-  readonly eventId: number;
-  readonly enemy: GhostState;
-  readonly result: LiteResult | null;
-}
+import { EventBus } from '../core/events.js';
+import type { LiteEvents, LiteFrame, LiteNotice, LitePrompt, LiteSnapshot } from './contracts.js';
+export type { LiteEvents, LiteFrame, LiteNotice, LitePrompt, LiteSnapshot } from './contracts.js';
+
 const distance = (a: Vector3, b: Vector3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const point = (p: readonly [number, number, number]): Vector3 => ({ x: p[0], y: p[1], z: p[2] });
 
 /** Pure solo authority. All gameplay is fixed-tick; no DOM, renderer, timer, save or transport. */
 export class LiteRun {
+  private readonly eventBus = new EventBus<LiteEvents>();
+  readonly events: Pick<EventBus<LiteEvents>, 'on'> = this.eventBus;
   readonly layout;
   readonly ghosts: GhostSystem;
   readonly doors = new Map<string, boolean>();
@@ -107,10 +58,11 @@ export class LiteRun {
     readonly runId: string,
     private readonly world: LiteWorld,
     catalog: GhostCatalog,
+    layout = createLiteLayout(config, seed),
   ) {
     if (!seed.trim() || seed.length > 64 || !runId || !config.kits[kit])
       throw new Error('Invalid Lite run identity');
-    this.layout = createLiteLayout(config, seed);
+    this.layout = layout;
     this.position = { ...point(config.map.player) };
     this.health = config.health;
     this.nextPulse = config.noise.pulseSeconds;
@@ -201,6 +153,15 @@ export class LiteRun {
   private emit(notice: LiteNotice): void {
     this.notice = notice;
     this.eventId++;
+    this.eventBus.emit(
+      'notice',
+      Object.freeze({
+        runId: this.runId,
+        sequence: this.eventId,
+        time: this.time,
+        notice,
+      }),
+    );
   }
   start(): boolean {
     if (this.disposed || this.phase !== 'Preparing') return false;
@@ -360,7 +321,7 @@ export class LiteRun {
     if (!item) return false;
     const position = {
       x: this.position.x - Math.sin(this.frame.yaw) * this.config.dropDistance,
-      y: 0.55,
+      y: this.config.world.dropHeight,
       z: this.position.z - Math.cos(this.frame.yaw) * this.config.dropDistance,
     };
     if (!this.world.placeLoot(item, position)) {
@@ -521,6 +482,7 @@ export class LiteRun {
     this.hidden = false;
     this.collecting = null;
     this.earlyConfirmation = false;
+    this.eventBus.emit('finished', this.result);
   }
   snapshot(): LiteSnapshot {
     return {
@@ -552,6 +514,7 @@ export class LiteRun {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.eventBus.dispose();
     this.ghosts.dispose();
     this.noises.length = 0;
     this.hitIds.clear();

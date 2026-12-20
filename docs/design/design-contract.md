@@ -1,5 +1,14 @@
 # Design contract — luật dùng chung
 
+## Cải tổ module — 19/12/2026
+
+Luật Lite và seed `lite-1` giữ nguyên. [Kiến trúc](../ARCHITECTURE.md) chuẩn hóa
+clock/event/cleanup, UI command/read contracts và layout/fixtures dùng chung.
+Config `lite.runtime`/`lite.world` chỉ đặt tên cho giá trị hard-code trước đây,
+có schema default cho config cũ; mirror/schema cập nhật cùng nguồn runtime.
+Event trình bày không có quyền ghi custody/reward; local bus không thay protocol
+server. Menu/Lite chia sẻ lựa chọn mute; pause/visibility không bật lại âm thanh.
+
 ## Web Lite — contract 17/12/2026
 
 Profile riêng tại `/#lite`: [đặc tả](../LITE_GAMEPLAY.md), tuning/schema

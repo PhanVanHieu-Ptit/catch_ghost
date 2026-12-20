@@ -342,3 +342,10 @@ của Dạ Hành. Không nhập tài nguyên, mã, bố cục, silhouette, UI ho
 của Tomb Busters hay IP khác. Đây là blockout chức năng để playtest, chưa art
 final/canon hoặc tuning được cân bằng thực nghiệm. Manifest `dh-lite-gameplay-001`;
 contract [Web Lite](LITE_GAMEPLAY.md).
+
+## Cải tổ module — 19/12/2026
+
+Không thêm tài sản bên ngoài hoặc thiết kế gameplay mới. Implementation Web Audio
+chuyển từ `rendering/AudioManager.ts` sang `audio/AudioManager.ts`, giữ re-export cũ;
+manifest bổ sung đường dẫn mới vào các hồ sơ nguồn đã có. Layout/fixtures Lite chỉ
+tách trách nhiệm và tham số hóa cùng transforms, không đổi bản đồ hoặc seed.

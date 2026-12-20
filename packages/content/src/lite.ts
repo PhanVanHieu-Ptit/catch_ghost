@@ -25,6 +25,35 @@ export const liteConfigSchema = z
   .strictObject({
     version: id,
     fixedStepHz: z.number().int().min(10).max(60),
+    runtime: z
+      .strictObject({
+        maxCatchupSteps: z.number().int().min(1).max(20),
+        hudHz: z.number().int().min(1).max(60),
+      })
+      .default({ maxCatchupSteps: 5, hudHz: 10 }),
+    world: z
+      .strictObject({
+        doorLift: positive,
+        doorClearanceX: positive,
+        doorClearanceZ: positive,
+        dropHeight: positive,
+        lootSize: z.tuple([positive, positive, positive]),
+        hidingSize: z.tuple([positive, positive, positive]),
+        switchSize: z.tuple([positive, positive, positive]),
+        switchOffset: triple,
+        exitSize: z.tuple([positive, positive, positive]),
+      })
+      .default({
+        doorLift: 3.6,
+        doorClearanceX: 0.4,
+        doorClearanceZ: 0.65,
+        dropHeight: 0.55,
+        lootSize: [0.5, 0.7, 0.5],
+        hidingSize: [0.25, 1.4, 0.25],
+        switchSize: [0.28, 0.4, 0.24],
+        switchOffset: [-1.3, -0.55, 0.25],
+        exitSize: [1.2, 1.4, 0.4],
+      }),
     deadlineSeconds: positive.max(1800),
     health: positive.max(1000),
     quota: positive,

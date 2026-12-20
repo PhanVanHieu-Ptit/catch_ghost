@@ -35,6 +35,7 @@ import { MissionScreen } from '@/ui/MissionScreen';
 import { useMenuInput } from '@/ui/useMenuInput';
 import type HudScreen from '@/ui/HudScreen';
 import { liteTranslate } from '@/i18n/lite';
+import { useAppNavigation } from '../navigation/useAppNavigation.js';
 
 const LiteGame = lazy(() => import('./LiteGame'));
 const Tutorial = lazy(() => import('./Tutorial'));
@@ -72,37 +73,20 @@ const screenCopy: Record<Exclude<Screen, 'main' | 'hud'>, [MessageKey, MessageKe
 };
 export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const [facilities, setFacilities] = useState(false);
-  const [liteGame, setLiteGame] = useState(() => location.hash === '#lite');
-  const [tutorial, setTutorial] = useState(() => location.hash === '#tutorial');
-  const [visualWorkshop, setVisualWorkshop] = useState(() => location.hash === '#visuals');
-  const [storyOperations, setStoryOperations] = useState(() => location.hash === '#story');
-  const [economy, setEconomy] = useState(() => location.hash === '#economy');
-  const [baseHub, setBaseHub] = useState(() => location.hash === '#base');
   const [missionInvite, setMissionInvite] = useState(false);
   const [returnToBase, setReturnToBase] = useState(false);
-  const [missionOperations, setMissionOperations] = useState(() =>
-    location.hash.startsWith('#missions'),
-  );
-  const [captureLab, setCaptureLab] = useState(() => location.hash === '#capture');
-  const [anomalyLab, setAnomalyLab] = useState(() => location.hash === '#anomaly');
-  const [ghostLab, setGhostLab] = useState(() => location.hash === '#ghosts');
-  const [artifactLab, setArtifactLab] = useState(() => location.hash === '#artifacts');
-  const [prototype, setPrototype] = useState(false);
-  const [mapViewer, setMapViewer] = useState(() =>
-    new URLSearchParams(location.hash.slice(1)).has('map'),
-  );
   const state = useUiStore();
   const { locale, screen, navigate } = state;
+  const { route, openScene, openScreen } = useAppNavigation(navigate);
+  const back = () => {
+    state.back();
+    openScreen(useUiStore.getState().screen);
+  };
   const t = (key: MessageKey) => translate(locale, key);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [notification, setNotification] = useState<MessageKey | null>(null);
   const [inventoryVisited, setInventoryVisited] = useState(false);
   if (screen === 'inventory' && !inventoryVisited) setInventoryVisited(true);
-  useEffect(() => {
-    if (location.hash === '#lobby') navigate('lobby');
-    if (location.hash === '#inventory') navigate('inventory');
-    if (location.hash === '#characters') navigate('characters');
-  }, [navigate]);
   const [inventoryTab, setInventoryTab] = useState<'tools' | 'artifacts'>('tools');
   const [outcome, setOutcome] = useState<'success' | 'withdrawn' | 'lost'>('success');
   const [hudModule, setHudModule] = useState<{
@@ -113,26 +97,6 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const pending = useRef<AbortController | null>(null);
   const mounted = useRef(true);
   const loadingId = useRef(0);
-  useEffect(() => {
-    const syncLink = () => {
-      setLiteGame(location.hash === '#lite');
-      setTutorial(location.hash === '#tutorial');
-      setVisualWorkshop(location.hash === '#visuals');
-      setStoryOperations(location.hash === '#story');
-      setBaseHub(location.hash === '#base');
-      setMapViewer(new URLSearchParams(location.hash.slice(1)).has('map'));
-      setMissionOperations(location.hash.startsWith('#missions'));
-      setCaptureLab(location.hash === '#capture');
-      setAnomalyLab(location.hash === '#anomaly');
-      setGhostLab(location.hash === '#ghosts');
-      setArtifactLab(location.hash === '#artifacts');
-      if (location.hash === '#lobby') navigate('lobby');
-      if (location.hash === '#characters') navigate('characters');
-      if (location.hash === '#inventory') navigate('inventory');
-    };
-    window.addEventListener('hashchange', syncLink);
-    return () => window.removeEventListener('hashchange', syncLink);
-  }, [navigate]);
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -162,22 +126,9 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     () => {
       if (overlay) setOverlay(null);
       else if (screen === 'hud') setOverlay('pause');
-      else state.back();
+      else back();
     },
-    !tutorial &&
-      !liteGame &&
-      !visualWorkshop &&
-      !storyOperations &&
-      !prototype &&
-      !mapViewer &&
-      !artifactLab &&
-      !ghostLab &&
-      !captureLab &&
-      !anomalyLab &&
-      !missionOperations &&
-      !baseHub &&
-      !economy &&
-      screen !== 'lobby',
+    route.scene === 'station' && screen !== 'lobby',
   );
 
   const check = async () => {
@@ -202,7 +153,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const openHud = async () => {
     const request = ++loadingId.current;
     setLoadState('loading');
-    navigate('loading');
+    openScreen('loading');
     try {
       const module = await import('@/ui/HudScreen');
       if (
@@ -212,7 +163,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
       ) {
         setHudModule({ Component: module.default });
         setLoadState('idle');
-        navigate('hud');
+        openScreen('hud');
       }
     } catch {
       if (mounted.current && request === loadingId.current) setLoadState('error');
@@ -221,89 +172,79 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
   const selectedRole = useStore(localCharacters.store, (s) => s.profile.selectedRole);
   const profile = professions.find((p) => p.id === selectedRole) ?? professions[0]!;
   const changeScreen = (next: Screen) => {
-    if (next === 'lobby') history.replaceState(null, '', '#lobby');
     loadingId.current++;
     setLoadState('idle');
-    navigate(next);
+    openScreen(next);
   };
 
-  if (liteGame)
+  if (route.scene === 'lite')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <LiteGame
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setLiteGame(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (tutorial)
+  if (route.scene === 'tutorial')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <Tutorial
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setTutorial(false);
-            navigate('main');
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (storyOperations)
+  if (route.scene === 'story')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <StoryOperations
           serverUrl={serverUrl}
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setStoryOperations(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (economy)
+  if (route.scene === 'economy')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <EconomyScreen
           serverUrl={serverUrl}
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setEconomy(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (visualWorkshop)
+  if (route.scene === 'visuals')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <VisualWorkshop
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setVisualWorkshop(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (baseHub)
+  if (route.scene === 'base')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <BaseHub
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setBaseHub(false);
+            openScene('station', true);
           }}
           onMission={(invite) => {
-            history.replaceState(null, '', '#missions');
             setMissionInvite(invite);
             setReturnToBase(true);
-            setBaseHub(false);
-            setMissionOperations(true);
+            openScene('missions', true);
           }}
         />
       </Suspense>
     );
-  if (missionOperations)
+  if (route.scene === 'missions')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <MissionOperations
@@ -317,85 +258,69 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
           }
           initialMode={missionInvite ? 'host' : 'solo'}
           onBase={() => {
-            history.replaceState(null, '', '#base');
-            setMissionOperations(false);
-            setBaseHub(true);
+            openScene('base', true);
           }}
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setMissionOperations(false);
+            openScene(returnToBase ? 'base' : 'station', true);
             setMissionInvite(false);
-            if (returnToBase) {
-              history.replaceState(null, '', '#base');
-              setBaseHub(true);
-              setReturnToBase(false);
-            }
+            setReturnToBase(false);
           }}
         />
       </Suspense>
     );
-  if (anomalyLab)
+  if (route.scene === 'anomaly')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <AnomalyLab
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setAnomalyLab(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (captureLab)
+  if (route.scene === 'capture')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <CaptureLab
           serverUrl={serverUrl}
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setCaptureLab(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (ghostLab)
+  if (route.scene === 'ghosts')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
         <GhostLab
           onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            setGhostLab(false);
+            openScene('station', true);
           }}
         />
       </Suspense>
     );
-  if (artifactLab)
+  if (route.scene === 'artifacts')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
-        <ArtifactLab onExit={() => setArtifactLab(false)} />
+        <ArtifactLab onExit={() => openScene('station', true)} />
       </Suspense>
     );
-  if (mapViewer)
+  if (route.scene === 'map')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
-        <MapDebugViewer onExit={() => setMapViewer(false)} />
+        <MapDebugViewer onExit={() => openScene('station', true)} />
       </Suspense>
     );
-  if (prototype)
+  if (route.scene === 'prototype')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
-        <PrototypeGame onExit={() => setPrototype(false)} />
+        <PrototypeGame onExit={() => openScene('station', true)} />
       </Suspense>
     );
   if (screen === 'lobby')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
-        <MultiplayerLobby
-          serverUrl={serverUrl}
-          onExit={() => {
-            history.replaceState(null, '', location.pathname + location.search);
-            navigate('main');
-          }}
-        />
+        <MultiplayerLobby serverUrl={serverUrl} onExit={() => openScene('station', true)} />
       </Suspense>
     );
 
@@ -514,8 +439,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                     <GameButton
                       variant="primary"
                       onClick={() => {
-                        location.hash = 'lite';
-                        setLiteGame(true);
+                        openScene('lite');
                       }}
                     >
                       {liteTranslate(locale, 'launch')}
@@ -523,8 +447,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                     <GameButton
                       variant="primary"
                       onClick={() => {
-                        location.hash = 'missions';
-                        setMissionOperations(true);
+                        openScene('missions');
                       }}
                     >
                       {experienceTranslate(locale, 'play')}
@@ -532,8 +455,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                     </GameButton>
                     <GameButton
                       onClick={() => {
-                        location.hash = 'tutorial';
-                        setTutorial(true);
+                        openScene('tutorial');
                       }}
                     >
                       {experienceTranslate(locale, 'tutorial')}
@@ -541,8 +463,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                     <GameButton onClick={() => changeScreen('lobby')}>{t('lobby')}</GameButton>
                     <GameButton
                       onClick={() => {
-                        location.hash = 'base';
-                        setBaseHub(true);
+                        openScene('base');
                       }}
                     >
                       {baseTranslate(locale, 'enter')}
@@ -557,39 +478,35 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                     <div className="dh-actions">
                       <GameButton
                         onClick={() => {
-                          location.hash = 'economy';
-                          setEconomy(true);
+                          openScene('economy');
                         }}
                       >
                         {economyTranslate(locale, 'launch')}
                       </GameButton>
                       <GameButton
                         onClick={() => {
-                          location.hash = 'story';
-                          setStoryOperations(true);
+                          openScene('story');
                         }}
                       >
                         {storyTranslate(locale, 'title')}
                       </GameButton>
-                      <GameButton onClick={() => setPrototype(true)}>
+                      <GameButton onClick={() => openScene('prototype')}>
                         {t('engineLaunch')}
                       </GameButton>
-                      <GameButton
-                        onClick={() => {
-                          location.hash = 'visuals';
-                        }}
-                      >
+                      <GameButton onClick={() => openScene('visuals')}>
                         {visualTranslate(locale, 'launch')}
                       </GameButton>
-                      <GameButton onClick={() => setGhostLab(true)}>{t('ghostLaunch')}</GameButton>
-                      <GameButton onClick={() => setAnomalyLab(true)}>
+                      <GameButton onClick={() => openScene('ghosts')}>
+                        {t('ghostLaunch')}
+                      </GameButton>
+                      <GameButton onClick={() => openScene('anomaly')}>
                         {anomalyTranslate(locale, 'launch')}
                       </GameButton>
-                      <GameButton onClick={() => setCaptureLab(true)}>
+                      <GameButton onClick={() => openScene('capture')}>
                         {captureTranslate(locale, 'launch')}
                       </GameButton>
-                      <GameButton onClick={() => setMapViewer(true)}>{t('mapLaunch')}</GameButton>
-                      <GameButton onClick={() => setArtifactLab(true)}>
+                      <GameButton onClick={() => openScene('map')}>{t('mapLaunch')}</GameButton>
+                      <GameButton onClick={() => openScene('artifacts')}>
                         {t('artifactLaunch')}
                       </GameButton>
                     </div>
@@ -674,7 +591,7 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                     <h1>{t(screenCopy[screen][0])}</h1>
                     <p>{t(screenCopy[screen][1])}</p>
                   </div>
-                  <GameButton variant="ghost" aria-label={t('back')} onClick={() => state.back()}>
+                  <GameButton variant="ghost" aria-label={t('back')} onClick={back}>
                     <Icon name="back" />
                   </GameButton>
                 </div>
@@ -684,8 +601,8 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                   <Suspense fallback={<p role="status">{t('engineLoading')}</p>}>
                     <CharacterScreen
                       embedded
-                      onExit={() => state.back()}
-                      onMission={() => setMissionOperations(true)}
+                      onExit={back}
+                      onMission={() => openScene('missions')}
                     />
                   </Suspense>
                   <div className="page-action-bar">
@@ -703,11 +620,9 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                 <MissionScreen
                   onSelect={() => {
                     if (useUiStore.getState().mission === 'orientation') {
-                      location.hash = 'tutorial';
-                      setTutorial(true);
+                      openScene('tutorial');
                     } else {
-                      location.hash = 'missions';
-                      setMissionOperations(true);
+                      openScene('missions');
                     }
                   }}
                 />

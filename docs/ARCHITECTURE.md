@@ -1,374 +1,214 @@
-# Kiến trúc mục tiêu
+# Kiến trúc modular game
 
-**Web Lite 17/12/2026:** [Contract](LITE_GAMEPLAY.md) bổ sung `LiteRun` thuần
-TypeScript, layout seeded, một result/custody authority; `LiteSession` nối motor,
-GhostSystem, input/audio và cùng world Rapier. Renderer chỉ đọc refs, HUD snapshot
-10 Hz, simulation 30 Hz. UI vào bằng `/#lite`, có preparation/recovery/results.
-Profile solo độc lập, không ghi account/economy và không là server authority.
+Cập nhật **19/12/2026**, dựa trên [audit hiện trạng](audit/current-state.md) và
+[ma trận tái sử dụng](audit/reuse-matrix.md). Đây là mô tả code đang có; các mục
+chưa tích hợp trong audit vẫn giữ phạm vi đó. Giữ React/TypeScript strict/Vite,
+Three.js/R3F/Drei, Rapier, Zustand và Colyseus; không thêm dependency hoặc ECS.
 
-**Runtime 14/12/2026 — Audio System:** [Contract](AUDIO_SYSTEM.md) bổ sung Web Audio
-buses, motif/ambience original, spatial/occlusion và cues theo sự kiện thật trong
-sandbox/labs/mission/chambers/base; volume lưu, autoplay opt-in, chỉ báo/phụ đề
-VI/EN và resource budgets. Không đổi balance/authority, chưa voice chat hoặc
-mix production/QA thiết bị thật, không hoàn tất gate M1/M2/M3.
+Web Lite là vòng chơi solo 3D khép kín ở mức prototype. Các lab, mission theo
+node, căn cứ, economy, story và co-op chamber tiếp tục có entry và test riêng.
+Refactor không ghép chúng thành một full-map multiplayer hoặc nghiệm thu P0/P1.
+[Roadmap](ROADMAP.md) là kế hoạch tiếp theo, không phải danh sách tính năng đã có.
 
-**Runtime 13/12/2026 — Story & Game Modes:** [Contract](STORY_GAME_MODES_SYSTEM.md)
-triển khai sáu chương/12 mission, 36 hồ sơ và 18 câu thoại VI/EN; skip/replay,
-archive search và save/cursor solo có version. `GameModeRegistry` snapshot bảy
-mode với gameplay/reward gates riêng; sáu mode ngoài Story hỗ trợ room
-`mission` Colyseus 1–4 người, gồm Custom Room thật. Gameplay dùng map node;
-chưa campaign sáu map 3D hoặc Story account/co-op persistence. Không nghiệm thu
-M1/M2/M3. Tuning runtime `story.default.json`, gate `content:story:check`.
+## Trách nhiệm và vị trí module
 
-**Content 12/12/2026:** [Catalog sáu pack](CONTENT_PACKS.md) đã có đúng 6 map,
-24 linh thể, 100 cổ vật, 20 thiết bị, 4 nghề, 40 nhiệm vụ thường, 12 story,
-30 event và 50 trang trí ở mức dữ liệu/rule simulation/map blockout.
-Export opt in `@da-hanh/content/packs`; có gate duplicate/ref/asset/config,
-schema snapshot và kiểm thử từng pack. Chưa promote vào mission world 3D,
-lab/room/save hiện tại hoặc nghiệm thu bản game hoàn chỉnh.
+Nhóm là ranh giới trách nhiệm; không yêu cầu mỗi nhóm thành một package hay
+thư mục mới. Giữ module đang hoạt động khi đã đáp ứng ranh giới tương đương.
 
-**Runtime 12/12/2026 — Cooperative gameplay:** [Contract](COOPERATIVE_GAMEPLAY_SYSTEM.md)
-đã nối ping/quick chat ưu tiên, shared objectives, mang đôi có lời mời, cộng
-hưởng/cứu hộ, shared extraction, HUD đội, spectator, bốn kỹ năng hỗ trợ và
-hiệu ứng hài có TTL vào room `nightshift` 1–4 người. Có AFK/disconnect và luật
-chống cản trở; không voice hoặc giả giọng người chơi. Protocol v3, tuning
-`multiplayer.cooperation`. Phạm vi buồng 3D theo node; chưa full map Rapier,
-durable account settlement hoặc nghiệm thu M1/M2/M3.
+| Nhóm           | Module thực tế                                                                                                   | Trách nhiệm                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Core           | `packages/game-core/src/core/{loop,events,lifecycle}.ts`                                                         | Fixed timestep/interpolation, event bus có kiểu, ownership/cleanup; không DOM/GPU/timer                 |
+| Entities       | `game-core/src/engine.ts`, `player.ts`, `ghosts/`, `artifacts/`, `objects.ts`                                    | Registry, player motor, ghost/item state và interactive objects; giữ API của hệ thống cũ                |
+| Systems        | `game-core/src/{interaction,inventory,missions,mission-settlement,economy}.ts`, `ghosts/`, `lite/run.ts`         | Luật movement, interaction, inventory, mission, custody, scoring/settlement; collision qua physics port |
+| World          | `game-core/src/map/`, `lite/{layout,fixtures}.ts`; `client/src/world/LiteWorld.ts`                               | Map/nav/spawn seeded, transforms fixture dùng chung, chuyển world operations sang Rapier                |
+| Scenes         | `client/src/main.tsx`, `app/App.tsx`, `navigation/`, `runtime/{SceneManager,LiteSession}.ts`, `app/LiteGame.tsx` | Boot, route, preload, gameplay, recovery và results; các stage hiện có, không thêm scene framework      |
+| UI             | `packages/ui`, `client/src/ui/`, các screen/panel trong `app/`                                                   | Menu/HUD/inventory/settings/i18n, gửi command và đọc snapshot; không chạy luật game theo frame          |
+| Content        | `packages/content/src/`                                                                                          | Character/ghost/artifact/map/tuning được schema validate; packs opt-in giữ export riêng                 |
+| Infrastructure | `client/src/{physics,input,audio,networking,persistence}`; `server/src/{persistence,security}`                   | Rapier/Web Audio/device/storage/transport adapters và tài nguyên nền tảng                               |
 
-**Runtime 11/12/2026 — Network synchronization:** [Contract](MULTIPLAYER_SYSTEM.md)
-bổ sung movement/rotation/animation trong buồng 3D theo node nhiệm vụ, Ghost AI,
-Anomaly và world replication authoritative. Có prediction/reconciliation, input sequence
-và pose epoch, delta/keyframe/resync, interpolation, interest radius và Debug Overlay.
-Kiểm thử mạng seeded với 4 peers, RTT tới 400 ms và application loss tới 10%.
-Chưa ghép map Ga tàu số 0/Rapier sandbox hoặc durable settlement; không hoàn tất
-M1/M2/M3. Các ghi chú runtime cũ bên dưới là lịch sử trước bổ sung này.
+Đường dẫn rút gọn trong bảng: `game-core` thuộc `packages/`, `client` và `server`
+thuộc `apps/`. Rendering vẫn ở `client/src/rendering/`: camera, model, ánh sáng,
+GPU lifecycle và interpolation. Module này không sở hữu reward, custody hoặc luật
+interaction. `runtime/` là composition root cho adapter; `app/` ghép UI với runtime.
 
-**Runtime 10/12/2026 — Multiplayer rooms:** [Contract triển khai](MULTIPLAYER_SYSTEM.md)
-đã có guest authentication, room/session 1–4 người, public/private, mã mời,
-ready/role/equipment, countdown, reconnect và lifecycle Waiting → Preparing →
-Loading → Playing → Extracting → Results → Closed. UI `/#lobby` dùng server
-Colyseus thật và MissionSystem trên bản đồ node. Tuning `multiplayerRuntime`
-thay proposal lobby/network trong phạm vi này; chưa mission 3D/Rapier co-op,
-account login, Redis multi-process hoặc durable settlement cho room mới.
-Không đánh dấu M1/M2/M3 hoàn tất.
+## Chiều phụ thuộc và kiểm tra vòng
 
-**Runtime 10/12/2026 — Economy & Persistence:** [Contract triển khai](ECONOMY_PERSISTENCE_SYSTEM.md)
-có bốn resource balances, Artifact Collections, Shop/Crafting/Upgrade/Collection UI,
-ledger idempotent, IndexedDB solo với migration/backup/recovery và PostgreSQL
-server-side tùy chọn qua DATABASE_URL. Guest capability do server cấp; settlement
-roster atomic, journal/retry và row locking. Tuning `economy.default.json` thay
-proposal economy trong phạm vi kho tiếp vận. Ngân sách Character/Base và loadout
-cũ vẫn độc lập; chưa persistent XP/skills online hoặc hoàn tất M3. Các ghi chú
-runtime cũ bên dưới mô tả hiện trạng tại ngày viết và được cập nhật bởi mục này.
+| Workspace             | Workspace dependency cho phép                      |
+| --------------------- | -------------------------------------------------- |
+| `shared`              | Không                                              |
+| `game-core`           | `shared`                                           |
+| `content`, `protocol` | `shared`                                           |
+| `ui`                  | Không; React peer                                  |
+| `client`              | `shared`, `game-core`, `content`, `protocol`, `ui` |
+| `server`              | `shared`, `game-core`, `content`, `protocol`       |
 
-**Runtime 09/12/2026 — Base Hub:** [Trạm Điều Tra Số 13](BASE_HUB_SYSTEM.md) có tám khu vực 3D solo, quầy tương tác dùng motor hiện có, nghiên cứu/chăm sóc không phạt offline, chế tạo/kho căn cứ, nâng cấp, trang trí và save versioned. Phòng điều hành nối nhiệm vụ và lời mời Colyseus thật. Tuning `cfg.baseRuntime` thay proposal base cũ trong phạm vi hub; chưa shared online base, ví hợp nhất, transfer loadout hoặc DB. Chưa hoàn tất gate Persistent MVP.
+Packages thuần domain không import React, Three, DOM, database hoặc transport.
+Dùng public exports; không import chéo workspace bằng đường dẫn source/dist.
 
-**Runtime 09/12/2026:** [Character & Progression System](CHARACTER_PROGRESSION_SYSTEM.md)
-đã nối Mission Operations: Trinh sát, Kỹ thuật viên, Nhà nghiên cứu, Người vận
-chuyển; XP/level, research rank, mastery, achievement, unlock, skill upgrade và
-respec, UI VI/EN, save solo có version và server-owned room-session profiles.
-Tuning `cfg.charactersRuntime` / `config/characters.*` là nguồn runtime. Nghề,
-skill và công thức progression của proposal cũ bên dưới được lưu làm lịch sử,
-không ghi đè runtime này. Chưa account/DB hoặc nối mission 3D; chưa playtest balance.
+`pnpm lint` chạy ESLint và `tools/check-boundaries.mjs`. Gate đọc AST TypeScript,
+kiểm manifest/public exports, chiều layer và strongly connected components của
+import runtime trong source production: import/export trực tiếp, barrel,
+`import()`/`require()` với chuỗi literal. Resolve cả `.js` sang source `.ts/.tsx`,
+alias `@/` và workspace exports. Type-only imports được xóa khi build nên không
+bị coi là vòng khởi tạo; imports động dùng biểu thức, third-party internals và
+các test harness không thuộc đồ thị runtime này.
 
-**Cập nhật 08/12/2026:** [Mission & Extraction runtime](MISSION_SYSTEM.md) đã có
-board chơi được tại `/#missions`, tám loại nhiệm vụ, năm dạng objective,
-extraction/rescue/reconnect, UI VI/EN và settlement idempotent trong bộ nhớ.
-Solo và Colyseus dùng cùng core; chưa nối thế giới 3D/physics/inventory labs
-hoặc tài khoản/DB bền vững. Đây chưa là gate hoàn tất M1/M2/M3.
+Vòng đã loại bỏ: `game-core/index.ts → engine.ts → index.ts`. Clock nay nằm trong
+`core/loop.ts`; implementation không quay lại barrel. Export công khai
+`@da-hanh/game-core` và direct export `GameLoop` từ `engine.ts` vẫn tương thích.
 
-**Cập nhật 06/12/2026:** [Resonance Capture](RESONANCE_CAPTURE_SYSTEM.md) bổ
-sung authoritative room thật cho capture lab 1–4 người. `CaptureSession` thuần
-game-core dùng `CaptureWorld` facts/custody port; `CaptureBench` là stationary
-fixture, không phải adapter mission. `CaptureRoom` tick 30 Hz/snapshot 10 Hz,
-strict intent/sequence/attempt, roster/custody do server quản lý. Client runtime
-chọn solo hoặc SDK, nhận snapshots qua Zustand và dispose socket/timer/frame.
-Server thêm workspace dependencies game-core/content; SDK client dùng cùng
-phiên bản 0.18.10 đã dùng cho test server. Các đoạn lịch sử M0 nói chưa có room
-gameplay nay chỉ còn đúng với movement/map/mission; chưa có persistence,
-reconciliation hoặc full mission co-op.
+Client layer gates bảo vệ renderer/physics/input/networking/UI như trước, bổ
+sung `world` không import UI/app/input/rendering/networking, `runtime` không
+import UI/app và `contracts` chỉ dùng type-only imports. `app` và `navigation`
+được phép nối các screen và adapter; gate không thay code review về coupling.
 
-**Trạng thái:** Monorepo nền tảng đã triển khai theo cấu trúc dưới đây. Runtime
-hiện có fixed-step runner, contracts, env/schema validation, logging, UI health
-probe và Colyseus diagnostics; UI có [Design System](DESIGN_SYSTEM.md), 10 màn
-hình prototype, preferences lưu cục bộ và menu input. Đã có [sandbox engine M0](ENGINE_FOUNDATION.md) với R3F/Three/Drei, Rapier adapter,
-input gameplay, runtime session và tương tác kỹ thuật. Chưa có vòng nhiệm vụ.
-Các hệ thống nhiệm vụ, persistence và co-op toàn nhiệm vụ vẫn là kiến trúc mục tiêu.
-Đã có [Map System](MAP_SYSTEM.md): shared map contracts, validated location kit
-trong content, generator/validator/navigation thuần game-core và debug viewer
-2D/3D ở client. Chưa tích hợp map vào mission session hay gameplay server.
-Stack tuân theo yêu cầu sản phẩm.
-Luật gameplay chi tiết theo [GDD v0.1](game-design-document.md) và
-[design contract](design/design-contract.md); baseline tuning theo
-[cấu hình thiết kế](design/config/balance.default.json), chưa được playtest.
+## Luồng Lite và UI contract
 
-## Ranh giới module
-
-| Vùng                 | Trách nhiệm                                                                      | Không phụ thuộc vào                  |
-| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------ |
-| Shared domain        | Kiểu dữ liệu, định nghĩa nội dung, command/event và schema xác thực              | React, DOM, renderer, database       |
-| Simulation           | Luật nhiệm vụ, dị biến, hành vi cổ vật/linh thể, cộng hưởng, extraction, rewards | React, DOM, GPU, transport           |
-| Physics adapter      | Kết nối Rapier với world state; raycast, collider, query, timestep               | UI                                   |
-| Client runtime       | Input, vòng lặp simulation solo, interpolation, lifecycle phiên chơi             | Chi tiết lưu PostgreSQL              |
-| Rendering            | R3F/Three.js/Drei, cảnh, ánh sáng, animation, VFX, audio presentation            | Quyền quyết định rewards/progression |
-| UI                   | Lobby, HUD, preparation, kết quả, căn cứ, settings, i18n                         | Logic simulation theo frame          |
-| Networking           | Colyseus client, WebSocket, command/snapshot, reconnect                          | React components                     |
-| Authoritative server | Colyseus room, simulation, kiểm tra lệnh, trạng thái người chơi, kết thúc trận   | Renderer/browser                     |
-| Persistence          | PostgreSQL cho dữ liệu bền vững; Redis cho dữ liệu tạm và điều phối khi cần      | Game presentation                    |
-
-Simulation nhận cấu hình, clock/timestep, random source và physics queries
-qua interface để kiểm thử được. Không giả định physics giữa client và server
-luôn deterministic. Trong co-op, trạng thái server là nguồn sự thật.
-
-## Workspace và chiều phụ thuộc
-
-| Package     | Trách nhiệm hiện tại                                        | Workspace dependency cho phép                      |
-| ----------- | ----------------------------------------------------------- | -------------------------------------------------- |
-| `shared`    | Types, constants, errors, logger qua injected sink          | Không                                              |
-| `game-core` | Fixed timestep, input intent và physics port                | `shared`                                           |
-| `protocol`  | Versioned health/ping/pong/error schemas                    | `shared`                                           |
-| `content`   | JSON technical defaults và validation                       | `shared`                                           |
-| `ui`        | Presentation và local interaction; app truyền chuỗi đã dịch | Không; React peer                                  |
-| `client`    | Bootstrap, health transport, vi/en, Zustand UI events       | `shared`, `game-core`, `protocol`, `content`, `ui` |
-| `server`    | Colyseus host, health, diagnostic room trong dev/test       | `shared`, `game-core`, `protocol`, `content`       |
-
-Dependency thực tế chỉ khai báo khi có code dùng. Đồ thị này là allowlist,
-được kiểm tra bởi `tools/check-boundaries.mjs` trong lint/CI; import chéo tương
-đối và import sâu qua public exports đều bị chặn. Bốn package thuần domain chỉ
-cho phép Zod ngoài workspace; `game-core` không có dependency Zod hoặc transport.
-TypeScript base không nạp DOM/Node ambient types. App browser/UI hoặc server
-chủ động bật lib/types cần thiết; project references giữ build theo thứ tự.
-
-```text
-apps/client/src/
-  app/                 # composition root, UI orchestration, error boundary
-  config/              # public environment validation
-  networking/          # health transport; Colyseus gameplay adapter chưa có
-  i18n/                # vi/en keys
-  ui/                  # design tokens, Zustand discrete UI state
-apps/server/src/
-  config/              # private runtime environment validation
-  rooms/               # DiagnosticsRoom, không chứa gameplay
-  server.ts            # host factory, HTTP health, explicit lifecycle
-  index.ts             # bootstrap, logging, signals và fatal errors
-packages/
-  game-core/src/       # FixedStepRunner, GameLoop, EntityRegistry, sandbox simulation
-  shared/src/          # types/constants/errors/logger
-  protocol/src/        # versioned schemas và DTO
-  content/src/         # validated runtime.default.json và prototype.json
-  ui/src/              # StatusPanel, không gọi networking/simulation
-assets/licenses.json
-docs/
-tests/e2e/
-tools/                 # architecture checks, clean, Docker dev, asset policy
+```mermaid
+flowchart TD
+  Boot[main.tsx / App] --> Routes[navigation · route descriptor]
+  Routes --> UI[LiteGame · preparation / HUD / result]
+  UI -->|load / commands| Session[LiteSession · owner]
+  Session -->|10 Hz mặc định| Store[LiteView · Zustand read model]
+  Store --> UI
+  Session --> Run[LiteRun · solo authority]
+  Session --> Loop[core/loop · 30 Hz mặc định]
+  Loop --> Run
+  Session --> Input[InputManager]
+  Session --> World[LiteWorldAdapter]
+  World --> Physics[PhysicsWorld · Rapier]
+  Session --> Renderer[LiteScene · readonly refs]
+  Fixtures[layout / fixtures · seeded data] --> Run
+  Fixtures --> World
+  Fixtures --> Renderer
+  Run -->|typed notices| Presenter[LiteAudioPresenter]
+  Presenter --> Audio[audio/AudioManager]
 ```
 
-Các layer sau đã có adapter sandbox M0; networking gameplay/persistence vẫn chưa có:
+`client/src/contracts/LiteSession.ts` cung cấp hai bề mặt:
 
-- `input/`: keyboard/mouse/touch → intentions, dispose listeners; không gọi physics,
-  rendering, transport hoặc UI. Runtime chọn đích local/server cho intentions.
-- `physics/`: Rapier adapter thực thi `PhysicsPort`, quản lý/free world; không
-  gọi rendering/input/networking/UI. Adapter Rapier KCC/raycast/fixed world đã có trong sandbox.
-- `rendering/`: R3F/Three.js/Drei đọc snapshot/ref do runtime truyền, sở hữu GPU
-  lifecycle; không import physics/input/networking/UI hoặc quyết định gameplay.
-- `runtime/`: composition của input, simulation, physics và session; sở hữu clock,
-  fixed-step loop và cleanup. Truyền read-only snapshot cho rendering và sự kiện
-  có chọn lọc cho UI. Loop sandbox điều khiển movement/door/pickup/end; không chạy simulation rỗng.
-- `networking/`: encode/validate DTO, kết nối/reconnect và dispose socket; không
-  import UI/rendering/physics/input. Composition root chuyển kết quả vào UI/runtime.
-- `ui/`: presentation/settings/view state; không import các layer vận hành hoặc
-  game-core. Shared components trong `packages/ui` không đọc Zustand của app.
-- `persistence/` trên server: repository/transactions được thêm cùng tính năng;
-  simulation không biết PostgreSQL/Redis, React hoặc Colyseus room.
+- `LiteSessionController`: store chỉ có read/subscribe, command drop/confirm/abandon,
+  pause/audio, input controls hẹp và lifecycle. HUD dùng `seed`, `kit`, `config`,
+  `maxStamina`, không truy cập `run`, motor, physics hoặc audio graph để sửa state.
+- `LiteSceneState`: stable read references cho registry, pose, camera motion,
+  loot/ghost và fixtures. Renderer không nhận `LiteRun`/`PlayerController` đầy đủ,
+  không gọi command, không dùng React state setter cho vị trí theo frame.
 
-Layer imports nói trên được kiểm tra tự động khi file xuất hiện. Composition
-root `app/`/`runtime/` là nơi nối các adapter. `PhysicsPort` và `InputIntent` hiện
-là contracts mở rộng, chưa là movement/authority implementation. Thay đổi domain
-vẫn cần đồng bộ design contract, tuning và acceptance khi bắt đầu có gameplay.
+Composition root vẫn import concrete `LiteSession` để load/dispose; các property
+cũ `run`, `motor`, `physics`, `audio`, `store` còn dùng cho lab/integration harness.
+Readonly ở contract là ranh giới TypeScript, không deep-freeze world mỗi frame.
+UI chỉ nhận snapshot ở cadence cấu hình hoặc sau command/result.
 
-Technical defaults 30 Hz / 5 catch-up steps tại `packages/content` lấy từ đề
-xuất GDD. Chưa có loader cho toàn bộ `docs/design/config`; không sao chép toàn
-bộ catalog thiết kế thành content production chưa được kiểm chứng.
+`createLiteLayout` chỉ chạy một lần mỗi LiteSession; cùng layout được truyền
+cho LiteRun qua đối số tùy chọn. Consumer cũ gọi constructor sáu đối số vẫn tự
+sinh layout. Không cache mutable loot/custody giữa hai lượt. `createLiteFixtures`
+tạo transforms/size cho geometry, loot, hiding marker, switch, exit và player;
+Rapier và renderer dùng cùng fixture. Cửa và collider bỏ/đặt loot do
+`LiteWorldAdapter` cập nhật, LOS/movement/AI vẫn dùng cùng một world Rapier.
 
-## Tooling, environment và lifecycle
+## Event và data contract
 
-- Workspace dùng pnpm 10.33.0, ESM và TypeScript strict cùng
-  `noUncheckedIndexedAccess`/`exactOptionalPropertyTypes`; aliases trong app dùng
-  `@/`, packages dùng exports `@da-hanh/*` để Node chạy được output không rewrite.
-- `pnpm dev` build runtime rồi watch bằng TypeScript, Vite và Node. UI nhận
-  event trạng thái health, không có React state theo frame.
-- Zod kiểm tra cấu hình trước bootstrap. Vite chỉ nhận biến công khai `VITE_*`;
-  dotenv server không tham gia bundle browser. Xem `.env.example` ở từng app.
-- Shared logger nhận sink; client console và server stdout xuất JSON. Không log
-  raw payload hoặc stack/cause/secrets. AppError có code ổn định và cause nội bộ.
-- Client có bootstrap fallback, error boundary, fetch abort/timeout/unmount cleanup.
-  Server đóng rooms/transport/presence khi SIGINT/SIGTERM hoặc lỗi fatal; có
-  deadline 10 giây. Diagnostic handler chỉ echo DTO đã validate, giới hạn 10
-  messages/giây/client và 4 KiB payload; không đăng ký ở production.
-- CI thực hiện format/lint/boundaries/typecheck/unit + HTTP/WS integration/build,
-  Chromium E2E và Docker dev smoke. Hooks hỗ trợ local nhưng CI là gate chính.
-- Docker dev chỉ có một process group client/server, không giả lập database.
-  Chưa có deployment Nginx/TLS hoặc multiplayer gameplay được nghiệm thu.
+`core/events.ts` là event bus đồng bộ **theo phiên**, không singleton, không queue
+hay lịch sử tăng vô hạn. Subscription trả hàm unsubscribe idempotent; subscriber
+thêm trong dispatch bắt đầu từ event kế tiếp; subscriber đã hủy không được gọi.
+Destroy xóa mọi listener. Lỗi consumer truyền lên caller, không bị âm thầm nuốt.
 
-## Luồng dữ liệu và frame loop
+`game-core/src/lite/contracts.ts` là local event contract v1:
 
-1. Input adapter biến phím/chuột/cảm ứng thành command có cấu trúc.
-2. Solo session chuyển command cho local simulation. Co-op session gửi
-   command đến server để xác thực và thực thi.
-3. Simulation tiến theo fixed timestep; giới hạn thời gian catch-up để tránh
-   treo sau khi tab bị background. Không gắn luật game vào render framerate.
-4. Renderer đọc runtime state hoặc interpolated snapshot qua refs/runtime
-   objects. Không gọi React state setter để cập nhật vị trí mỗi frame.
-5. UI nhận các trường trạng thái cần thiết qua Zustand selectors và sự kiện
-   gameplay; không subscribe toàn bộ world mỗi frame.
-6. Audio/VFX phản ứng với event; event trình diễn không tự thay đổi luật game.
+| Event      | Payload                               | Semantics                                                                                                  |
+| ---------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `notice`   | `runId`, `sequence`, `time`, `notice` | Frozen envelope; sequence tăng trong một run, time là simulation seconds; mỗi notice đều phát dù cùng tick |
+| `finished` | `LiteResult`                          | Receipt frozen cùng items; chỉ phát một lần sau khi custody/phase đã commit                                |
 
-Cấu hình GDD có target simulation/snapshot ban đầu; chưa chốt bằng benchmark.
-Đo trên thiết bị mục tiêu trước khi xác nhận; lưu giá trị trong cấu hình có
-tên và giữ physics/network target nhất quán.
+`notice/eventId` trong snapshot vẫn giữ tương thích cho HUD cũ. Audio presenter
+subscribe notices thay vì chỉ đọc notice cuối tick, nên không mất cue khi một
+tick có nhiều event. Audio/VFX chỉ trình bày, không sinh gameplay noise/damage
+hoặc reward. Không dùng local bus làm giao thức network hoặc durable event log;
+protocol/DTO versioned và validation vẫn ở `packages/protocol`/server.
 
-## Thiết kế data-driven
+## Lifecycle và sở hữu tài nguyên
 
-- Content definitions có ID ổn định: mission, artifact, spirit, equipment,
-  research, upgrade, environment event.
-- Dữ liệu balance tách khỏi React và thuật toán: tốc độ, khoảng tương tác,
-  ngưỡng dị biến, thông số cộng hưởng, reward table, upgrade costs.
-- Xác thực dữ liệu khi load; phát hiện ID trùng, tham chiếu thiếu, số không
-  hợp lệ và đường đi progression bị khóa.
-- Randomness được truyền vào simulation; dùng seed cho test và tái hiện lỗi.
-- Save data và protocol cần version khi bắt đầu có persistence/networking.
+| Giai đoạn          | API và hành vi                                                                                                                                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Initialize/preload | `LiteSession.load(signal)` và `SceneManager.load(...)` kiểm abort trước tải và sau await; sandbox còn kiểm sau progress callback. Lỗi init giải phóng phần đã acquire |
+| Attach/start       | `attach(canvas)` nối input; Lite bắt đầu run khi canvas sẵn sàng, attach lặp không restart run                                                                        |
+| Update             | `tick(delta)` gọi GameLoop có fixed-step/catch-up bound; physics/motor rồi authority, presentation và HUD cadence; renderer dùng interpolation alpha                  |
+| Pause/resume       | Reset phần thời gian dư, disable/reset input và scene-suspend audio; không bắt simulation đuổi thời gian đã pause                                                     |
+| Destroy            | `dispose()` idempotent; GameLoop không chạy callback muộn và không thể resume sau dispose. Attach/command/pause của hai session bỏ qua sau dispose                    |
 
-## Multiplayer và dữ liệu bền vững
+`ResourceScope` được dùng bởi **LiteSession và sandbox SceneManager**: acquire
+resource theo dependency order, cleanup theo thứ tự ngược. Loop/presenter đóng
+trước run/simulation, simulation trước physics, rồi registry/assets/input/audio.
+Scope vẫn chạy các cleanup còn lại khi một cleanup throw, sau đó ném
+`AggregateError`; resource acquire sau destroy được dispose ngay. ResourceScope
+không tự tạo timer hoặc sở hữu tài nguyên ngoài session. Các controller/lab khác
+giữ lifecycle riêng đã có; không gom chúng vào một UniversalSession.
 
-Chỉ bắt đầu co-op sau khi vòng chơi solo đã được kiểm chứng.
+UI effect sở hữu AbortController và dispose session khi unmount/replay/failure;
+kết quả tải muộn bị bỏ và dispose. Renderer sở hữu GPU resources/listeners;
+physics sở hữu/free world/KCC; input tháo listeners; audio đóng context và voices;
+network adapter đóng socket/timer/subscription. Luồng boot/preload/gameplay/result
+sử dụng các component/stage hiện có, không dựng scene giả để đủ tên thư mục.
 
-- Colyseus room sở hữu world state và lifecycle của nhiệm vụ, giới hạn 1–4 người.
-- Client gửi ý định; server kiểm tra schema, tần suất, quyền sở hữu, trạng thái,
-  khoảng cách, cooldown và điều kiện tương tác.
-- Server kiểm tra di chuyển và va chạm; không tin tọa độ do client tự khai báo.
-- Capture, cổ vật, sát thương, extraction, phần thưởng và research do server quyết định.
-- Reconnect và rời phòng phải xử lý vật đang mang, người đã rút lui và nhiệm vụ
-  đang kết thúc; xác định rõ chính sách trước khi triển khai.
-- PostgreSQL lưu hồ sơ, inventory, research, upgrades, spirit collection và
-  kết quả nhiệm vụ. Schema/migration xuất hiện cùng tính năng dùng chúng.
-- Settlement cần transaction và khóa idempotency theo mission/player để không
-  nhân đôi rewards khi retry, reconnect hoặc server lỗi.
-- Redis dùng cho presence, session tạm hoặc room coordination khi thực sự cần;
-  không dùng làm nguồn duy nhất cho tiến trình bền vững.
-- Không đưa thông tin kết nối dịch vụ hoặc secrets vào bundle client.
+## Configuration và tương thích
 
-## Thiết bị, accessibility và lifecycle
+Nguồn Lite là `packages/content/src/lite.default.json`, parse qua `liteConfigSchema`.
+Bản mirror/schema trong `docs/design/config/lite.*` sinh bằng
+`pnpm content:lite:sync`, kiểm drift bằng `pnpm content:lite:check`.
 
-- Input actions dùng chung cho keyboard/mouse và touch; UI responsive, vùng
-  chạm phù hợp và không phụ thuộc hover.
-- Chuỗi hiển thị qua i18n key; dùng chung ID nội dung giữa vi/en.
-- Settings lưu riêng với dữ liệu nhiệm vụ: âm lượng theo nhóm, độ nhạy,
-  chất lượng hình ảnh, giảm chuyển động, giảm chớp sáng và tín hiệu thay thế âm thanh.
-- Cấu hình chất lượng điều khiển pixel ratio, bóng, hậu kỳ và số hiệu ứng;
-  chỉ tuyên bố hiệu năng sau khi đo trên thiết bị/browser xác định.
-- Session dispose phải dừng loop, giải phóng world Rapier, socket, audio nodes,
-  subscriptions, listeners và timers.
-- Có ownership rõ cho geometry, material, texture và asset cache dùng chung;
-  tránh vừa leak vừa dispose nhầm tài nguyên còn được sử dụng.
+- `runtime`: `maxCatchupSteps=5`, `hudHz=10`; simulation giữ `fixedStepHz=30`.
+- `world`: door lift/clearance, drop height, loot/hiding/switch/exit sizes và
+  switch offset có tên. Fixture builder, world adapter, core drop và renderer
+  đọc cùng nguồn; giữ nguyên các giá trị trước refactor.
+- Các schema default cho hai nhóm mới chấp nhận config `lite-1` cũ thiếu chúng.
+  Giữ `version=lite-1` và thứ tự RNG để seed không đổi placement/spawn/door;
+  không sửa key save, protocol version, reward hoặc balance các hệ khác.
+- Constants số học, epsilon và trang trí renderer không trở thành tuning gameplay.
+  Đây không phải generic runtime loader cho toàn bộ proposal JSON của GDD.
+
+`audio/AudioManager.ts` nay sở hữu Web Audio implementation;
+`rendering/AudioManager.ts` re-export tương thích. Menu và Lite dùng chung
+`setAudioEnabled`/`resumeAudio`; scene/visibility suspend không thay lựa chọn người
+chơi. Mute ngăn global gesture tự bật lại (F-01), bao gồm replay.
+
+`navigation/routes.ts` parse một route descriptor; `useAppNavigation` là owner của
+push/replace/hashchange/popstate và cleanup listeners. Không giữ hàng loạt cờ
+boolean cạnh tranh trong App. `#economy` theo hash/back/forward/exit (F-02), giữ
+`#missions...`, `#map=...`, shell deep links và các lazy screen components.
+`#map-viewer` mở lab với seed mặc định, không gửi một `map` query rỗng.
+Shell vẫn dùng Zustand cho tabs/settings/preview; không thêm router dependency.
+
+## Các hệ đang giữ lại và giới hạn
+
+Mission/scoring/settlement: [Mission](MISSION_SYSTEM.md),
+[Inventory](INVENTORY_SYSTEM.md), [Economy & persistence](ECONOMY_PERSISTENCE_SYSTEM.md).
+Entity/AI/map: [Player](PLAYER_CONTROLLER.md), [Ghost AI](GHOST_AI_SYSTEM.md),
+[Artifacts](ARTIFACT_SYSTEM.md), [Map](MAP_SYSTEM.md).
+Co-op: [Multiplayer](MULTIPLAYER_SYSTEM.md),
+[Cooperative gameplay](COOPERATIVE_GAMEPLAY_SYSTEM.md),
+[security boundaries](SECURITY_THREAT_MODEL.md).
+
+Server vẫn xác thực input/interaction/capture/extraction/rewards. Node/Colyseus
+chamber theo node chưa phải map Lite/Rapier authoritative. PostgreSQL economy là
+adapter tùy chọn; `nightshift` settlement vẫn trong RAM; chưa Redis multi-process,
+Nginx/TLS deployment hoặc release Lite build profile riêng. Không đổi database,
+network schema hoặc quyền authority trong đợt cải tổ này.
 
 ## Kiểm chứng
 
-- Vitest: state transitions, balance/content validation, capture, extraction,
-  reward/research rules, persistence và authority khi các module đó tồn tại.
-- Playwright: luồng người dùng từ preparation đến kết quả; i18n/settings,
-  input, viewport; multiplayer nhiều browser context khi đã triển khai.
-- Browser QA thực tế cho rendering, audio, WebGL, touch và hiệu năng.
-- Lint, TypeScript strict và production build là kiểm tra bắt buộc cho thay đổi
-  mã liên quan khi pipeline đã được thiết lập.
-- Docker/Nginx triển khai client, route WebSocket và healthchecks; cấu hình
-  PostgreSQL/Redis cùng hướng dẫn backup/migration khi có backend.
+`pnpm check` gồm format, lint/boundaries/cycles, asset/config gates, typecheck,
+Vitest/Node tests và production build. `pnpm test:e2e` dùng production preview và
+server Colyseus thật; các test socket cần môi trường cho mở localhost. PostgreSQL
+integration cần DB fixture thật; skip không phải bằng chứng pass.
 
-Phiên bản dependency đã khóa tại `pnpm-lock.yaml`; asset pipeline xử lý media, thiết bị tối thiểu và hosting chưa chốt.
-GDD/roadmap có target FPS và content budget đề xuất, chưa phải số đã đo hoặc
-asset đã có. Chốt production decisions bằng kiểm tra và ADR tại gate tương ứng.
+Test bổ sung kiểm dispatch/unsubscribe/isolation, reverse cleanup và partial init,
+stale frame/command, preload abort, seeded fixture parity/collider, config legacy
+fallback, event/result idempotency, audio mute intent, và navigation. Browser
+`tests/e2e/architecture.spec.ts` kiểm F-01/F-02 xuyên menu/scene/history/replay;
+regression Lite, sandbox và các lab vẫn chạy trong suite hiện có.
 
-## Engine sandbox M0 hiện có
-
-Xem [module, clock, preload/disposal và giới hạn kiểm chứng](ENGINE_FOUNDATION.md).
-`runtime/SceneManager` nối `input/`, `physics/` và `rendering/`; core simulation
-không biết Rapier/React/Three. Zustand vanilla store xuất snapshot 4 Hz cho UI.
-Sandbox không dùng server, không cấp rewards hoặc tuyên bố authority multiplayer.
-
-## Player motor hiện có
-
-[Player Controller M0](PLAYER_CONTROLLER.md) tách pure motor/state/stamina trong
-`game-core/player` khỏi device mapping, Rapier contacts và camera/animation/audio.
-Fixed tick nhận intent; rendering đọc state và UI lấy snapshot 4 Hz. Activity
-context là dữ liệu do gameplay/authority cung cấp, không là action tùy ý từ input.
-Chưa có server movement hoặc prediction/reconciliation.
-
-## Interaction/cargo runtime — 02/12/2026
-
-[Interaction System](INTERACTION_SYSTEM.md) bổ sung domain registry/detector,
-PhysicsObjectSystem nhiều actor và ObjectPhysics port trong game-core; client
-Rapier adapter sở hữu dynamic cargo, CCD/queries/impact queue. SceneManager
-nối motor/input/snapshot/renderer và dispose domain trước physics. Domain
-không import platform; chưa kết nối Colyseus gameplay hoặc persistence.
-
-## Artifact runtime — 04/12/2026
-
-[Artifact System](ARTIFACT_SYSTEM.md): shared contracts → content Zod/JSON →
-game-core registry/factory/loot/rarity/behavior/extraction/Codex. Core nhận
-physics/authority ports, không import renderer/platform; client ArtifactSession
-nối Rapier/audio và local knowledge persistence, UI vẫn nhận clock snapshot.
-Effects có expiry/dispose; echo visuals không tạo entity/evidence/loot. Chưa
-nối map debug fixtures, ghost AI, mission/capture/economy hoặc P1 gameplay.
-
-## Ghost AI runtime — 05/12/2026
-
-[Ghost AI System](GHOST_AI_SYSTEM.md) bổ sung shared ghost contracts, immutable
-validated content, FSM/Utility/perception/navigation/spawn/capture gate trong
-`game-core/src/ghosts`. `GhostWorld` inject physics/topology/light/stimuli và
-trusted equipment/notebook/capsule transaction; không phụ thuộc renderer hoặc
-transport. `GhostSession` là solo authority adapter cho arena lab, fixed clock
-và Zustand snapshot 10 Hz. `GhostDebugPanel` chỉ đọc snapshot, R3F dùng ref để
-vẽ pose. Chưa có authoritative gameplay room, mission/map session integration
-hay persistence. Không đổi dependency graph hoặc thêm dependency.
-
-## Anomaly runtime — 07/12/2026
-
-[Anomaly System](ANOMALY_SYSTEM.md) triển khai meter 0–100, terminal cycle,
-seeded director, tám event, budget/cooldown/concurrency, safety graph và HUD
-VI/EN. Lab `/#anomaly` cho kiểm thử topology solo; Artifact/Ghost Lab có meter
-và nguồn commit thật. Cấu hình baseline/schema đồng bộ runtime qua
-`content:anomaly:sync/check`. Chưa nối corridor collider Ga tàu số 0, full
-mission authority hoặc room anomaly online; không đánh dấu M1/M2 hoàn thành.
-
-## Inventory runtime — 07/12/2026
-
-[Inventory System](INVENTORY_SYSTEM.md) bổ sung shared contracts, JSON/Zod content, pure
-transaction ledger, strict protocol, client Zustand/keyboard/touch/drag-drop UI
-và Colyseus room thật 1–4 client. Sequence/revision + draft validation bảo vệ
-stack, weight, capacity và custody; resources không reset khi transfer/drop.
-`content:inventory:sync/check` đồng bộ catalog/schema/aggregate design tuning.
-Workbench độc lập, chưa nối mission world/capture/cargo/extraction hoặc account
-persistence/reconnect. Không đánh dấu M1/M2/M3 hoàn thành.
-
-## Shared visual presentation — 14/12/2026
-
-[Visual direction & pipeline](VISUAL_DIRECTION.md) bổ sung `rendering/visual`,
-`config/visual.ts` và `app/VisualPreferences`: app nối Zustand/OS vào context,
-renderer chỉ đọc preferences, runtime refs/snapshots và sở hữu GPU resources.
-Năm entry point R3F hiện có dùng `ArtCanvas`; hub/sandbox/co-op chia sẻ rig,
-material/fog và budgets. GLB/glTF loader có KTX2/Meshopt, local decoder, LOD,
-instancing và baked vertex lighting trên mẫu đèn nội bộ. `/#visuals` là art
-review bench. Không đổi simulation/network authority hoặc thêm dependency;
-chưa full-map baked GI/production rig/full content pack art.
-
-## Security boundaries — 16/12/2026
-
-`apps/server/src/security/HttpBoundary.ts` kiểm soát request/upgrade trước
-Colyseus body pre-reader; payload/rate/origin limits không dựa vào header IP từ
-client. `SafetyService` giữ guest preferences/report có TTL và lọc social signals
-trước per-client replication. Identity/expiry/permission ở room adapter, luật
-movement/custody/capture/extraction ở simulation, atomic settlement/delete ở DB.
-
-[Threat model](SECURITY_THREAT_MODEL.md) và [remediation](SECURITY_REMEDIATION_REPORT.md)
-ghi các trust boundaries/rủi ro còn mở. `nightshift` chưa gắn durable economy;
-standalone mission/labs được giới hạn development/test. Không thêm Redis, TLS proxy
-hoặc moderation service giả. Safety JSON/schema được đồng bộ bởi gate multiplayer.
+Automation desktop/touch emulation không chứng nhận thiết bị mobile thật,
+playtest balance, hiệu năng cả lượt hoặc release co-op. Bằng chứng chạy thực tế
+của lần cải tổ nằm trong [báo cáo kiểm chứng](testing/2026-12-19/modular-architecture.md);
+audit 18/12 giữ nguyên
+như snapshot lịch sử, không sửa ngược các phát hiện cũ thành đã pass.

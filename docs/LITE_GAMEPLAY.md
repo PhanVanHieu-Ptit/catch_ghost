@@ -158,17 +158,34 @@ hiding lease và threat. VI/EN, captions, sensitivity/mixer/reduced motion lưu
 qua preferences cũ. Lite cap Low + adaptive DPR; không bloom/shadow động/shake.
 Nút touch tối thiểu 44 px; màn ngang thấp có thể cuộn dọc để giữ kích thước nút.
 
+## Cải tổ module — 19/12/2026
+
+Giữ nguyên luật, balance và seed `lite-1`. `runtime` trong config chứa catch-up/HUD
+cadence; `world` chứa door lift/clearances, drop height và fixture sizes/offset.
+Schema cấp default tương thích khi config cũ chưa có hai nhóm này. Core, world
+adapter và renderer dùng cùng layout/fixtures; chi tiết [kiến trúc](ARCHITECTURE.md).
+
+`LiteRun.events` phát notice có `runId/sequence/time` và một receipt `finished`;
+`notice/eventId` snapshot còn tương thích. UI dùng controller/read model, renderer
+nhận read refs; session giữ authority. Audio presenter tiêu thụ mọi notice và menu/
+Lite dùng cùng audio intent, mute không bị global gesture bật lại. ResourceScope
+quản lý partial init/dispose; callback sau destroy không chạy simulation.
+
 ## Module, acceptance và giới hạn
 
-| Module                               | Sở hữu                                                   |
-| ------------------------------------ | -------------------------------------------------------- |
-| `shared/src/lite.ts`                 | Types, result, world port                                |
-| `content/src/lite.*`                 | Tuning/map/kit/ID/schema validation                      |
-| `game-core/src/lite/layout.ts`       | Seeded placement, nav bake                               |
-| `game-core/src/lite/run.ts`          | Custody, AI adapter, interaction, hide, damage, terminal |
-| `client/src/runtime/LiteSession.ts`  | Motor/physics/input/audio/clock lifecycle                |
-| `client/src/rendering/LiteScene.tsx` | Camera/map/loot/ghost presentation                       |
-| `client/src/app/LiteGame.tsx`        | Preparation, HUD, touch, recovery, results               |
+| Module                                       | Sở hữu                                                   |
+| -------------------------------------------- | -------------------------------------------------------- |
+| `shared/src/lite.ts`                         | Types, result, world port                                |
+| `content/src/lite.*`                         | Tuning/map/kit/ID/schema validation                      |
+| `game-core/src/lite/layout.ts`               | Seeded placement, nav bake                               |
+| `game-core/src/lite/{contracts,fixtures}.ts` | Typed events/read model và shared fixture transforms     |
+| `client/src/world/LiteWorld.ts`              | Rapier/custody/door operations adapter                   |
+| `client/src/audio/LiteAudioPresenter.ts`     | Cue/music theo facts, không gameplay authority           |
+| `client/src/contracts/LiteSession.ts`        | UI command/snapshot và render read contract              |
+| `game-core/src/lite/run.ts`                  | Custody, AI adapter, interaction, hide, damage, terminal |
+| `client/src/runtime/LiteSession.ts`          | Motor/physics/input/audio/clock lifecycle                |
+| `client/src/rendering/LiteScene.tsx`         | Camera/map/loot/ghost presentation                       |
+| `client/src/app/LiteGame.tsx`                | Preparation, HUD, touch, recovery, results               |
 
 Unit/physics: `LiteRun.test.ts`, `LiteSession.test.ts`, `lite.test.ts`. Browser:
 `tests/e2e/lite-game.spec.ts`. Drift: `pnpm content:lite:check`. LITE-01…08 trong

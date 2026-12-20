@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import ts from 'typescript';
+import { runtimeImports, dependencyCycles } from './dependency-graph.mjs';
 
 // Public package dependencies are an acyclic, explicitly reviewed graph.
 const graph = {
@@ -14,12 +15,16 @@ const graph = {
 };
 const pure = new Set(['shared', 'game-core', 'protocol', 'content']);
 const forbiddenLayers = {
+  world: ['rendering', 'networking', 'ui', 'app', 'input'],
+  runtime: ['ui', 'app'],
   rendering: ['networking', 'ui', 'app', 'physics', 'input'],
   physics: ['rendering', 'networking', 'ui', 'app', 'input'],
   input: ['rendering', 'networking', 'ui', 'app', 'physics'],
   networking: ['rendering', 'ui', 'app', 'physics', 'input'],
   ui: ['rendering', 'networking', 'physics', 'input', 'runtime', 'app'],
 };
+const runtimeGraph = new Map();
+const sources = new Map();
 let failures = 0;
 function fail(message) {
   console.error(message);
@@ -68,7 +73,10 @@ for (const [name, allowed] of Object.entries(graph)) {
       ts.ScriptTarget.Latest,
       true,
     );
+    if (!/\.(test|spec)\.[cm]?[jt]sx?$/.test(filename)) sources.set(filename, source.text);
     const layer = path.relative(path.join(directory, 'src'), filename).split(path.sep)[0];
+    if (name === 'client' && layer === 'contracts' && runtimeImports(source.text, filename).length)
+      fail(`${filename}: contracts must use erased type imports only`);
     function inspect(node) {
       let specifier;
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node))
@@ -114,5 +122,38 @@ for (const [name, allowed] of Object.entries(graph)) {
     inspect(source);
   }
 }
+// Resolve source files rather than built dist files so this check also works before build.
+function resolveSource(filename, target) {
+  let base;
+  if (target.startsWith('.')) base = path.resolve(path.dirname(filename), target);
+  else if (target.startsWith('@/')) base = path.resolve('apps/client/src', target.slice(2));
+  else if (target.startsWith('@da-hanh/')) {
+    const [name, ...parts] = target.slice(9).split('/');
+    const entry = manifests.get(name)?.exports?.[parts.length ? `./${parts.join('/')}` : '.'];
+    const exported = typeof entry === 'string' ? entry : entry?.import;
+    if (exported) base = path.resolve('packages', name, exported.replace('./dist/', './src/'));
+  }
+  if (!base) return undefined;
+  const withoutExtension = base.replace(/\.[cm]?js$/, '');
+  return [
+    base,
+    `${withoutExtension}.ts`,
+    `${withoutExtension}.tsx`,
+    path.join(base, 'index.ts'),
+    path.join(base, 'index.tsx'),
+  ].find((candidate) => sources.has(candidate));
+}
+for (const [filename, source] of sources)
+  runtimeGraph.set(
+    filename,
+    runtimeImports(source, filename)
+      .map((target) => resolveSource(filename, target))
+      .filter(Boolean),
+  );
+for (const cycle of dependencyCycles(runtimeGraph))
+  fail(
+    `Runtime circular dependency: ${cycle.map((file) => path.relative(process.cwd(), file)).join(' <-> ')}`,
+  );
 if (failures) process.exitCode = 1;
-else console.log('Workspace dependency and client layer boundaries passed.');
+else
+  console.log('Workspace dependencies, client layer boundaries and runtime cycle checks passed.');

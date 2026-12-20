@@ -13,6 +13,18 @@ export type LiteBox = {
 export interface LiteConfig {
   readonly version: string;
   readonly fixedStepHz: number;
+  readonly runtime: { readonly maxCatchupSteps: number; readonly hudHz: number };
+  readonly world: {
+    readonly doorLift: number;
+    readonly doorClearanceX: number;
+    readonly doorClearanceZ: number;
+    readonly dropHeight: number;
+    readonly lootSize: readonly [number, number, number];
+    readonly hidingSize: readonly [number, number, number];
+    readonly switchSize: readonly [number, number, number];
+    readonly switchOffset: readonly [number, number, number];
+    readonly exitSize: readonly [number, number, number];
+  };
   readonly deadlineSeconds: number;
   readonly health: number;
   readonly quota: number;

@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { BoxGeometry, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Texture } from 'three';
 import type { PrototypeDefinition } from '@da-hanh/game-core';
 

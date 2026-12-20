@@ -31,11 +31,9 @@ import { StationDetails } from './visual/StationDetails';
 import { useVisuals } from './visual/VisualContext';
 import { PlayerAvatar } from './PlayerAvatar';
 
-export interface RenderFrame {
-  alpha: number;
-  input: EngineInput;
-  paused: boolean;
-}
+import type { RenderFrame } from '../contracts/RenderFrame.js';
+export type { RenderFrame } from '../contracts/RenderFrame.js';
+
 interface GameCanvasProps {
   fieldOfView?: number;
   artifact?: ArtifactVisualState | undefined;

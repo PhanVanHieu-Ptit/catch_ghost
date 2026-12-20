@@ -12,6 +12,7 @@ import { GameButton, GameModal } from '@da-hanh/ui';
 import { liteConfig } from '@da-hanh/content';
 import type { LiteKit } from '@da-hanh/shared';
 import { LiteSession } from '../runtime/LiteSession';
+import type { LiteSessionController } from '../contracts/LiteSession.js';
 import { liteArtifactName, liteTranslate, type LiteCopyKey } from '../i18n/lite';
 import { useUiStore } from '../ui/store';
 import { AudioMixer } from '../ui/AudioMixer';
@@ -36,14 +37,14 @@ class CanvasBoundary extends Component<
     return this.state.failed ? null : this.props.children;
   }
 }
-function useCopy() {
+function useCopy(config = liteConfig) {
   const locale = useUiStore((s) => s.locale);
   return (key: LiteCopyKey) =>
     liteTranslate(locale, key)
-      .replaceAll('{quota}', String(liteConfig.quota))
-      .replaceAll('{minutes}', String(liteConfig.deadlineSeconds / 60))
-      .replaceAll('{extractSeconds}', String(liteConfig.extractionSeconds))
-      .replaceAll('{hideSeconds}', String(liteConfig.hideSeconds));
+      .replaceAll('{quota}', String(config.quota))
+      .replaceAll('{minutes}', String(config.deadlineSeconds / 60))
+      .replaceAll('{extractSeconds}', String(config.extractionSeconds))
+      .replaceAll('{hideSeconds}', String(config.hideSeconds));
 }
 function clock(seconds: number): string {
   const n = Math.max(0, Math.ceil(seconds));
@@ -57,7 +58,7 @@ function TouchButton({
   disabled,
   edge = false,
 }: {
-  session: LiteSession;
+  session: LiteSessionController;
   action: InputAction;
   label: string;
   disabled: boolean;
@@ -95,7 +96,7 @@ function LiveRun({
   onPrepare,
   onFailure,
 }: {
-  session: LiteSession;
+  session: LiteSessionController;
   onReplay(): void;
   onPrepare(): void;
   onFailure(): void;
@@ -110,7 +111,7 @@ function LiveRun({
     captions = useUiStore((s) => s.captions);
   const setPreferences = useUiStore((s) => s.setPreferences),
     setLocale = useUiStore((s) => s.setLocale);
-  const t = useCopy();
+  const t = useCopy(session.config);
   const [paused, setPaused] = useState(false),
     [leaving, setLeaving] = useState(false);
   useEffect(() => {
@@ -219,13 +220,7 @@ function LiveRun({
             }
           >
             <LiteScene
-              registry={session.registry}
-              motor={session.motor}
-              input={session.input.state}
-              run={session.run}
-              previousGhost={session.previousGhost}
-              eyeOffset={() => session.eyeOffset}
-              clipCamera={session.physics.clipCamera}
+              {...session.render}
               onFrame={session.tick}
               onReady={session.attach}
               onFailure={onFailure}
@@ -239,18 +234,17 @@ function LiveRun({
       <header className="lite-top">
         <div>
           <span className="dh-eyebrow">{t('subtitle')}</span>
-          <strong>{session.run.seed}</strong>
+          <strong>{session.seed}</strong>
         </div>
         <div className="dh-actions">
           <button
             type="button"
             onClick={() => {
-              if (session.audio.running) session.audio.pause();
-              else void session.audio.unlock();
+              session.toggleAudio();
               session.input.focus();
             }}
           >
-            {t(session.audio.running ? 'muteAudio' : 'enableAudio')}
+            {t(session.audioRunning ? 'muteAudio' : 'enableAudio')}
           </button>
           <button type="button" onClick={() => setPaused(true)}>
             {t('pause')} / {t('settings')}
@@ -268,12 +262,11 @@ function LiveRun({
       </header>
       <section className="lite-vitals" aria-label={t('health')}>
         <label>
-          {t('health')} <meter min={0} max={liteConfig.health} value={snapshot.health} />
+          {t('health')} <meter min={0} max={session.config.health} value={snapshot.health} />
           <output data-testid="lite-health">{Math.ceil(snapshot.health)}</output>
         </label>
         <label>
-          {t('stamina')}{' '}
-          <meter min={0} max={session.motor.config.maxStamina} value={snapshot.stamina} />
+          {t('stamina')} <meter min={0} max={session.maxStamina} value={snapshot.stamina} />
         </label>
         <label>
           {t('battery')} <meter min={0} max={100} value={snapshot.battery} />
@@ -282,7 +275,7 @@ function LiveRun({
         <div>
           {t('quota')}{' '}
           <strong data-testid="lite-value">
-            {snapshot.value} / {liteConfig.quota}
+            {snapshot.value} / {session.config.quota}
           </strong>
         </div>
         <div>
@@ -345,8 +338,8 @@ function LiveRun({
       <aside className="lite-bag" aria-label={t('bag')}>
         <details>
           <summary>
-            {t('bag')} · {snapshot.bag.length}/{liteConfig.kits[session.run.kit].slots} ·{' '}
-            {snapshot.weight.toFixed(1)}/{liteConfig.kits[session.run.kit].maxWeight} kg
+            {t('bag')} · {snapshot.bag.length}/{session.config.kits[session.kit].slots} ·{' '}
+            {snapshot.weight.toFixed(1)}/{session.config.kits[session.kit].maxWeight} kg
           </summary>
           {snapshot.bag.length === 0 ? (
             <p>{t('empty')}</p>
@@ -520,7 +513,9 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
   const [attempt, setAttempt] = useState(0),
     [playing, setPlaying] = useState(false),
     [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState<{ session: LiteSession; attempt: number } | null>(null);
+  const [loaded, setLoaded] = useState<{ session: LiteSessionController; attempt: number } | null>(
+    null,
+  );
   const fail = useCallback(() => setFailed(true), []);
   useEffect(() => {
     if (!playing) return;

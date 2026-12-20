@@ -1,5 +1,5 @@
 import { useRef, type PointerEvent } from 'react';
-import type { InputManager } from '../input/InputManager';
+import type { JoystickInput } from '../contracts/LiteSession.js';
 
 /** Pointer capture keeps this stick independent of the look finger and action buttons. */
 export function VirtualJoystick({
@@ -7,7 +7,7 @@ export function VirtualJoystick({
   label,
   disabled,
 }: {
-  input: InputManager;
+  input: JoystickInput;
   label: string;
   disabled: boolean;
 }) {
