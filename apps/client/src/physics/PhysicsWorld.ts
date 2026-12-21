@@ -1,5 +1,5 @@
 import RAPIER from '@dimforge/rapier3d-compat';
-import { audit, auditEnabled } from '../performance/metrics.js';
+import { audit, auditEnabled } from '../performance/frame-observations.js';
 import type {
   EnginePhysics,
   EntityDefinition,

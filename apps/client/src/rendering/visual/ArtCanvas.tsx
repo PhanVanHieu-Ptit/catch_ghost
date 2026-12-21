@@ -3,7 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { ACESFilmicToneMapping } from 'three';
 import { useVisuals, VisualContext } from './VisualContext';
 import { palette } from '../../config/visual';
-import { auditEnabled } from '../../performance/metrics';
+import { auditEnabled } from '../../performance/frame-observations';
 import { RenderAudit } from '../../performance/RenderAudit';
 import { AdaptiveQuality } from './AdaptiveQuality';
 const SelectiveBloom = lazy(() => import('./SelectiveBloom'));

@@ -181,7 +181,15 @@ pnpm check           # format, lint + architecture, typecheck, Vitest, productio
 pnpm test:watch      # Vitest watch; chạy pnpm dev cùng lúc nếu sửa shared packages
 pnpm exec playwright install chromium
 pnpm test:e2e        # production client preview + server thật, dùng port 4173/2567
+pnpm test:e2e:dev    # Vite dev trên port 5180: Web Lite với URL metrics bị chặn
 ```
+
+Nếu Web Lite báo `Failed to fetch dynamically imported module` kèm
+`ERR_BLOCKED_BY_CLIENT`, kiểm tra request nào bị tiện ích trình duyệt chặn.
+Module quan sát frame nội bộ dùng tên `frame-observations.ts` để tránh URL
+`metrics.ts` bị nhận nhầm là tracking trong Vite dev. Chẩn đoán vẫn chỉ bật
+bằng `?perf`, lưu trong bộ nhớ và không gửi dữ liệu ra mạng. Test dev mô phỏng
+chặn URL `metrics` và kiểm tra lượt 3D khởi động khi bật/tắt chẩn đoán.
 
 E2E cần hai port trống và `VITE_SERVER_URL` trỏ tới server local. Khi dùng cấu
 hình client khác, chạy `VITE_SERVER_URL=http://127.0.0.1:2567 pnpm test:e2e`.

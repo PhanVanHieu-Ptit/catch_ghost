@@ -1,4 +1,6 @@
-/** Opt-in diagnostics. Bounded storage and no store/React updates in the frame loop. */
+/** Local opt-in diagnostics. No network requests or store/React updates in the frame loop.
+ * Keep the source filename specific: generic metrics URLs can be blocked by content filters.
+ */
 export const auditEnabled =
   typeof location !== 'undefined' && new URLSearchParams(location.search).has('perf');
 
