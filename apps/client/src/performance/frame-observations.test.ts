@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AuditMetrics, summarize } from './metrics.js';
+import { AuditMetrics, summarize } from './frame-observations.js';
 describe('performance observations', () => {
   it('reports actual tail latency and no result for unavailable observations', () => {
     expect(summarize([])).toBeNull();

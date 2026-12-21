@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { audit, auditEnabled } from '../performance/metrics.js';
+import { audit, auditEnabled } from '../performance/frame-observations.js';
 import { ghostCatalog, defaultSimulationConfig, anomalyTuning } from '@da-hanh/content';
 import {
   AnomalyDirector,

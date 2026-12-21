@@ -1,5 +1,5 @@
 import { FixtureDetails } from './visual/FixtureDetails';
-import { audit, auditEnabled } from '../performance/metrics';
+import { audit, auditEnabled } from '../performance/frame-observations';
 import { ArtCanvas, Atmosphere } from './visual/ArtCanvas';
 import { ArtifactEffects, type ArtifactVisualState } from './ArtifactEffects';
 import { memo, useEffect, useMemo, useRef } from 'react';

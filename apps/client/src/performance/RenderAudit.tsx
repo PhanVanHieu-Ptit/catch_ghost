@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
 import { CompressedTexture, Mesh, Texture, type WebGLRenderer } from 'three';
-import { audit } from './metrics';
+import { audit } from './frame-observations';
 
 interface TimerExtension {
   TIME_ELAPSED_EXT: number;

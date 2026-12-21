@@ -32,6 +32,7 @@ jobs:
       - run: pnpm check
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - run: pnpm test:e2e:dev
       - run: docker compose config --quiet
       - run: docker compose build
       - name: Smoke test Docker development environment
