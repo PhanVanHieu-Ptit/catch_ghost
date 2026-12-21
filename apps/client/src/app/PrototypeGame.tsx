@@ -48,7 +48,17 @@ function Session({
   const captions = useUiStore((state) => state.captions);
   const snapshot = useStore(session.store);
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
-  const [paused, setPaused] = useState(false);
+  const lifecycle = useStore(session.lifecycle.store, (s) => s.state);
+  const paused = lifecycle === 'PAUSED';
+  useEffect(() => {
+    if (lifecycle === 'ERROR') onFailure();
+  }, [lifecycle, onFailure]);
+  const setPaused = (value: boolean | ((paused: boolean) => boolean)) =>
+    session.setPaused(
+      typeof value === 'function'
+        ? value(session.lifecycle.store.getState().state === 'PAUSED')
+        : value,
+    );
   const [debug, setDebug] = useState(false);
   const fieldOfView = useUiStore((s) => s.fieldOfView);
   const quality = useUiStore((s) => s.quality);
@@ -70,29 +80,19 @@ function Session({
     return () => media.removeEventListener('change', update);
   }, []);
   useEffect(() => {
-    const visibility = () => {
-      if (document.hidden) setPaused(true);
-    };
-    const blur = () => setPaused(true);
+    if (lifecycle === 'RESULT' || lifecycle === 'ERROR' || lifecycle === 'DISPOSED') return;
     const key = (event: KeyboardEvent) => {
-      if (event.code === 'Escape') {
+      if (event.code === 'Escape' && !event.repeat && !event.defaultPrevented) {
         event.preventDefault();
-        setPaused((value) => !value);
+        session.setPaused(session.lifecycle.store.getState().state !== 'PAUSED');
       }
       if (event.code === 'Backquote' && !event.repeat) setDebug((value) => !value);
     };
-    document.addEventListener('visibilitychange', visibility);
-    window.addEventListener('blur', blur);
     window.addEventListener('keydown', key);
     return () => {
-      document.removeEventListener('visibilitychange', visibility);
-      window.removeEventListener('blur', blur);
       window.removeEventListener('keydown', key);
     };
-  }, []);
-  useEffect(() => {
-    session.setPaused(paused || snapshot.completed, paused);
-  }, [session, paused, snapshot.completed]);
+  }, [session, lifecycle]);
   const legacyTargetKey =
     snapshot.target === 'door'
       ? 'engineDoor'
@@ -123,8 +123,12 @@ function Session({
               : snapshot.event
                 ? (`engineEvent${snapshot.event}` as const)
                 : 'engineQuiet';
+  if (lifecycle === 'ERROR' || lifecycle === 'DISPOSED') return null;
   return (
-    <div className={`engine-session${session.artifacts ? ' artifact-mode' : ''}`}>
+    <div
+      className={`engine-session${session.artifacts ? ' artifact-mode' : ''}`}
+      data-session-state={lifecycle}
+    >
       <CanvasBoundary onFailure={onFailure}>
         <GameCanvas
           fieldOfView={fieldOfView}
@@ -520,7 +524,10 @@ export default function PrototypeGame({
   const [loaded, setLoaded] = useState<{ attempt: number; session: SceneManager } | null>(null);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
-  const fail = useCallback(() => setFailed(true), []);
+  const fail = useCallback(() => {
+    loaded?.session.fail();
+    setFailed(true);
+  }, [loaded]);
   const restart = () => {
     setFailed(false);
     setProgress(0);
@@ -554,7 +561,7 @@ export default function PrototypeGame({
     };
   }, [attempt, artifactId]);
   useEffect(() => {
-    if (failed) loaded?.session.dispose();
+    if (failed) loaded?.session.fail();
   }, [failed, loaded]);
   return (
     <main className="engine-shell">

@@ -53,8 +53,9 @@ function World(props: Props) {
     return [...result];
   }, [props.fixtures]);
   useFrame(({ camera }, delta) => {
-    const alpha = props.onFrame(delta),
-      player = props.registry.require('player');
+    const alpha = props.onFrame(delta);
+    if (!props.registry.entities.has('player')) return;
+    const player = props.registry.require('player');
     controller.update(
       camera,
       player,

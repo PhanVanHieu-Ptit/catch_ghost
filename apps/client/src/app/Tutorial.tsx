@@ -52,7 +52,7 @@ function Movement({ training }: { training: TutorialSession }) {
     };
   }, [attempt]);
   const fail = useCallback(() => {
-    scene?.dispose();
+    scene?.fail();
     setFailed(true);
   }, [scene]);
   const t = (k: Parameters<typeof translate>[1]) => translate(locale, k);
@@ -91,29 +91,29 @@ function MovementScene({
   const locale = useUiStore((state) => state.locale);
   const fieldOfView = useUiStore((s) => s.fieldOfView);
   const reduced = useUiStore((state) => state.reducedMotion);
-  const [paused, setPaused] = useState(false);
+  const lifecycle = useStore(s.lifecycle.store, (state) => state.state);
+  const paused = lifecycle === 'PAUSED';
+  useEffect(() => {
+    if (lifecycle === 'ERROR') onFailure();
+  }, [lifecycle, onFailure]);
   const t = (k: Parameters<typeof translate>[1]) => translate(locale, k);
   useEffect(() => {
     training.observe(snapshot, s.input.state.yaw, s.input.state.pitch);
   }, [training, snapshot, s]);
   useEffect(() => {
-    s.setPaused(paused);
-  }, [s, paused]);
-  useEffect(() => {
-    const blur = () => setPaused(true);
+    if (lifecycle === 'RESULT' || lifecycle === 'ERROR' || lifecycle === 'DISPOSED') return;
     const key = (e: KeyboardEvent) => {
-      if (e.code === 'Escape') {
+      if (e.code === 'Escape' && !e.repeat && !e.defaultPrevented) {
         e.preventDefault();
-        setPaused((p) => !p);
+        s.setPaused(s.lifecycle.store.getState().state !== 'PAUSED');
       }
     };
-    window.addEventListener('blur', blur);
     window.addEventListener('keydown', key);
     return () => {
-      window.removeEventListener('blur', blur);
       window.removeEventListener('keydown', key);
     };
-  }, []);
+  }, [s, lifecycle]);
+  if (lifecycle === 'ERROR' || lifecycle === 'DISPOSED') return null;
   return (
     <section className="training-movement">
       <div className="training-viewport">
@@ -174,7 +174,7 @@ function MovementScene({
         </GameButton>
         <GameButton
           onClick={() => {
-            setPaused(!paused);
+            s.setPaused(!paused);
             if (paused) s.input.focus();
           }}
         >

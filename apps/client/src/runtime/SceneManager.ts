@@ -1,10 +1,7 @@
+import { SessionLifecycle } from './SessionLifecycle.js';
+import { bindSessionRuntime } from './bindSessionRuntime.js';
 import { ArtifactSession, artifactPrototype } from './ArtifactSession.js';
-import {
-  ResourceScope,
-  GameLoop,
-  PrototypeSimulation,
-  type PrototypeEvent,
-} from '@da-hanh/game-core';
+import { GameLoop, PrototypeSimulation, type PrototypeEvent } from '@da-hanh/game-core';
 import { defaultSimulationConfig, prototypeDefinition } from '@da-hanh/content';
 import { PhysicsWorld, preloadPhysics } from '../physics/PhysicsWorld.js';
 import { InputManager } from '../input/InputManager.js';
@@ -15,16 +12,30 @@ import type { RenderFrame } from '../contracts/RenderFrame.js';
 
 /** Composition root and session lifecycle. Each restart gets an isolated world and cache. */
 export class SceneManager {
-  private readonly resources = new ResourceScope();
-  readonly assets = this.resources.own(new AssetManager());
-  readonly input = this.resources.own(new InputManager());
-  readonly audio = this.resources.own(new AudioManager());
+  readonly lifecycle;
+  private readonly resources;
+  private constructor(signal: AbortSignal) {
+    this.lifecycle = SessionLifecycle.begin(signal);
+    this.resources = this.lifecycle.resources;
+    try {
+      this.assets = this.resources.own(new AssetManager());
+      this.input = this.resources.own(new InputManager());
+      this.audio = this.resources.own(new AudioManager());
+      this.frame = { alpha: 0, input: this.input.state, paused: true };
+    } catch (error) {
+      this.lifecycle.fail();
+      throw error;
+    }
+  }
+  readonly assets;
+  readonly input;
+  readonly audio;
   physics!: PhysicsWorld;
   simulation!: PrototypeSimulation;
   loop!: GameLoop;
   artifacts: ArtifactSession | undefined;
   readonly store = createSessionStore();
-  private readonly frame: RenderFrame = { alpha: 0, input: this.input.state, paused: false };
+  private readonly frame: RenderFrame;
   private captionHoldUntil = 0;
   private extractionBeat: number | null = null;
   private frameCount = 0;
@@ -33,12 +44,21 @@ export class SceneManager {
     return this.resources.disposed;
   }
   readonly tick = (delta: number, calls: number): RenderFrame => {
-    if (this.disposed) return this.frame;
-    this.frame.alpha = this.loop.advance(delta);
+    if (this.disposed || !this.lifecycle.running) {
+      this.frame.paused = true;
+      return this.frame;
+    }
+    try {
+      this.frame.alpha = this.loop.advance(delta);
+    } catch {
+      this.fail();
+      this.frame.paused = true;
+      return this.frame;
+    }
     this.frame.paused = this.loop.paused || this.simulation.completed;
     this.frameElapsed += delta;
     this.frameCount++;
-    if (this.frameElapsed >= 0.25) {
+    if (this.frameElapsed >= 0.25 || this.simulation.completed) {
       const sim = this.simulation;
       const target = sim.interaction.target
         ? sim.registry.require(sim.interaction.target).definition.kind
@@ -94,12 +114,19 @@ export class SceneManager {
     }
     return this.frame;
   };
-  readonly debug = () => this.physics.debug();
+  readonly debug = () =>
+    this.disposed
+      ? { vertices: new Float32Array(), colors: new Float32Array() }
+      : this.physics.debug();
   readonly attach = (canvas: HTMLCanvasElement) => {
     if (this.disposed) return;
     this.input.attach(canvas);
     canvas.focus({ preventScroll: true });
+    this.start();
   };
+  start(): void {
+    if (!this.disposed) this.lifecycle.start();
+  }
   static async load(
     progress: (completed: number, total: number) => void,
     event: (event: PrototypeEvent) => void,
@@ -108,12 +135,10 @@ export class SceneManager {
   ): Promise<SceneManager> {
     if (signal.aborted) throw new Error('Session cancelled');
     const config = artifactId ? artifactPrototype(artifactId) : prototypeDefinition;
-    const session = new SceneManager();
+    const session = new SceneManager(signal);
     const ensureLive = () => {
       if (signal.aborted || session.disposed) throw new Error('Session cancelled');
     };
-    const abort = () => session.dispose();
-    signal.addEventListener('abort', abort, { once: true });
     try {
       progress(0, 3);
       ensureLive();
@@ -185,7 +210,7 @@ export class SceneManager {
         );
       session.loop = session.resources.own(
         new GameLoop(defaultSimulationConfig, (seconds) => {
-          if (session.simulation.completed) return;
+          if (!session.lifecycle.running || session.simulation.completed) return;
           session.audio.setListener(
             {
               ...session.simulation.player.position,
@@ -209,25 +234,30 @@ export class SceneManager {
             session.audio.setMusic('extraction');
           }
           session.extractionBeat = beat;
+          session.lifecycle.transition(
+            session.simulation.completed ? 'RESULT' : countdown !== null ? 'EXTRACTING' : 'PLAYING',
+          );
         }),
       );
       progress(3, 3);
       ensureLive();
+      session.lifecycle.transition('READY');
+      bindSessionRuntime(session.lifecycle, session);
       return session;
     } catch (error) {
-      session.dispose();
+      session.fail();
       throw error;
-    } finally {
-      signal.removeEventListener('abort', abort);
     }
   }
-  setPaused(value: boolean, pauseAudio = value): void {
+  setPaused(value: boolean): void {
     if (this.disposed) return;
-    this.loop.setPaused(value);
-    this.input.setEnabled(!value);
-    this.audio.setScenePaused(pauseAudio);
+    this.lifecycle.setPaused(value);
+    this.frame.paused = !this.lifecycle.running;
+  }
+  fail(): void {
+    this.lifecycle.fail();
   }
   dispose(): void {
-    this.resources.dispose();
+    this.lifecycle.dispose();
   }
 }

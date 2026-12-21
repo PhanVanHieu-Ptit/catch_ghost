@@ -6,6 +6,7 @@ async function start(page: Page) {
   await page.getByRole('button', { name: 'Bắt đầu lượt', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
   await expect(page.getByTestId('lite-run')).toHaveAttribute('data-phase', 'Exploring');
+  await expect(page.getByTestId('lite-run')).toHaveAttribute('data-session-state', 'PLAYING');
 }
 async function axis(page: Page, index: number) {
   return Number(
@@ -216,4 +217,49 @@ test('can end a run while the 3D renderer chunk is still loading', async ({ page
   } finally {
     release();
   }
+});
+
+test('keeps one world through resize, pauses on focus/tab loss, and exits to the menu without stale controls', async ({
+  page,
+}) => {
+  await start(page);
+  const run = page.getByTestId('lite-run');
+  await page.setViewportSize({ width: 960, height: 720 });
+  await expect(run).toHaveAttribute('data-session-state', 'PLAYING');
+  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect
+    .poll(async () => {
+      const box = await page.locator('canvas').boundingBox();
+      return box !== null && box.width > 0 && box.width <= 960;
+    })
+    .toBe(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect(run).toHaveAttribute('data-session-state', 'PAUSED');
+  const time = await page.getByTestId('lite-timer').textContent();
+  await page.waitForTimeout(1100);
+  await expect(page.getByTestId('lite-timer')).toHaveText(time!);
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect(run).toHaveAttribute('data-session-state', 'PAUSED');
+  await page.getByRole('button', { name: 'Tiếp tục lượt', exact: true }).click();
+  await expect(run).toHaveAttribute('data-session-state', 'PLAYING');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete (document as { hidden?: boolean }).hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(run).toHaveAttribute('data-session-state', 'PAUSED');
+  await page.getByRole('button', { name: 'Tiếp tục lượt', exact: true }).click();
+  await expect(run).toHaveAttribute('data-session-state', 'PLAYING');
+  await page.getByRole('button', { name: 'Kết thúc lượt này', exact: true }).click();
+  await page.getByRole('button', { name: 'Bỏ ca trực', exact: true }).click();
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Chuẩn bị lượt mới', exact: true }).click();
+  await page.getByRole('button', { name: 'Về bàn trực', exact: true }).click();
+  await expect(page).not.toHaveURL(/#lite/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('canvas')).toHaveCount(0);
+  // Enter again after menu cleanup: the previous lease and listeners cannot block a new run.
+  await start(page);
+  await expect(page.locator('canvas')).toHaveCount(1);
 });

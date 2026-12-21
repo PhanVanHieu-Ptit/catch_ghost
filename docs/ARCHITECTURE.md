@@ -128,6 +128,10 @@ protocol/DTO versioned và validation vẫn ở `packages/protocol`/server.
 
 ## Lifecycle và sở hữu tài nguyên
 
+`SessionLifecycle` dùng Zustand vanilla hiện có để quản lý transition và lease
+dùng chung cho `LiteSession`/`SceneManager`. Luồng cụ thể, suspension và acceptance
+ở [Game session lifecycle](SESSION_LIFECYCLE.md). State/profile bền vững độc lập.
+
 | Giai đoạn          | API và hành vi                                                                                                                                                        |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Initialize/preload | `LiteSession.load(signal)` và `SceneManager.load(...)` kiểm abort trước tải và sau await; sandbox còn kiểm sau progress callback. Lỗi init giải phóng phần đã acquire |
@@ -144,7 +148,7 @@ Scope vẫn chạy các cleanup còn lại khi một cleanup throw, sau đó né
 không tự tạo timer hoặc sở hữu tài nguyên ngoài session. Các controller/lab khác
 giữ lifecycle riêng đã có; không gom chúng vào một UniversalSession.
 
-UI effect sở hữu AbortController và dispose session khi unmount/replay/failure;
+AbortSignal vẫn có hiệu lực sau khi load hoàn tất. UI effect sở hữu AbortController và dispose session khi unmount/replay/failure;
 kết quả tải muộn bị bỏ và dispose. Renderer sở hữu GPU resources/listeners;
 physics sở hữu/free world/KCC; input tháo listeners; audio đóng context và voices;
 network adapter đóng socket/timer/subscription. Luồng boot/preload/gameplay/result

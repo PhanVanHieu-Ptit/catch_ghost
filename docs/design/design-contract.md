@@ -384,3 +384,15 @@ không đếm thêm pin dự phòng hoặc tutorial vào mục tiêu sản phẩ
 - Endless cần ổn định trong đợt và sống qua hết đợt; idle không có wave reward.
   Tiền wave chỉ trả khi Success/Extracted, cap theo contract runtime.
 - Story save solo không trở thành input progression authoritative cho server.
+
+
+## Session lifecycle — 20/12/2026
+
+Trong Web Lite và sandbox/tutorial dùng `SceneManager`, áp dụng
+[contract lifecycle runtime](../SESSION_LIFECYCLE.md): một session đang tải hoặc
+đang sống; transition hợp lệ; pause solo giữ clock/phase; replay hủy owner cũ rồi
+khởi tạo toàn bộ world mới. Session không chứa hoặc reset persistent player
+profile. `LiteRun` vẫn là authority cho mission/custody/result; state machine chỉ
+điều phối lifecycle, không cấp reward hoặc thay luật extraction. Không đổi tuning,
+JSON schema hay balance. Các lab/controller khác và `LobbyConnection` giữ lifecycle
+riêng; mất mạng không tự pause authoritative server.

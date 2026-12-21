@@ -12,6 +12,10 @@ describe('sandbox lifecycle compatibility', () => {
       new AbortController().signal,
     );
     try {
+      expect(session.lifecycle.state).toBe('READY');
+      session.tick(1, 0);
+      expect(session.simulation.time).toBe(0);
+      session.start();
       session.tick(1 / 30, 0);
       const time = session.simulation.time;
       expect(time).toBeGreaterThan(0);
@@ -22,6 +26,7 @@ describe('sandbox lifecycle compatibility', () => {
       session.tick(1, 0);
       expect(session.simulation.time).toBe(time);
       expect(session.simulation.registry.count).toBe(0);
+      expect(session.debug().vertices).toHaveLength(0);
       expect(session.assets.materials.size).toBe(0);
       expect(session.audio.diagnostics.disposed).toBe(true);
     } finally {
@@ -55,5 +60,46 @@ describe('sandbox lifecycle compatibility', () => {
     ).rejects.toThrow('cancelled');
     expect(destroyed).toHaveBeenCalledTimes(2);
     expect(activeAudio()).toBe(previous);
+  });
+  it('publishes completion before the HUD cadence and restarts with a clean world', async () => {
+    vi.spyOn(AssetManager.prototype, 'preload').mockResolvedValue();
+    const abort = new AbortController();
+    const session = await SceneManager.load(
+      () => {},
+      () => {},
+      abort.signal,
+    );
+    try {
+      session.start();
+      session.setPaused(true);
+      session.tick(1, 0);
+      expect(session.simulation.time).toBe(0);
+      session.setPaused(false);
+      vi.spyOn(session.simulation, 'step').mockImplementationOnce(() => {
+        session.simulation.completed = true;
+      });
+      session.tick(1 / 30, 0);
+      expect(session.lifecycle.state).toBe('RESULT');
+      expect(session.store.getState().completed).toBe(true);
+      session.setPaused(false);
+      expect(session.loop.paused).toBe(true);
+      abort.abort();
+      expect(session.disposed).toBe(true);
+      const replay = await SceneManager.load(
+        () => {},
+        () => {},
+        new AbortController().signal,
+      );
+      try {
+        expect(replay.simulation.time).toBe(0);
+        expect(replay.simulation.completed).toBe(false);
+        expect(replay.simulation.collected).toBe(false);
+        expect(replay.simulation.registry).not.toBe(session.simulation.registry);
+      } finally {
+        replay.dispose();
+      }
+    } finally {
+      session.dispose();
+    }
   });
 });

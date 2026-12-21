@@ -10,9 +10,11 @@ export class AssetManager {
   private readonly baseEmission = new Map<string, number>();
   private texture: Texture | undefined;
   private disposed = false;
+  private loadTimeout: number | undefined;
   private readonly abort = new AbortController();
   async preload(config: PrototypeDefinition): Promise<void> {
-    const timer = window.setTimeout(() => this.abort.abort(), 15000);
+    if (this.disposed) throw new Error('Asset load cancelled');
+    this.loadTimeout = window.setTimeout(() => this.abort.abort(), 15000);
     let url: string | undefined;
     let texture: Texture;
     try {
@@ -27,7 +29,7 @@ export class AssetManager {
       texture = new Texture(image);
       texture.needsUpdate = true;
     } finally {
-      window.clearTimeout(timer);
+      this.clearLoadTimeout();
       if (url) URL.revokeObjectURL(url);
     }
     if (this.disposed) {
@@ -74,9 +76,16 @@ export class AssetManager {
       next.emissiveIntensity = 0.7;
     }
   }
+  private clearLoadTimeout(): void {
+    if (this.loadTimeout !== undefined) {
+      window.clearTimeout(this.loadTimeout);
+      this.loadTimeout = undefined;
+    }
+  }
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.clearLoadTimeout();
     this.abort.abort();
     this.box.dispose();
     for (const material of this.materials.values()) material.dispose();
