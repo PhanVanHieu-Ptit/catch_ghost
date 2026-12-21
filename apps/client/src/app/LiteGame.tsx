@@ -112,35 +112,31 @@ function LiveRun({
   const setPreferences = useUiStore((s) => s.setPreferences),
     setLocale = useUiStore((s) => s.setLocale);
   const t = useCopy(session.config);
-  const [paused, setPaused] = useState(false),
-    [leaving, setLeaving] = useState(false);
+  const lifecycle = useStore(session.lifecycle.store, (s) => s.state);
+  const paused = lifecycle === 'PAUSED';
   useEffect(() => {
-    const blur = () => setPaused(true);
-    const visibility = () => {
-      if (document.hidden) setPaused(true);
-    };
+    if (lifecycle === 'ERROR') onFailure();
+  }, [lifecycle, onFailure]);
+  const setPaused = (value: boolean) => session.setPaused(value);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (lifecycle === 'RESULT' || lifecycle === 'ERROR' || lifecycle === 'DISPOSED') return;
     const key = (event: KeyboardEvent) => {
       if (
         event.code === 'Escape' &&
+        !event.repeat &&
         !event.defaultPrevented &&
         !document.querySelector('dialog[open]')
       ) {
         event.preventDefault();
-        setPaused((value) => !value);
+        session.setPaused(session.lifecycle.store.getState().state !== 'PAUSED');
       }
     };
-    window.addEventListener('blur', blur);
-    document.addEventListener('visibilitychange', visibility);
     window.addEventListener('keydown', key);
     return () => {
-      window.removeEventListener('blur', blur);
-      document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('keydown', key);
     };
-  }, []);
-  useEffect(() => {
-    session.setPaused(paused || snapshot.phase === 'Results');
-  }, [session, paused, snapshot.phase]);
+  }, [session, lifecycle]);
   useEffect(() => {
     if (paused || leaving || snapshot.phase === 'Results') return;
     // Run after dialog cleanup restores its previous focus, so keyboard/gamepad resume on the canvas.
@@ -150,6 +146,7 @@ function LiveRun({
   useEffect(() => {
     if (snapshot.result) session.dispose();
   }, [session, snapshot.result]);
+  if (lifecycle === 'ERROR' || (lifecycle === 'DISPOSED' && !snapshot.result)) return null;
   if (snapshot.result) {
     const result = snapshot.result;
     return (
@@ -205,6 +202,7 @@ function LiveRun({
       className="lite-play"
       data-testid="lite-run"
       data-phase={snapshot.phase}
+      data-session-state={lifecycle}
       data-position={snapshot.position}
       data-yaw={snapshot.yaw}
       data-pitch={snapshot.pitch}
@@ -279,7 +277,7 @@ function LiveRun({
           </strong>
         </div>
         <div>
-          {t('time')} <strong>{clock(snapshot.remaining)}</strong>
+          {t('time')} <strong data-testid="lite-timer">{clock(snapshot.remaining)}</strong>
         </div>
       </section>
       <p
@@ -516,7 +514,10 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
   const [loaded, setLoaded] = useState<{ session: LiteSessionController; attempt: number } | null>(
     null,
   );
-  const fail = useCallback(() => setFailed(true), []);
+  const fail = useCallback(() => {
+    loaded?.session.fail();
+    setFailed(true);
+  }, [loaded]);
   useEffect(() => {
     if (!playing) return;
     const abort = new AbortController();
@@ -539,7 +540,7 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
     };
   }, [playing, seed, kit, attempt]);
   useEffect(() => {
-    if (failed) loaded?.session.dispose();
+    if (failed) loaded?.session.fail();
   }, [failed, loaded]);
   if (!playing)
     return (

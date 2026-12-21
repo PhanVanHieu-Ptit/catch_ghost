@@ -162,6 +162,7 @@ function WorldView(props: GameCanvasProps) {
       delta,
       auditEnabled ? (audit.latest('drawCalls') ?? 0) : gl.info.render.calls,
     );
+    if (!props.registry.entities.has('player')) return;
     renderFrame.current = frame;
     cameraController.update(
       camera,

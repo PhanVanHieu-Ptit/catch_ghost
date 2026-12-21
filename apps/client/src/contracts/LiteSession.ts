@@ -1,3 +1,4 @@
+import type { SessionLifecycle } from '../runtime/SessionLifecycle.js';
 import type { StoreApi } from 'zustand/vanilla';
 import type {
   Entity,
@@ -48,6 +49,7 @@ export interface LiteSceneState {
 
 /** UI commands and discrete read model, independent of the concrete session and Rapier. */
 export interface LiteSessionController {
+  readonly lifecycle: Pick<SessionLifecycle, 'store'>;
   readonly config: LiteConfig;
   readonly seed: string;
   readonly kit: LiteKit;
@@ -63,5 +65,6 @@ export interface LiteSessionController {
   abandon(): void;
   setPaused(paused: boolean): void;
   toggleAudio(): void;
+  fail(): void;
   dispose(): void;
 }

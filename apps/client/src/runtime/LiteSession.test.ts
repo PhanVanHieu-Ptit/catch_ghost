@@ -4,6 +4,7 @@ import type { LiteConfig } from '@da-hanh/shared';
 import { activeAudio } from '../audio/AudioManager.js';
 import * as physicsModule from '../physics/PhysicsWorld.js';
 import { LiteSession } from './LiteSession.js';
+import { SceneManager } from './SceneManager.js';
 
 const sessions: LiteSession[] = [];
 afterEach(() => {
@@ -13,7 +14,7 @@ afterEach(() => {
 async function setup(config: LiteConfig = liteConfig) {
   const s = await LiteSession.load('physics-13', 'carrier', new AbortController().signal, config);
   sessions.push(s);
-  s.run.start();
+  s.start();
   s.input.look(s.input.state.yaw / 0.002, 0);
   const tick = (seconds: number) => {
     for (let i = 0; i < Math.round(seconds * 30); i++) s.tick(1 / 30);
@@ -22,8 +23,21 @@ async function setup(config: LiteConfig = liteConfig) {
   return { s, tick };
 }
 describe('Lite Rapier world integration', () => {
-  it('cancels a late preload, rolls back failed initialization, and leaves the previous audio owner intact', async () => {
+  it('reserves loading and live sessions across scene types, cancels late preload and rolls back initialization', async () => {
     const { s } = await setup();
+    await expect(
+      LiteSession.load('duplicate', 'quiet', new AbortController().signal),
+    ).rejects.toThrow('already active');
+    await expect(
+      SceneManager.load(
+        () => {},
+        () => {},
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow('already active');
+    expect(activeAudio()).toBe(s.audio);
+    s.dispose();
+    const previous = activeAudio();
     let ready = () => {};
     const preload = vi.spyOn(physicsModule, 'preloadPhysics').mockImplementationOnce(
       () =>
@@ -33,15 +47,31 @@ describe('Lite Rapier world integration', () => {
     );
     const abort = new AbortController();
     const pending = LiteSession.load('late', 'quiet', abort.signal);
+    await expect(
+      LiteSession.load('duplicate', 'quiet', new AbortController().signal),
+    ).rejects.toThrow('already active');
     abort.abort();
+    // A replacement can start immediately; completion of the old request cannot release its lease.
+    preload.mockRestore();
+    const replacement = await LiteSession.load(
+      'replacement',
+      'quiet',
+      new AbortController().signal,
+    );
+    sessions.push(replacement);
     ready();
     await expect(pending).rejects.toThrow('canceled');
-    preload.mockRestore();
+    await expect(
+      LiteSession.load('duplicate', 'quiet', new AbortController().signal),
+    ).rejects.toThrow('already active');
+    expect(activeAudio()).toBe(replacement.audio);
+    replacement.dispose();
     await expect(LiteSession.load('', 'quiet', new AbortController().signal)).rejects.toThrow(
       'identity',
     );
-    expect(activeAudio()).toBe(s.audio);
-    expect(s.audio.diagnostics.disposed).toBe(false);
+    expect(activeAudio()).toBe(previous);
+    const { s: recovered } = await setup();
+    expect(recovered.lifecycle.state).toBe('PLAYING');
   });
   it('ignores stale frame, attach and UI commands after destruction without publishing', async () => {
     const { s } = await setup();
@@ -180,5 +210,123 @@ describe('Lite Rapier world integration', () => {
     tick(0.1);
     expect(s.run.doors.get('door.west')).toBe(false);
     expect(s.physics.segmentClear({ x: -5, z: 1 }, { x: -5, z: -1 }, 0.34, 1.4)).toBe(false);
+  });
+});
+
+describe('Lite session state machine', () => {
+  it('stays READY without advancing until start, and abort remains effective after load', async () => {
+    const abort = new AbortController();
+    const s = await LiteSession.load('ready', 'carrier', abort.signal);
+    sessions.push(s);
+    expect(s.lifecycle.state).toBe('READY');
+    s.tick(3);
+    expect(s.run.time).toBe(0);
+    s.setPaused(true);
+    s.start();
+    expect(s.lifecycle.state).toBe('PAUSED');
+    s.tick(3);
+    expect(s.run.time).toBe(0);
+    s.setPaused(false);
+    s.tick(1 / 30);
+    expect(s.lifecycle.state).toBe('PLAYING');
+    expect(s.run.time).toBeGreaterThan(0);
+    abort.abort();
+    expect(s.disposed).toBe(true);
+    expect(s.lifecycle.state).toBe('DISPOSED');
+    expect(s.registry.count).toBe(0);
+    expect(s.audio.diagnostics.disposed).toBe(true);
+  });
+  it('pauses extraction without advancing its timer, resumes the same phase and cannot resume a result', async () => {
+    const config = {
+      ...liteConfig,
+      extractionSeconds: 0.2,
+      map: {
+        ...liteConfig.map,
+        player: [liteConfig.map.exit[0], 1, liteConfig.map.exit[2] - 1] as const,
+      },
+    };
+    const { s, tick } = await setup(config);
+    s.input.interact();
+    tick(1 / 30);
+    s.confirmEarly(true);
+    expect(s.lifecycle.state).toBe('EXTRACTING');
+    const extraction = s.run.snapshot().extraction,
+      time = s.run.time;
+    s.setPaused(true);
+    tick(1);
+    expect(s.run.snapshot().extraction).toBe(extraction);
+    expect(s.run.time).toBe(time);
+    s.setPaused(false);
+    expect(s.lifecycle.state).toBe('EXTRACTING');
+    tick(0.3);
+    expect(s.lifecycle.state).toBe('RESULT');
+    expect(s.store.getState().result?.outcome).toBe('Withdrawn');
+    const result = s.store.getState().result;
+    s.setPaused(false);
+    s.abandon();
+    tick(1);
+    expect(s.store.getState().result).toBe(result);
+    expect(s.loop.paused).toBe(true);
+  });
+  it('turns start/step failures into ERROR, releases resources and refuses stale callbacks', async () => {
+    const { s } = await setup();
+    vi.spyOn(s.run, 'step').mockImplementationOnce(() => {
+      throw new Error('world unavailable');
+    });
+    expect(() => s.tick(1 / 30)).not.toThrow();
+    expect(s.lifecycle.state).toBe('ERROR');
+    expect(s.registry.count).toBe(0);
+    expect(s.audio.diagnostics.disposed).toBe(true);
+    const next = await LiteSession.load('retry', 'quiet', new AbortController().signal);
+    sessions.push(next);
+    vi.spyOn(next.run, 'start').mockImplementationOnce(() => {
+      throw new Error('spawn unavailable');
+    });
+    next.start();
+    expect(next.lifecycle.state).toBe('ERROR');
+    expect(next.audio.diagnostics.disposed).toBe(true);
+    s.setPaused(false);
+    expect(s.tick(1)).toBe(1);
+    expect(s.lifecycle.state).toBe('ERROR');
+  });
+  it('creates fresh player, ghost, inventory, timer and mission state on replay', async () => {
+    const config = { ...liteConfig, map: { ...liteConfig.map, player: [-3, 1, 4.2] as const } };
+    const { s, tick } = await setup(config);
+    s.input.look(0, 300);
+    tick(0.1);
+    s.input.interact();
+    tick(0.8);
+    expect(s.run.bag).toHaveLength(1);
+    s.motor.stamina = 10;
+    s.run.health = 30;
+    s.run.battery = 5;
+    s.setPaused(true);
+    s.abandon();
+    expect(s.lifecycle.state).toBe('RESULT');
+    expect(s.store.getState().result?.outcome).toBe('Abandoned');
+    const oldId = s.run.runId,
+      oldGhost = s.run.ghosts.ghosts.get('lite-spirit');
+    s.dispose();
+    const replay = await LiteSession.load(s.seed, s.kit, new AbortController().signal, config);
+    sessions.push(replay);
+    expect(replay.run.runId).not.toBe(oldId);
+    expect(replay.run.time).toBe(0);
+    expect(replay.run.phase).toBe('Preparing');
+    expect(replay.run.bag).toEqual([]);
+    expect(replay.run.health).toBe(config.health);
+    expect(replay.run.battery).toBe(100);
+    expect(replay.run.result).toBeNull();
+    expect(replay.motor.stamina).toBe(replay.maxStamina);
+    expect(replay.run.layout.loot.every((item) => item.custody === 'world')).toBe(true);
+    for (const [id, open] of replay.run.doors)
+      expect(open).toBe(id === replay.run.layout.initiallyOpen);
+    replay.start();
+    expect(replay.run.ghosts.ghosts.get('lite-spirit')).not.toBe(oldGhost);
+    expect(replay.registry).not.toBe(s.registry);
+    expect(replay.run.position).toEqual({
+      x: config.map.player[0],
+      y: config.map.player[1],
+      z: config.map.player[2],
+    });
   });
 });

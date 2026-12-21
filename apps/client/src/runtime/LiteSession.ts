@@ -1,3 +1,5 @@
+import { SessionLifecycle } from './SessionLifecycle.js';
+import { bindSessionRuntime } from './bindSessionRuntime.js';
 import { createStore } from 'zustand/vanilla';
 import { liteConfig, ghostCatalog } from '@da-hanh/content';
 import {
@@ -7,7 +9,6 @@ import {
   PlayerController,
   createLiteLayout,
   createLiteFixtures,
-  ResourceScope,
   type PrototypeDefinition,
 } from '@da-hanh/game-core';
 import type { LiteConfig, LiteKit } from '@da-hanh/shared';
@@ -23,9 +24,9 @@ export { liteWorldDefinition } from '../world/LiteWorld.js';
 
 /** One session owns one real Rapier world, input, clock, core run and audio graph. */
 export class LiteSession implements LiteSessionController {
-  private readonly resources = new ResourceScope();
-  readonly input = this.resources.own(new InputManager());
-  readonly audio = this.resources.own(new AudioManager());
+  private readonly resources;
+  readonly input;
+  readonly audio;
   readonly physics: PhysicsWorld;
   readonly definition: PrototypeDefinition;
   readonly registry: EntityRegistry;
@@ -57,8 +58,12 @@ export class LiteSession implements LiteSessionController {
     seed: string,
     kit: LiteKit,
     readonly config: LiteConfig,
+    readonly lifecycle: SessionLifecycle,
   ) {
+    this.resources = lifecycle.resources;
     try {
+      this.input = this.resources.own(new InputManager());
+      this.audio = this.resources.own(new AudioManager());
       const layout = createLiteLayout(config, seed);
       this.fixtures = createLiteFixtures(config, layout);
       this.definition = liteWorldDefinition(config, layout, this.fixtures);
@@ -98,8 +103,10 @@ export class LiteSession implements LiteSessionController {
         clipCamera: this.physics.clipCamera,
       };
       this.audio.setOcclusionQuery((a, b) => !this.physics.lineOfSight(a, b));
+      lifecycle.transition('READY');
+      bindSessionRuntime(lifecycle, this);
     } catch (error) {
-      this.resources.dispose();
+      lifecycle.fail();
       throw error;
     }
   }
@@ -109,23 +116,44 @@ export class LiteSession implements LiteSessionController {
     signal: AbortSignal,
     config = liteConfig,
   ): Promise<LiteSession> {
-    if (signal.aborted) throw new Error('Lite loading canceled');
-    await preloadPhysics();
-    if (signal.aborted) throw new Error('Lite loading canceled');
-    return new LiteSession(seed, kit, config);
+    const lifecycle = SessionLifecycle.begin(signal);
+    try {
+      await preloadPhysics();
+      if (signal.aborted || lifecycle.resources.disposed) throw new Error('Lite loading canceled');
+      return new LiteSession(seed, kit, config, lifecycle);
+    } catch (error) {
+      lifecycle.fail();
+      throw error;
+    }
   }
+  start(): void {
+    if (this.disposed || !this.lifecycle.start()) return;
+    try {
+      this.run.start();
+      const ghost = this.run.ghosts.ghosts.get('lite-spirit')!;
+      Object.assign(this.previousGhost, ghost.position);
+      this.publish();
+    } catch {
+      this.fail();
+    }
+  }
+
   readonly attach = (canvas: HTMLCanvasElement): void => {
     if (this.disposed) return;
     this.input.attach(canvas);
     this.input.focus();
-    if (this.run.phase === 'Preparing') {
-      this.run.start();
-      const g = this.run.ghosts.ghosts.get('lite-spirit')!;
-      Object.assign(this.previousGhost, g.position);
-      this.publish();
+    this.start();
+  };
+  readonly tick = (delta: number): number => {
+    if (this.disposed || !this.lifecycle.running) return 1;
+    try {
+      return this.loop.advance(delta);
+    } catch {
+      this.fail();
+      return 1;
     }
   };
-  readonly tick = (delta: number): number => this.loop.advance(delta);
+
   get eyeOffset(): number {
     return (
       this.definition.eyeOffset -
@@ -135,7 +163,7 @@ export class LiteSession implements LiteSessionController {
     );
   }
   private step(dt: number): void {
-    if (!this.run.active) return;
+    if (!this.lifecycle.running || !this.run.active) return;
     const player = this.registry.require('player'),
       ghost = this.run.ghosts.ghosts.get('lite-spirit');
     Object.assign(player.previous, player.position);
@@ -190,6 +218,7 @@ export class LiteSession implements LiteSessionController {
     input.rotate = false;
     input.rotateBack = false;
     this.presenter.update(eye, input.yaw, this.motor.footstep);
+    this.syncPhase();
     this.publishTime += dt;
     if (this.publishTime >= 1 / this.config.runtime.hudHz || this.run.phase === 'Results') {
       this.publishTime = 0;
@@ -206,7 +235,13 @@ export class LiteSession implements LiteSessionController {
       position: `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`,
     };
   }
+  private syncPhase(): void {
+    if (this.run.phase === 'Results') this.lifecycle.transition('RESULT');
+    else if (this.lifecycle.running)
+      this.lifecycle.transition(this.run.phase === 'Extracting' ? 'EXTRACTING' : 'PLAYING');
+  }
   private publish(): void {
+    this.syncPhase();
     this.store.setState(this.snapshot());
   }
   confirmEarly(value: boolean): void {
@@ -228,10 +263,12 @@ export class LiteSession implements LiteSessionController {
   }
   setPaused(paused: boolean): void {
     if (this.disposed) return;
-    this.loop.setPaused(paused);
-    this.input.setEnabled(!paused);
-    this.audio.setScenePaused(paused);
+    this.lifecycle.setPaused(paused);
   }
+  fail(): void {
+    this.lifecycle.fail();
+  }
+
   toggleAudio(): void {
     if (this.disposed) return;
     void setAudioEnabled(!this.audio.running, this.audio).then(() => {
@@ -239,6 +276,6 @@ export class LiteSession implements LiteSessionController {
     });
   }
   dispose(): void {
-    this.resources.dispose();
+    this.lifecycle.dispose();
   }
 }

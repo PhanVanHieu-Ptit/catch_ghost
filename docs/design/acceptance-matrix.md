@@ -443,3 +443,17 @@ chứng automation thành chứng nhận thiết bị/accessibility hoặc playt
 | MOD-05 | Mute ở Lite sau menu opt-in giữ qua key/click/pause/replay; economy theo hash/back/forward/reload/exit | architecture.spec.ts và audio unit tests |
 
 Không thay gate hiệu năng, thiết bị thật, playtest hoặc authority của LITE/P0/P1.
+
+
+## Game session lifecycle — 20/12/2026
+
+| ID | Acceptance | Bằng chứng |
+| --- | --- | --- |
+| SES-01 | Chỉ transition hợp lệ; pause/resume khôi phục đúng READY/PLAYING/EXTRACTING; RESULT/ERROR không resume | SessionLifecycle tests |
+| SES-02 | Chặn load trùng giữa Lite và sandbox, kể cả preload pending; abort/load lỗi trả lease; callback cũ không giải phóng lease phiên mới | LiteSession/SceneManager/SessionLifecycle tests |
+| SES-03 | Replay reset player, ghost, inventory/custody, timer và mission/result; không sửa profile/save | LiteSession/SceneManager tests; Lite replay và architecture E2E |
+| SES-04 | Blur/tab ẩn pause ngay, trở lại không tự resume; resize reset input, Canvas tự cập nhật kích thước | SessionLifecycle tests; lite-game E2E |
+| SES-05 | Abort/ERROR/replay/exit dọn resources/listeners/audio; callback sau destroy không chạy, result không nhân đôi | LiteSession/SceneManager/SessionLifecycle tests; lite-game/engine E2E |
+
+Phạm vi và cách kiểm tra tại [Session lifecycle](../SESSION_LIFECYCLE.md).
+Không thay multiplayer authority hoặc nghiệm thu thiết bị thật.
