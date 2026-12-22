@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { InputManager } from './InputManager.js';
 describe('input intents', () => {
   it('keeps touch pointers independent, reuses its intent and releases held actions on pause', () => {
@@ -93,4 +93,73 @@ it('maps object actions as single edges and clears all pending commands on disab
   }
   expect(input.rebind('drop', 'KeyE')).toBe(false);
   expect(input.rebind('drop', 'KeyH')).toBe(true);
+});
+
+it('sanitizes joystick axes before normalization without poisoning the other axis', () => {
+  const input = new InputManager();
+  input.joystick(1, NaN, -0.5);
+  expect(input.sample().moveX).toBe(0);
+  expect(input.sample().moveZ).toBe(-0.5);
+  input.joystick(1, 0.5, Infinity);
+  expect(input.sample().moveX).toBe(0.5);
+  expect(input.sample().moveZ).toBe(0);
+});
+
+it('maps WASD/arrows, ignores UI focus, clears blur/menu input and requires a fresh press on resume', () => {
+  const canvas = Object.assign(new EventTarget(), { tabIndex: -1 });
+  const document = Object.assign(new EventTarget(), {
+    activeElement: canvas as EventTarget,
+    pointerLockElement: null,
+  });
+  const window = new EventTarget();
+  vi.stubGlobal('document', document);
+  vi.stubGlobal('window', window);
+  const input = new InputManager();
+  const key = (type: string, code: string, repeat = false) =>
+    window.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { code, repeat }));
+  try {
+    input.attach(canvas as unknown as HTMLCanvasElement);
+    for (const [code, x, z] of [
+      ['KeyW', 0, -1],
+      ['ArrowUp', 0, -1],
+      ['KeyS', 0, 1],
+      ['ArrowDown', 0, 1],
+      ['KeyA', -1, 0],
+      ['ArrowLeft', -1, 0],
+      ['KeyD', 1, 0],
+      ['ArrowRight', 1, 0],
+    ] as const) {
+      key('keydown', code);
+      expect(input.sample()).toMatchObject({ moveX: x, moveZ: z });
+      key('keyup', code);
+      expect(input.sample()).toMatchObject({ moveX: 0, moveZ: 0 });
+    }
+    key('keydown', 'KeyW');
+    key('keydown', 'KeyE');
+    window.dispatchEvent(new Event('blur'));
+    expect(input.sample()).toMatchObject({ moveZ: 0, interact: false });
+    key('keydown', 'KeyW', true);
+    expect(input.sample().moveZ).toBe(0);
+    key('keyup', 'KeyW');
+    key('keydown', 'KeyW');
+    expect(input.sample().moveZ).toBe(-1);
+    input.setEnabled(false);
+    key('keydown', 'ArrowRight');
+    input.setEnabled(true);
+    key('keydown', 'ArrowRight', true);
+    expect(input.sample()).toMatchObject({ moveX: 0, moveZ: 0 });
+    document.activeElement = new EventTarget();
+    canvas.dispatchEvent(new Event('blur'));
+    key('keydown', 'KeyS');
+    expect(input.sample().moveZ).toBe(0);
+    document.activeElement = canvas;
+    key('keydown', 'KeyD');
+    expect(input.sample().moveX).toBe(1);
+    input.dispose();
+    key('keydown', 'KeyW');
+    expect(input.sample()).toMatchObject({ moveX: 0, moveZ: 0 });
+  } finally {
+    input.dispose();
+    vi.unstubAllGlobals();
+  }
 });

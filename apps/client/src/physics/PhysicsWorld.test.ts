@@ -20,6 +20,31 @@ function setup() {
   return { physics, sim, input, tick, events };
 }
 describe('Rapier sandbox integration', () => {
+  it.each([15, 20])(
+    'checks cargo clearance after a %s tick sprint and stands after backing away',
+    (steps) => {
+      const { physics, sim, input, tick } = setup();
+      try {
+        tick(15);
+        Object.assign(input, { moveZ: -1, sprint: true });
+        tick(steps);
+        Object.assign(input, { moveZ: 0, sprint: false, crouch: true });
+        tick(10);
+        input.crouch = false;
+        tick(10);
+        // The dynamic sample now overlaps the standing volume; do not expand into it.
+        expect(sim.controller.crouched).toBe(true);
+        input.moveZ = 1;
+        tick(20);
+        input.moveZ = 0;
+        tick();
+        expect(sim.controller.crouched).toBe(false);
+        expect(sim.controller.state).toBe('Idle');
+      } finally {
+        physics.dispose();
+      }
+    },
+  );
   it('keeps the capsule on the floor and blocks walls and the closed door', () => {
     const { physics, sim, input, tick } = setup();
     try {

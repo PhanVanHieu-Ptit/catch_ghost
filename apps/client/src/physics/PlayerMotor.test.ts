@@ -1,7 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { prototypeDefinition } from '@da-hanh/content';
-import { PlayerController, type EngineInput, type EntityDefinition } from '@da-hanh/game-core';
+import {
+  GameLoop,
+  PlayerController,
+  type EngineInput,
+  type EntityDefinition,
+} from '@da-hanh/game-core';
 import { PhysicsWorld, preloadPhysics } from './PhysicsWorld.js';
 beforeAll(preloadPhysics);
 const box = (
@@ -37,6 +42,40 @@ function setup(extra: EntityDefinition[] = []) {
   return { physics, player, input, position, tick };
 }
 describe('real Rapier player motor', () => {
+  it('slides along walls at the same speed at 15/30/60/144 FPS and irregular frame intervals', () => {
+    const run = (frames: number[]) => {
+      const { physics, input, position, player, tick } = setup([
+        box('wall', [0, 1.5, 0], [16, 3, 0.3]),
+      ]);
+      try {
+        Object.assign(input, { moveX: 1, moveZ: -1, sprint: true });
+        const loop = new GameLoop({ fixedStepHz: 30, maxCatchupSteps: 5 }, () => tick());
+        for (const dt of frames) loop.advance(dt);
+        expect(position.z).toBeGreaterThan(0.44);
+        expect(position.x).toBeGreaterThan(6);
+        return { ...position, stamina: player.stamina };
+      } finally {
+        physics.dispose();
+      }
+    };
+    const baseline = run(Array<number>(60).fill(1 / 30));
+    for (const fps of [15, 60, 144])
+      expect(run(Array<number>(fps * 2).fill(1 / fps))).toEqual(baseline);
+    expect(run(Array.from({ length: 80 }, (_, i) => (i % 2 ? 0.04 : 0.01)))).toEqual(baseline);
+  });
+  it('keeps the camera footprint inside map geometry even when looking above boundary walls', () => {
+    const { physics } = setup();
+    try {
+      const output = { x: 0, y: 0, z: 0 };
+      for (const sign of [-1, 1]) {
+        physics.clipCamera({ x: 0, y: 6, z: 0 }, { x: sign * 20, y: 8, z: sign * 20 }, output);
+        expect(Math.abs(output.x)).toBeCloseTo(10 - prototypeDefinition.controller.cameraRadius);
+        expect(Math.abs(output.z)).toBeCloseTo(10 - prototypeDefinition.controller.cameraRadius);
+      }
+    } finally {
+      physics.dispose();
+    }
+  });
   it('jumps, hits a ceiling and lands without hovering or double jumping', () => {
     const { physics, player, input, tick, position } = setup([
       box('ceiling', [0, 2.3, 2], [3, 0.2, 3]),

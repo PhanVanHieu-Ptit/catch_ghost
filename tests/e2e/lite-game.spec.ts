@@ -147,8 +147,69 @@ test('pauses, resumes, confirms abandonment and recovers from WebGL loss', async
   await expect(page.getByRole('heading', { name: 'Đã bỏ ca trực', exact: true })).toBeVisible();
   await expect(page.getByTestId('lite-result-value')).toHaveText('0 / 70');
 });
+test('moves with arrows and requires a fresh key press after closing the menu', async ({
+  page,
+}) => {
+  await start(page);
+  const initial = await axis(page, 2);
+  await page.locator('canvas').focus();
+  await page.keyboard.down('ArrowUp');
+  await expect.poll(() => axis(page, 2)).toBeLessThan(initial - 0.25);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Ca trực đã tạm dừng' })).toBeVisible();
+  await page.getByRole('button', { name: 'Tiếp tục lượt', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  // Repeated keydown from the still-held key cannot revive a cleared input.
+  const stopped = await axis(page, 2);
+  await page.keyboard.down('ArrowUp');
+  await page.waitForTimeout(350);
+  expect(Math.abs((await axis(page, 2)) - stopped)).toBeLessThan(0.15);
+  await page.keyboard.up('ArrowUp');
+  await page.keyboard.down('ArrowDown');
+  await expect.poll(() => axis(page, 2)).toBeGreaterThan(stopped + 0.25);
+  await page.keyboard.up('ArrowDown');
+});
 test.describe('Lite touch', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('releases the joystick on resize/menu and ignores the old finger after resuming', async ({
+    page,
+  }) => {
+    await start(page);
+    const stick = page.getByTestId('virtual-joystick');
+    const box = (await stick.boundingBox())!;
+    const cdp = await page.context().newCDPSession(page);
+    const finger = { id: 7, x: box.x + box.width - 3, y: box.y + box.height / 2 };
+    const initial = await axis(page, 0);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger] });
+    await expect.poll(() => axis(page, 0)).toBeGreaterThan(initial + 0.25);
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+    expect(await stick.locator('span').evaluate((node) => node.style.transform)).toBe('');
+    await page.waitForTimeout(150);
+    const stopped = await axis(page, 0);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ ...finger, x: finger.x - 5 }],
+    });
+    await page.waitForTimeout(250);
+    expect(Math.abs((await axis(page, 0)) - stopped)).toBeLessThan(0.05);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger] });
+    await expect.poll(() => axis(page, 0)).toBeGreaterThan(stopped + 0.25);
+    await page
+      .getByRole('button', { name: 'Tạm dừng / Thiết lập', exact: true })
+      .dispatchEvent('click');
+    await page.getByRole('button', { name: 'Tiếp tục lượt', exact: true }).click();
+    await expect(page.locator('canvas')).toBeFocused();
+    const resumed = await axis(page, 0);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ ...finger, x: finger.x - 6 }],
+    });
+    await page.waitForTimeout(250);
+    expect(Math.abs((await axis(page, 0)) - resumed)).toBeLessThan(0.15);
+    expect(await stick.locator('span').evaluate((node) => node.style.transform)).toBe('');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  });
   test('uses independent joystick/look pointers and keeps VI/EN controls within the viewport', async ({
     page,
   }, testInfo) => {

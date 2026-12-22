@@ -95,3 +95,27 @@ it('preserves the footfall phase when blending walk to run', async () => {
   expect(root.getObjectByName('leftLeg')!.rotation.x).toBeCloseTo(walk * 2);
   lower.dispose();
 });
+
+it('cross-fades hide and captured poses back to idle without leaving posture offsets', async () => {
+  const { playerClips } = await import('./PlayerAnimations.js');
+  const root = new Object3D();
+  for (const name of ['leftLeg', 'rightLeg', 'leftArm', 'rightArm', 'rig']) {
+    const node = new Object3D();
+    node.name = name;
+    root.add(node);
+  }
+  const manager = new AnimationManager();
+  manager.addPlayer(root, playerClips());
+  const rig = root.getObjectByName('rig')!;
+  manager.transition(root, 'Hiding', 0);
+  manager.update(0.2);
+  expect(rig.position.y).toBeCloseTo(-0.6);
+  manager.transition(root, 'Captured');
+  manager.update(0.2);
+  expect(rig.rotation.x).toBeCloseTo(1.3);
+  manager.transition(root, 'Idle');
+  manager.update(0.2);
+  expect(rig.position.y).toBeCloseTo(0);
+  expect(rig.rotation.x).toBeCloseTo(0);
+  manager.dispose();
+});

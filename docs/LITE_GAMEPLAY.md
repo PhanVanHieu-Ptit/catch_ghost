@@ -39,6 +39,17 @@ nhả input. Bỏ từng món qua bag. Không có nút/luồng cấp đồ hoặ
 Pause/blur/tab ẩn dừng clock/input/audio; resume không catch-up thời gian dừng.
 Fixed 30 Hz, max 5 catch-up ticks; render dùng refs/interpolation, HUD 10 Hz.
 
+Rà soát controller 22/12/2026: HUD còn cập nhật ngay khi prompt/notice thay đổi;
+không phát snapshot theo render frame. Motor phân biệt Idle/Walking/Running,
+Interacting trong suốt pickup/extraction channel, Hiding khi nấp và Captured
+khi kết quả Dead. Hiding khóa di chuyển/nhảy và tự cúi; Captured khóa hành động.
+Đây là ánh xạ trạng thái của luật Lite hiện có, không thêm cơ chế bị bắt/cứu mới.
+Camera nội suy fixed tick, làm mượt tư thế, sphere sweep sau smoothing và giới
+hạn ngang theo footprint geometry tĩnh (trừ camera radius). Khi pause, blur,
+đổi viewport hoặc tab ẩn, joystick nhả cả intent và núm; ngón cũ không tự khôi
+phục di chuyển. Phím bị giữ sau menu cần nhả/bấm lại. Xem
+[controller contract](PLAYER_CONTROLLER.md).
+
 ## Bản đồ, vật cản, cửa và chỗ nấp
 
 Sàn 24 × 24 m: phòng vào phía nam, hai cửa qua vách chuẩn bị; vách giữa kho

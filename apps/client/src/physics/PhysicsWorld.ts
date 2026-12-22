@@ -51,12 +51,34 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
   private readonly snap: number;
   private readonly stepHeight: number;
   private readonly stepWidth: number;
+  private readonly cameraBounds: { minX: number; maxX: number; minZ: number; maxZ: number } | null;
   constructor(config: PrototypeDefinition) {
     this.tuning = config.objects;
     const tuning = config.controller;
     this.standingShape = new RAPIER.Capsule(config.playerHalfHeight, config.playerRadius);
     this.crouchingShape = new RAPIER.Capsule(tuning.crouchHalfHeight, config.playerRadius);
     this.cameraShape = new RAPIER.Ball(tuning.cameraRadius);
+    // The static map footprint comes from the same data as its colliders.
+    // Doors and movable cargo must never enlarge the camera's permitted area.
+    const architecture = config.entities.filter(
+      (entity) => entity.kind === 'solid' && !entity.cargo,
+    );
+    this.cameraBounds = architecture.length
+      ? {
+          minX:
+            Math.min(...architecture.map((e) => e.position[0] - e.size[0] / 2)) +
+            tuning.cameraRadius,
+          maxX:
+            Math.max(...architecture.map((e) => e.position[0] + e.size[0] / 2)) -
+            tuning.cameraRadius,
+          minZ:
+            Math.min(...architecture.map((e) => e.position[2] - e.size[2] / 2)) +
+            tuning.cameraRadius,
+          maxZ:
+            Math.max(...architecture.map((e) => e.position[2] + e.size[2] / 2)) -
+            tuning.cameraRadius,
+        }
+      : null;
     this.crouchOffset = config.playerHalfHeight - tuning.crouchHalfHeight;
     this.snap = tuning.groundSnap;
     this.stepHeight = tuning.stepHeight;
@@ -170,9 +192,12 @@ export class PhysicsWorld implements EnginePhysics, PhysicsPort {
     output: { x: number; y: number; z: number },
   ): void => {
     const direction = this.cameraDirection;
-    direction.x = desired.x - origin.x;
+    const bounds = this.cameraBounds;
+    const x = bounds ? Math.max(bounds.minX, Math.min(bounds.maxX, desired.x)) : desired.x;
+    const z = bounds ? Math.max(bounds.minZ, Math.min(bounds.maxZ, desired.z)) : desired.z;
+    direction.x = x - origin.x;
     direction.y = desired.y - origin.y;
-    direction.z = desired.z - origin.z;
+    direction.z = z - origin.z;
     const hit = this.world.castShape(
       origin,
       this.identity,

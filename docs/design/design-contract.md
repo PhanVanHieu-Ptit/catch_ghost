@@ -293,6 +293,18 @@ loại trừ; stamina theo simulation time, pause không hồi/drain. Tuning run
 và [schema](config/player-controller.schema.json). Nhảy và camera thứ ba là tùy
 chọn theo yêu cầu mới, không tạo yêu cầu platforming cho primary objectives.
 
+Rà soát 22/12/2026: activity bổ sung Hiding/Captured và interaction channel.
+Captured ưu tiên Hiding rồi Incapacitated và các state cũ; hai state mới chặn
+di chuyển ngang, jump/sprint và beginInteraction, vẫn chịu gravity. Hiding tự
+cúi; gameplay quản lý lệnh ra chỗ nấp. Lite ánh xạ hidden → Hiding, channel
+pickup/extraction → Interacting và kết quả Dead → Captured. Các lab cũ giữ
+Capturing/Incapacitated; không tạo death/capture mechanic hoặc authority mới.
+Camera giới hạn ngang theo AABB geometry tĩnh, trừ cameraRadius, trước sphere
+sweep; collider vẫn bảo vệ tường/góc ở trong footprint. Prompt/notice đổi phát
+snapshot ngay, HUD liên tục giữ cadence cấu hình. Joystick reset cả owner/núm
+khi blur/tab ẩn/resize/disable/unmount; keyboard repeat sau reset không tái kích
+hoạt input. Timestep và toàn bộ số tuning trong JSON/schema motor/Lite giữ nguyên.
+
 ## Contract tương tác/cargo M0 — 02/12/2026
 
 [Interaction System](../INTERACTION_SYSTEM.md) là nguồn contract runtime hiện tại.

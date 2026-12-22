@@ -1,5 +1,9 @@
 # Player Controller — sandbox solo M0
 
+**Rà soát 22/12/2026:** motor/input/camera được tái sử dụng trong Web Lite;
+thêm Hiding/Captured và đồng bộ interaction channel. Phần sandbox M0 dưới đây
+giữ phạm vi lịch sử; contract tích hợp mới ở cuối tài liệu.
+
 **Cập nhật 02/12/2026:** interaction/cargo vật lý đã được bổ sung; hiện trạng
 và giới hạn theo [Interaction System](INTERACTION_SYSTEM.md). Mô tả pickup
 xóa collider/cờ mang mẫu bên dưới là lịch sử M0 ban đầu.
@@ -126,3 +130,30 @@ rigid body. Activity carrying/twoHanded/loadKg lấy từ custody mỗi fixed ti
 thả/đặt/mất owner xóa tải ở tick kế. Motor drain theo load khi đi bộ mang đồ,
 đứng lại hồi sau delay. Mẫu không bị xóa khi nhặt; door/end vẫn raycast được
 qua vật đang giữ. Phần mô tả cờ mang mẫu ban đầu ở trên đã được thay thế.
+
+## Rà soát controller dùng chung — 22/12/2026
+
+- Tái dùng motor fixed 30 Hz, KCC Rapier, input và animation mixer; numeric
+  tuning của `prototype.json.controller`, `lite.default.json` và design baseline/
+  schema giữ nguyên. Walk/run và cường độ analog được normalize một lần ở motor.
+- Activity bổ sung `hiding`, `captured`, `interacting`. Ưu tiên Captured → Hiding
+  → Incapacitated → airborne → Interacting → các state cũ. Hide/Captured chặn
+  di chuyển ngang, jump/sprint, footsteps và `beginInteraction`; gravity vẫn chạy.
+  Hide tự cúi, gameplay sở hữu tương tác ra chỗ nấp; Captured không là Capturing.
+- Lite truyền channel pickup/extraction vào Interacting đến commit/cancel; hidden
+  vào Hiding; kết quả Dead vào Captured trước khi dừng session. Cửa tương tác
+  tức thời vẫn có Interacting trong tick thành công. Không thêm cơ chế bắt/cứu,
+  thay điều kiện reach/LOS hoặc thay balance tử vong hiện có.
+- Camera giữ nội suy ngang và exponential smoothing tư thế/arm; adapter lấy AABB
+  ngang từ geometry solid tĩnh, trừ cameraRadius, clamp đích trước sphere sweep.
+  Door/cargo di động không mở rộng footprint. Giới hạn này không thay collider
+  tường/góc, không là nav polygon cho bản đồ nhiều tầng.
+- Prompt và notice thay đổi phát snapshot ngay; vị trí/stamina/timer giữ cadence
+  HUD cấu hình, không phát application state theo render frame.
+- Blur/menu reset loại bỏ key repeat cũ, cần nhả/bấm mới. Joystick reset intent,
+  owner và núm khi blur/tab ẩn/resize/disable/unmount; không nhận move từ ngón cũ
+  sau resume. Knob dùng ref/style, không React state theo pointer move.
+- Regression dùng Rapier thật ở 15/30/60/144 FPS và frame không đều, kiểm sliding
+  tường; camera smoothing nhiều FPS; Vitest kiểm state/channel/captured/cadence.
+  Playwright kiểm WASD/arrows, menu/blur, touch nhiều pointer/cancel và reset
+  joystick sau resize/menu. Browser emulation chưa thay kiểm thử thiết bị thật.

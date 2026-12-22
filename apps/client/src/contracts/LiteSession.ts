@@ -13,6 +13,7 @@ import type { InputManager } from '../input/InputManager.js';
 import type { CameraClip } from '../rendering/CameraController.js';
 
 export interface LiteView extends LiteSnapshot {
+  readonly playerState: PlayerController['state'];
   readonly stamina: number;
   readonly position: string;
   readonly yaw: number;

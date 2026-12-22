@@ -133,6 +133,9 @@ export class LiteRun {
   get active(): boolean {
     return !this.disposed && ['Exploring', 'Extracting'].includes(this.phase);
   }
+  get interacting(): boolean {
+    return this.collecting !== null || this.phase === 'Extracting';
+  }
   get bag(): LiteLoot[] {
     return this.layout.loot.filter((i) => i.custody === 'bag');
   }

@@ -83,6 +83,8 @@ const vi = {
   playerCarrying: 'Đang mang mẫu',
   playerCapturing: 'Đang thu phục',
   playerIncapacitated: 'Mất khả năng hành động',
+  playerHiding: 'Đang ẩn nấp',
+  playerCaptured: 'Đã bị bắt',
 
   engineTitle: 'Buồng kiểm định 13',
   engineLaunch: 'Vào prototype 3D',
@@ -419,6 +421,8 @@ const en: Record<MessageKey, string> = {
   playerCarrying: 'Carrying sample',
   playerCapturing: 'Capturing',
   playerIncapacitated: 'Incapacitated',
+  playerHiding: 'Hiding',
+  playerCaptured: 'Captured',
 
   engineTitle: 'Test chamber 13',
   engineLaunch: 'Enter 3D prototype',

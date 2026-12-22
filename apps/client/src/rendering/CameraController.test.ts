@@ -38,3 +38,23 @@ it('smooths posture and steps, can disable bobbing, and clips after every camera
   expect(camera.rotation.y).toBeCloseTo(Math.PI / 2);
   expect(calls).toBeGreaterThan(120);
 });
+
+it('smooths to the same posture at 15/30/60/144 FPS and interpolates horizontal fixed ticks', () => {
+  const positions = [15, 30, 60, 144].map((fps) => {
+    const rig = new CameraController();
+    const camera = new PerspectiveCamera();
+    const entity = new EntityRegistry(prototypeDefinition.entities).require('player');
+    const motor = new PlayerController(prototypeDefinition.controller, 9.81);
+    const input = { moveX: 0, moveZ: 0, yaw: 0, pitch: 0, interact: false };
+    const clip: CameraClip = (_, desired, output) => {
+      output.copy(desired);
+    };
+    rig.update(camera, entity, input, 1, 0.65, motor, 1 / fps, false, false, clip);
+    entity.position.x = 1;
+    for (let i = 0; i < fps; i++)
+      rig.update(camera, entity, input, 0.5, 0.05, motor, 1 / fps, true, false, clip);
+    expect(camera.position.x).toBeCloseTo(0.5);
+    return camera.position.clone();
+  });
+  for (const p of positions) expect(p.distanceTo(positions[0]!)).toBeLessThan(1e-10);
+});

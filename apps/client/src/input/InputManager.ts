@@ -72,6 +72,8 @@ export class InputManager {
       const action = actions.find((action) => this.bindings[action].includes(event.code));
       if (!action) return;
       event.preventDefault();
+      // A held key may keep repeating after blur/menu reset. Require a new press.
+      if (event.repeat && !this.keys.has(event.code)) return;
       if (!event.repeat && !this.held(action)) this.press(action);
       this.keys.add(event.code);
     };
@@ -195,9 +197,11 @@ export class InputManager {
   joystick(id: number, x: number, z: number): void {
     if (!this.enabled || (this.joystickId !== null && this.joystickId !== id)) return;
     this.joystickId = id;
+    x = Number.isFinite(x) ? x : 0;
+    z = Number.isFinite(z) ? z : 0;
     const length = Math.max(1, Math.hypot(x, z));
-    this.joystickX = Number.isFinite(x) ? x / length : 0;
-    this.joystickZ = Number.isFinite(z) ? z / length : 0;
+    this.joystickX = x / length;
+    this.joystickZ = z / length;
   }
   touch(id: number, action: InputAction): void {
     if (!this.enabled) return;

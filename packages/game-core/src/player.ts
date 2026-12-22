@@ -10,6 +10,8 @@ export const playerStates = [
   'Interacting',
   'Carrying',
   'Capturing',
+  'Hiding',
+  'Captured',
   'Incapacitated',
 ] as const;
 export type PlayerState = (typeof playerStates)[number];
@@ -55,6 +57,9 @@ export interface PlayerActivity {
   twoHanded: boolean;
   loadKg: number;
   capturing: boolean;
+  interacting: boolean;
+  hiding: boolean;
+  captured: boolean;
   incapacitated: boolean;
   carryDrainPerKg: number;
 }
@@ -80,6 +85,9 @@ export class PlayerController {
     twoHanded: false,
     loadKg: 0,
     capturing: false,
+    interacting: false,
+    hiding: false,
+    captured: false,
     incapacitated: false,
     carryDrainPerKg: 0,
   };
@@ -100,10 +108,21 @@ export class PlayerController {
     this.activity.loadKg = Number.isFinite(this.activity.loadKg)
       ? Math.max(0, this.activity.loadKg)
       : this.config.hardLoad;
-    if (this.activity.incapacitated) this.interacting = false;
+    if (this.immobilized) {
+      this.interacting = false;
+      this.moving = false;
+      this.running = false;
+      this.footstep = false;
+      this.movement.x = 0;
+      this.movement.z = 0;
+    }
+    this.selectState();
+  }
+  private get immobilized(): boolean {
+    return this.activity.incapacitated || this.activity.captured || this.activity.hiding;
   }
   beginInteraction(): boolean {
-    if (this.activity.incapacitated || this.activity.capturing || !this.grounded) return false;
+    if (this.immobilized || this.activity.capturing || !this.grounded) return false;
     this.interacting = true;
     this.state = 'Interacting';
     return true;
@@ -114,10 +133,13 @@ export class PlayerController {
     this.footstep = false;
     this.interacting = false;
     this.grounded = ground.grounded;
-    this.crouched = ground.setCrouched(Boolean(input.crouch) && !this.activity.incapacitated);
+    this.crouched = ground.setCrouched(
+      this.activity.hiding ||
+        (Boolean(input.crouch) && !this.activity.incapacitated && !this.activity.captured),
+    );
     let x = axis(input.moveX),
       z = axis(input.moveZ);
-    if (this.activity.incapacitated) {
+    if (this.immobilized) {
       x = 0;
       z = 0;
     }
@@ -130,7 +152,7 @@ export class PlayerController {
       this.grounded &&
       !this.crouched &&
       !this.activity.capturing &&
-      !this.activity.incapacitated &&
+      !this.immobilized &&
       !this.activity.twoHanded &&
       this.activity.loadKg <= this.config.softLoad &&
       !this.exhausted &&
@@ -172,7 +194,7 @@ export class PlayerController {
       this.activity.carrying &&
       this.moving &&
       this.grounded &&
-      !this.activity.incapacitated &&
+      !this.immobilized &&
       this.activity.carryDrainPerKg > 0
     ) {
       this.stamina = Math.max(
@@ -189,7 +211,7 @@ export class PlayerController {
       input.jump &&
       this.grounded &&
       !this.crouched &&
-      !this.activity.incapacitated &&
+      !this.immobilized &&
       !this.activity.capturing &&
       !this.activity.twoHanded
     ) {
@@ -210,8 +232,9 @@ export class PlayerController {
     this.grounded = ground.grounded;
     if ((this.grounded && this.verticalSpeed < 0) || (ground.ceiling && this.verticalSpeed > 0))
       this.verticalSpeed = 0;
-    this.moving = actualDistance > 0.0001;
-    if (this.grounded && this.moving && !this.activity.incapacitated) {
+    this.moving = !this.immobilized && actualDistance > 0.0001;
+    if (!this.moving) this.running = false;
+    if (this.grounded && this.moving) {
       this.distance += actualDistance;
       if (this.distance - this.lastStepDistance >= this.config.stride) {
         this.lastStepDistance = this.distance;
@@ -221,24 +244,28 @@ export class PlayerController {
     this.selectState();
   }
   private selectState(): void {
-    this.state = this.activity.incapacitated
-      ? 'Incapacitated'
-      : !this.grounded
-        ? this.verticalSpeed > 0
-          ? 'Jumping'
-          : 'Falling'
-        : this.interacting
-          ? 'Interacting'
-          : this.activity.capturing
-            ? 'Capturing'
-            : this.activity.carrying
-              ? 'Carrying'
-              : this.crouched
-                ? 'Crouching'
-                : this.moving
-                  ? this.running
-                    ? 'Running'
-                    : 'Walking'
-                  : 'Idle';
+    this.state = this.activity.captured
+      ? 'Captured'
+      : this.activity.hiding
+        ? 'Hiding'
+        : this.activity.incapacitated
+          ? 'Incapacitated'
+          : !this.grounded
+            ? this.verticalSpeed > 0
+              ? 'Jumping'
+              : 'Falling'
+            : this.interacting || this.activity.interacting
+              ? 'Interacting'
+              : this.activity.capturing
+                ? 'Capturing'
+                : this.activity.carrying
+                  ? 'Carrying'
+                  : this.crouched
+                    ? 'Crouching'
+                    : this.moving
+                      ? this.running
+                        ? 'Running'
+                        : 'Walking'
+                      : 'Idle';
   }
 }
