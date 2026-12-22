@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function launch(page: Page) {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
@@ -79,7 +79,7 @@ test('renders a real scene, completes the route, pauses and starts a clean sessi
 
 test('reports an asset failure and retries without retaining an old world', async ({ page }) => {
   await page.route('**/assets/station-grid.svg', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Không thể mở cảnh 3D');

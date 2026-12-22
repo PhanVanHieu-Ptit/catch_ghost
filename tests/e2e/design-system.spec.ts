@@ -7,7 +7,7 @@ async function openHud(page: Page) {
 test('character choices and mission briefing remain available alongside the separate HUD preview', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByRole('button', { name: 'Nhân sự', exact: true }).click();
   await page.getByRole('button', { name: /Kỹ thuật viên/ }).click();
   await page.getByRole('button', { name: 'Hồ sơ nhiệm vụ', exact: true }).click();
@@ -32,7 +32,7 @@ test('character choices and mission briefing remain available alongside the sepa
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('DẠ HÀNH.');
 });
 test('dialog traps focus, closes with Escape and restores its trigger', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   const trigger = page.getByRole('button', { name: 'Sổ tay bàn trực', exact: true });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Sổ tay bàn trực' });
@@ -46,7 +46,7 @@ test('dialog traps focus, closes with Escape and restores its trigger', async ({
   await expect(trigger).toBeFocused();
 });
 test('persists accessible preferences and supports tab keyboard selection', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByRole('button', { name: 'Cài đặt', exact: true }).click();
   await page.getByRole('switch', { name: /Giảm chuyển động/ }).check();
   await page.getByRole('switch', { name: /Tương phản cao/ }).check();
@@ -71,7 +71,7 @@ test('persists accessible preferences and supports tab keyboard selection', asyn
 test('HUD captions and overlays respond to settings without resetting selection', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await openHud(page);
   await page.getByRole('button', { name: 'Bộ phát cộng hưởng', exact: true }).click();
   await page.getByRole('button', { name: 'Tạm dừng', exact: true }).click();
@@ -86,7 +86,7 @@ test('HUD captions and overlays respond to settings without resetting selection'
 test('inventory has an honest empty state and reports distinguish all three outcomes', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByRole('button', { name: 'Trang thiết bị', exact: true }).click();
   await page.getByRole('tab', { name: 'Cổ vật', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Chưa có cổ vật trong túi' })).toBeVisible();
@@ -102,7 +102,7 @@ test('reduced motion disables indeterminate animation and never invents a percen
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByRole('button', { name: 'Màn hình tải', exact: true }).click();
   const progress = page.getByRole('progressbar');
   await expect(progress).not.toHaveAttribute('aria-valuenow');
@@ -132,7 +132,7 @@ test('standard controller can navigate, confirm and cancel without repeating hel
       },
     });
   });
-  await page.goto('/');
+  await page.goto('/#station');
   const trigger = page.getByRole('button', { name: 'Sổ tay bàn trực', exact: true });
   await trigger.focus();
   const press = async (index: number, pressed: boolean) => {
@@ -192,7 +192,7 @@ for (const viewport of [
 ]) {
   test(`responsive menu and screens at ${viewport.width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/#station');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.screenshot({
       path: testInfo.outputPath(`menu-${viewport.width}.png`),
@@ -229,7 +229,7 @@ test.describe('touch interaction', () => {
   test('prepares a shift, changes equipment and dismisses overlays using taps', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/#station');
     await page.getByRole('button', { name: 'Nhân sự', exact: true }).tap();
     await page.getByRole('button', { name: /Người vận chuyển/ }).tap();
     await page.getByRole('button', { name: 'Trang thiết bị', exact: true }).tap();
@@ -251,7 +251,7 @@ test('recovers a failed HUD chunk by reloading, without inventing loading progre
   page,
 }) => {
   await page.route('**/assets/HudScreen-*.js', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByRole('button', { name: 'Màn hình tải', exact: true }).click();
   await page.getByRole('button', { name: 'Mở bản mẫu HUD', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Không tải được giao diện');

@@ -14,6 +14,12 @@ server. Menu/Lite chia sẻ lựa chọn mute; pause/visibility không bật l�
 Profile riêng tại `/#lite`: [đặc tả](../LITE_GAMEPLAY.md), tuning/schema
 `config/lite.*`, nguồn `packages/content/src/lite.default.json`.
 
+Presentation 22/12/2026: `/` và `/#lite` mở chuẩn bị thám hiểm, `/#station` mở
+bàn trực. Deep link khác giữ nguyên. Scene chuẩn bị tĩnh không sở hữu simulation; surface
+dressing/đèn cầm tay không thêm collider hoặc thay LOS. HUD mục tiêu lấy túi
+thật; đạt quota chỉ đổi hướng dẫn, không phát thưởng. LITE-10 kiểm VI/EN,
+kit và giao diện hẹp; luật/version/tuning phía dưới không đổi.
+
 - Một LiteRun sở hữu HP, clock, custody, extraction và result. Không ghép hai
   terminal của Prototype/Mission/Artifact Lab; không cấp progression online.
 - Runtime ID cổ vật/quái phải có trong catalog nội bộ. Seed + version tái tạo

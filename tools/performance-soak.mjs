@@ -27,7 +27,7 @@ const samples = [];
 let failure = null;
 let failureScreen = null;
 try {
-  await page.goto(`${args.url ?? 'http://127.0.0.1:4173'}/?perf`);
+  await page.goto(`${args.url ?? 'http://127.0.0.1:4173'}/?perf#station`);
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   for (let round = 0; round <= rounds; round++) {
     await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();

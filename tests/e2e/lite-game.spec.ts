@@ -64,11 +64,30 @@ async function go(page: Page, x: number, z: number) {
     async () => Math.hypot((await axis(page, 0)) - x, (await axis(page, 2)) - z) < 0.35,
   );
 }
+test('opens directly into the expedition and can visit the station and return through browser history', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bắt đầu lượt', exact: true })).toBeEnabled();
+  await page.getByRole('button', { name: 'Về bàn trực', exact: true }).click();
+  await expect(page).toHaveURL(/#station$/);
+  await expect(page.getByRole('button', { name: 'Vào ca trực', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Vào ca trực', exact: true }).click();
+  await expect(page).toHaveURL(/#lite$/);
+  await expect(page.getByRole('heading', { name: 'Chuẩn bị ca trực', exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/#station$/);
+  await expect(page.getByRole('button', { name: 'Vào ca trực', exact: true })).toBeVisible();
+});
 test('explores through a real doorway, recovers a quota in the north archive and extracts Success', async ({
   page,
 }, testInfo) => {
   test.setTimeout(120000);
   await start(page);
+  await expect(page.getByRole('region', { name: 'Mục tiêu ca trực' })).toContainText(
+    'Khám phá kho · tìm cổ vật phát sáng',
+  );
   await go(page, 5, 3);
   await go(page, 5, -1.6);
   await go(page, 7, -1.6);
@@ -81,6 +100,12 @@ test('explores through a real doorway, recovers a quota in the north archive and
   await expect(page.getByRole('button', { name: 'Thu thập', exact: true })).toBeEnabled();
   await page.keyboard.press('e');
   await expect(page.getByTestId('lite-value')).toHaveText('80 / 70');
+  await expect(page.getByRole('region', { name: 'Mục tiêu ca trực' })).toContainText(
+    'Đã đủ mục tiêu · quay về cửa vào',
+  );
+  await expect(
+    page.getByRole('progressbar', { name: 'Cổ vật / mục tiêu', exact: true }),
+  ).toHaveAttribute('value', '70');
   await page.screenshot({ path: testInfo.outputPath('lite-north-recovery.png') });
   await go(page, 5, -1.6);
   await go(page, 5, 3);
@@ -90,6 +115,58 @@ test('explores through a real doorway, recovers a quota in the north archive and
     timeout: 15000,
   });
   await expect(page.getByTestId('lite-result-value')).toHaveText('80 / 70');
+});
+
+test('prepares a quiet expedition in English and carries the selected kit into the live HUD', async ({
+  page,
+}, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/#lite');
+  await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
+  await page.getByRole('radio', { name: /Quiet soles/ }).check();
+  await page.getByRole('textbox', { name: 'Shift code', exact: true }).fill('   ');
+  await expect(page.getByRole('button', { name: 'Start run', exact: true })).toBeDisabled();
+  await page.getByRole('textbox', { name: 'Shift code', exact: true }).fill('expedition-13');
+  await page.getByRole('button', { name: 'Start run', exact: true }).click();
+  await expect(page.getByTestId('lite-run')).toHaveAttribute('data-session-state', 'PLAYING');
+  await expect(page.getByRole('region', { name: 'SHIFT OBJECTIVE', exact: true })).toContainText(
+    'Explore the archive',
+  );
+  await expect(
+    page.getByRole('complementary', { name: 'Artifact bag', exact: true }),
+  ).toContainText('0/3 · 0.0/5 kg');
+  await expect(page.getByTestId('lite-value')).toHaveText('0 / 70');
+  await page.screenshot({ path: testInfo.outputPath('archive-english-quiet-kit.png') });
+  await page.getByRole('button', { name: 'End this run', exact: true }).click();
+  await page.getByRole('button', { name: 'Abandon shift', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Shift abandoned', exact: true })).toBeVisible();
+  await expect(page.locator('canvas')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('keeps the expedition lobby usable on a narrow viewport in both languages', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#lite');
+  for (const locale of ['vi', 'en']) {
+    await page.locator('.lite-lobby-top select').selectOption(locale);
+    const launch = page.getByRole('button', {
+      name: locale === 'vi' ? 'Bắt đầu lượt' : 'Start run',
+      exact: true,
+    });
+    await launch.scrollIntoViewIfNeeded();
+    await expect(launch).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    const box = (await launch.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+  }
+  await page.screenshot({ path: testInfo.outputPath('archive-lobby-mobile.png'), fullPage: true });
 });
 test('prepares, walks to real loot, withdraws with it and starts a clean replay', async ({
   page,
@@ -124,6 +201,10 @@ test('pauses, resumes, confirms abandonment and recovers from WebGL loss', async
   await start(page);
   await page.getByRole('button', { name: 'Bật âm thanh', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Tắt âm thanh', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Tắt âm thanh', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await expect(page.locator('canvas')).toBeFocused();
   await page.getByRole('button', { name: 'Tạm dừng / Thiết lập', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Ca trực đã tạm dừng' })).toBeVisible();

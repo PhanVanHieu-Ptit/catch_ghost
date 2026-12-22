@@ -7,7 +7,7 @@ test('changing every graphics preset preserves the live physics world and player
   await page.addInitScript(() =>
     localStorage.setItem('dh.interface.preferences.v1', JSON.stringify({ quality: 'low' })),
   );
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible();
@@ -71,7 +71,7 @@ test('prototype diagnostics retain draw counts when the audit resets renderer co
   await page.addInitScript(() =>
     localStorage.setItem('dh.interface.preferences.v1', JSON.stringify({ quality: 'low' })),
   );
-  await page.goto('/?perf');
+  await page.goto('/?perf#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
   await expect(page.locator('canvas')).toBeVisible();
@@ -96,7 +96,7 @@ test('low preset remains playable under 4x CPU throttling and live viewport resi
         JSON.stringify({ quality: 'low', reducedMotion: true }),
       ),
     );
-    await page.goto('/');
+    await page.goto('/#station');
     await page.getByText('Phòng thử nghiệm', { exact: true }).click();
     await page.getByRole('button', { name: 'Vào prototype 3D', exact: true }).click();
     await expect(page.locator('canvas')).toBeVisible();

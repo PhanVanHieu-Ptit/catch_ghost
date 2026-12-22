@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 async function openConnection(page: Page) {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByRole('button', { name: 'Cài đặt', exact: true }).click();
   await page.getByRole('tab', { name: 'Kết nối', exact: true }).click();
 }

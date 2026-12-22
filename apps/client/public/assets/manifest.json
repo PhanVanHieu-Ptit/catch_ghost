@@ -53,13 +53,13 @@
         "apps/client/src/rendering/PlayerAnimations.ts"
       ],
       "kind": "procedural-avatar-animation-and-audio",
-      "title": "Station controller blockout avatar, ten state poses and synthesized footstep",
+      "title": "Station controller blockout avatar, twelve state poses and synthesized footstep",
       "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
       "source": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
       "license": "Project-internal original work; no separate open-source license assigned",
       "licenseEvidence": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
       "attribution": "",
-      "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. No imported character, motion capture or recording.",
+      "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. On 2026-12-22, added Hiding/Captured poses using the existing internal rig and tracks, with captured facial expression and hide posture integration. No imported character, motion capture or recording.",
       "createdOrAcquiredOn": "2026-12-01",
       "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses.",
       "status": "prototype-in-use"
@@ -516,7 +516,9 @@
         "apps/client/src/rendering/LiteScene.tsx",
         "apps/client/src/app/LiteGame.tsx",
         "apps/client/src/app/lite.css",
-        "apps/client/src/i18n/lite.ts"
+        "apps/client/src/i18n/lite.ts",
+        "apps/client/src/rendering/ArchiveEnvironment.tsx",
+        "apps/client/src/rendering/ArchivePreview.tsx"
       ],
       "kind": "original-procedural-map-interface-and-text",
       "title": "Rain Archive Web Lite blockout, seeded placement, preparation, field HUD and results",
@@ -525,9 +527,9 @@
       "license": "Project-internal original work; no separate open-source license assigned",
       "licenseEvidence": "docs/ORIGINALITY.md#web-lite--dh-des-lite-001",
       "attribution": "",
-      "modifications": "Original archive boxes, two-loop layout, cover, hiding markers, low-cost primitives, VI/EN copy and interface authored directly; reuses documented internal spirits, artifact identities, audio and design tokens.",
+      "modifications": "Original archive boxes, two-loop layout, cover, hiding markers, low-cost primitives, VI/EN copy and interface authored directly; reuses documented internal spirits, artifact identities, audio and design tokens. 2026-12-22: original instanced archive surface dressing, locally generated bilingual signs, field torch and glove geometry, static archive preparation view reusing the internal maintenance rig, live objective tracker and carried-item slots; unified Da Hanh title and expedition interface.",
       "createdOrAcquiredOn": "2026-12-17",
-      "provenanceNotes": "No imported Tomb Busters or other game code, map, models, textures, sounds, icons or identifying presentation. Technical solo blockout for playtesting, not approved final art or canon.",
+      "provenanceNotes": "No imported Tomb Busters or other game code, map, models, textures, sounds, icons or identifying presentation. Technical solo blockout for playtesting, not approved final art or canon. Genre-level reference reviewed from the Garena Tomb Busters store listing; no screenshots, fonts, UI layout, characters, map geometry, recordings or other protected assets copied. New canvas lettering uses local system fonts.",
       "status": "prototype-in-use"
     }
   ]

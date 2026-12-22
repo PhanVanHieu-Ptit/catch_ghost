@@ -1,7 +1,9 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
-**Tiểu Đội Gọi Ma — Web Lite:** mở `/#lite` hoặc chọn **Chơi Web Lite** trên
-bàn trực. Lượt solo có chuẩn bị kit/seed, khám phá kho 3D, ba loại cổ vật/túi
+**Dạ Hành — bản chơi thử solo:** mở `/` hoặc `/#lite` để vào màn chuẩn bị
+thám hiểm với kho 3D. Chọn **Về bàn trực** (`/#station`) để truy cập các hệ
+thống/công cụ cũ; nút **Vào ca trực** quay lại lượt solo. Lượt chơi có kit/seed,
+khám phá kho 3D, ba loại cổ vật/túi
 giới hạn, một linh thể có LOS/tiếng động/đòn báo trước, cover/hiding và rút lui
 về kết quả/replay. [Thiết kế, module và giới hạn](docs/LITE_GAMEPLAY.md).
 Đây là profile solo độc lập, chưa cấp tiến trình online hoặc chứng nhận mobile.
@@ -144,6 +146,10 @@ pnpm dev
 
 - Client: <http://localhost:5173>.
 - Health server: <http://localhost:2567/health>.
+- Giữ terminal chạy `pnpm dev` mở trong lúc chơi. Nếu báo `Port 5173 is already
+in use`, kiểm tra phiên dev đã mở: dùng link của phiên đó hoặc Ctrl+C tại
+  terminal cũ rồi chạy lại. Một Vite chạy riêng cũng chiếm cùng cổng và khiến
+  lệnh dev toàn workspace thoát; không cần cài lại dependencies cho lỗi này.
 - Build runtime trước, sau đó chạy TypeScript watch, Vite HMR và Node watch.
   Dependency ở `packages/*` được build theo project references; Node theo dõi
   output JavaScript đã import. Dừng cả ba tiến trình bằng Ctrl+C.

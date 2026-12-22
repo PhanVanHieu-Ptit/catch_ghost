@@ -9,6 +9,7 @@ import { SpiritModel } from './visual/SpiritModel';
 import { StaticInstances } from './visual/StaticInstances';
 import { VisualContext, useVisuals } from './visual/VisualContext';
 import { qualityPresets } from '../config/visual';
+import { ArchiveEnvironment, FieldTorch, type ArchiveLabels } from './ArchiveEnvironment';
 
 interface Props extends LiteSceneState {
   onFrame(delta: number): number;
@@ -17,6 +18,7 @@ interface Props extends LiteSceneState {
   paused: boolean;
   fieldOfView: number;
   label: string;
+  signs: ArchiveLabels;
 }
 function World(props: Props) {
   const { gl } = useThree();
@@ -115,6 +117,9 @@ function World(props: Props) {
           color="#fff1cf"
         />
         <group ref={lampTarget} position={[0, 0, -10]} />
+        <group visible={!props.run.hidden}>
+          <FieldTorch />
+        </group>
       </group>
       {clusters.map(([color, transforms]) => (
         <StaticInstances key={color} transforms={transforms}>
@@ -122,6 +127,7 @@ function World(props: Props) {
           <meshStandardMaterial color={color} roughness={1} flatShading />
         </StaticInstances>
       ))}
+      <ArchiveEnvironment geometry={props.fixtures.geometry} labels={props.signs} />
       {[...props.registry.entities.values()]
         .filter((e) => e.definition.kind === 'door')
         .map((e) => (
@@ -136,6 +142,16 @@ function World(props: Props) {
           >
             <boxGeometry />
             <meshStandardMaterial color={e.definition.color} roughness={0.9} />
+            <mesh position={[0, 0, 0.515]}>
+              <boxGeometry args={[0.83, 0.87, 0.025]} />
+              <meshStandardMaterial color="#475753" roughness={0.85} />
+            </mesh>
+            {[-0.3, -0.15, 0, 0.15, 0.3].map((y) => (
+              <mesh key={y} position={[0, y, 0.54]}>
+                <boxGeometry args={[0.68, 0.012, 0.025]} />
+                <meshStandardMaterial color="#9c916d" />
+              </mesh>
+            ))}
           </mesh>
         ))}
       {props.run.layout.loot.map((item) => (
@@ -160,6 +176,22 @@ function World(props: Props) {
             emissiveIntensity={0.18}
             flatShading
           />
+          {item.behavior === 'rattle' ? (
+            <mesh position={[0, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.09, 0.023, 5, 8]} />
+              <meshStandardMaterial color="#7b6041" />
+            </mesh>
+          ) : item.behavior === 'glow' ? (
+            <mesh position={[0, 0.1, 0.056]}>
+              <boxGeometry args={[0.25, 0.025, 0.012]} />
+              <meshStandardMaterial color="#283f43" />
+            </mesh>
+          ) : (
+            <mesh position={[0.26, 0, 0]}>
+              <torusGeometry args={[0.12, 0.04, 4, 8]} />
+              <meshStandardMaterial color={item.color} />
+            </mesh>
+          )}
         </mesh>
       ))}
       {props.fixtures.hiding.map((h) => (

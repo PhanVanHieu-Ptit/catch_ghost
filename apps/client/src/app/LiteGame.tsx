@@ -8,7 +8,7 @@ import {
   type PropsWithChildren,
 } from 'react';
 import { useStore } from 'zustand';
-import { GameButton, GameModal } from '@da-hanh/ui';
+import { GameButton, GameModal, Icon } from '@da-hanh/ui';
 import { liteConfig } from '@da-hanh/content';
 import type { LiteKit } from '@da-hanh/shared';
 import { LiteSession } from '../runtime/LiteSession';
@@ -22,6 +22,7 @@ import type { InputAction } from '../input/InputManager';
 import './lite.css';
 
 const LiteScene = lazy(() => import('../rendering/LiteScene'));
+const ArchivePreview = lazy(() => import('../rendering/ArchivePreview'));
 class CanvasBoundary extends Component<
   PropsWithChildren<{ onFailure(): void }>,
   { failed: boolean }
@@ -150,7 +151,14 @@ function LiveRun({
   if (snapshot.result) {
     const result = snapshot.result;
     return (
-      <main className="lite-shell lite-results" aria-labelledby="lite-result-title">
+      <main
+        className="lite-shell lite-results"
+        data-outcome={result.outcome}
+        aria-labelledby="lite-result-title"
+      >
+        <div className="lite-result-emblem" aria-hidden="true">
+          {['Success', 'Withdrawn'].includes(result.outcome) ? '✓' : '×'}
+        </div>
         <p className="dh-eyebrow">{t('results')}</p>
         <h1 id="lite-result-title">{t(result.outcome)}</h1>
         <p>
@@ -197,6 +205,15 @@ function LiveRun({
   }
   const prompt = snapshot.prompt;
   const interactLabel = prompt ? t(prompt.disabled ?? prompt.action) : t('noTarget');
+  const keyLabel = (action: InputAction) =>
+    (bindings[action][0] ?? '—')
+      .replace(/^(Key|Digit)/, '')
+      .replace(/^(Shift|Control|Alt)(Left|Right)$/, '$1')
+      .replace('Control', 'Ctrl');
+  const keyboardHelp = t('keyboardHelp')
+    .replace('{move}', (['forward', 'left', 'back', 'right'] as const).map(keyLabel).join(''))
+    .replace('{sprint}', keyLabel('sprint'))
+    .replace('{crouch}', keyLabel('crouch'));
   return (
     <main
       className="lite-play"
@@ -207,6 +224,7 @@ function LiveRun({
       data-position={snapshot.position}
       data-yaw={snapshot.yaw}
       data-pitch={snapshot.pitch}
+      data-threat={snapshot.enemy}
       aria-label={t('title')}
     >
       <div className="lite-viewport">
@@ -226,27 +244,49 @@ function LiveRun({
               paused={paused}
               fieldOfView={fov}
               label={t('view')}
+              signs={{
+                archive: t('archiveSign'),
+                west: t('westSign'),
+                east: t('eastSign'),
+                exit: t('exitSign'),
+              }}
             />
           </Suspense>
         </CanvasBoundary>
       </div>
       <header className="lite-top">
         <div>
-          <span className="dh-eyebrow">{t('subtitle')}</span>
-          <strong>{session.seed}</strong>
+          <span className="dh-eyebrow">{t('stationLabel')}</span>
+          <strong>{t('location')}</strong>
+        </div>
+        <div className="lite-clock">
+          <span>{t('time')}</span>
+          <strong data-testid="lite-timer">{clock(snapshot.remaining)}</strong>
         </div>
         <div className="dh-actions">
           <button
             type="button"
+            aria-pressed={session.audioRunning}
+            title={t(session.audioRunning ? 'muteAudio' : 'enableAudio')}
             onClick={() => {
               session.toggleAudio();
               session.input.focus();
             }}
           >
-            {t(session.audioRunning ? 'muteAudio' : 'enableAudio')}
+            <span className="lite-button-label">
+              {t(session.audioRunning ? 'muteAudio' : 'enableAudio')}
+            </span>
+            <span className="lite-button-icon">
+              <Icon name="sound" />
+            </span>
           </button>
           <button type="button" onClick={() => setPaused(true)}>
-            {t('pause')} / {t('settings')}
+            <span className="lite-button-label">
+              {t('pause')} / {t('settings')}
+            </span>
+            <span className="lite-button-icon">
+              <Icon name="pause" />
+            </span>
           </button>
           <button
             type="button"
@@ -255,10 +295,33 @@ function LiveRun({
               setLeaving(true);
             }}
           >
-            {t('leave')}
+            <span className="lite-button-label">{t('leave')}</span>
+            <span className="lite-button-icon">
+              <Icon name="close" />
+            </span>
           </button>
         </div>
       </header>
+      <section
+        className={`lite-objective ${snapshot.value >= session.config.quota ? 'is-complete' : ''}`}
+        aria-label={t('contract')}
+      >
+        <span className="dh-eyebrow">{t('contract')}</span>
+        <strong>
+          {t(snapshot.value >= session.config.quota ? 'objectiveReady' : 'objectiveExplore')}
+        </strong>
+        <progress
+          aria-label={t('quota')}
+          max={session.config.quota}
+          value={Math.min(snapshot.value, session.config.quota)}
+        />
+        <span>
+          {t('secured')}{' '}
+          <b data-testid="lite-value">
+            {snapshot.value} / {session.config.quota}
+          </b>
+        </span>
+      </section>
       <section className="lite-vitals" aria-label={t('health')}>
         <label>
           {t('health')} <meter min={0} max={session.config.health} value={snapshot.health} />
@@ -271,15 +334,6 @@ function LiveRun({
           {t('battery')} <meter min={0} max={100} value={snapshot.battery} />
           <output>{Math.ceil(snapshot.battery)}%</output>
         </label>
-        <div>
-          {t('quota')}{' '}
-          <strong data-testid="lite-value">
-            {snapshot.value} / {session.config.quota}
-          </strong>
-        </div>
-        <div>
-          {t('time')} <strong data-testid="lite-timer">{clock(snapshot.remaining)}</strong>
-        </div>
       </section>
       <p
         className={`lite-threat ${['Alert', 'Chase', 'Interact'].includes(snapshot.enemy) ? 'lite-danger' : ''}`}
@@ -364,6 +418,22 @@ function LiveRun({
           <p>{t('bagHelp')}</p>
         </details>
       </aside>
+      <ol className="lite-loadout" aria-hidden="true">
+        {Array.from({ length: session.config.kits[session.kit].slots }, (_, index) => {
+          const item = snapshot.bag[index];
+          return (
+            <li key={index} className={item ? 'is-occupied' : ''}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {item ? (
+                <strong>{liteArtifactName(locale, item.definitionId)}</strong>
+              ) : (
+                <small>—</small>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <p className="lite-keyboard-hint">{keyboardHelp}</p>
       <footer className="lite-controls">
         <div className="lite-move">
           <VirtualJoystick
@@ -545,10 +615,49 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
   }, [failed, loaded]);
   if (!playing)
     return (
-      <main className="lite-shell" aria-labelledby="lite-title">
-        <p className="dh-eyebrow">{t('subtitle')}</p>
-        <h1 id="lite-title">{t('title')}</h1>
-        <p>{t('scope')}</p>
+      <main className="lite-lobby" aria-labelledby="lite-title">
+        <div className="lite-lobby-scene" aria-hidden="true">
+          <CanvasBoundary onFailure={() => undefined}>
+            <Suspense fallback={null}>
+              <ArchivePreview
+                labels={{
+                  archive: t('archiveSign'),
+                  west: t('westSign'),
+                  east: t('eastSign'),
+                  exit: t('exitSign'),
+                }}
+              />
+            </Suspense>
+          </CanvasBoundary>
+        </div>
+        <header className="lite-lobby-top">
+          <span className="lite-station-seal" aria-hidden="true">
+            13
+          </span>
+          <span className="dh-eyebrow">{t('stationLabel')}</span>
+          <label>
+            <span className="sr-only">{t('language')}</span>
+            <select
+              value={locale}
+              onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'vi')}
+            >
+              <option value="vi">VI</option>
+              <option value="en">EN</option>
+            </select>
+          </label>
+        </header>
+        <section className="lite-lobby-brand">
+          <p className="dh-eyebrow">{t('tagline')}</p>
+          <h1 id="lite-title">{t('title')}</h1>
+          <p className="lite-lobby-tagline">{t('atmosphere')}</p>
+          <div className="lite-location-stamp">
+            <span>01</span>
+            <div>
+              <small>{t('expedition')}</small>
+              <strong>{t('location')}</strong>
+            </div>
+          </div>
+        </section>
         <form
           className="lite-preparation"
           onSubmit={(event) => {
@@ -558,26 +667,27 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
             setPlaying(true);
           }}
         >
+          <p className="dh-eyebrow">{t('missionType')}</p>
           <h2>{t('prepare')}</h2>
-          <p>{t('brief')}</p>
-          <div className="lite-seed">
-            <label>
-              {t('seed')}
-              <input
-                value={seed}
-                maxLength={64}
-                required
-                onChange={(event) => setSeed(event.target.value)}
-              />
-            </label>
-            <GameButton type="button" onClick={() => setSeed(crypto.randomUUID().slice(0, 8))}>
-              {t('random')}
-            </GameButton>
+          <p className="lite-mission-hook">{t('objective')}</p>
+          <div className="lite-mission-meta">
+            <span>{t('solo')}</span>
+            <span>{t('duration')}</span>
           </div>
+          <ol className="lite-mission-steps">
+            <li>
+              <span>01</span>
+              {t('objectiveCollect')}
+            </li>
+            <li>
+              <span>02</span>
+              {t('objectiveReturn')}
+            </li>
+          </ol>
           <fieldset>
             <legend>{t('kit')}</legend>
             {(['carrier', 'quiet'] as const).map((id) => (
-              <label className="lite-kit" key={id}>
+              <label className={`lite-kit ${kit === id ? 'is-selected' : ''}`} key={id}>
                 <input
                   type="radio"
                   name="lite-kit"
@@ -593,31 +703,48 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
               </label>
             ))}
           </fieldset>
-          <div className="lite-brief">
+          <div className="lite-seed">
+            <label>
+              {t('seed')}
+              <input
+                value={seed}
+                maxLength={64}
+                required
+                onChange={(event) => setSeed(event.target.value)}
+              />
+            </label>
+            <GameButton type="button" onClick={() => setSeed(crypto.randomUUID().slice(0, 8))}>
+              {t('random')}
+            </GameButton>
+          </div>
+          <details className="lite-field-guide">
+            <summary>{t('details')}</summary>
+            <p>{t('brief')}</p>
             <p>{t('exploreHelp')}</p>
             <p>{t('hideHelp')}</p>
             <p>{t('controls')}</p>
             <p>{t('bagHelp')}</p>
-          </div>
-          <label>
-            {t('language')}
-            <select
-              value={locale}
-              onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'vi')}
-            >
-              <option value="vi">Tiếng Việt</option>
-              <option value="en">English</option>
-            </select>
-          </label>
-          <div className="dh-actions">
-            <GameButton type="submit" variant="primary" disabled={!seed.trim()}>
-              {t('start')}
-            </GameButton>
-            <GameButton type="button" onClick={onExit}>
-              {t('station')}
-            </GameButton>
-          </div>
+          </details>
+          <GameButton
+            className="lite-launch"
+            type="submit"
+            variant="primary"
+            disabled={!seed.trim()}
+          >
+            {t('start')} <span aria-hidden="true">↗</span>
+          </GameButton>
+          <GameButton className="lite-back" type="button" onClick={onExit}>
+            {t('station')}
+          </GameButton>
+          <small className="lite-prototype-note">{t('scope')}</small>
         </form>
+        <footer className="lite-lobby-bottom">
+          <div>
+            <span className="dh-eyebrow">{t('fieldNotes')}</span>
+            <p>{t('fieldTip')}</p>
+          </div>
+          <span>{t('prototype')}</span>
+        </footer>
       </main>
     );
   if (failed)
