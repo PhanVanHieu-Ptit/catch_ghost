@@ -53,13 +53,13 @@
         "apps/client/src/rendering/PlayerAnimations.ts"
       ],
       "kind": "procedural-avatar-animation-and-audio",
-      "title": "Station controller blockout avatar, ten state poses and synthesized footstep",
+      "title": "Station controller blockout avatar, twelve state poses and synthesized footstep",
       "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
       "source": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
       "license": "Project-internal original work; no separate open-source license assigned",
       "licenseEvidence": "docs/ORIGINALITY.md#player-controller--dh-des-player-001",
       "attribution": "",
-      "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. No imported character, motion capture or recording.",
+      "modifications": "Original box rig, shared-track state animations with blending and Web Audio footstep authored directly in code. On 2026-12-22, added Hiding/Captured poses using the existing internal rig and tracks, with captured facial expression and hide posture integration. No imported character, motion capture or recording.",
       "createdOrAcquiredOn": "2026-12-01",
       "provenanceNotes": "Technical blockout only, not final character or canon. Original work created from the controller request; software dependencies retain their own licenses.",
       "status": "prototype-in-use"

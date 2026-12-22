@@ -14,6 +14,7 @@ Contract: [Lite gameplay](../LITE_GAMEPLAY.md), JSON/schema `config/lite.*`.
 | LITE-06 | Cùng seed tái lập, khác seed đổi content; 6 instance/2 mỗi loại; mọi kit có cách đạt quota | layout/content tests + content:lite:check |
 | LITE-07 | Touch joystick/look độc lập, cancel nhả; VI/EN; controls trong 390 portrait/844 landscape/768 tablet; pause/recovery/replay thật | lite-game.spec.ts + ảnh Chromium; chưa thiết bị thật |
 | LITE-08 | Scene/input/audio/physics cleanup, abort load và bỏ lượt khi chunk scene còn tải; không sửa ví/profile cũ; new art/copy có manifest | LiteSession/LiteRun tests, E2E, asset/provenance gate |
+| LITE-09 | Interacting theo channel; Hiding khóa move/jump; Dead → Captured; prompt đổi phát ngay, idle HUD theo cadence cấu hình | LiteSession.test.ts; player.test.ts |
 
 Chưa nghiệm thu cân bằng người thật, benchmark whole-run/mobile GPU hoặc co-op.
 
@@ -247,12 +248,12 @@ acceptance hoàn thành. Chưa có full P0 loop hoặc kiểm chứng trên thi�
 
 | ID | Scenario | Kết quả yêu cầu | Bằng chứng trong repo |
 | --- | --- | --- | --- |
-| PC-01 | Analog/diagonal/yaw, 30/60/144 FPS và pause | Không tăng tốc chéo; distance/stamina theo fixed tick; pause đóng băng | `player.test.ts`, `PhysicsWorld.test.ts` |
+| PC-01 | Analog/diagonal/yaw, 15/30/60/144 FPS, frame không đều và pause | Không tăng tốc chéo; distance/stamina/collision cùng fixed tick; pause đóng băng | `player.test.ts`, `PlayerMotor.test.ts`, `PhysicsWorld.test.ts` |
 | PC-02 | Sprint cạn, giữ nút, chờ và hồi | Clamp 0/max; regen delay; hồi ngưỡng rồi chạy lại | `player.test.ts` |
-| PC-03 | Idle/walk/run/crouch/jump/fall, interaction/carry/capture/incapacitation | Guard và ưu tiên state; activity không bỏ qua movement restrictions | `player.test.ts`, route integration |
+| PC-03 | Idle/walk/run/crouch/jump/fall, interaction/carry/capture/incapacitation/hide/captured | Guard và ưu tiên state; activity không bỏ qua movement restrictions; Lite channel/hide/Dead đồng bộ motor | `player.test.ts`, `LiteSession.test.ts` |
 | PC-04 | Floor, wall, low beam, stair, high step, slope và ceiling | Không xuyên; headroom guard; tiếp đất; bậc thấp/dốc hợp lệ đi được | `PlayerMotor.test.ts`, `PhysicsWorld.test.ts` dùng Rapier thật |
-| PC-05 | Camera 1st/3rd, tường/góc, bobbing off | Volume sweep; smoothing; không bob khi tắt | `CameraController.test.ts`, `PlayerMotor.test.ts`, E2E options |
-| PC-06 | Remap, toggle, joystick + look/buttons, lock fallback/blur | Pointer độc lập; nhả input; không gửi movement từ settings | `InputManager.test.ts`, `engine.spec.ts` |
+| PC-05 | Camera 1st/3rd, tường/góc, map footprint, bobbing off, nhiều FPS | Volume sweep sau smoothing; không vượt footprint ngang kể cả trên tường; không bob khi tắt | `CameraController.test.ts`, `PlayerMotor.test.ts`, E2E options |
+| PC-06 | WASD/arrows, remap, toggle, joystick + look/buttons, lock fallback/blur/menu/resize | Pointer độc lập; nhả input/núm; không gửi movement từ settings; repeat/ngón cũ không tự resume | `InputManager.test.ts`, `engine.spec.ts`, `lite-game.spec.ts` |
 | PC-07 | Đổi pose carry → idle và footsteps | Cross-fade; reset pose; bước chỉ theo travel trên ground | `AnimationManager.test.ts`, `player.test.ts` |
 
 PC-03 kiểm chứng Capturing/Incapacitated qua motor context; chưa nghiệm thu

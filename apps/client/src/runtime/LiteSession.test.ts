@@ -23,6 +23,81 @@ async function setup(config: LiteConfig = liteConfig) {
   return { s, tick };
 }
 describe('Lite Rapier world integration', () => {
+  it('publishes changed prompts immediately, maintains interaction state and limits idle HUD updates', async () => {
+    const config = {
+      ...liteConfig,
+      runtime: { ...liteConfig.runtime, hudHz: 1 },
+      map: { ...liteConfig.map, player: [-3, 1, 4.2] as const },
+    };
+    const { s, tick } = await setup(config);
+    const publish = vi.fn();
+    const stop = s.store.subscribe(publish);
+    s.input.look(0, 300);
+    tick(1 / 30);
+    expect(s.store.getState().prompt?.action).toBe('pickup');
+    expect(publish).toHaveBeenCalledTimes(1);
+    s.input.interact();
+    tick(1 / 30);
+    expect(s.store.getState().playerState).toBe('Interacting');
+    tick(0.2);
+    expect(s.motor.state).toBe('Interacting');
+    tick(0.6);
+    expect(s.motor.state).toBe('Carrying');
+    expect(s.store.getState().playerState).toBe('Carrying');
+    publish.mockClear();
+    tick(0.5);
+    expect(publish).not.toHaveBeenCalled();
+    stop();
+  });
+  it('enters hide through reach/LOS, blocks movement and jumps, then leaves on interaction', async () => {
+    const config = {
+      ...liteConfig,
+      map: { ...liteConfig.map, player: [-10.4, 1, -1.5] as const },
+    };
+    const { s, tick } = await setup(config);
+    const p = s.registry.require('player').position;
+    s.input.look(0, Math.atan2(p.y + s.eyeOffset - 0.8, 1.2) / 0.002);
+    tick(1 / 30);
+    expect(s.run.prompt()).toMatchObject({ action: 'hide', disabled: null });
+    s.input.interact();
+    tick(1 / 30);
+    expect(s.motor.state).toBe('Hiding');
+    expect(s.store.getState().playerState).toBe('Hiding');
+    const before = { ...p };
+    s.input.joystick(1, 1, -1);
+    s.input.touch(2, 'sprint');
+    s.input.command('jump');
+    tick(0.3);
+    expect(p.x).toBeCloseTo(before.x);
+    expect(p.z).toBeCloseTo(before.z);
+    expect(s.motor.crouched).toBe(true);
+    expect(s.motor.running).toBe(false);
+    expect(s.motor.grounded).toBe(true);
+    s.input.interact();
+    tick(1 / 30);
+    expect(s.run.hidden).toBe(false);
+    tick(0.1);
+    expect(s.motor.state).toBe('Running');
+    expect(p.x).toBeGreaterThan(before.x);
+  });
+  it('sets Captured and clears commands when an authoritative lethal hit ends the run', async () => {
+    const { s, tick } = await setup();
+    const step = s.run.step.bind(s.run);
+    vi.spyOn(s.run, 'step').mockImplementationOnce((dt, frame) => {
+      step(dt, frame);
+      s.run.damage(s.config.health, 'lethal-hit');
+    });
+    s.input.joystick(1, 1, 0);
+    s.input.touch(2, 'sprint');
+    tick(1 / 30);
+    expect(s.store.getState().result?.outcome).toBe('Dead');
+    expect(s.store.getState().playerState).toBe('Captured');
+    expect(s.motor.moving).toBe(false);
+    expect(s.input.sample().moveX).toBe(0);
+    const position = { ...s.registry.require('player').position };
+    tick(1);
+    expect(s.registry.require('player').position).toEqual(position);
+  });
   it('reserves loading and live sessions across scene types, cancels late preload and rolls back initialization', async () => {
     const { s } = await setup();
     await expect(

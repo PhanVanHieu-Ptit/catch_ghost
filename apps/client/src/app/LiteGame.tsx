@@ -203,6 +203,7 @@ function LiveRun({
       data-testid="lite-run"
       data-phase={snapshot.phase}
       data-session-state={lifecycle}
+      data-player-state={snapshot.playerState}
       data-position={snapshot.position}
       data-yaw={snapshot.yaw}
       data-pitch={snapshot.pitch}

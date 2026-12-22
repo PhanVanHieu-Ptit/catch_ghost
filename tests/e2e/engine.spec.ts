@@ -220,6 +220,11 @@ test('runs, spends stamina, crouches, jumps with remapped input and switches cam
     .toBeLessThan(99);
   await page.keyboard.up('w');
   await page.keyboard.up('Shift');
+  // HUD polling can keep sprint held long enough to reach the dynamic sample.
+  // Check posture changes on clear floor, where standing/jumping are permitted.
+  await page.keyboard.down('s');
+  await expect.poll(() => z(page), { intervals: [50] }).toBeGreaterThan(3);
+  await page.keyboard.up('s');
   await page.keyboard.down('Control');
   await expect(page.getByTestId('player-state')).toHaveText('Đang cúi');
   await page.keyboard.up('Control');

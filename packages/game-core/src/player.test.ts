@@ -160,6 +160,39 @@ describe('stamina and simulation time', () => {
   });
 });
 describe('state priority and activity transitions', () => {
+  it('keeps hide/captured authoritative, blocks locomotion and restores activity on release', () => {
+    const { player, input, ground, tick } = setup();
+    Object.assign(input, { moveX: 1, moveZ: -1, sprint: true, jump: true });
+    player.setActivity({ hiding: true, carrying: true, loadKg: 2 });
+    tick();
+    expect(player.state).toBe('Hiding');
+    expect(player.crouched).toBe(true);
+    expect(player.movement.x).toBe(0);
+    expect(player.movement.z).toBe(0);
+    expect(player.verticalSpeed).toBe(0);
+    expect(player.stamina).toBe(100);
+    expect(player.beginInteraction()).toBe(false);
+    player.setActivity({ hiding: false, interacting: true });
+    tick();
+    expect(player.state).toBe('Interacting');
+    player.setActivity({ captured: true });
+    expect(player.state).toBe('Captured');
+    input.jump = true;
+    tick();
+    expect(player.state).toBe('Captured');
+    expect(player.moving).toBe(false);
+    expect(player.running).toBe(false);
+    expect(player.footstep).toBe(false);
+    expect(player.beginInteraction()).toBe(false);
+    ground.grounded = false;
+    player.prepare(1 / 30, input, ground);
+    expect(player.state).toBe('Captured');
+    expect(player.movement.y).toBeLessThan(0);
+    ground.grounded = true;
+    player.setActivity({ captured: false, interacting: false });
+    tick();
+    expect(player.state).toBe('Carrying');
+  });
   it('transitions through every grounded activity and releases state when conditions end', () => {
     const { player, input, tick } = setup();
     tick();

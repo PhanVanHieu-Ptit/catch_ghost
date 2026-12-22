@@ -171,16 +171,8 @@ export class LiteSession implements LiteSessionController {
     for (const [id] of this.run.doors)
       Object.assign(this.registry.require(id).previous, this.registry.require(id).position);
     const input = this.input.sample();
-    this.motor.setActivity({
-      carrying: this.run.bag.length > 0,
-      loadKg: this.run.weight,
-      capturing: this.run.phase === 'Extracting',
-      incapacitated: false,
-    });
-    const movement = this.run.hidden
-      ? { ...input, moveX: 0, moveZ: 0, sprint: false, crouch: true, jump: false }
-      : input;
-    this.physics.movePlayer(this.motor.prepare(dt, movement, this.physics));
+    this.syncMotorActivity();
+    this.physics.movePlayer(this.motor.prepare(dt, input, this.physics));
     this.physics.step(dt);
     this.physics.readPosition('player', player.position);
     this.motor.resolve(
@@ -208,7 +200,13 @@ export class LiteSession implements LiteSessionController {
       const item = this.run.bag.at(-1);
       if (item) this.run.drop(item.id);
     }
-    if (input.interact) this.run.interact();
+    if (input.interact) {
+      const prompt = this.run.prompt();
+      this.run.interact();
+      if (prompt && !prompt.disabled && this.run.notice !== 'blocked')
+        this.motor.beginInteraction();
+    }
+    this.syncMotorActivity();
     input.interact = false;
     input.use = false;
     input.drop = false;
@@ -220,16 +218,36 @@ export class LiteSession implements LiteSessionController {
     this.presenter.update(eye, input.yaw, this.motor.footstep);
     this.syncPhase();
     this.publishTime += dt;
-    if (this.publishTime >= 1 / this.config.runtime.hudHz || this.run.phase === 'Results') {
+    const previous = this.store.getState();
+    const prompt = this.run.prompt();
+    if (
+      this.publishTime >= 1 / this.config.runtime.hudHz ||
+      this.run.eventId !== previous.eventId ||
+      prompt?.target !== previous.prompt?.target ||
+      prompt?.action !== previous.prompt?.action ||
+      prompt?.disabled !== previous.prompt?.disabled ||
+      this.run.phase === 'Results'
+    ) {
       this.publishTime = 0;
       this.publish();
     }
+  }
+  private syncMotorActivity(): void {
+    this.motor.setActivity({
+      carrying: this.run.bag.length > 0,
+      loadKg: this.run.weight,
+      capturing: this.run.phase === 'Extracting',
+      interacting: this.run.interacting,
+      hiding: this.run.hidden,
+      captured: this.run.result?.outcome === 'Dead',
+    });
   }
   private snapshot(): LiteView {
     const p = this.registry.require('player').position;
     return {
       ...this.run.snapshot(),
       stamina: this.motor.stamina,
+      playerState: this.motor.state,
       yaw: this.input.state.yaw,
       pitch: this.input.state.pitch,
       position: `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`,
@@ -241,6 +259,7 @@ export class LiteSession implements LiteSessionController {
       this.lifecycle.transition(this.run.phase === 'Extracting' ? 'EXTRACTING' : 'PLAYING');
   }
   private publish(): void {
+    this.syncMotorActivity();
     this.syncPhase();
     this.store.setState(this.snapshot());
   }

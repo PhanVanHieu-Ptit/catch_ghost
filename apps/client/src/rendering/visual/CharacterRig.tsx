@@ -14,7 +14,7 @@ export function CharacterRig({
   useFrame((_, dt) => {
     if (!face.current) return;
     const current = typeof expression === 'function' ? expression() : expression;
-    const scared = ['Falling', 'Capturing', 'Incapacitated'].includes(current);
+    const scared = ['Falling', 'Capturing', 'Captured', 'Incapacitated'].includes(current);
     const mouth = face.current.getObjectByName('mouth');
     if (mouth)
       mouth.scale.y = approach(mouth.scale.y, scared ? 2.5 : current === 'Running' ? 1.6 : 0.6, dt);

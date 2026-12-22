@@ -52,7 +52,8 @@ export function PlayerAvatar({
     );
     root.current.rotation.y = input.yaw;
     if (posture.current)
-      posture.current.position.y = motor.crouched && motor.state !== 'Crouching' ? -0.6 : 0;
+      posture.current.position.y =
+        motor.crouched && !['Crouching', 'Hiding'].includes(motor.state) ? -0.6 : 0;
     if (travelTick.current.latest !== motor.distance) {
       travelTick.current.previous = travelTick.current.latest;
       travelTick.current.latest = motor.distance;
@@ -64,17 +65,21 @@ export function PlayerAvatar({
     travelled.current = distanceNow;
     if (!paused) {
       manager.transition(root.current, motor.state, minimalMotion ? 0 : 0.16);
-      const travel = motor.activity.incapacitated
-        ? 'Incapacitated'
-        : !motor.grounded
-          ? motor.verticalSpeed > 0
-            ? 'Jumping'
-            : 'Falling'
-          : motor.moving
-            ? motor.running
-              ? 'Running'
-              : 'Walking'
-            : 'Idle';
+      const travel = motor.activity.captured
+        ? 'Captured'
+        : motor.activity.hiding
+          ? 'Hiding'
+          : motor.activity.incapacitated
+            ? 'Incapacitated'
+            : !motor.grounded
+              ? motor.verticalSpeed > 0
+                ? 'Jumping'
+                : 'Falling'
+              : motor.moving
+                ? motor.running
+                  ? 'Running'
+                  : 'Walking'
+                : 'Idle';
       locomotion.transition(root.current, travel, minimalMotion ? 0 : 0.16);
       manager.update(minimalMotion ? 0 : Math.min(delta, 0.1));
       locomotion.update(

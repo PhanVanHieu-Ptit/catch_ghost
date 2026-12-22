@@ -135,6 +135,11 @@ recording ngoài. Đây là presentation sandbox, chưa là nhân vật canon.
 Asset `dh-player-presentation-001` trong manifest ghi file thực; không tự gán
 giấy phép công khai cho nội dung nội bộ. Xem [controller](PLAYER_CONTROLLER.md).
 
+Ngày **22/12/2026**, bổ sung hai pose Hiding/Captured bằng các keyframe và rig
+nội bộ hiện có, đồng thời nối biểu cảm Captured và tránh hạ posture hai lần
+khi nấp. Do Codex sửa trực tiếp theo yêu cầu hoàn thiện controller; không nhập
+animation, motion capture hoặc tài sản ngoài. Bộ state hiện có mười hai pose.
+
 ## Interaction fixtures — DH-DES-INTERACTION-001
 
 Ngày **02/12/2026**, Codex thực hiện theo yêu cầu Interaction/Physics Objects.

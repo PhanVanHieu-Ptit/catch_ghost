@@ -9,9 +9,9 @@ export function playerClips(
     playerStates.map((state) => {
       const moving = state === 'Walking' || state === 'Running';
       const air = state === 'Jumping' || state === 'Falling';
-      const crouch = state === 'Crouching';
+      const crouch = state === 'Crouching' || state === 'Hiding';
       const hold = state === 'Carrying' || state === 'Capturing';
-      const down = state === 'Incapacitated';
+      const down = state === 'Incapacitated' || state === 'Captured';
       const amplitude = state === 'Running' ? 0.8 : 0.4;
       const duration = state === 'Running' ? 0.48 : 0.8;
       const times = [0, duration / 2, duration];

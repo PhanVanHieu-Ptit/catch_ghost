@@ -8,7 +8,7 @@ Tuning: `cfg.interaction`, `cfg.player`, `cfg.ux`.
 
 | Action | Desktop mặc định | Tablet/mobile | Luật |
 | --- | --- | --- | --- |
-| Move / look | WASD / mouse | Joystick trái / kéo vùng nhìn | Normalize vector; không tăng tốc khi đi chéo. |
+| Move / look | WASD hoặc mũi tên / mouse | Joystick trái / kéo vùng nhìn | Normalize vector; giữ cường độ analog; không tăng tốc khi đi chéo. |
 | Sprint / crouch | Shift / Ctrl | Nút sprint / crouch | Có hold/toggle; mutually exclusive. |
 | Interact | E | Nút tương tác ngữ cảnh | Giữ theo channel, có toggle hỗ trợ; hiển thị verb/duration. |
 | Use / tune | Chuột trái / wheel hoặc phím bước | Nút use / slider + nút bước | Không yêu cầu wheel hay multitouch chính xác. |
@@ -59,6 +59,9 @@ một vật khác khi target mất. Không auto-spam cho đến khi tương tác
 - Multi-touch di chuyển + nhìn + interact: độc lập pointer IDs; nhả một ngón
   không nhả action của ngón khác. UI không nhận input xuyên xuống world.
 - Menu đang mở: keyboard nhập tên/chat không gửi lệnh movement.
+- Sau blur/menu reset, key repeat không khôi phục movement; phải nhả/bấm mới.
+- Joystick reset cả pointer owner và núm khi blur/tab ẩn/resize/disable/unmount;
+  ngón cũ sau resume không tái kích hoạt, vẫn hỗ trợ ngón look độc lập.
 - Ping target hết tồn tại: giữ vị trí last-known với dấu cũ, không theo hidden ghost.
 - Reach/LOS thay đổi sát completion: chỉ hoàn tất nếu còn hợp lệ ở server tick.
 
