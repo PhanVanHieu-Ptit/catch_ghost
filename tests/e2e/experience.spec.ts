@@ -14,7 +14,7 @@ test('new investigator completes eight interactive lessons and can replay withou
 }) => {
   test.setTimeout(120000);
   page.setDefaultTimeout(15000);
-  await page.goto('/');
+  await page.goto('/#station');
   await english(page);
   await page.getByRole('button', { name: 'Interactive training', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Next lesson', exact: true })).toBeDisabled();
@@ -142,7 +142,7 @@ test('new investigator completes eight interactive lessons and can replay withou
 test('settings persist key remaps, sensitivity, FOV and relaxed difficulty; conflicts and leaving are recoverable', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await english(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).first().click();
   await page.getByRole('switch', { name: /Prefer relaxed difficulty/ }).check();

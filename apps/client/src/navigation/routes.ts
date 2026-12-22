@@ -15,7 +15,7 @@ export const sceneHashes = {
   // The map lab treats the `map` query key as an explicit seed; a bare #map is empty.
   map: '#map-viewer',
   prototype: '#prototype',
-  station: '',
+  station: '#station',
 } as const;
 export type AppScene = keyof typeof sceneHashes;
 export interface AppRoute {
@@ -25,8 +25,9 @@ export interface AppRoute {
 
 /** Existing map query links and mission suffixes remain accepted. Unknown anchors stay in the shell. */
 export function parseAppRoute(hash: string): AppRoute {
+  if (!hash) return { scene: 'lite', screen: null };
   for (const scene of Object.keys(sceneHashes) as AppScene[])
-    if (scene !== 'station' && hash === sceneHashes[scene]) return { scene, screen: null };
+    if (hash === sceneHashes[scene]) return { scene, screen: scene === 'station' ? 'main' : null };
   if (hash.startsWith('#missions')) return { scene: 'missions', screen: null };
   if (new URLSearchParams(hash.slice(1)).has('map')) return { scene: 'map', screen: null };
   const screen =
@@ -36,11 +37,9 @@ export function parseAppRoute(hash: string): AppRoute {
         ? 'inventory'
         : hash === '#characters'
           ? 'characters'
-          : !hash
-            ? 'main'
-            : null;
+          : null;
   return { scene: 'station', screen };
 }
 export function screenHash(screen: Screen): string {
-  return ['lobby', 'inventory', 'characters'].includes(screen) ? `#${screen}` : '';
+  return ['lobby', 'inventory', 'characters'].includes(screen) ? `#${screen}` : '#station';
 }

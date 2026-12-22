@@ -445,7 +445,6 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
                       {liteTranslate(locale, 'launch')}
                     </GameButton>
                     <GameButton
-                      variant="primary"
                       onClick={() => {
                         openScene('missions');
                       }}

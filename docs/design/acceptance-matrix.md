@@ -15,6 +15,7 @@ Contract: [Lite gameplay](../LITE_GAMEPLAY.md), JSON/schema `config/lite.*`.
 | LITE-07 | Touch joystick/look độc lập, cancel nhả; VI/EN; controls trong 390 portrait/844 landscape/768 tablet; pause/recovery/replay thật | lite-game.spec.ts + ảnh Chromium; chưa thiết bị thật |
 | LITE-08 | Scene/input/audio/physics cleanup, abort load và bỏ lượt khi chunk scene còn tải; không sửa ví/profile cũ; new art/copy có manifest | LiteSession/LiteRun tests, E2E, asset/provenance gate |
 | LITE-09 | Interacting theo channel; Hiding khóa move/jump; Dead → Captured; prompt đổi phát ngay, idle HUD theo cadence cấu hình | LiteSession.test.ts; player.test.ts |
+| LITE-10 | Chuẩn bị VI/EN chọn kit thật, mã trắng không bắt đầu; HUD đổi hướng dẫn khi đủ quota; preview/scene cleanup; form và controls trong viewport hẹp | lite-game.spec.ts: quiet kit EN, mobile lobby, quota/extraction/replay; ảnh Chromium, chưa thiết bị thật |
 
 Chưa nghiệm thu cân bằng người thật, benchmark whole-run/mobile GPU hoặc co-op.
 

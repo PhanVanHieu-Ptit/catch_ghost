@@ -1,5 +1,11 @@
 # Visual direction & asset pipeline — 14/12/2026
 
+**Cập nhật 22/12/2026:** `/#lite` có lớp trình bày thám hiểm trong lượt solo:
+surface dressing, biển chữ VI/EN sinh nội bộ, đèn/găng góc nhìn thứ nhất và
+màn chuẩn bị dùng cảnh 3D tĩnh. HUD hướng dẫn theo túi thật. Chi tiết/giới hạn:
+[Web Lite](LITE_GAMEPLAY.md), provenance `DH-DES-LITE-002` và manifest
+`dh-lite-gameplay-001`. Đây vẫn là art prototype.
+
 Dạ Hành dùng **Stylized Low Poly Horror Comedy**: cơ sở hạ tầng Việt Nam hư
 cấu, ca trực mệt nhưng vẫn làm đúng quy trình. Đây là nâng cấp presentation
 của các module đang tồn tại; không thay balance, hitbox, timing, capture,

@@ -1,4 +1,4 @@
-# Tiểu Đội Gọi Ma — Web Lite
+# Dạ Hành — Web Lite
 
 Ngày 17/12/2026. Runtime solo `/#lite` trong repository Dạ Hành. Tuning là
 baseline để playtest, chưa được cân bằng thực nghiệm hoặc trở thành canon.
@@ -209,3 +209,31 @@ Layout, primitive, copy và luật mới được viết riêng cho dự án, d�
 nguyên bản có manifest của Dạ Hành. Không nhập model/texture/audio/icon/code,
 map hoặc dấu hiệu nhận diện của Tomb Busters hay IP khác. Provenance:
 `DH-DES-LITE-001` và manifest `dh-lite-gameplay-001`.
+
+## Trình bày thám hiểm — 22/12/2026
+
+Trang mở đầu `/` và `/#lite` dùng màn chuẩn bị Dạ Hành, góc nhìn tĩnh của kho thật (Canvas
+`frameloop="demand"`, không khởi tạo simulation/audio/input), brief hai mục
+tiêu, chọn kit, mã ca và hướng dẫn mở rộng. Từ bàn trực, nút chính là **Vào ca
+trực**. Bàn trực có URL riêng `/#station`; deep link các hệ thống vẫn giữ nguyên.
+Cả hai bộ đồ và ngôn ngữ tiếp tục tác động thật lên lượt sau khi bắt đầu.
+Nếu preview lỗi, vẫn giữ form để bắt đầu hoặc quay về bàn trực.
+
+`ArchiveEnvironment` bổ sung instanced surface dressing trên geometry hiện có:
+nền gạch, tủ hồ sơ kín, nẹp, biển hướng dẫn nội bộ, vạch sơn đi qua cửa thật,
+xà và mái trên thể tích tường. Chữ VI/EN dùng canvas tại máy, texture được
+dispose khi unmount/đổi chữ. Môi trường dùng một point light trang trí và đèn
+pin hiện có; giữ cap Low, không thêm shadow/bloom. Render không thêm collider,
+loot, vùng nấp hoặc luật nhìn/nghe. Đèn/găng ở góc nhìn thứ nhất chỉ là hình
+trình bày; pin/đèn thực tiếp tục do session quyết định.
+
+HUD làm rõ mục tiêu bằng progress từ `snapshot.value`, chuyển hướng dẫn quay
+về khi giá trị túi đạt quota (chưa có thưởng cho đến extraction commit). Các
+ô đồ đọc túi thật và chỉ hiện trang trí trên desktop; danh sách túi/drop vẫn
+là thao tác truy cập được. Clock, HP, thể lực, pin, threat/captions và pause
+giữ snapshot thật; viền nguy hiểm là tĩnh, không thêm nhấp nháy hoặc rung.
+Kết quả có presentation riêng theo outcome và vẫn hủy canvas/input/session.
+
+Geometry/seed, timing, AI, quota và economy không đổi; không cần đổi tuning
+hoặc schema. Gate LITE-10 bổ sung acceptance presentation, không chứng nhận
+thiết bị thật, hiệu năng GPU yếu hoặc chất lượng tương đương game thương mại.

@@ -10,6 +10,10 @@ node, căn cứ, economy, story và co-op chamber tiếp tục có entry và tes
 Refactor không ghép chúng thành một full-map multiplayer hoặc nghiệm thu P0/P1.
 [Roadmap](ROADMAP.md) là kế hoạch tiếp theo, không phải danh sách tính năng đã có.
 
+Entry 22/12/2026: `/` và `/#lite` mở chuẩn bị/lượt solo trực tiếp; `/#station`
+giữ bàn trực và công cụ cũ. `navigation/routes.ts` sở hữu hai entry, back/forward
+và deep link. Preview kho chỉ render tĩnh, không tạo session hoặc quyền gameplay.
+
 ## Trách nhiệm và vị trí module
 
 Nhóm là ranh giới trách nhiệm; không yêu cầu mỗi nhóm thành một package hay

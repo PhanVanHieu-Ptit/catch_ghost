@@ -10,7 +10,7 @@ Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001
 prototype-in-use
 
-Station controller blockout avatar, ten state poses and synthesized footstep
+Station controller blockout avatar, twelve state poses and synthesized footstep
 Codex, created for the Dạ Hành project at the project owner’s request
 Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#player-controller--dh-des-player-001

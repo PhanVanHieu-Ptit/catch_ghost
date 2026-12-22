@@ -9,14 +9,14 @@ test('scene navigation follows hash, back, forward, reload and explicit exits fr
   await page.evaluate(() => {
     location.hash = '';
   });
-  await expect(page.locator('.app-shell')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Supply & Archives', exact: true })).toHaveCount(
     0,
   );
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Supply & Archives', exact: true })).toBeVisible();
   await page.goForward();
-  await expect(page.locator('.app-shell')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
   await page.evaluate(() => {
     location.hash = 'economy';
   });
@@ -25,7 +25,7 @@ test('scene navigation follows hash, back, forward, reload and explicit exits fr
   await expect(page.getByRole('heading', { name: 'Supply & Archives', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back to station', exact: true }).click();
   await expect(page.locator('.app-shell')).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/#station$/);
 });
 
 test('shared audio intent keeps Lite muted through gestures, pause/resume and replay', async ({
@@ -45,7 +45,7 @@ test('shared audio intent keeps Lite muted through gestures, pause/resume and re
       },
     });
   });
-  await page.goto('/');
+  await page.goto('/#station');
   const dock = page.getByRole('complementary', { name: 'Âm thanh', exact: true });
   await dock.locator(':scope > details > summary').click();
   await dock.getByRole('button', { name: 'Bật âm thanh', exact: true }).click();

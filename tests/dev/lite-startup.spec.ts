@@ -14,7 +14,7 @@ for (const diagnostics of [false, true]) {
       route.abort('blockedbyclient'),
     );
     await page.goto(diagnostics ? '/?perf' : '/');
-    await page.getByRole('button', { name: 'Chơi Web Lite', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Chuẩn bị ca trực' })).toBeVisible();
     await page.getByRole('button', { name: 'Bắt đầu lượt', exact: true }).click();
     await expect(page.getByTestId('lite-run')).toHaveAttribute('data-phase', 'Exploring', {

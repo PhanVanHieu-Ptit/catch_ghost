@@ -152,7 +152,7 @@ try {
       const started = performance.now();
       const hash =
         scene === 'main' || scene === 'prototype'
-          ? ''
+          ? '#station'
           : scene === 'map'
             ? '#map=audit-seed'
             : scene === 'multiplayer'

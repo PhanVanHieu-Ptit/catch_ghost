@@ -8,9 +8,11 @@ describe('scene route contract', () => {
     expect(parseAppRoute('#missions?invite=station13').scene).toBe('missions');
     expect(parseAppRoute('#map=station-zero&seed=13').scene).toBe('map');
   });
-  it('leaves economy on an empty hash and restores shell deep links while allowing skip anchors', () => {
+  it('opens the playable expedition by default and keeps the station and shell deep links', () => {
     expect(parseAppRoute('#economy').scene).toBe('economy');
-    expect(parseAppRoute('')).toEqual({ scene: 'station', screen: 'main' });
+    expect(parseAppRoute('')).toEqual({ scene: 'lite', screen: null });
+    expect(parseAppRoute('#station')).toEqual({ scene: 'station', screen: 'main' });
+    expect(screenHash('main')).toBe('#station');
     for (const screen of ['lobby', 'inventory', 'characters'] as const)
       expect(parseAppRoute(screenHash(screen))).toEqual({ scene: 'station', screen });
     expect(parseAppRoute('#main-content')).toEqual({ scene: 'station', screen: null });

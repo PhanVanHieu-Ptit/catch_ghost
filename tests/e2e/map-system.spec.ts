@@ -6,7 +6,7 @@ test('recreates Station Zero, inspects rooms/layers, exports and reloads its see
 }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('button', { name: 'Kiểm định bản đồ', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ga tàu số 0', exact: true })).toBeVisible();
@@ -83,7 +83,7 @@ test('handles invalid/versioned seeds and allows correction without a page reloa
 });
 
 test('follows a new map link while the app is already open', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await expect(page.getByRole('button', { name: 'Kiểm định bản đồ', exact: true })).toBeVisible();
   await page.goto('/#map=first-linked-seed');
@@ -101,7 +101,7 @@ test('follows a new map link while the app is already open', async ({ page }) =>
 });
 
 test('localizes diagnostics in English', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#station');
   await page.getByText('Phòng thử nghiệm', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
   await page.getByRole('button', { name: 'Map diagnostics', exact: true }).click();

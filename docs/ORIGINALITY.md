@@ -354,3 +354,17 @@ Không thêm tài sản bên ngoài hoặc thiết kế gameplay mới. Implemen
 chuyển từ `rendering/AudioManager.ts` sang `audio/AudioManager.ts`, giữ re-export cũ;
 manifest bổ sung đường dẫn mới vào các hồ sơ nguồn đã có. Layout/fixtures Lite chỉ
 tách trách nhiệm và tham số hóa cùng transforms, không đổi bản đồ hoặc seed.
+
+## Archive presentation — DH-DES-LITE-002
+
+Ngày 22/12/2026, theo phản hồi cần tăng cảm giác chơi game và tham chiếu thể
+loại từ trang Garena Tomb Busters, Codex viết riêng lớp trình bày thám hiểm
+cho Dạ Hành. Kho dùng nền gạch, tủ hồ sơ, nẹp chân tường, xà trần, vạch dẫn
+đường, biển chữ VI/EN sinh bằng canvas nội bộ và đèn/găng tay procedural.
+Màn chuẩn bị dùng góc nhìn tĩnh của cùng bộ geometry và rig nhân viên bảo trì
+nội bộ; HUD lấy mục tiêu, thời gian và túi từ snapshot thật. Không tải font,
+model, texture, âm thanh, ảnh quảng bá hoặc mã của game tham chiếu.
+
+Đây là art prototype do dự án tự tạo; không phải art final hoặc bổ sung canon.
+Manifest mở rộng `dh-lite-gameplay-001`. Luật, seed, hitbox, balance, quyền sở
+hữu cổ vật và tiến trình của Lite giữ theo contract đang có.
