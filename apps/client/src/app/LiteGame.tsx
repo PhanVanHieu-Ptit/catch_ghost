@@ -19,6 +19,7 @@ import { AudioMixer } from '../ui/AudioMixer';
 import { VirtualJoystick } from './VirtualJoystick';
 import { useInputPreferences } from './useInputPreferences';
 import type { InputAction } from '../input/InputManager';
+import { liteGuidance } from './liteGuidance';
 import './lite.css';
 
 const LiteScene = lazy(() => import('../rendering/LiteScene'));
@@ -40,12 +41,52 @@ class CanvasBoundary extends Component<
 }
 function useCopy(config = liteConfig) {
   const locale = useUiStore((s) => s.locale);
+  const bindings = useUiStore((s) => s.bindings);
+  const keyLabel = (action: InputAction) =>
+    (bindings[action][0] ?? '—')
+      .replace(/^(Key|Digit)/, '')
+      .replace(/^(Shift|Control|Alt)(Left|Right)$/, '$1')
+      .replace('Control', 'Ctrl');
   return (key: LiteCopyKey) =>
     liteTranslate(locale, key)
       .replaceAll('{quota}', String(config.quota))
       .replaceAll('{minutes}', String(config.deadlineSeconds / 60))
       .replaceAll('{extractSeconds}', String(config.extractionSeconds))
-      .replaceAll('{hideSeconds}', String(config.hideSeconds));
+      .replaceAll('{hideSeconds}', String(config.hideSeconds))
+      .replaceAll(
+        '{move}',
+        (['forward', 'left', 'back', 'right'] as const).map(keyLabel).join(' / '),
+      )
+      .replaceAll('{interact}', keyLabel('interact'))
+      .replaceAll('{light}', keyLabel('use'))
+      .replaceAll('{drop}', keyLabel('drop'))
+      .replaceAll('{sprint}', keyLabel('sprint'))
+      .replaceAll('{crouch}', keyLabel('crouch'));
+}
+
+function FieldGuide({ t }: { t(key: LiteCopyKey): string }) {
+  return (
+    <section className="lite-how-to" aria-label={t('howToPlay')}>
+      <h3>{t('howToPlay')}</h3>
+      <p>{t('guideGoal')}</p>
+      <ol>
+        <li>
+          <strong>{t('guideLookTitle')}</strong>
+          <span>{t('guideLook')}</span>
+        </li>
+        <li>
+          <strong>{t('guideLootTitle')}</strong>
+          <span>{t('guideLoot')}</span>
+        </li>
+        <li>
+          <strong>{t('guideLeaveTitle')}</strong>
+          <span>{t('guideLeave')}</span>
+        </li>
+      </ol>
+      <p className="lite-guide-warning">{t('guideSurvive')}</p>
+      <p className="lite-guide-touch">{t('guideTouch')}</p>
+    </section>
+  );
 }
 function clock(seconds: number): string {
   const n = Math.max(0, Math.ceil(seconds));
@@ -205,15 +246,6 @@ function LiveRun({
   }
   const prompt = snapshot.prompt;
   const interactLabel = prompt ? t(prompt.disabled ?? prompt.action) : t('noTarget');
-  const keyLabel = (action: InputAction) =>
-    (bindings[action][0] ?? '—')
-      .replace(/^(Key|Digit)/, '')
-      .replace(/^(Shift|Control|Alt)(Left|Right)$/, '$1')
-      .replace('Control', 'Ctrl');
-  const keyboardHelp = t('keyboardHelp')
-    .replace('{move}', (['forward', 'left', 'back', 'right'] as const).map(keyLabel).join(''))
-    .replace('{sprint}', keyLabel('sprint'))
-    .replace('{crouch}', keyLabel('crouch'));
   return (
     <main
       className="lite-play"
@@ -264,6 +296,9 @@ function LiveRun({
           <strong data-testid="lite-timer">{clock(snapshot.remaining)}</strong>
         </div>
         <div className="dh-actions">
+          <button type="button" onClick={() => setPaused(true)}>
+            {t('howToPlay')}
+          </button>
           <button
             type="button"
             aria-pressed={session.audioRunning}
@@ -321,6 +356,9 @@ function LiveRun({
             {snapshot.value} / {session.config.quota}
           </b>
         </span>
+        <p className="lite-next-action" role="status" data-testid="lite-guidance">
+          {t(liteGuidance(snapshot, session.config.quota))}
+        </p>
       </section>
       <section className="lite-vitals" aria-label={t('health')}>
         <label>
@@ -433,7 +471,7 @@ function LiveRun({
           );
         })}
       </ol>
-      <p className="lite-keyboard-hint">{keyboardHelp}</p>
+      <p className="lite-keyboard-hint">{t('keyboardHelp')}</p>
       <footer className="lite-controls">
         <div className="lite-move">
           <VirtualJoystick
@@ -497,6 +535,7 @@ function LiveRun({
           session.input.focus();
         }}
       >
+        <FieldGuide t={t} />
         <div className="lite-settings">
           <label>
             {t('language')}
@@ -657,6 +696,7 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
               <strong>{t('location')}</strong>
             </div>
           </div>
+          <FieldGuide t={t} />
         </section>
         <form
           className="lite-preparation"

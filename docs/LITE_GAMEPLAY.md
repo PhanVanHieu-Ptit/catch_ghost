@@ -237,3 +237,53 @@ Kết quả có presentation riêng theo outcome và vẫn hủy canvas/input/se
 Geometry/seed, timing, AI, quota và economy không đổi; không cần đổi tuning
 hoặc schema. Gate LITE-10 bổ sung acceptance presentation, không chứng nhận
 thiết bị thật, hiệu năng GPU yếu hoặc chất lượng tương đương game thương mại.
+
+## Hướng dẫn trong lượt và tạo hình linh thể — 23/12/2026
+
+Màn chuẩn bị hiện hướng dẫn ba bước trực tiếp: di chuyển/kéo nhìn, ngắm cổ vật
+và bấm tương tác một lần rồi giữ vị trí, quay lại vòng xanh để rút. Nêu rõ mục
+tiêu của ca Lite là thu hồi đồ và tránh ma. Nút **Cách chơi** trong lượt mở
+hướng dẫn trong menu tạm dừng; đóng menu trả focus về canvas. Copy VI/EN lấy
+quota/thời gian từ config và phím từ preferences, kể cả phím đã đổi.
+
+`app/liteGuidance.ts` chọn gợi ý từ snapshot thật: món đầu trong phòng vào,
+pickup đang channel, cửa, túi không nhận thêm, chỗ nấp, nguy hiểm, đủ quota và
+rút lui. Nguy hiểm ưu tiên trên thu thập; đang nấp hiển thị giới hạn nấp. Không
+thêm tutorial session, nhiệm vụ giả, tự hoàn thành hoặc thay tuning/gameplay.
+
+`SpiritModel` dùng thân áo liền có nếp gấp/vạt rách, đầu phủ tối với mặt tái,
+hốc mắt, tay dài và thẻ niêm phong. Mặt theo +Z như heading simulation;
+Alert/Chase/Interact vươn tay, Weakened hạ dáng, Captured ẩn. Pause dừng
+chuyển động phụ; giảm chuyển động bỏ lắc/lơ lửng. Geometry/material JSX do R3F
+quản lý cleanup. Bản art tiếp theo bổ sung texture màu/bump procedural nội bộ
+64 px ở Low, 128 px ở mức khác; không thêm đèn gameplay, bloom, dependency hoặc collider.
+Đây là model procedural dùng chung có biến thể nếp vải theo ID, chưa là concept
+riêng cho mọi loài hay artwork production. Nguồn gốc: `DH-DES-LITE-003` trong
+[Originality](ORIGINALITY.md), manifest `dh-visual-kit-001`/`dh-lite-gameplay-001`.
+
+Kiểm chứng: `liteGuidance.test.ts`, `tests/e2e/lite-game.spec.ts` (hướng dẫn,
+pause, VI/EN, phím đã đổi, nhặt đồ và rút lui); gate LITE-11. Viewport giả lập
+không thay QA thiết bị thật hoặc đánh giá thẩm mỹ của người chơi.
+
+## Ma 2D di chuyển trong kho 3D — 23/12/2026
+
+Theo cho phép mới của người dùng, `SpiritModel` mặc định dùng sprite RGBA 2D
+luôn quay về camera trong không gian 3D. Atlas nội bộ có hai khung lơ lửng và
+hai khung vươn tay. `Alert/Chase/Interact` chọn hàng truy đuổi; trạng thái khác
+chọn hàng lơ lửng; `Weakened` hạ dáng/mờ nhẹ, `Captured` ẩn. Pause dừng thời gian
+animation, giảm chuyển động giữ khung đầu của tư thế và bỏ lắc/lơ lửng.
+
+Vị trí, tốc độ, route, nhìn/nghe, windup, sát thương và va chạm vẫn do AI/world
+hiện có quyết định; sprite chỉ thay hình. Depth test giữ tường/kệ che ma,
+depthWrite tắt để vùng alpha không che vật khác. Atlas 1254 px (~1,12 MB) tải
+cùng origin qua BASE_URL; texture mỗi instance được dispose khi unmount; callback
+tải muộn không cập nhật component đã hủy. Đang tải ảnh/lỗi ảnh/ngụy trang dùng model sculpt
+trong `SpiritMeshModel`. Đây là billboard phẳng, không có góc lưng/hông riêng.
+Màu vẽ giữ qua material unlit, chịu fog và depth test; ánh sáng không tạo khối
+trên ảnh như mesh 3D. Texture chỉ đổi UV khi animation chạy, không upload lại
+pixel theo frame.
+
+Nguồn ảnh/prompt và quyền sử dụng ghi ở `DH-ART-SPRITE-001` trong
+[Originality](ORIGINALITY.md), manifest `dh-spirit-sprite-001`. Không đổi tuning
+hoặc schema gameplay. Acceptance VIS-09 kiểm tra atlas alpha thật, UV, animation,
+pause/captured và gameplay regression.

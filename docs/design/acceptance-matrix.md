@@ -459,3 +459,12 @@ Không thay gate hiệu năng, thiết bị thật, playtest hoặc authority c�
 
 Phạm vi và cách kiểm tra tại [Session lifecycle](../SESSION_LIFECYCLE.md).
 Không thay multiplayer authority hoặc nghiệm thu thiết bị thật.
+
+## Hướng dẫn Lite và tạo hình ma — 23/12/2026
+
+| ID | Acceptance | Bằng chứng |
+| --- | --- | --- |
+| LITE-11 | Hướng dẫn ba bước hiện trước khi bắt đầu; Cách chơi trong lượt pause clock và trả focus khi đóng; VI/EN/phím đã đổi áp dụng thật; gợi ý theo pickup, nguy hiểm, túi và quota | liteGuidance unit tests; lite-game E2E gồm pickup/rút lui và remap |
+| VIS-07 | Linh thể có thân áo liên tục/vạt rách, mặt/hốc mắt và tay dài; mặt đúng heading, pose cảnh báo đọc được không cần bloom; pause/reduced-motion giữ cue | Kiểm tra Chromium tại /#visuals và Lite; model vẫn là procedural prototype cần artist/player review |
+| VIS-08 | Mặt sculpt, tay năm ngón và cowl nhiều lớp; mesh/UV/normal hữu hạn, map màu/bump tái tạo xác định, Low giảm mesh/map; cận cảnh có pose/pause/captured và quay về phòng được | spiritGeometry tests; visual-quality E2E; ảnh Chromium. Cần người dùng đánh giá thẩm mỹ, chưa nghiệm thu chất lượng tương đương game tham chiếu |
+| VIS-09 | Ma 2D luôn hướng camera, có hàng ảnh lơ lửng/truy đuổi, PNG alpha thật, UV không lấy nhầm cell; pause/reduced motion/captured hoạt động; vị trí/sát thương vẫn từ AI | spiritSprite tests; visual-quality E2E decode RGBA và pause/captured; Lite/GhostSession regression. Giới hạn một atlas, không có góc lưng riêng |

@@ -7,6 +7,7 @@ async function start(page: Page) {
   await expect(page.locator('canvas')).toBeVisible({ timeout: 30000 });
   await expect(page.getByTestId('lite-run')).toHaveAttribute('data-phase', 'Exploring');
   await expect(page.getByTestId('lite-run')).toHaveAttribute('data-session-state', 'PLAYING');
+  await expect(page.getByTestId('lite-guidance')).toContainText('Bước đầu');
 }
 async function axis(page: Page, index: number) {
   return Number(
@@ -57,12 +58,45 @@ async function face(page: Page, x: number, z: number, y?: number) {
     .toBeLessThan(0.02);
 }
 async function go(page: Page, x: number, z: number) {
+  const position = async () => {
+    const value = (await page.getByTestId('lite-run').getAttribute('data-position'))!.split(',');
+    return { x: Number(value[0]), z: Number(value[2]) };
+  };
+  // Coarse polling can miss the whole arrival radius. Read one atomic pose, then
+  // use short crouched key presses for the final approach instead of holding W past it.
   await face(page, x, z);
-  await walk(
-    page,
-    'w',
-    async () => Math.hypot((await axis(page, 0)) - x, (await axis(page, 2)) - z) < 0.35,
-  );
+  const start = await position();
+  const distance = Math.hypot(x - start.x, z - start.z);
+  if (distance < 0.3) return;
+  const dx = (x - start.x) / distance,
+    dz = (z - start.z) / distance;
+  if (distance > 1) {
+    await walk(page, 'w', async () => {
+      const current = await position();
+      return (current.x - start.x) * dx + (current.z - start.z) * dz >= distance - 1;
+    });
+  }
+  await page.locator('canvas').focus();
+  await page.keyboard.down('Control');
+  try {
+    for (let attempt = 0; attempt < 24; attempt++) {
+      const current = await position(),
+        tx = x - current.x,
+        tz = z - current.z;
+      if (Math.hypot(tx, tz) < 0.3) return;
+      const forward = tx * dx + tz * dz,
+        right = -tx * dz + tz * dx;
+      const key =
+        Math.abs(forward) >= Math.abs(right) ? (forward > 0 ? 'w' : 's') : right > 0 ? 'd' : 'a';
+      await page.keyboard.press(key, { delay: 80 });
+      // The public HUD pose publishes at 10 Hz; allow the released input to reach it.
+      await page.waitForTimeout(120);
+    }
+  } finally {
+    await page.keyboard.up('Control');
+  }
+  const arrived = await position();
+  expect(Math.hypot(arrived.x - x, arrived.z - z)).toBeLessThan(0.3);
 }
 test('opens directly into the expedition and can visit the station and return through browser history', async ({
   page,
@@ -93,6 +127,7 @@ test('explores through a real doorway, recovers a quota in the north archive and
   await go(page, 7, -1.6);
   await face(page, 7, -3, 0.55);
   await expect(page.getByRole('button', { name: 'Thu thập', exact: true })).toBeEnabled();
+  await expect(page.getByTestId('lite-guidance')).toContainText('Bấm E');
   await page.keyboard.press('e');
   await expect(page.getByTestId('lite-value')).toHaveText('45 / 70');
   await go(page, -7, -1.6);
@@ -100,6 +135,7 @@ test('explores through a real doorway, recovers a quota in the north archive and
   await expect(page.getByRole('button', { name: 'Thu thập', exact: true })).toBeEnabled();
   await page.keyboard.press('e');
   await expect(page.getByTestId('lite-value')).toHaveText('80 / 70');
+  await expect(page.getByTestId('lite-guidance')).toContainText('Đủ điểm rồi');
   await expect(page.getByRole('region', { name: 'Mục tiêu ca trực' })).toContainText(
     'Đã đủ mục tiêu · quay về cửa vào',
   );
@@ -167,6 +203,49 @@ test('keeps the expedition lobby usable on a narrow viewport in both languages',
     expect(box.x + box.width).toBeLessThanOrEqual(390);
   }
   await page.screenshot({ path: testInfo.outputPath('archive-lobby-mobile.png'), fullPage: true });
+});
+test('shows the field guide before launching and pauses the run while reading it', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/');
+  const guide = page.getByRole('region', { name: 'Cách chơi', exact: true });
+  await expect(guide).toBeVisible();
+  await expect(guide).toContainText('bấm E một lần');
+  await expect(guide).toContainText('70 điểm');
+  await page.screenshot({ path: testInfo.outputPath('lite-how-to-play.png'), fullPage: true });
+  await start(page);
+  await page.getByRole('button', { name: 'Cách chơi', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Ca trực đã tạm dừng', exact: true });
+  await expect(dialog.getByRole('region', { name: 'Cách chơi', exact: true })).toBeVisible();
+  await expect(page.getByTestId('lite-run')).toHaveAttribute('data-session-state', 'PAUSED');
+  const time = await page.getByTestId('lite-timer').innerText();
+  await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
+  await expect(page.getByRole('region', { name: 'How to play', exact: true })).toContainText(
+    'press E once',
+  );
+  await expect(page.getByTestId('lite-timer')).toHaveText(time);
+  await page.getByRole('button', { name: 'Resume run', exact: true }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+});
+
+test('uses saved interaction bindings in the guide and the live pickup tip', async ({ page }) => {
+  await page.goto('/#station');
+  await page.getByRole('button', { name: 'Cài đặt', exact: true }).click();
+  await page.getByText('Đổi phím', { exact: true }).click();
+  const interact = page.getByRole('textbox', { name: 'Tương tác', exact: true });
+  await interact.focus();
+  await page.keyboard.press('f');
+  await expect(interact).toHaveValue('KeyF');
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'Cách chơi', exact: true })).toContainText(
+    'bấm F một lần',
+  );
+  await start(page);
+  await go(page, -3, 4);
+  await face(page, -3, 3, 0.55);
+  await expect(page.getByTestId('lite-guidance')).toContainText('Bấm F');
+  await page.keyboard.press('f');
+  await expect(page.getByTestId('lite-value')).toHaveText('25 / 70');
 });
 test('prepares, walks to real loot, withdraws with it and starts a clean replay', async ({
   page,

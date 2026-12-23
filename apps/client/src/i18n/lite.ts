@@ -9,6 +9,43 @@ const vi = {
   atmosphere: 'Có những thứ trong kho không chịu nằm yên.',
   missionType: 'THU HỒI CỔ VẬT',
   objective: 'Tìm cổ vật. Giữ mạng. Mang về.',
+  howToPlay: 'Cách chơi',
+  guideGoal:
+    'Ca này: thu đủ {quota} điểm cổ vật rồi thoát ra trong {minutes} phút. Gặp ma thì né và trốn.',
+  guideLookTitle: '1 · Di chuyển & nhìn',
+  guideLook: '{move} để đi. Giữ chuột và kéo vùng 3D để xoay nhìn; nhìn xuống sàn để tìm đồ.',
+  guideLootTitle: '2 · Nhặt cổ vật',
+  guideLoot:
+    'Đến gần vật phát sáng, đặt dấu + vào vật, bấm {interact} một lần rồi đứng yên, nhìn vật đến khi nhặt xong.',
+  guideLeaveTitle: '3 · Mang đồ ra ngoài',
+  guideLeave:
+    'Đủ {quota} điểm: về vòng xanh ở cửa vào, bấm {interact}, đứng yên {extractSeconds} giây. Đồ chỉ được tính khi ra khỏi kho.',
+  guideSurvive:
+    'Ma đuổi: giữ {sprint} chạy vòng qua kệ để khuất tầm nhìn, rồi mới nấp ở biển xanh. {crouch} cúi đi êm; {light} bật/tắt đèn.',
+  guideTouch:
+    'Cảm ứng: cần trái để đi, kéo vùng 3D để nhìn, chạm nút Thu thập / Rút lui khi hiện. Giữ nút Chạy / Cúi để dùng.',
+  guideFirst:
+    'Bước đầu: tìm món phát sáng trên sàn ngay phòng vào. Đến gần, nhìn xuống và ngắm dấu + vào món đồ.',
+  guidePickup:
+    'Bấm {interact} / chạm Thu thập một lần. Đứng yên và giữ dấu + trên vật đến khi thanh thu thập đầy.',
+  guideCollecting: 'Đang nhặt: đứng yên, tiếp tục nhìn vật. Đi xa hoặc quay đi sẽ ngắt thu thập.',
+  guideExplore:
+    'Tiếp tục qua cửa đang mở, tìm đồ phát sáng ở hai kho. Theo dõi điểm đang mang; đủ {quota} thì quay về.',
+  guideReturn:
+    'Đủ điểm rồi! Quay lại phòng vào, tìm vòng xanh và bấm {interact} / chạm Bắt đầu rút lui.',
+  guideExit:
+    'Bấm {interact} / chạm Bắt đầu rút lui, rồi đứng yên {extractSeconds} giây. Chưa đủ {quota} điểm vẫn có thể xác nhận rút sớm.',
+  guideExtracting:
+    'Đang rút lui: giữ vị trí đến khi thanh đầy. Di chuyển hoặc bị ma đánh sẽ ngắt rút lui.',
+  guideDanger:
+    'Ma đã phát hiện bạn! Giữ {sprint} / nút Chạy, vòng qua kệ để cắt tầm nhìn rồi mới tìm chỗ nấp.',
+  guideHidden:
+    'Đang nấp, tối đa {hideSeconds} giây. Đợi ma đi qua; bấm {interact} / chạm Ra khỏi chỗ nấp để ra.',
+  guideFull:
+    'Không mang thêm được. Về vòng xanh để rút, hoặc mở Túi cổ vật để bỏ một món; {drop} bỏ món cuối.',
+  guideDoor: 'Bấm {interact} / chạm Mở / đóng cửa. Đi qua lối mở để vào kho tìm thêm cổ vật.',
+  guideHide:
+    'Bấm {interact} / chạm Ẩn nấp khi ma không nhìn thấy bạn. Chỗ nấp chỉ an toàn trong {hideSeconds} giây.',
   objectiveCollect: 'Thu hồi đủ {quota} điểm',
   objectiveReturn: 'Quay lại vòng rút lui màu xanh',
   objectiveReady: 'Đã đủ mục tiêu · quay về cửa vào',
@@ -48,7 +85,7 @@ const vi = {
   hideHelp:
     'Biển xanh là chỗ nấp: cắt tầm nhìn rồi tương tác. Chỉ giữ yên được {hideSeconds} giây. Nấp khi đang bị nhìn thấy sẽ bị từ chối.',
   controls:
-    'Kéo vùng 3D để nhìn. Đi/chạy tạo tiếng động; cúi đi êm hơn. E tương tác, U bật/tắt đèn, G bỏ món cuối. Dùng phím đã đổi trong thiết lập.',
+    'Kéo vùng 3D để nhìn. Đi/chạy tạo tiếng động; cúi đi êm hơn. {interact} tương tác, {light} bật/tắt đèn, {drop} bỏ món cuối.',
   start: 'Bắt đầu lượt',
   station: 'Về bàn trực',
   loading: 'Đang mở kho lưu trữ…',
@@ -156,6 +193,46 @@ const en: Record<keyof typeof vi, string> = {
   atmosphere: 'Some things in this archive refuse to stay still.',
   missionType: 'ARTIFACT RECOVERY',
   objective: 'Find relics. Stay alive. Bring them home.',
+  howToPlay: 'How to play',
+  guideGoal:
+    'This shift: collect {quota} artifact points and escape within {minutes} minutes. Avoid and hide from the spirit.',
+  guideLookTitle: '1 · Move & look',
+  guideLook:
+    '{move} to move. Hold and drag the 3D view to look; look down at the floor to find loot.',
+  guideLootTitle: '2 · Collect artifacts',
+  guideLoot:
+    'Approach a glowing object, aim the + at it, press {interact} once, then stay still and keep looking until collection finishes.',
+  guideLeaveTitle: '3 · Bring them home',
+  guideLeave:
+    'At {quota} points, return to the green entrance ring, press {interact} and stay still for {extractSeconds} seconds. Loot counts only after extraction.',
+  guideSurvive:
+    'Being chased? Hold {sprint} and run around shelves to break sight, then hide at a green sign. {crouch} crouches quietly; {light} toggles your light.',
+  guideTouch:
+    'Touch: use the left stick to move, drag the 3D view to look, and tap Collect / Start extraction when available. Hold Run / Crouch to use them.',
+  guideFirst:
+    'First step: find the glowing object on the entrance room floor. Walk closer, look down and aim the + at it.',
+  guidePickup:
+    'Press {interact} / tap Collect once. Stay still and keep the + on the object until the collection bar fills.',
+  guideCollecting:
+    'Collecting: stay still and keep looking at the object. Moving away or looking away interrupts collection.',
+  guideExplore:
+    'Continue through the open door and search both wings for glowing loot. At {quota} points, head back.',
+  guideReturn:
+    'Target reached! Return to the entrance room, find the green ring and press {interact} / tap Start extraction.',
+  guideExit:
+    'Press {interact} / tap Start extraction, then stay still for {extractSeconds} seconds. Below {quota} points, you may confirm an early exit.',
+  guideExtracting:
+    'Extracting: hold your position until the bar fills. Moving or being hit interrupts extraction.',
+  guideDanger:
+    'The spirit spotted you! Hold {sprint} / Run, go around shelves to break sight, then find a hiding spot.',
+  guideHidden:
+    'Hiding for up to {hideSeconds} seconds. Wait for the spirit to pass; press {interact} / tap Leave hiding spot to exit.',
+  guideFull:
+    'Cannot carry more. Return to the green ring or open Artifact bag to drop an item; {drop} drops the last item.',
+  guideDoor:
+    'Press {interact} / tap Open / close door. Go through the opening to find more artifacts.',
+  guideHide:
+    'Press {interact} / tap Hide while out of sight. Hiding only lasts {hideSeconds} seconds.',
   objectiveCollect: 'Recover {quota} points',
   objectiveReturn: 'Return to the green extraction ring',
   objectiveReady: 'Target reached · return to the entrance',
@@ -195,7 +272,7 @@ const en: Record<keyof typeof vi, string> = {
   hideHelp:
     'Green signs mark hiding spots: break sight, then interact. Stay still for at most {hideSeconds} seconds. Hiding while seen is rejected.',
   controls:
-    'Drag the 3D view to look. Walking/running makes noise; crouching is quieter. E interact, U light, G drop last item. Saved key bindings apply.',
+    'Drag the 3D view to look. Walking/running makes noise; crouching is quieter. {interact} interacts, {light} toggles light, {drop} drops the last item.',
   start: 'Start run',
   station: 'Back to desk',
   loading: 'Opening the archive…',

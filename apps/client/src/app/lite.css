@@ -264,6 +264,59 @@ body:has(.lite-play) .audio-dock {
   width: 22px;
   height: 22px;
 }
+.lite-how-to {
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.lite-how-to h3 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-size: 15px;
+}
+.lite-how-to p {
+  margin: 6px 0;
+}
+.lite-how-to ol {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+.lite-how-to li {
+  display: grid;
+  gap: 2px;
+}
+.lite-how-to li strong {
+  color: var(--color-amber);
+}
+.lite-guide-warning {
+  border-left: 2px solid var(--color-amber);
+  padding-left: 9px;
+}
+.lite-guide-touch {
+  color: var(--color-muted);
+}
+.lite-lobby-brand .lite-how-to {
+  margin-top: 28px;
+  max-width: 480px;
+  background: #0c1b23eb;
+}
+.lite-settings {
+  margin-top: 1rem;
+}
+.lite-next-action {
+  border-top: 1px solid var(--color-border);
+  padding-top: 9px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
 .lite-summary {
   display: flex;
   flex-wrap: wrap;

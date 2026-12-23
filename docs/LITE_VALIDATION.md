@@ -53,3 +53,75 @@ bị lần chạy Playwright kế tiếp thay thế.
 
 Chưa có mobile/controller thật, benchmark whole-run trên máy yếu, heap soak,
 playtest/balance hoặc full-suite PASS trên bản cuối. Đây là các gate tiếp theo.
+
+## Hướng dẫn và tạo hình ma — 23/12/2026
+
+Phạm vi kiểm tra bổ sung: hướng dẫn hiện trên màn chuẩn bị, menu Cách chơi
+tạm dừng/resume, VI/EN, phím đổi qua Cài đặt, gợi ý theo snapshot, model áo rủ
+và pose theo state. Không đổi tuning/seed/custody; không nghiệm thu art final.
+
+- `pnpm lint`, `pnpm typecheck`, kiểm tra Prettier trên các file mã thay đổi,
+  `pnpm assets:visual:check` và `pnpm build`: pass. Build còn cảnh báo chunk lớn
+  và annotation trong dependency Zod.
+- `pnpm test`: 619 Vitest pass, 11 PostgreSQL skip; các Node tool tests pass.
+  Lượt đầu sandbox chặn localhost (`EPERM`); lượt chạy lại có quyền mở cổng pass.
+- `tests/e2e/lite-game.spec.ts`: 13 pass, gồm quota/extraction thật, touch
+  giả lập và recovery. Sau đó đổi regression remap sang thao tác Cài đặt thật;
+  chạy riêng regression này cùng `visual-quality.spec.ts`: 3 pass.
+- Chromium duyệt model ở Low/Medium/High/Ultra, OS reduced motion, pause,
+  viewport hẹp và đổi route; không ghi nhận lỗi renderer trong các ca kiểm tra.
+
+Log phiên: `/tmp/da-hanh-tests.log`, `/tmp/da-hanh-typecheck.log`,
+`/tmp/da-hanh-build.log`; ảnh Playwright nằm trong `test-results/` (có thể bị
+lần chạy tiếp theo thay thế). Chưa kiểm tra thiết bị thật, FPS/VRAM cả lượt hoặc
+playtest thẩm mỹ/người mới. Kết quả này chỉ xác nhận phạm vi thay đổi nêu trên.
+
+### Art pass tiếp theo — DH-ART-SPIRIT-002
+
+Mặt/cowl/tay nhiều khớp, map màu/bump nội bộ, LOD và góc xem cận cảnh được
+kiểm tra sau phản hồi thẩm mỹ tiếp theo trong cùng ngày. Lint/boundaries,
+typecheck, Prettier cho file mã thay đổi, asset provenance/check và build pass.
+Build vẫn có cảnh báo chunk lớn và annotation Zod.
+
+37 test liên quan pass (geometry/material maps, visual presets, GPU pipeline,
+GhostSession và LiteSession). Playwright 4 ca pass: cận cảnh pause có hai ảnh
+canvas giống nhau, Captured làm model biến mất, Low/Medium/High/Ultra không lỗi
+renderer, giảm chuyển động/viewport hẹp/recovery và lượt thu hồi đủ quota rồi
+rút Success. Phạm vi thực thi mới không bao gồm toàn bộ server/DB suite.
+
+Log build: `/tmp/da-hanh-spirit-build.log`. Ảnh model Low và truy đuổi trong
+`test-results/visual-quality-*/spirit-portrait-*.png`; ảnh review giữ riêng tại
+`/tmp/da-hanh-spirit-review-low.png`. Đây là ảnh render engine, không phải concept
+thay thế gameplay. Chưa benchmark GPU yếu, chứng nhận thiết bị thật hoặc có
+đánh giá mới của người dùng về mức độ đẹp/đáng sợ.
+
+### Ma 2D có hoạt ảnh — DH-ART-SPRITE-001
+
+Thực hiện theo phép chuyển sang 2D phẳng có di chuyển của người dùng. Atlas
+RGBA 1254 px do image_gen tích hợp tạo, 4 khung, khoảng 1,12 MB; prompt/PNG và
+SHA-256 có trong manifest. Bản 2D dùng cùng pose thế giới/AI, tường vẫn che ma;
+đang tải/lỗi ảnh có hình fallback. Một atlas dùng chung, chưa có góc lưng riêng.
+
+Kiểm tra mã: 88 unit tests liên quan (sprite frames/UV, geometry fallback,
+LiteSession, GhostSession/GhostSystem) pass. Lint/boundaries, typecheck,
+Prettier cho file thay đổi, asset checks (gồm PNG/provenance/hash gate mới) và
+build pass; build giữ cảnh báo chunk lớn/annotation Zod.
+
+Hai lượt đầu chạy 17 E2E có 16 pass/1 fail do helper đi bộ. Trace đầu cho thấy
+người chơi đi lố đích x=-7 tới x=-11,53 sát tường; lượt sửa đầu còn sai số 0,63 m.
+Helper cuối đọc pose cùng snapshot, nhả phím trước đích và dùng những lần nhấn
+phím ngắn/cúi để tiếp cận thật. Chạy lại ba ca dùng helper (quota/extraction,
+đổi phím và nhặt/rút sớm/replay) đều pass. Không đổi tuning hoặc motor để làm
+test qua. Các ca Lite còn lại đã pass trong hai lượt trên; đây không phải tuyên
+bố một lượt full-suite toàn repository pass.
+
+Browser decode xác nhận cả bốn cell có alpha thật và phần thân đủ opaque.
+Sprite pause giữ ảnh canvas, Captured ẩn, reduced motion giữ cue, đổi Low/High
+và lỗi tải ảnh giữ model fallback; regression xưởng gồm các preset và 390 px.
+Suite `visual-quality.spec.ts` cuối: 4/4 pass sau khi thêm fallback lúc đang tải.
+Ảnh render review: `/tmp/da-hanh-spirit-2d.png`,
+`/tmp/da-hanh-spirit-2d-chase.png`. Log build/typecheck:
+`/tmp/da-hanh-sprite-build.log`, `/tmp/da-hanh-sprite-types.log`; trace đi lố
+được giữ ở `/tmp/da-hanh-sprite-walk-first.zip`.
+
+Chưa kiểm tra thiết bị thật, VRAM/FPS cả lượt hoặc art riêng cho mọi loài.

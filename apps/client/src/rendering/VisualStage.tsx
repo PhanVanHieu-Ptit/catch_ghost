@@ -16,6 +16,53 @@ import { AnimationManager } from './AnimationManager';
 import { playerClips } from './PlayerAnimations';
 import { approach, palette } from '../config/visual';
 
+/** Uses the same ambient/key/torch values as Lite, so surface review remains representative. */
+function SpiritPortrait({ paused, state }: { paused: boolean; state: string }) {
+  const { reducedMotion } = useVisuals();
+  return (
+    <>
+      <color attach="background" args={['#101b24']} />
+      <fog attach="fog" args={['#101b24', 9, 34]} />
+      <hemisphereLight args={['#b8d5d0', '#27313a', 0.75]} />
+      <directionalLight position={[3, 10, 5]} intensity={1.05} color="#e9d0a7" />
+      <spotLight
+        position={[0.8, 1.8, 3.2]}
+        intensity={20}
+        angle={0.55}
+        penumbra={0.7}
+        distance={16}
+        color="#fff1cf"
+      />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.025, 0]}>
+        <planeGeometry args={[16, 16]} />
+        <meshStandardMaterial color="#273430" roughness={1} />
+      </mesh>
+      <mesh position={[0, 1.5, -2.5]}>
+        <boxGeometry args={[7, 3, 0.2]} />
+        <meshStandardMaterial color="#223c39" roughness={1} />
+      </mesh>
+      {[-2, -1, 1, 2].map((x) => (
+        <mesh key={x} position={[x * 0.8, 1.35, -2.3]}>
+          <boxGeometry args={[0.015, 2.7, 0.03]} />
+          <meshStandardMaterial color="#576354" roughness={1} />
+        </mesh>
+      ))}
+      <group position={[0, 1.025, 0]}>
+        <SpiritModel identity="ma-chuong" state={state} color="#dab06a" paused={paused} />
+      </group>
+      <OrbitControls
+        makeDefault
+        target={[0, 1.08, 0]}
+        enableDamping={!reducedMotion}
+        enablePan={false}
+        minDistance={1.35}
+        maxDistance={6}
+        maxPolarAngle={Math.PI / 1.8}
+      />
+    </>
+  );
+}
+
 function Character({ animation, paused }: { animation: PlayerState; paused: boolean }) {
   const root = useRef<Group>(null),
     upper = useMemo(() => new AnimationManager(), []),
@@ -104,16 +151,32 @@ export function VisualStage({
   doorOpen,
   effect,
   failureMessage,
+  portrait = false,
+  spiritState = 'Patrol',
 }: {
   animation: PlayerState;
   paused: boolean;
   doorOpen: boolean;
   effect: 'none' | 'capture' | 'anomaly';
   failureMessage: string;
+  portrait?: boolean;
+  spiritState?: string;
 }) {
   const { budget, reducedMotion } = useVisuals();
+  if (portrait)
+    return (
+      <ArtCanvas
+        key="spirit"
+        aria-label="3D"
+        camera={{ position: [1.55, 1.75, 3.2], fov: 39 }}
+        fallback={<p role="alert">{failureMessage}</p>}
+      >
+        <SpiritPortrait paused={paused} state={spiritState} />
+      </ArtCanvas>
+    );
   return (
     <ArtCanvas
+      key="room"
       aria-label="3D"
       camera={{ position: [-6, 4.1, -7.6], fov: 43 }}
       fallback={<p role="alert">{failureMessage}</p>}
@@ -147,7 +210,12 @@ export function VisualStage({
       <Door open={doorOpen} paused={paused} />
       <Character animation={animation} paused={paused} />
       {[0, 1, 2].map((i) => (
-        <group key={i} position={[0.9 + i * 0.85, 1.05, 0.6 + i * 0.15]} scale={0.75}>
+        <group
+          key={i}
+          position={[0.9 + i * 0.85, 1.05, 0.6 + i * 0.15]}
+          rotation={[0, Math.PI, 0]}
+          scale={0.75}
+        >
           <SpiritModel
             identity={['fold', 'seam', 'rain'][i]!}
             state={effect === 'capture' ? 'Weakened' : effect === 'anomaly' ? 'Alert' : 'Roam'}

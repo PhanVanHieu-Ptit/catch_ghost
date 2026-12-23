@@ -368,3 +368,58 @@ model, texture, âm thanh, ảnh quảng bá hoặc mã của game tham chiếu.
 Đây là art prototype do dự án tự tạo; không phải art final hoặc bổ sung canon.
 Manifest mở rộng `dh-lite-gameplay-001`. Luật, seed, hitbox, balance, quyền sở
 hữu cổ vật và tiến trình của Lite giữ theo contract đang có.
+
+## Field guidance and spectral shroud — DH-DES-LITE-003
+
+Ngày 23/12/2026, theo phản hồi khó hiểu cách chơi và tạo hình ma của chủ dự án,
+Codex viết hướng dẫn ba bước VI/EN, gợi ý theo snapshot và một model linh thể
+áo rủ lơ lửng cho Dạ Hành. Nếp vải liên tục, gấu áo không đều, mặt tái chìm
+trong đầu phủ tối, hốc mắt, tay dài và ba thẻ niêm phong được dựng trực tiếp
+bằng geometry/code. Danh tính loài/AI giữ catalog nội bộ. Đây là thiết kế
+procedural để review, chưa là final art hay bổ sung canon.
+
+Không nhập ảnh, model, texture, animation, audio, font hoặc mã từ game tham
+chiếu. Không tái tạo nhân vật, silhouette hay dấu hiệu nhận diện của IP khác.
+Manifest `dh-visual-kit-001` ghi model/geometry; `dh-lite-gameplay-001` ghi copy,
+UI và bộ chọn gợi ý. Tài sản thuộc nội dung nội bộ của dự án, chưa gán giấy phép
+công khai riêng; không phát sinh nghĩa vụ attribution bên thứ ba.
+
+## Sculpted archive mourner — DH-ART-SPIRIT-002
+
+Ngày 23/12/2026, theo phản hồi tạo hình vẫn chưa đẹp, Codex dựng lại bề mặt
+mặt linh thể với hốc mắt lõm, gò má, sống mũi, môi và hàm lệch bằng hàm geometry
+viết riêng. Cowl mở phía trước, vai áo chồng lớp, tay áo cong, bàn tay năm ngón
+với khớp và gấu áo mục thay các ellipsoid/cone ghép đơn giản. Animation có hai
+tay vươn lệch nhịp, cổ tay rũ và đầu nghiêng; không thêm nhấp nháy.
+
+Map màu/bump vải ẩm và da được sinh xác định bằng code nội bộ, không có ảnh
+nguồn bên ngoài; 64 px ở Low, 128 px ở mức còn lại. Geometry/material/texture
+được sở hữu bởi cây JSX R3F và dispose khi đổi LOD/rời scene. Thêm góc xem cận
+cảnh và chọn tư thế trong xưởng hình ảnh; preview dùng cùng giá trị ánh sáng
+nền/key/đèn pin của Lite. Không thay AI, collider hoặc luật nhận diện/thu phục.
+
+Nguồn: `spiritGeometry.ts`, `spiritMaterials.ts`, `SpiritModel.tsx` và
+`VisualStage.tsx`; manifest `dh-visual-kit-001`. Không lấy model, texture,
+silhouette, animation hay tạo hình nhận diện từ IP khác. Đây là bản art đang
+được duyệt trong engine, chưa có xác nhận thẩm mỹ của người dùng hoặc artist.
+
+## Animated 2D spirit — DH-ART-SPRITE-001
+
+Ngày 23/12/2026, người dùng cho phép chuyển ma sang hình 2D phẳng có di chuyển.
+Codex dùng công cụ **image_gen tích hợp** tạo atlas RGBA 1254 × 1254, lưới 2 × 2:
+hai khung lơ lửng và hai khung truy đuổi. Không cung cấp ảnh tham chiếu hoặc
+tài sản IP ngoài cho công cụ. Tạo hình mới: linh thể giữ kho áo vải xanh xám
+rách, tóc ướt, mặt tái, bàn tay dài và thẻ kiểm kê; đây là đề xuất mỹ thuật,
+chưa tự xác lập loài/canon mới. Prompt đầy đủ lưu tại
+[`archive-keeper-v1.prompt.txt`](../assets/source/archive-keeper-v1.prompt.txt).
+
+PNG được sao chép nguyên byte vào `apps/client/public/assets/spirits/`, giữ alpha
+gốc, không tô nền/cắt lại bằng công cụ khác. UV chọn cell tại runtime; sprite
+luôn hướng về camera, dùng vị trí AI thật của scene, có depth test để tường che
+được ma. Alpha/metadata và pose/pause được kiểm tra độc lập. Model sculpt trước
+được giữ làm fallback khi tải ảnh lỗi hoặc AI đang ngụy trang.
+
+Manifest `dh-spirit-sprite-001` ghi creator là OpenAI image_gen, source, prompt,
+SHA-256, các sửa đổi và trạng thái đang dùng. Đây là tài sản AI nội bộ của dự án,
+chưa được gán giấy phép mã nguồn mở riêng; hồ sơ không khẳng định độc quyền
+copyright. Không phát sinh tài sản hoặc mục attribution của game bên thứ ba.
