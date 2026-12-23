@@ -112,7 +112,7 @@ Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#story-and-game-modes--dh-des-story-001
 prototype-in-use
 
-Nightshift matte workwear rig, folded spirits, station details, resonance signals and shift lantern LODs
+Nightshift matte workwear rig, spectral shrouds, station details, resonance signals and shift lantern LODs
 Codex, created for the Dạ Hành project at the project owner’s request
 Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001
@@ -148,3 +148,9 @@ Codex, created for the project at the project owner’s request
 Project-internal original work; no separate open-source license assigned
 docs/ORIGINALITY.md#web-lite--dh-des-lite-001
 prototype-in-use
+
+Archive keeper: original 2D spirit, four hovering/pursuit frames
+OpenAI image_gen; prompted, selected and integrated by Codex at the project owner’s request
+Project-internal AI-generated asset; no separate open-source license assigned
+docs/ORIGINALITY.md#animated-2d-spirit--dh-art-sprite-001
+generated-art-in-use

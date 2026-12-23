@@ -2,6 +2,14 @@ import type { Locale } from '@da-hanh/shared';
 const vi = {
   credits: 'Nguồn và giấy phép tài sản',
   launch: 'Xưởng hình ảnh',
+  reviewView: 'Góc xem',
+  roomView: 'Toàn bộ phòng',
+  spiritView: 'Linh thể 2D · cận cảnh',
+  spiritPose: 'Tư thế linh thể',
+  spiritPatrol: 'Lơ lửng',
+  spiritChase: 'Truy đuổi',
+  spiritWeakened: 'Suy yếu',
+  spiritCaptured: 'Đã thu giữ',
   title: 'Ca trực lệch một nhịp.',
   eyebrow: 'TRẠM 13 / XƯỞNG HÌNH ẢNH',
   intro: 'Bộ hình procedural nguyên bản · Stylized Low Poly Horror Comedy',
@@ -30,11 +38,19 @@ const vi = {
   note: 'Kéo để xoay góc nhìn · Cuộn hoặc chụm hai ngón để thay đổi khoảng cách',
   palette: 'Bảng màu ca trực',
   matte: 'Mặt nhám · Nếp gấp · Vàng ca trực · Tím dị giới',
-  assets: 'Mẫu nội bộ; chưa phải asset production. Đèn có ánh sáng vertex bake và hai mức LOD.',
+  assets: 'Ma 2D có tư thế lơ lửng và truy đuổi. Đèn có ánh sáng vertex bake và hai mức LOD.',
 };
 const en: Record<keyof typeof vi, string> = {
   credits: 'Asset credits and licenses',
   launch: 'Visual workshop',
+  reviewView: 'Review view',
+  roomView: 'Full room',
+  spiritView: '2D spirit · close-up',
+  spiritPose: 'Spirit pose',
+  spiritPatrol: 'Hovering',
+  spiritChase: 'Chasing',
+  spiritWeakened: 'Weakened',
+  spiritCaptured: 'Captured',
   title: 'One beat behind.',
   eyebrow: 'STATION 13 / VISUAL WORKSHOP',
   intro: 'Original procedural kit · Stylized Low Poly Horror Comedy',
@@ -64,7 +80,7 @@ const en: Record<keyof typeof vi, string> = {
   palette: 'Nightshift palette',
   matte: 'Matte surfaces · Folded shapes · Warm brass · Spectral violet',
   assets:
-    'Internal placeholders; production assets pending. The lantern uses baked vertex lighting and two LODs.',
+    'The 2D spirit has hovering and chasing poses. The lantern uses baked vertex lighting and two LODs.',
 };
 export const visualTranslate = (locale: Locale, key: keyof typeof vi) =>
   (locale === 'vi' ? vi : en)[key];

@@ -23,6 +23,8 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
     [paused, setPaused] = useState(false),
     [doorOpen, setDoorOpen] = useState(false),
     [effect, setEffect] = useState<'none' | 'capture' | 'anomaly'>('none');
+  const [portrait, setPortrait] = useState(false);
+  const [spiritState, setSpiritState] = useState('Patrol');
   const t = (key: Parameters<typeof visualTranslate>[1]) => visualTranslate(locale, key);
   const common = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   return (
@@ -43,11 +45,40 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
             doorOpen={doorOpen}
             effect={effect}
             failureMessage={common('engineLoadError')}
+            portrait={portrait}
+            spiritState={spiritState}
           />
           <p className="visual-caption">{t('note')}</p>
         </section>
         <GamePanel title={t('launch')}>
           <div className="visual-controls">
+            <label>
+              {t('reviewView')}
+              <select
+                aria-label={t('reviewView')}
+                value={portrait ? 'spirit' : 'room'}
+                onChange={(e) => setPortrait(e.target.value === 'spirit')}
+              >
+                <option value="room">{t('roomView')}</option>
+                <option value="spirit">{t('spiritView')}</option>
+              </select>
+            </label>
+            {portrait && (
+              <label>
+                {t('spiritPose')}
+                <select
+                  aria-label={t('spiritPose')}
+                  value={spiritState}
+                  onChange={(e) => setSpiritState(e.target.value)}
+                >
+                  {(['Patrol', 'Chase', 'Weakened', 'Captured'] as const).map((state) => (
+                    <option key={state} value={state}>
+                      {t(`spirit${state}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
               {common('language')}
               <select
@@ -81,6 +112,7 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
               {t('animation')}
               <select
                 aria-label={t('animation')}
+                disabled={portrait}
                 value={animation}
                 onChange={(e) => setAnimation(e.target.value as PlayerState)}
               >
@@ -95,6 +127,7 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
               {t('effect')}
               <select
                 aria-label={t('effect')}
+                disabled={portrait}
                 value={effect}
                 onChange={(e) => setEffect(e.target.value as typeof effect)}
               >
@@ -108,6 +141,7 @@ export default function VisualWorkshop({ onExit }: { onExit(): void }) {
             <label className="visual-toggle">
               <input
                 type="checkbox"
+                disabled={portrait}
                 checked={doorOpen}
                 onChange={(e) => setDoorOpen(e.target.checked)}
               />

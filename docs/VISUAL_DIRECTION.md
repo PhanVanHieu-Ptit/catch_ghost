@@ -18,17 +18,17 @@ các route và runtime hiện có.
 
 ## Art bible
 
-| Lớp          | Quy tắc và triển khai                                                                                                                                                                                                                                           |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Characters   | Nhân viên bảo trì tỷ lệ người trưởng thành; vai áo sáu cạnh, túi sửa chữa lệch bên, băng tên đồng, găng và giày lao động. Mắt/mày/miệng là geometry, đọc được khi bỏ bloom. Không thay capsule gameplay.                                                        |
-| Ghosts       | Ba biến thể procedural: phiến gấp, khối khâu lệch, bình hứng mưa. Đường khâu/nếp gấp đọc hình; alert mở tay, mắt hẹp và contour tam giác; weakened hạ thân; captured ẩn model. Chọn biến thể ổn định theo ID, chưa là concept riêng cho mọi loài trong catalog. |
-| Environments | Sơn xanh mực, chân tường tối, viền đồng, cửa gió, ống, quạt chậm và practical lamps. Chi tiết chỉ trang trí, không thêm collider hoặc thay clearance của map. Map preview vẫn là công cụ blockout/debug.                                                        |
-| Artifacts    | Giữ primitive/kích thước định nghĩa hiện có, thêm vòng khóa, thẻ giấy và đinh tán trên đồ hộp; mặt nhám không dùng noise texture. Không biến ảo ảnh thành vật nhặt.                                                                                             |
-| Equipment    | Polymer xanh tối, màn đọc ngọc ổn định, núm sáu cạnh và vạch đồng. Các đèn mesh không tự tạo point light.                                                                                                                                                       |
-| Lighting     | Fog xanh đêm, hemisphere bounce, một key ấm có shadow và tối đa ba practical point lights trong rig. Đọc hình qua giá trị sáng tối, không phụ thuộc bloom.                                                                                                      |
-| Materials    | Flat shading cho mặt vát; roughness khoảng 0.9–1, metalness thấp. Emissive có chọn lọc; tránh phủ neon toàn cảnh. Palette từ `src/config/visual.ts` và CSS tokens tương ứng.                                                                                    |
-| UI           | Bảng nghiệp vụ nền mực, viền đồng, điểm nhấn ngọc/tím. VI/EN, focus, tương phản cao, cỡ chữ và responsive giữ nguyên; bổ sung preset và controls VFX có tác dụng thật.                                                                                          |
-| VFX          | Capture: lục giác co hướng vào, hạt bay lên, vòng tiến trình. Anomaly: contour tam giác và hạt tỏa. Luôn có cue hình học ổn định; decoration không quyết định gameplay.                                                                                         |
+| Lớp          | Quy tắc và triển khai                                                                                                                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Characters   | Nhân viên bảo trì tỷ lệ người trưởng thành; vai áo sáu cạnh, túi sửa chữa lệch bên, băng tên đồng, găng và giày lao động. Mắt/mày/miệng là geometry, đọc được khi bỏ bloom. Không thay capsule gameplay.                                                                        |
+| Ghosts       | Cập nhật theo phép mới 23/12/2026: sprite 2D camera-facing, atlas alpha 2 × 2 với hai khung lơ lửng/hai khung truy đuổi. Vị trí/AI vẫn ở world 3D; tường che bằng depth test. Sculpt trước được giữ làm fallback/ngụy trang. Chưa có góc lưng/hông hoặc art riêng cho mọi loài. |
+| Environments | Sơn xanh mực, chân tường tối, viền đồng, cửa gió, ống, quạt chậm và practical lamps. Chi tiết chỉ trang trí, không thêm collider hoặc thay clearance của map. Map preview vẫn là công cụ blockout/debug.                                                                        |
+| Artifacts    | Giữ primitive/kích thước định nghĩa hiện có, thêm vòng khóa, thẻ giấy và đinh tán trên đồ hộp; mặt nhám không dùng noise texture. Không biến ảo ảnh thành vật nhặt.                                                                                                             |
+| Equipment    | Polymer xanh tối, màn đọc ngọc ổn định, núm sáu cạnh và vạch đồng. Các đèn mesh không tự tạo point light.                                                                                                                                                                       |
+| Lighting     | Fog xanh đêm, hemisphere bounce, một key ấm có shadow và tối đa ba practical point lights trong rig. Đọc hình qua giá trị sáng tối, không phụ thuộc bloom.                                                                                                                      |
+| Materials    | Flat shading cho mặt vát; roughness khoảng 0.9–1, metalness thấp. Emissive có chọn lọc; tránh phủ neon toàn cảnh. Palette từ `src/config/visual.ts` và CSS tokens tương ứng.                                                                                                    |
+| UI           | Bảng nghiệp vụ nền mực, viền đồng, điểm nhấn ngọc/tím. VI/EN, focus, tương phản cao, cỡ chữ và responsive giữ nguyên; bổ sung preset và controls VFX có tác dụng thật.                                                                                                          |
+| VFX          | Capture: lục giác co hướng vào, hạt bay lên, vòng tiến trình. Anomaly: contour tam giác và hạt tỏa. Luôn có cue hình học ổn định; decoration không quyết định gameplay.                                                                                                         |
 
 Không dùng hình ảnh/moodboard/model/motion capture của game tham chiếu.
 Các hình này được thiết kế trong code theo brief; provenance tại
@@ -37,6 +37,27 @@ Các hình này được thiết kế trong code theo brief; provenance tại
 khi gọi là final/production art.
 
 ## Animation và runtime
+
+**Presentation hiện tại:** ma dùng atlas 2D do image_gen tích hợp tạo theo phép
+của người dùng. Chi tiết tại [Web Lite](LITE_GAMEPLAY.md#ma-2d-di-chuyển-trong-kho-3d--23122026)
+và `DH-ART-SPRITE-001` trong [Originality](ORIGINALITY.md). Tư thế vươn tay
+lấy từ state thật; animation chỉ đổi UV/transform refs, không cập nhật React
+theo frame. Model sculpt và các budget dưới đây tiếp tục dành cho fallback.
+
+Art pass linh thể 23/12/2026 có bề mặt sculpt và map màu/bump sinh nội bộ;
+nguồn/giấy phép tại `DH-ART-SPIRIT-002` trong [Originality](ORIGINALITY.md).
+Low dùng mesh ít đỉnh và texture 64 px; các mức khác dùng 128 px. Tổng bề mặt
+linh thể dưới 8.500 vertices theo test budget; chưa dùng số này để tuyên bố FPS.
+Riêng linh thể dùng smooth normals để đọc hốc mặt/nếp vải; roughness da 0,82,
+vải 0,98, bump nhẹ. Các prop vát trong kit tiếp tục dùng flat shading.
+Texture/geometry được khai báo JSX để R3F giải phóng cả khi thay LOD. Callback
+upload/compute normals ổn định, không làm bẩn texture theo mỗi snapshot HUD.
+
+Trong `/#visuals`, chọn **Linh thể 2D · cận cảnh** để xoay/zoom model, duyệt trạng
+thái lơ lửng/truy đuổi/suy yếu/đã thu giữ và pause. Cận cảnh dùng giá trị ánh
+sáng nền/key/torch hiện có của Lite; không nâng ánh sáng gameplay hoặc thêm
+nguồn sáng riêng vào model. Điều khiển nhân viên/hiệu ứng/cửa khóa trong góc
+xem này; đổi về phòng khôi phục điều khiển. Đây là preview art, không là lượt chơi.
 
 `PlayerAnimations` dùng chung rig cho solo/hub và co-op: blend 0.16–0.18 s,
 giữ footfall phase khi walk/run, cadence theo quãng đường thực để giảm trượt chân
@@ -125,6 +146,8 @@ link tại xưởng. Dependency lock không đổi; không thêm thư viện ren
 | VIS-04 | GLB parse thật, COLOR_0 bake, bounds, LOD ít vertices, external buffer ranges: `tools/visual-assets.test.mjs`.                                                    |
 | VIS-05 | Shared GPU geometry/material/texture dispose đúng một lần: `ModelPipeline.test.ts`; decoder byte/provenance check trong CLI.                                      |
 | VIS-06 | Chromium duyệt Low/Medium/High, GLB/glTF requests, animation/effect/door/pause, reload preferences, renderer errors và viewport 390 px: `visual-quality.spec.ts`. |
+| VIS-07 | Dáng linh thể áo rủ, đầu phủ, ngón tay và hướng mặt +Z đọc được trong engine; vẫn cần review thẩm mỹ của người dùng.                                              |
+| VIS-08 | Mesh/UV/normal hữu hạn, LOD/map có budget; cận cảnh đóng băng khi pause, Captured ẩn và quay về phòng: `spiritGeometry.test.ts`, `visual-quality.spec.ts`.        |
 
 Các kiểm tra tự động không thay artist review, playtest độ đọc hình trong
 cả nhiệm vụ, VRAM/FPS profiling, kiểm tra màn hình nhấp nháy, WAN hoặc QA

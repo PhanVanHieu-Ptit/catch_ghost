@@ -413,16 +413,19 @@
         "tools/build-visual-assets.mjs",
         "apps/client/public/assets/models/shift-lantern.glb",
         "apps/client/public/assets/models/shift-lantern-low.gltf",
-        "apps/client/public/assets/models/shift-lantern-low.bin"
+        "apps/client/public/assets/models/shift-lantern-low.bin",
+        "apps/client/src/rendering/visual/spiritGeometry.ts",
+        "apps/client/src/rendering/visual/spiritMaterials.ts",
+        "apps/client/src/rendering/visual/SpiritMeshModel.tsx"
       ],
       "kind": "original-procedural-3d-animation-vfx-interface-and-baked-vertex-lighting",
-      "title": "Nightshift matte workwear rig, folded spirits, station details, resonance signals and shift lantern LODs",
+      "title": "Nightshift matte workwear rig, spectral shrouds, station details, resonance signals and shift lantern LODs",
       "creator": "Codex, created for the Dạ Hành project at the project owner’s request",
       "source": "docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001",
       "license": "Project-internal original work; no separate open-source license assigned",
       "licenseEvidence": "docs/ORIGINALITY.md#visual-kit--dh-visual-kit-001",
       "attribution": "",
-      "modifications": "Original geometry, layered keyframes, facial poses, instanced particles, analytic contact decal, authored room and deterministic vertex irradiance bake. Generated lantern source retained; no game reference silhouettes, proportions, textures or animations imported.",
+      "modifications": "Original geometry, layered keyframes, facial poses, instanced particles, analytic contact decal, authored room and deterministic vertex irradiance bake. Generated lantern source retained; no game reference silhouettes, proportions, textures or animations imported. 2026-12-23: replaced folded spirit blocks with an original continuous pleated shroud, uneven hem, recessed pale face, elongated hands, paper seals and state-driven reach poses; +Z facing matches simulation heading. No third-party visual assets imported. Follow-up art pass: continuous sculpted orbital cavities/cheekbones/nose/lips and asymmetric jaw; open-front cowl, layered shoulder mantle, curved sleeves and articulated five-digit hands; authored deterministic fabric/skin color and bump maps (64/128 px). Low LOD reduces geometry and map size. Added a close-up review camera and spirit pose controls using existing Lite lighting values. See DH-ART-SPIRIT-002 in docs/ORIGINALITY.md. Sprite follow-up: retained the sculpted model in SpiritMeshModel.tsx as the image-load/disguise fallback; SpiritModel.tsx now presents the authorized 2D sprite.",
       "createdOrAcquiredOn": "2026-12-14",
       "status": "procedural-placeholder-in-use",
       "usageScope": "Shared presentation in existing sandbox, hub, ghost lab, network chamber and map preview; visual workshop is a presentation review bench, not mission gameplay.",
@@ -518,7 +521,8 @@
         "apps/client/src/app/lite.css",
         "apps/client/src/i18n/lite.ts",
         "apps/client/src/rendering/ArchiveEnvironment.tsx",
-        "apps/client/src/rendering/ArchivePreview.tsx"
+        "apps/client/src/rendering/ArchivePreview.tsx",
+        "apps/client/src/app/liteGuidance.ts"
       ],
       "kind": "original-procedural-map-interface-and-text",
       "title": "Rain Archive Web Lite blockout, seeded placement, preparation, field HUD and results",
@@ -527,10 +531,32 @@
       "license": "Project-internal original work; no separate open-source license assigned",
       "licenseEvidence": "docs/ORIGINALITY.md#web-lite--dh-des-lite-001",
       "attribution": "",
-      "modifications": "Original archive boxes, two-loop layout, cover, hiding markers, low-cost primitives, VI/EN copy and interface authored directly; reuses documented internal spirits, artifact identities, audio and design tokens. 2026-12-22: original instanced archive surface dressing, locally generated bilingual signs, field torch and glove geometry, static archive preparation view reusing the internal maintenance rig, live objective tracker and carried-item slots; unified Da Hanh title and expedition interface.",
+      "modifications": "Original archive boxes, two-loop layout, cover, hiding markers, low-cost primitives, VI/EN copy and interface authored directly; reuses documented internal spirits, artifact identities, audio and design tokens. 2026-12-22: original instanced archive surface dressing, locally generated bilingual signs, field torch and glove geometry, static archive preparation view reusing the internal maintenance rig, live objective tracker and carried-item slots; unified Da Hanh title and expedition interface. 2026-12-23: visible three-step VI/EN field guide, saved-binding-aware controls and snapshot-based contextual hints; in-run guide uses the real pause menu. No gameplay tuning changed.",
       "createdOrAcquiredOn": "2026-12-17",
       "provenanceNotes": "No imported Tomb Busters or other game code, map, models, textures, sounds, icons or identifying presentation. Technical solo blockout for playtesting, not approved final art or canon. Genre-level reference reviewed from the Garena Tomb Busters store listing; no screenshots, fonts, UI layout, characters, map geometry, recordings or other protected assets copied. New canvas lettering uses local system fonts.",
       "status": "prototype-in-use"
+    },
+    {
+      "id": "dh-spirit-sprite-001",
+      "paths": [
+        "apps/client/public/assets/spirits/archive-keeper-v1.png",
+        "assets/source/archive-keeper-v1.prompt.txt",
+        "apps/client/src/rendering/visual/SpiritModel.tsx",
+        "apps/client/src/rendering/visual/spiritSprite.ts"
+      ],
+      "kind": "ai-generated-transparent-2d-sprite-atlas-and-animation",
+      "title": "Archive keeper: original 2D spirit, four hovering/pursuit frames",
+      "creator": "OpenAI image_gen; prompted, selected and integrated by Codex at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#animated-2d-spirit--dh-art-sprite-001",
+      "license": "Project-internal AI-generated asset; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#animated-2d-spirit--dh-art-sprite-001",
+      "attribution": "",
+      "modifications": "Generated with the built-in image_gen tool on 2026-12-23, without reference images, from the retained prompt. Original PNG copied byte-for-byte, alpha preserved. Four atlas cells selected by UV in the renderer; no third-party game art imported. Camera-facing billboard follows existing world pose and AI; hover/pursuit frames animate without React per-frame state.",
+      "createdOrAcquiredOn": "2026-12-23",
+      "status": "generated-art-in-use",
+      "usageScope": "Shared spirit presentation in Lite, Ghost Lab, multiplayer chambers and the visual workshop. Uses one four-frame atlas; not four unique species.",
+      "provenanceNotes": "User explicitly authorized flat moving 2D presentation. New fictional archive-keeper design; no existing game character, silhouette, screenshot or reference asset supplied to image generation. Full generation prompt retained in assets/source/archive-keeper-v1.prompt.txt. No third-party attribution item added; this record does not assert exclusive copyright or canon approval.",
+      "sha256": "3f526bf0247c5d66513d1ac0765dcae7967fac95461e147ec72e3e7a46441ea7"
     }
   ]
 }
