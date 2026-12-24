@@ -1,5 +1,28 @@
 # Roadmap cải tổ theo khả năng tái sử dụng — Web Lite
 
+**Ưu tiên hiện hành — 24/12/2026:** [Sprint 2 — MVP web solo chơi được](sprints/SPRINT_02.md).
+Theo yêu cầu mới của chủ dự án, bàn giao vòng chơi và bản web trước; chỉ sửa
+lỗi cản trở chơi, đóng gói tối thiểu và kiểm tra bản cuối. Tách build/dependency
+sâu, tối ưu và benchmark dài hoãn sau MVP; không còn là gate Sprint 2.
+Các giai đoạn cải tổ bên dưới giữ làm backlog dài hạn, không bắt buộc làm hết
+để bàn giao MVP solo. MVP này chưa phải MVP co-op P1 trong GDD.
+[Bàn giao Sprint 2](testing/sprint-02/README.md) ghi artifact và kết quả kiểm tra
+thực tế; dùng báo cáo này để xác định trạng thái triển khai.
+
+**Backlog Sprint 1:** [Kiểm chứng và ổn định vòng solo Lite](sprints/SPRINT_01.md)
+gồm baseline, benchmark/soak Lite, regression, QA thiết bị thật, playtest và
+sửa finding. [Báo cáo thực hiện 24/12/2026](testing/sprint-01/README.md) ghi kết
+quả engineering web và phần playtest còn chờ; Android thật hoãn theo ưu tiên
+web của người dùng. Dự kiến build Lite riêng trước đây được thu hẹp thành đóng
+gói tối thiểu theo kế hoạch Sprint 2 hiện hành, qua `pnpm build:lite`.
+
+**Đánh giá bổ sung 23/12/2026:** [Định hướng web lite](WEB_LITE_REASSESSMENT.md)
+đối chiếu source `2d2f3e6` với yêu cầu tham khảo Tiểu Đội Quậy Ma. Một phần cải
+tổ/entry đã có trong code; các phát biểu “chưa triển khai” và issue bên dưới là
+baseline ngày 18/12, cần đối chiếu source thay vì dùng làm trạng thái hiện tại.
+Tiếp tục kiểm chứng/đóng gói solo; co-op cùng map hai rồi bốn người là đề xuất
+giai đoạn tiếp theo, chưa triển khai hoặc thêm vào gate L0–L5 từ đánh giá này.
+
 Ngày: **18/12/2026**. Baseline mã: `bbd00763fa59c0f11549b26c4db54ea9f7b6f432`.
 Đây là kế hoạch dựa trên [audit hiện trạng](audit/current-state.md) và
 [ma trận 54 nhóm module](audit/reuse-matrix.md). **Chưa triển khai bất kỳ hạng mục

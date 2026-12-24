@@ -1,6 +1,39 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
-**Dạ Hành — bản chơi thử solo:** mở `/` hoặc `/#lite` để vào màn chuẩn bị
+**MVP web solo — Sprint 2:** chơi tại Kho Lưu Trữ Mưa, thu hồi đồ, né ma,
+rút lui và chơi lại. Chạy từ repository đã cài dependency:
+
+```sh
+pnpm build:lite
+pnpm preview:lite --port 4283 --strictPort
+```
+
+Mở <http://127.0.0.1:4283>. Bản này chỉ vào game solo, có **Thiết lập** ngay
+màn chuẩn bị và trong menu tạm dừng; không cần chạy backend hoặc database.
+Artifact là `dist/lite/`: đưa nguyên nội dung thư mục lên static host tại root
+domain, hoặc phục vụ bằng `python3 -m http.server 4283 --bind 127.0.0.1 --directory dist/lite`.
+Mở qua HTTP, không mở `index.html` bằng `file://`. `pnpm test:e2e:lite` kiểm
+production Lite bằng static server riêng, không khởi động Colyseus.
+Phạm vi nghiệm thu: Chromium desktop; mobile thật/co-op chưa được nghiệm thu.
+
+`pnpm dev:lite` dùng khi sửa client; `pnpm dev`/`pnpm build` tiếp tục giữ bản
+full/dev với bàn trực và các hệ thống cũ. Trong bản MVP, các hash cũ như
+`#station`/`#lobby` vẫn mở solo. [Bàn giao và kiểm tra Sprint 2](docs/testing/sprint-02/README.md).
+
+**Sprint 1 — 24/12/2026:** [Báo cáo engineering và QA web](docs/testing/sprint-01/README.md)
+ghi benchmark/soak Lite, regression, diagnostics và phần playtest người mới còn
+chờ. [Chạy lại phép đo trên bản web](tools/README.md#benchmark-web-lite--sprint-1).
+
+**Kế hoạch hiện hành:** [Sprint 2 — MVP web solo chơi được](docs/sprints/SPRINT_02.md).
+Ưu tiên vòng chơi hoàn chỉnh, sửa lỗi chặn và bàn giao bản web; tối ưu sau.
+[Sprint 1](docs/sprints/SPRINT_01.md) giữ kết quả engineering và phần playtest còn chờ.
+
+**Đánh giá định hướng 23/12/2026:** [Dạ Hành theo hướng web lite](docs/WEB_LITE_REASSESSMENT.md)
+đối chiếu Tiểu Đội Quậy Ma với code hiện tại: giữ vòng solo nhỏ, đo độ vui/hiệu
+năng, tách build Lite rồi tích hợp co-op hai người cùng map trước khi mở lên bốn.
+Đây là đề xuất ưu tiên, chưa thay gameplay hoặc triển khai co-op map Lite.
+
+**Bản full/dev — lượt solo:** mở `/` hoặc `/#lite` để vào màn chuẩn bị
 thám hiểm với kho 3D. Chọn **Về bàn trực** (`/#station`) để truy cập các hệ
 thống/công cụ cũ; nút **Vào ca trực** quay lại lượt solo. Lượt chơi có kit/seed,
 khám phá kho 3D, ba loại cổ vật/túi

@@ -229,8 +229,8 @@ test('shows the field guide before launching and pauses the run while reading it
 });
 
 test('uses saved interaction bindings in the guide and the live pickup tip', async ({ page }) => {
-  await page.goto('/#station');
-  await page.getByRole('button', { name: 'Cài đặt', exact: true }).click();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Thiết lập', exact: true }).click();
   await page.getByText('Đổi phím', { exact: true }).click();
   const interact = page.getByRole('textbox', { name: 'Tương tác', exact: true });
   await interact.focus();
@@ -440,9 +440,9 @@ test('can end a run while the 3D renderer chunk is still loading', async ({ page
   }
 });
 
-test('keeps one world through resize, pauses on focus/tab loss, and exits to the menu without stale controls', async ({
+test('keeps one world through resize, pauses on focus/tab loss, and restarts after returning to preparation', async ({
   page,
-}) => {
+}, testInfo) => {
   await start(page);
   const run = page.getByTestId('lite-run');
   await page.setViewportSize({ width: 960, height: 720 });
@@ -476,10 +476,18 @@ test('keeps one world through resize, pauses on focus/tab loss, and exits to the
   await page.getByRole('button', { name: 'Bỏ ca trực', exact: true }).click();
   await expect(page.locator('canvas')).toHaveCount(0);
   await page.getByRole('button', { name: 'Chuẩn bị lượt mới', exact: true }).click();
-  await page.getByRole('button', { name: 'Về bàn trực', exact: true }).click();
-  await expect(page).not.toHaveURL(/#lite/);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('canvas')).toHaveCount(0);
+  const station = page.getByRole('button', { name: 'Về bàn trực', exact: true });
+  if (testInfo.config.metadata.solo === true) {
+    await expect(station).toHaveCount(0);
+    await expect(
+      page.getByRole('heading', { name: 'Chuẩn bị ca trực', exact: true }),
+    ).toBeVisible();
+  } else {
+    await station.click();
+    await expect(page).not.toHaveURL(/#lite/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('canvas')).toHaveCount(0);
+  }
   // Enter again after menu cleanup: the previous lease and listeners cannot block a new run.
   await start(page);
   await expect(page.locator('canvas')).toHaveCount(1);

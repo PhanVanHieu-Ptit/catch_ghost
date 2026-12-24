@@ -1,0 +1,16 @@
+[WebServer] (node:52608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:52621) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:52640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:52647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/lite/mvp.spec.ts:3:1 › player entry keeps legacy links in solo and makes no backend requests (6.3s)
+  ✓  2 [chromium] › tests/lite/mvp.spec.ts:36:1 › preparation settings persist on reload and match the real pause settings (4.9s)
+  ✓  3 [chromium] › tests/lite/mvp.spec.ts:86:1 › three consecutive runs reset results, movement, health, bag and muted audio (8.7s)
+
+  3 passed (21.6s)

@@ -1,0 +1,479 @@
+
+> da-hanh@0.0.0 check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm format:check && pnpm lint && pnpm assets:visual:check && pnpm content:packs:check && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm content:anomaly:check && pnpm content:inventory:check && pnpm content:missions:check && pnpm content:characters:check && pnpm content:base:check && pnpm content:economy:check && pnpm content:multiplayer:check && pnpm content:story:check && pnpm content:lite:check && pnpm typecheck && pnpm test && pnpm build
+
+
+> da-hanh@0.0.0 format:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> da-hanh@0.0.0 lint /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> eslint . --max-warnings 0 && node tools/check-boundaries.mjs
+
+Workspace dependencies, client layer boundaries and runtime cycle checks passed.
+
+> da-hanh@0.0.0 assets:visual:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/build-visual-assets.mjs --check && node tools/check-visual-assets.mjs && node --test tools/visual-assets.test.mjs && node --test tools/spirit-sprite.test.mjs
+
+Visual GLB/glTF, LOD and local Basis decoders verified.
+Visual provenance, license files and usage status verified.
+TAP version 13
+# Subtest: shipped GLB parses with baked vertex colors and bounded geometry
+ok 1 - shipped GLB parses with baked vertex colors and bounded geometry
+  ---
+  duration_ms: 3.461666
+  type: 'test'
+  ...
+# Subtest: external-buffer glTF LOD has fewer vertices and every buffer range is valid
+ok 2 - external-buffer glTF LOD has fewer vertices and every buffer range is valid
+  ---
+  duration_ms: 0.75025
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.481541
+TAP version 13
+# Subtest: the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+ok 1 - the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+  ---
+  duration_ms: 5.204625
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40.936958
+
+> da-hanh@0.0.0 content:packs:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/validate-content-packs.mjs --complete --schema
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+PASS pack-01-station-zero v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-02-unnamed-school v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-03-endless-market v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-04-floor-thirteen v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-05-dry-puppet-theatre v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-06-fog-village v1.0.0 — references, rules, assets, eight generated layouts
+{
+  "counts": {
+    "maps": 6,
+    "ghosts": 24,
+    "artifacts": 100,
+    "equipment": 20,
+    "roles": 4,
+    "regularMissions": 40,
+    "storyMissions": 12,
+    "events": 30,
+    "decorations": 50
+  },
+  "targets": {
+    "maps": 6,
+    "ghosts": 24,
+    "artifacts": 100,
+    "equipment": 20,
+    "roles": 4,
+    "regularMissions": 40,
+    "storyMissions": 12,
+    "events": 30,
+    "decorations": 50
+  },
+  "readiness": "headless simulation + map blockout; not mission-world integration"
+}
+
+> da-hanh@0.0.0 content:artifacts:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-artifact-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Artifact runtime/design config matches.
+
+> da-hanh@0.0.0 content:ghosts:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-ghost-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Ghost runtime/design config matches.
+
+> da-hanh@0.0.0 content:capture:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-capture-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Capture runtime/design config matches.
+
+> da-hanh@0.0.0 content:anomaly:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-anomaly-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Anomaly runtime/design config matches.
+
+> da-hanh@0.0.0 content:inventory:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-inventory-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Inventory runtime/design config matches.
+
+> da-hanh@0.0.0 content:missions:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-mission-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Mission runtime/design config matches.
+
+> da-hanh@0.0.0 content:characters:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-character-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Character runtime/design config matches.
+
+> da-hanh@0.0.0 content:base:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-base-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Base runtime/design config matches.
+
+> da-hanh@0.0.0 content:economy:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-economy-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Economy runtime/design config matches.
+
+> da-hanh@0.0.0 content:multiplayer:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-multiplayer-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Multiplayer runtime/design config matches.
+
+> da-hanh@0.0.0 content:story:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-story-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Story and game mode runtime/design config matches.
+
+> da-hanh@0.0.0 content:lite:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-lite-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Lite runtime/design config matches.
+
+> da-hanh@0.0.0 typecheck /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Scope: 7 of 8 workspace projects
+packages/shared typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/shared typecheck: Done
+packages/ui typecheck: Done
+packages/game-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/content typecheck$ tsc -p tsconfig.json --noEmit
+packages/protocol typecheck$ tsc -p tsconfig.json --noEmit
+packages/protocol typecheck: Done
+packages/game-core typecheck: Done
+packages/content typecheck: Done
+apps/client typecheck$ tsc --noEmit
+apps/server typecheck$ tsc -p tsconfig.json --noEmit
+apps/server typecheck: Done
+apps/client typecheck: Done
+
+> da-hanh@0.0.0 test /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && vitest run && node --test tools/dependency-graph.test.mjs && node --test tools/check-content-assets.test.mjs && node --test tools/visual-assets.test.mjs && node --test tools/spirit-sprite.test.mjs && node --test tools/performance-support.test.mjs tools/performance-server.test.mjs
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+
+ RUN  v4.1.12 /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+
+
+ Test Files  87 passed | 1 skipped (88)
+      Tests  630 passed | 11 skipped (641)
+   Start at  19:58:04
+   Duration  24.55s (transform 3.76s, setup 0ms, import 14.67s, tests 69.65s, environment 4ms)
+
+TAP version 13
+# Subtest: follows runtime exports, side effects, mixed imports and lazy/require edges; erases type edges
+ok 1 - follows runtime exports, side effects, mixed imports and lazy/require edges; erases type edges
+  ---
+  duration_ms: 3.413
+  type: 'test'
+  ...
+# Subtest: detects barrel cycles and self imports, but permits shared dependencies in a DAG
+ok 2 - detects barrel cycles and self imports, but permits shared dependencies in a DAG
+  ---
+  duration_ms: 5.187542
+  type: 'test'
+  ...
+# Subtest: parses TS generics and TSX scenes with their actual syntax before collecting lazy edges
+ok 3 - parses TS generics and TSX scenes with their actual syntax before collecting lazy edges
+  ---
+  duration_ms: 1.170083
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.500625
+TAP version 13
+# Subtest: asset preflight rejects missing, unlicensed, empty, escaping and symlinked files
+ok 1 - asset preflight rejects missing, unlicensed, empty, escaping and symlinked files
+  ---
+  duration_ms: 4.011
+  type: 'test'
+  ...
+# Subtest: asset preflight requires real provenance documents and anchors
+ok 2 - asset preflight requires real provenance documents and anchors
+  ---
+  duration_ms: 2.035833
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42.002375
+TAP version 13
+# Subtest: shipped GLB parses with baked vertex colors and bounded geometry
+ok 1 - shipped GLB parses with baked vertex colors and bounded geometry
+  ---
+  duration_ms: 3.578708
+  type: 'test'
+  ...
+# Subtest: external-buffer glTF LOD has fewer vertices and every buffer range is valid
+ok 2 - external-buffer glTF LOD has fewer vertices and every buffer range is valid
+  ---
+  duration_ms: 0.904042
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.753583
+TAP version 13
+# Subtest: the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+ok 1 - the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+  ---
+  duration_ms: 4.935042
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40.263791
+TAP version 13
+# Subtest: serves built bytes with verified gzip/cache and confines the fixture to its document root
+ok 1 - serves built bytes with verified gzip/cache and confines the fixture to its document root
+  ---
+  duration_ms: 13.026333
+  type: 'test'
+  ...
+# Subtest: nearest-rank tails retain startup outliers and reject invalid measurements
+ok 2 - nearest-rank tails retain startup outliers and reject invalid measurements
+  ---
+  duration_ms: 0.632209
+  type: 'test'
+  ...
+# Subtest: completed transfer reconciles partial bytes without double counting; pending/errors are visible
+ok 3 - completed transfer reconciles partial bytes without double counting; pending/errors are visible
+  ---
+  duration_ms: 0.157792
+  type: 'test'
+  ...
+# Subtest: memory/disk cache is reported separately from encoded transfer
+ok 4 - memory/disk cache is reported separately from encoded transfer
+  ---
+  duration_ms: 0.062041
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.144583
+
+> da-hanh@0.0.0 build /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && pnpm --filter @da-hanh/client build
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+
+> @da-hanh/client@0.0.0 build /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client
+> tsc --noEmit && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 1008 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                  0.52 kB │ gzip:     0.33 kB
+dist/assets/basis_transcoder-o4Hde_L7.js        57.53 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm     527.33 kB │ gzip:   247.62 kB
+dist/assets/StoryOperations-CHEOv2A0.css         0.60 kB │ gzip:     0.32 kB
+dist/assets/AnomalyHud-D0l_kuu7.css              1.29 kB │ gzip:     0.55 kB
+dist/assets/PrototypeGame-DlZtp2E2.css           1.54 kB │ gzip:     0.61 kB
+dist/assets/VisualWorkshop-Boi0fbZf.css          1.81 kB │ gzip:     0.73 kB
+dist/assets/GhostLab-C2WVZkae.css                2.12 kB │ gzip:     0.73 kB
+dist/assets/EconomyScreen-DIf9h-mR.css           2.21 kB │ gzip:     0.80 kB
+dist/assets/MultiplayerLobby-Bc1hTdQg.css        2.43 kB │ gzip:     0.87 kB
+dist/assets/MissionOperations-dFjtc8BT.css       2.63 kB │ gzip:     0.87 kB
+dist/assets/BaseHub-Djekwz-Y.css                 3.40 kB │ gzip:     1.14 kB
+dist/assets/InventoryPanel-jEljYDZ0.css          3.59 kB │ gzip:     1.01 kB
+dist/assets/MapDebugViewer-AWSaTwlU.css          3.74 kB │ gzip:     1.14 kB
+dist/assets/CharacterScreen-Du8xBOpc.css         5.68 kB │ gzip:     1.48 kB
+dist/assets/CaptureLab-DVoeq-r5.css              6.95 kB │ gzip:     2.04 kB
+dist/assets/prototype-Bf0rbG2u.css               8.32 kB │ gzip:     2.16 kB
+dist/assets/LiteGame-DkbUNA6a.css               16.82 kB │ gzip:     4.42 kB
+dist/assets/index-DOHbg83S.css                  40.55 kB │ gzip:     8.78 kB
+dist/assets/useSceneAudio-PfVp21kE.js            0.30 kB │ gzip:     0.24 kB
+dist/assets/StaticInstances-nNpjaj2C.js          0.61 kB │ gzip:     0.39 kB
+dist/assets/capture-bench-CfOVsPVD.js            0.77 kB │ gzip:     0.38 kB
+dist/assets/SessionSettings-TY5RtK5w.js          0.88 kB │ gzip:     0.51 kB
+dist/assets/frame-observations-BwvLQtQu.js       0.88 kB │ gzip:     0.51 kB
+dist/assets/CameraController-Ba8gMtjE.js         0.95 kB │ gzip:     0.48 kB
+dist/assets/seed-4oy6Dtyt.js                     1.02 kB │ gzip:     0.61 kB
+dist/assets/FixtureDetails-BTpC8-QT.js           1.36 kB │ gzip:     0.54 kB
+dist/assets/loop-cndELM_7.js                     1.39 kB │ gzip:     0.60 kB
+dist/assets/ArchivePreview-Dej2ISyq.js           1.49 kB │ gzip:     0.83 kB
+dist/assets/PerspectiveCamera-jsC_pb-m.js        1.50 kB │ gzip:     0.81 kB
+dist/assets/PlayerAvatar-CdV_vkON.js             1.70 kB │ gzip:     0.81 kB
+dist/assets/HudScreen-BKG8Xtl3.js                1.95 kB │ gzip:     0.76 kB
+dist/assets/MapPreview-BMMGUPHG.js               2.51 kB │ gzip:     1.25 kB
+dist/assets/ArtifactLab-D0jogTzj.js              2.97 kB │ gzip:     1.32 kB
+dist/assets/GhostScene-DieDy3oY.js               2.98 kB │ gzip:     1.23 kB
+dist/assets/GameplayAudio-Dl5DuGiB.js            3.25 kB │ gzip:     1.35 kB
+dist/assets/SignalEffects-oNAciMq9.js            3.33 kB │ gzip:     1.42 kB
+dist/assets/navigation-Bb1Dz_ck.js               3.37 kB │ gzip:     1.50 kB
+dist/assets/CharacterRig-06cp-TLE.js             3.61 kB │ gzip:     1.02 kB
+dist/assets/safety-Dw52-caG.js                   3.95 kB │ gzip:     1.92 kB
+dist/assets/player-CZZz3Ieh.js                   4.19 kB │ gzip:     1.32 kB
+dist/assets/ArchiveEnvironment-yvhYuq2V.js       4.25 kB │ gzip:     1.84 kB
+dist/assets/PlayerAnimations-BgSUj1BL.js         4.34 kB │ gzip:     1.90 kB
+dist/assets/AnomalyHud-DG6Xy79L.js               5.84 kB │ gzip:     2.38 kB
+dist/assets/LiteScene-CQrV3Cpi.js                5.86 kB │ gzip:     2.12 kB
+dist/assets/bindSessionRuntime--zmjpIVo.js       6.17 kB │ gzip:     2.43 kB
+dist/assets/EconomyScreen-Ddp-GZdi.js            7.39 kB │ gzip:     2.64 kB
+dist/assets/StoryOperations-SWR6yzXw.js          7.40 kB │ gzip:     2.52 kB
+dist/assets/evidence-C5YEvtYd.js                10.30 kB │ gzip:     3.73 kB
+dist/assets/EconomyController-BuiB_EYq.js       10.79 kB │ gzip:     3.77 kB
+dist/assets/Tutorial-DKyzAgZQ.js                10.82 kB │ gzip:     4.30 kB
+dist/assets/SpiritModel-B6l45qW0.js             10.85 kB │ gzip:     4.55 kB
+dist/assets/AnomalyLab-Dz86unXj.js              11.92 kB │ gzip:     4.02 kB
+dist/assets/VisualWorkshop-CEtI6qSt.js          13.69 kB │ gzip:     4.37 kB
+dist/assets/PrototypeGame-BV7lQKH0.js           15.42 kB │ gzip:     4.79 kB
+dist/assets/OrbitControls-B7gjXMM3.js           15.54 kB │ gzip:     4.77 kB
+dist/assets/CaptureLab-t7PEUynQ.js              16.40 kB │ gzip:     5.19 kB
+dist/assets/CharacterScreen-CxPtOmsm.js         17.67 kB │ gzip:     6.31 kB
+dist/assets/system-36vNhBl2.js                  17.68 kB │ gzip:     5.63 kB
+dist/assets/Line-BXwTniYD.js                    19.90 kB │ gzip:     6.12 kB
+dist/assets/MapDebugViewer-BRjfF-Az.js          20.07 kB │ gzip:     7.28 kB
+dist/assets/SelectiveBloom-CZk0fJ8l.js          20.82 kB │ gzip:     5.28 kB
+dist/assets/GhostLab-BzgaRI-F.js                21.61 kB │ gzip:     7.02 kB
+dist/assets/BaseHub-B3hWhI3A.js                 27.56 kB │ gzip:     9.47 kB
+dist/assets/InventoryPanel-BjlCDmum.js          30.91 kB │ gzip:    10.60 kB
+dist/assets/prototype-CrIxwUGW.js               32.24 kB │ gzip:    10.92 kB
+dist/assets/useInputPreferences-D_0B-0Jg.js     33.43 kB │ gzip:    10.29 kB
+dist/assets/LiteGame-BjGN477z.js                40.31 kB │ gzip:    12.45 kB
+dist/assets/MultiplayerLobby-B4oKnw6V.js        50.13 kB │ gzip:    16.42 kB
+dist/assets/MissionOperations-BAGLltEQ.js       60.03 kB │ gzip:    18.25 kB
+dist/assets/GltfFixture-CXunH7tt.js            135.84 kB │ gzip:    47.04 kB
+dist/assets/index-BbqWt-Lt.js                  175.63 kB │ gzip:    55.57 kB
+dist/assets/App-CN7BfbyJ.js                    321.91 kB │ gzip:    85.41 kB
+dist/assets/index-BwpciCl4.js                  409.94 kB │ gzip:   129.86 kB
+dist/assets/extends-DKoJ0mqa.js                937.27 kB │ gzip:   252.03 kB
+dist/assets/physics-rapier-OnF19VgH.js       4,334.40 kB │ gzip: 1,644.49 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.57s

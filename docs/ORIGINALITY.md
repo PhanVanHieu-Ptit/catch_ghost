@@ -348,6 +348,11 @@ của Tomb Busters hay IP khác. Đây là blockout chức năng để playtest,
 final/canon hoặc tuning được cân bằng thực nghiệm. Manifest `dh-lite-gameplay-001`;
 contract [Web Lite](LITE_GAMEPLAY.md).
 
+Ngày 24/12/2026, Sprint 2 tái dùng giao diện/copy settings này trong màn chuẩn
+bị và pause qua `LiteSettings.tsx`, thêm composition solo cho bản web chơi thử.
+Không thêm tài sản bên ngoài, âm thanh, thiết kế gameplay hoặc tuning mới;
+manifest `dh-lite-gameplay-001` bổ sung đường dẫn UI đã tách.
+
 ## Cải tổ module — 19/12/2026
 
 Không thêm tài sản bên ngoài hoặc thiết kế gameplay mới. Implementation Web Audio

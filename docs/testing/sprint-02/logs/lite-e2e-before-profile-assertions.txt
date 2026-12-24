@@ -1,0 +1,67 @@
+[WebServer] (node:55520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:55533) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:55549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 21 tests using 1 worker
+
+(node:55558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/carrier and closes it cleanly (3.2s)
+  ✓   2 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/quiet and closes it cleanly (3.1s)
+  ✓   3 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/carrier and closes it cleanly (2.8s)
+  ✓   4 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/quiet and closes it cleanly (3.4s)
+  ✓   5 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-c/carrier and closes it cleanly (3.3s)
+  ✓   6 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-c/quiet and closes it cleanly (3.2s)
+  ✓   7 [chromium] › tests/e2e/lite-game.spec.ts:122:1 › explores through a real doorway, recovers a quota in the north archive and extracts Success (51.6s)
+  ✓   8 [chromium] › tests/e2e/lite-game.spec.ts:161:1 › prepares a quiet expedition in English and carries the selected kit into the live HUD (3.2s)
+  ✓   9 [chromium] › tests/e2e/lite-game.spec.ts:190:1 › keeps the expedition lobby usable on a narrow viewport in both languages (917ms)
+  ✓  10 [chromium] › tests/e2e/lite-game.spec.ts:212:1 › shows the field guide before launching and pauses the run while reading it (3.3s)
+  ✓  11 [chromium] › tests/e2e/lite-game.spec.ts:236:1 › uses saved interaction bindings in the guide and the live pickup tip (12.1s)
+  ✓  12 [chromium] › tests/e2e/lite-game.spec.ts:255:1 › prepares, walks to real loot, withdraws with it and starts a clean replay (22.5s)
+  ✓  13 [chromium] › tests/e2e/lite-game.spec.ts:283:1 › pauses, resumes, confirms abandonment and recovers from WebGL loss (4.7s)
+  ✓  14 [chromium] › tests/e2e/lite-game.spec.ts:315:1 › moves with arrows and requires a fresh key press after closing the menu (4.3s)
+  ✓  15 [chromium] › tests/e2e/lite-game.spec.ts:339:3 › Lite touch › releases the joystick on resize/menu and ignores the old finger after resuming (3.1s)
+  ✓  16 [chromium] › tests/e2e/lite-game.spec.ts:378:3 › Lite touch › uses independent joystick/look pointers and keeps VI/EN controls within the viewport (2.9s)
+  ✓  17 [chromium] › tests/e2e/lite-game.spec.ts:426:1 › can end a run while the 3D renderer chunk is still loading (590ms)
+  ✘  18 [chromium] › tests/e2e/lite-game.spec.ts:448:1 › keeps one world through resize, pauses on focus/tab loss, and exits to the menu without stale controls (30.2s)
+(node:55658) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [chromium] › tests/lite/mvp.spec.ts:3:1 › player entry keeps legacy links in solo and makes no backend requests (2.9s)
+  ✓  20 [chromium] › tests/lite/mvp.spec.ts:36:1 › preparation settings persist on reload and match the real pause settings (4.3s)
+  ✓  21 [chromium] › tests/lite/mvp.spec.ts:86:1 › three consecutive runs reset results, movement, health, bag and muted audio (7.4s)
+
+
+  1) [chromium] › tests/e2e/lite-game.spec.ts:448:1 › keeps one world through resize, pauses on focus/tab loss, and exits to the menu without stale controls
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Về bàn trực', exact: true })
+
+
+      482 |   await expect(page.locator('canvas')).toHaveCount(0);
+      483 |   await page.getByRole('button', { name: 'Chuẩn bị lượt mới', exact: true }).click();
+    > 484 |   await page.getByRole('button', { name: 'Về bàn trực', exact: true }).click();
+          |                                                                        ^
+      485 |   await expect(page).not.toHaveURL(/#lite/);
+      486 |   await page.keyboard.press('Escape');
+      487 |   await expect(page.locator('canvas')).toHaveCount(0);
+        at /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/tests/e2e/lite-game.spec.ts:484:72
+
+    Error Context: test-results/lite/e2e-lite-game-keeps-one-wo-de22d-menu-without-stale-controls-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lite/e2e-lite-game-keeps-one-wo-de22d-menu-without-stale-controls-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/lite/e2e-lite-game-keeps-one-wo-de22d-menu-without-stale-controls-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/e2e/lite-game.spec.ts:448:1 › keeps one world through resize, pauses on focus/tab loss, and exits to the menu without stale controls
+  20 passed (2.9m)

@@ -468,3 +468,9 @@ Không thay multiplayer authority hoặc nghiệm thu thiết bị thật.
 | VIS-07 | Linh thể có thân áo liên tục/vạt rách, mặt/hốc mắt và tay dài; mặt đúng heading, pose cảnh báo đọc được không cần bloom; pause/reduced-motion giữ cue | Kiểm tra Chromium tại /#visuals và Lite; model vẫn là procedural prototype cần artist/player review |
 | VIS-08 | Mặt sculpt, tay năm ngón và cowl nhiều lớp; mesh/UV/normal hữu hạn, map màu/bump tái tạo xác định, Low giảm mesh/map; cận cảnh có pose/pause/captured và quay về phòng được | spiritGeometry tests; visual-quality E2E; ảnh Chromium. Cần người dùng đánh giá thẩm mỹ, chưa nghiệm thu chất lượng tương đương game tham chiếu |
 | VIS-09 | Ma 2D luôn hướng camera, có hàng ảnh lơ lửng/truy đuổi, PNG alpha thật, UV không lấy nhầm cell; pause/reduced motion/captured hoạt động; vị trí/sát thương vẫn từ AI | spiritSprite tests; visual-quality E2E decode RGBA và pause/captured; Lite/GhostSession regression. Giới hạn một atlas, không có góc lưng riêng |
+
+## Bản MVP web solo — 24/12/2026
+
+| ID | Acceptance | Bằng chứng |
+| --- | --- | --- |
+| LITE-12 | Production Lite chạy qua static HTTP không backend; hash cũ không mở station/lab; settings/remap dùng chung trước và trong lượt, lưu qua reload; thắng/rút sớm/replay giữ luật cũ và ba lượt không mang state cũ | playwright.lite.config.ts: gameplay/seed suites và tests/lite/mvp.spec.ts; báo cáo docs/testing/sprint-02/README.md. Chỉ Chromium desktop, chưa mobile thật/co-op |

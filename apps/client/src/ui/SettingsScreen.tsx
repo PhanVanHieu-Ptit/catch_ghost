@@ -1,6 +1,6 @@
 import { parseVisualQuality, qualityLevels } from '../config/visual';
 import { experienceTranslate } from '@/i18n/experience';
-import { inputActions, rebindKeys } from '@/config/controls';
+import { KeyBindings } from './KeyBindings';
 import { AudioMixer } from './AudioMixer';
 import { useState } from 'react';
 import { GameButton, GamePanel, GameTabs, ErrorState, StatusIndicator } from '@da-hanh/ui';
@@ -16,7 +16,6 @@ export function SettingsScreen({
   showDiagnostics?: boolean;
 }) {
   const state = useUiStore();
-  const [bindingError, setBindingError] = useState(false);
   const ux = (key: Parameters<typeof experienceTranslate>[1]) =>
     experienceTranslate(state.locale, key);
   const [tab, setTab] = useState<'accessibility' | 'display' | 'diagnostics'>('accessibility');
@@ -197,29 +196,7 @@ export function SettingsScreen({
             />
             <output>{state.fieldOfView}°</output>
           </label>
-          <details>
-            <summary>{ux('remap')}</summary>
-            <p>{ux('remapHint')}</p>
-            {inputActions.map((action) => (
-              <label className="setting-row" key={action}>
-                {t(`input${action}`)}
-                <input
-                  aria-label={t(`input${action}`)}
-                  readOnly
-                  value={state.bindings[action].join(' / ')}
-                  onKeyDown={(e) => {
-                    if (e.code === 'Tab' || e.code === 'Escape') return;
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const bindings = rebindKeys(state.bindings, action, e.code);
-                    setBindingError(!bindings);
-                    if (bindings) state.setPreferences({ bindings });
-                  }}
-                />
-              </label>
-            ))}
-            <p role="status">{bindingError ? t('engineBindingError') : t('engineBindingHint')}</p>
-          </details>
+          <KeyBindings />
           <div className="controller-diagram" aria-hidden="true">
             <span>✛</span>
             <span>← →</span>

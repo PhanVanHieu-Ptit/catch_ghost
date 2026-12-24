@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "browser": "159.0.8154.6",
+  "mode": "headless Chromium",
+  "serving": "Python static HTTP from an extracted ZIP outside the repository",
+  "backendRequests": 0,
+  "errors": [],
+  "movement": "verified via keyboard",
+  "result": "Abandoned",
+  "cleanupCanvas": 0
+}

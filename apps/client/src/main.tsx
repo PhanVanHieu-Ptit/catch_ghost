@@ -1,14 +1,18 @@
 import { AudioRoot } from '@/app/AudioRoot';
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createLogger, toError } from '@da-hanh/shared';
 import { VisualPreferences } from '@/app/VisualPreferences';
-import { App } from '@/app/App';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { parseClientEnv } from '@/config/env';
 import { translate } from '@/i18n';
 import '@/ui/tokens.css';
 import '@/app/experience.css';
+
+const App =
+  import.meta.env.MODE === 'lite'
+    ? lazy(() => import('./app/LiteApp'))
+    : lazy(() => import('./app/App').then(({ App }) => ({ default: App })));
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Missing application root');
@@ -24,12 +28,14 @@ try {
   const root = createRoot(rootElement);
   root.render(
     <StrictMode>
-      <ErrorBoundary log={log}>
-        <VisualPreferences>
-          <AudioRoot>
-            <App serverUrl={env.VITE_SERVER_URL} log={log} />
-          </AudioRoot>
-        </VisualPreferences>
+      <ErrorBoundary log={log} solo={import.meta.env.MODE === 'lite'}>
+        <Suspense fallback={<p role="status">{translate('vi', 'loading')}</p>}>
+          <VisualPreferences>
+            <AudioRoot>
+              <App serverUrl={env.VITE_SERVER_URL} log={log} />
+            </AudioRoot>
+          </VisualPreferences>
+        </Suspense>
       </ErrorBoundary>
     </StrictMode>,
   );
