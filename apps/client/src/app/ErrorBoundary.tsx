@@ -1,10 +1,11 @@
 import { Component, type ErrorInfo, type PropsWithChildren } from 'react';
 import type { Logger } from '@da-hanh/shared';
 import { translate } from '@/i18n';
+import { liteTranslate } from '@/i18n/lite';
 import { useUiStore } from '@/ui/store';
 
 export class ErrorBoundary extends Component<
-  PropsWithChildren<{ log: Logger }>,
+  PropsWithChildren<{ log: Logger; solo?: boolean }>,
   { failed: boolean }
 > {
   override state = { failed: false };
@@ -27,7 +28,9 @@ export class ErrorBoundary extends Component<
             location.reload();
           }}
         >
-          {translate(useUiStore.getState().locale, 'returnStation')}
+          {this.props.solo
+            ? liteTranslate(useUiStore.getState().locale, 'newRun')
+            : translate(useUiStore.getState().locale, 'returnStation')}
         </button>
       </main>
     ) : (

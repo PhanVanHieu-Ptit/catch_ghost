@@ -15,7 +15,7 @@ import { LiteSession } from '../runtime/LiteSession';
 import type { LiteSessionController } from '../contracts/LiteSession.js';
 import { liteArtifactName, liteTranslate, type LiteCopyKey } from '../i18n/lite';
 import { useUiStore } from '../ui/store';
-import { AudioMixer } from '../ui/AudioMixer';
+import { LiteSettings } from './LiteSettings';
 import { VirtualJoystick } from './VirtualJoystick';
 import { useInputPreferences } from './useInputPreferences';
 import type { InputAction } from '../input/InputManager';
@@ -148,11 +148,7 @@ function LiveRun({
   const locale = useUiStore((s) => s.locale),
     bindings = useUiStore((s) => s.bindings);
   const fov = useUiStore((s) => s.fieldOfView),
-    sensitivity = useUiStore((s) => s.sensitivity),
-    reduced = useUiStore((s) => s.reducedMotion),
     captions = useUiStore((s) => s.captions);
-  const setPreferences = useUiStore((s) => s.setPreferences),
-    setLocale = useUiStore((s) => s.setLocale);
   const t = useCopy(session.config);
   const lifecycle = useStore(session.lifecycle.store, (s) => s.state);
   const paused = lifecycle === 'PAUSED';
@@ -537,45 +533,7 @@ function LiveRun({
       >
         <FieldGuide t={t} />
         <div className="lite-settings">
-          <label>
-            {t('language')}
-            <select
-              value={locale}
-              onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'vi')}
-            >
-              <option value="vi">Tiếng Việt</option>
-              <option value="en">English</option>
-            </select>
-          </label>
-          <label>
-            {t('sensitivity')}
-            <input
-              type="range"
-              min={0.2}
-              max={2}
-              step={0.1}
-              value={sensitivity}
-              onChange={(event) => setPreferences({ sensitivity: Number(event.target.value) })}
-            />
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={reduced}
-              onChange={(event) => setPreferences({ reducedMotion: event.target.checked })}
-            />
-            {t('reducedMotion')}
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={captions}
-              onChange={(event) => setPreferences({ captions: event.target.checked })}
-            />
-            {t('captions')}
-          </label>
-          <AudioMixer />
-          <p>{t('controls')}</p>
+          <LiteSettings t={t} />
           <GameButton
             variant="primary"
             onClick={() => {
@@ -612,7 +570,7 @@ function LiveRun({
   );
 }
 
-export default function LiteGame({ onExit }: { onExit(): void }) {
+export default function LiteGame({ onExit }: { onExit?: () => void }) {
   const t = useCopy(),
     locale = useUiStore((s) => s.locale),
     setLocale = useUiStore((s) => s.setLocale);
@@ -620,7 +578,8 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
     [kit, setKit] = useState<LiteKit>('carrier');
   const [attempt, setAttempt] = useState(0),
     [playing, setPlaying] = useState(false),
-    [failed, setFailed] = useState(false);
+    [failed, setFailed] = useState(false),
+    [settings, setSettings] = useState(false);
   const [loaded, setLoaded] = useState<{ session: LiteSessionController; attempt: number } | null>(
     null,
   );
@@ -773,9 +732,14 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
           >
             {t('start')} <span aria-hidden="true">↗</span>
           </GameButton>
-          <GameButton className="lite-back" type="button" onClick={onExit}>
-            {t('station')}
+          <GameButton className="lite-back" type="button" onClick={() => setSettings(true)}>
+            {t('settings')}
           </GameButton>
+          {onExit && (
+            <GameButton className="lite-back" type="button" onClick={onExit}>
+              {t('station')}
+            </GameButton>
+          )}
           <small className="lite-prototype-note">{t('scope')}</small>
         </form>
         <footer className="lite-lobby-bottom">
@@ -785,6 +749,16 @@ export default function LiteGame({ onExit }: { onExit(): void }) {
           </div>
           <span>{t('prototype')}</span>
         </footer>
+        <GameModal
+          open={settings}
+          title={t('settings')}
+          closeLabel={t('close')}
+          onClose={() => setSettings(false)}
+        >
+          <div className="lite-settings">
+            <LiteSettings t={t} />
+          </div>
+        </GameModal>
       </main>
     );
   if (failed)

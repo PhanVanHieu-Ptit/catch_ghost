@@ -1,0 +1,30 @@
+[WebServer] (node:53126) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 21 tests using 1 worker
+
+(node:53223) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/carrier and closes it cleanly (3.2s)
+  ✓   2 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/quiet and closes it cleanly (3.3s)
+  ✓   3 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/carrier and closes it cleanly (3.5s)
+  ✓   4 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/quiet and closes it cleanly (3.5s)
+  ✓   5 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-c/carrier and closes it cleanly (5.3s)
+  ✓   6 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-c/quiet and closes it cleanly (3.6s)
+  ✘   7 [chromium] › tests/e2e/lite-game.spec.ts:122:1 › explores through a real doorway, recovers a quota in the north archive and extracts Success (55.0s)
+(node:53967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [chromium] › tests/e2e/lite-game.spec.ts:161:1 › prepares a quiet expedition in English and carries the selected kit into the live HUD (3.7s)
+  ✓   9 [chromium] › tests/e2e/lite-game.spec.ts:190:1 › keeps the expedition lobby usable on a narrow viewport in both languages (972ms)
+  ✓  10 [chromium] › tests/e2e/lite-game.spec.ts:212:1 › shows the field guide before launching and pauses the run while reading it (3.3s)
+  ✘  11 [chromium] › tests/e2e/lite-game.spec.ts:236:1 › uses saved interaction bindings in the guide and the live pickup tip (30.0s)
+(node:54031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [chromium] › tests/e2e/lite-game.spec.ts:255:1 › prepares, walks to real loot, withdraws with it and starts a clean replay (23.2s)
+  ✓  13 [chromium] › tests/e2e/lite-game.spec.ts:283:1 › pauses, resumes, confirms abandonment and recovers from WebGL loss (6.3s)
+  ✓  14 [chromium] › tests/e2e/lite-game.spec.ts:315:1 › moves with arrows and requires a fresh key press after closing the menu (5.2s)
+  ✓  15 [chromium] › tests/e2e/lite-game.spec.ts:339:3 › Lite touch › releases the joystick on resize/menu and ignores the old finger after resuming (3.3s)

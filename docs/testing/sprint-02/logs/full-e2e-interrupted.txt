@@ -1,0 +1,21 @@
+[WebServer] (node:53953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53966) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53985) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:53992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/architecture.spec.ts:3:1 › scene navigation follows hash, back, forward, reload and explicit exits from economy (1.7s)
+  ✘   2 [chromium] › tests/e2e/architecture.spec.ts:31:1 › shared audio intent keeps Lite muted through gestures, pause/resume and replay (1.0m)
+(node:54053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/carrier and closes it cleanly (3.9s)
+  ✓   4 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/quiet and closes it cleanly (3.1s)
+  ✓   5 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/carrier and closes it cleanly (4.1s)
+  ✓   6 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/quiet and closes it cleanly (3.5s)

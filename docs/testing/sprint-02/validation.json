@@ -1,0 +1,74 @@
+{
+  "recordedAt": "2026-12-24T13:05:11.943878+00:00",
+  "sourceCommit": "caaa1bc3501f304f80a8e8efa4243e13451b353e",
+  "sourceState": "Working tree implementation; not committed",
+  "scope": "Solo desktop web, headless Chromium 159.0.8154.6; no physical mobile/co-op certification",
+  "status": "Engineering MVP solo complete; Lite, full/dev regression and standalone ZIP smoke passed",
+  "checks": [
+    {
+      "command": "pnpm check",
+      "exitCode": 0,
+      "vitestPassed": 630,
+      "vitestSkipped": 11,
+      "note": "PostgreSQL fixture unavailable; Node tests and all remaining check gates passed",
+      "log": "logs/check.txt"
+    },
+    {
+      "command": "pnpm build:lite",
+      "exitCode": 0,
+      "log": "logs/build-lite.txt"
+    },
+    {
+      "command": "pnpm exec playwright test --config=playwright.lite.config.ts --workers=1",
+      "exitCode": 0,
+      "passed": 21,
+      "note": "No backend started; station-only navigation case excluded. Portable gameplay and explicit solo/full return paths tested.",
+      "log": "logs/lite-e2e.txt"
+    },
+    {
+      "command": "pnpm exec playwright test tests/e2e/architecture.spec.ts --workers=1",
+      "exitCode": 0,
+      "passed": 2,
+      "log": "logs/architecture.txt"
+    },
+    {
+      "command": "Extract ZIP, serve with Python HTTP, launch Chromium and test movement/result/cleanup",
+      "exitCode": 0,
+      "evidence": "package-smoke.json"
+    },
+    {
+      "command": "pnpm exec playwright test tests/e2e/lite-game.spec.ts tests/e2e/lite-baseline.spec.ts tests/e2e/architecture.spec.ts tests/e2e/visual-quality.spec.ts --workers=1",
+      "exitCode": 0,
+      "passed": 25,
+      "log": "logs/full-e2e.txt"
+    }
+  ],
+  "artifact": {
+    "path": "dist/da-hanh-mvp-web.zip",
+    "bytes": 3484555,
+    "sha256": "a529f582df61d6d840ab4628c3143b6034eb3e23a09fa75acc8c679b49f06c53",
+    "files": 23,
+    "integrity": "pass",
+    "buildByteParity": "pass"
+  },
+  "sourceHashes": {
+    "apps/client/src/main.tsx": "9bec309faba0548263a582548a2ed94a80a48bf61f1fd3338dd5238dd3512d5f",
+    "apps/client/src/app/LiteGame.tsx": "fdf42eb6708718e008161cde97d3e03d4b5c59acca71fa856afb5de0cff161a8",
+    "apps/client/src/app/LiteSettings.tsx": "4da487cce0996d285ab6c4dc3409c07cc796101954fa5f5bda021f888354db39",
+    "apps/client/src/ui/KeyBindings.tsx": "e79ca14cc10b48d0950ac7813af7a89433124d001ad8d987aaafed4ac88d8ab0",
+    "packages/content/src/lite.default.json": "4bc14ac4cfa12544969465623859e4ca6d0bb824d70dfd575ff81ba93be68146",
+    "pnpm-lock.yaml": "adb3ccee35e36576f81873acbe7914a9a1036ad8786540745117520697a13a5b",
+    "playwright.config.ts": "dbc86f62b61c619b51893afbad5a5d95af4bd500513f335aedeed4b76dee3bac",
+    "playwright.lite.config.ts": "7104bf57c9cebffaa655aefcb684f4b34e73c0872722d8571d9f933826201557",
+    "tests/e2e/lite-game.spec.ts": "247c6d7ff3e818a025558046c65be6cd2380b6e3ffec3a9ce176a38db5a7db32",
+    "tests/lite/mvp.spec.ts": "187b95dba209e8be0a4956f441a322e08237d8bc75de72b987b4545b948d5ef0"
+  },
+  "humanPlaytestParticipants": 0,
+  "deferred": [
+    "Same-map co-op",
+    "Physical mobile/tablet/controller QA",
+    "Public hosting/CDN",
+    "Deep dependency and performance optimization",
+    "Heap retained-path investigation"
+  ]
+}

@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
     server: { host: process.env.CLIENT_DEV_HOST ?? '127.0.0.1', port: 5173, strictPort: true },
     preview: { port: 4173, strictPort: true },
     build: {
+      outDir: mode === 'lite' ? '../../dist/lite' : 'dist',
+      emptyOutDir: true,
       rollupOptions: {
         output: {
           // Keep the WASM-bearing module independently cacheable from touch/UI changes.

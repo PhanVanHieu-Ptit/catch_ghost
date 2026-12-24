@@ -1,0 +1,40 @@
+[WebServer] (node:56998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57022) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:57042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/architecture.spec.ts:3:1 › scene navigation follows hash, back, forward, reload and explicit exits from economy (1.7s)
+  ✓   2 [chromium] › tests/e2e/architecture.spec.ts:31:1 › shared audio intent keeps Lite muted through gestures, pause/resume and replay (6.4s)
+  ✓   3 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/carrier and closes it cleanly (2.5s)
+  ✓   4 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-a/quiet and closes it cleanly (2.9s)
+  ✓   5 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/carrier and closes it cleanly (2.8s)
+  ✓   6 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-b/quiet and closes it cleanly (3.1s)
+  ✓   7 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-c/carrier and closes it cleanly (3.1s)
+  ✓   8 [chromium] › tests/e2e/lite-baseline.spec.ts:5:5 › starts a real world for baseline sprint-01-c/quiet and closes it cleanly (3.4s)
+  ✓   9 [chromium] › tests/e2e/lite-game.spec.ts:101:1 › opens directly into the expedition and can visit the station and return through browser history (859ms)
+  ✓  10 [chromium] › tests/e2e/lite-game.spec.ts:122:1 › explores through a real doorway, recovers a quota in the north archive and extracts Success (54.0s)
+  ✓  11 [chromium] › tests/e2e/lite-game.spec.ts:161:1 › prepares a quiet expedition in English and carries the selected kit into the live HUD (3.2s)
+  ✓  12 [chromium] › tests/e2e/lite-game.spec.ts:190:1 › keeps the expedition lobby usable on a narrow viewport in both languages (869ms)
+  ✓  13 [chromium] › tests/e2e/lite-game.spec.ts:212:1 › shows the field guide before launching and pauses the run while reading it (3.2s)
+  ✓  14 [chromium] › tests/e2e/lite-game.spec.ts:236:1 › uses saved interaction bindings in the guide and the live pickup tip (12.3s)
+  ✓  15 [chromium] › tests/e2e/lite-game.spec.ts:255:1 › prepares, walks to real loot, withdraws with it and starts a clean replay (23.5s)
+  ✓  16 [chromium] › tests/e2e/lite-game.spec.ts:283:1 › pauses, resumes, confirms abandonment and recovers from WebGL loss (4.3s)
+  ✓  17 [chromium] › tests/e2e/lite-game.spec.ts:315:1 › moves with arrows and requires a fresh key press after closing the menu (4.0s)
+  ✓  18 [chromium] › tests/e2e/lite-game.spec.ts:339:3 › Lite touch › releases the joystick on resize/menu and ignores the old finger after resuming (3.1s)
+  ✓  19 [chromium] › tests/e2e/lite-game.spec.ts:378:3 › Lite touch › uses independent joystick/look pointers and keeps VI/EN controls within the viewport (3.5s)
+  ✓  20 [chromium] › tests/e2e/lite-game.spec.ts:426:1 › can end a run while the 3D renderer chunk is still loading (566ms)
+  ✓  21 [chromium] › tests/e2e/lite-game.spec.ts:448:1 › keeps one world through resize, pauses on focus/tab loss, and restarts after returning to preparation (6.6s)
+  ✓  22 [chromium] › tests/e2e/visual-quality.spec.ts:3:1 › reviews the animated 2D spirit up close, freezes motion and hides captured spirits (6.9s)
+  ✓  23 [chromium] › tests/e2e/visual-quality.spec.ts:69:1 › reviews original art, all quality tiers, animation layers and VFX without renderer errors (21.2s)
+  ✓  24 [chromium] › tests/e2e/visual-quality.spec.ts:115:1 › honors system motion reduction on touch viewport and keeps settings reachable after model failure (1.5s)
+  ✓  25 [chromium] › tests/e2e/visual-quality.spec.ts:131:1 › keeps a visible spirit fallback when the 2D atlas fails to load (1.2s)
+
+  25 passed (3.0m)

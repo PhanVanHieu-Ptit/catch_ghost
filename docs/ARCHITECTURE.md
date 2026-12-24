@@ -14,6 +14,16 @@ Entry 22/12/2026: `/` và `/#lite` mở chuẩn bị/lượt solo trực tiếp;
 giữ bàn trực và công cụ cũ. `navigation/routes.ts` sở hữu hai entry, back/forward
 và deep link. Preview kho chỉ render tĩnh, không tạo session hoặc quyền gameplay.
 
+Sprint 2 — 24/12/2026: `pnpm build:lite` dùng Vite mode `lite`, xuất `dist/lite/`
+ở root repository. Bootstrap lazy-load `app/LiteApp.tsx` thay `app/App.tsx`;
+giữ AudioRoot/VisualPreferences/ErrorBoundary và cùng LiteGame/LiteSession/core.
+LiteApp không ghép route station/lab, health check hoặc controller tiến trình;
+mọi hash mở cùng game solo. LiteGame chỉ hiện nút về trạm khi có callback `onExit`.
+`LiteSettings` dùng chung controls/preferences thật ở chuẩn bị và pause.
+`pnpm build` vẫn xuất bản full/dev vào `apps/client/dist/`; không fork luật/config
+hoặc thay save keys. Playwright Lite chỉ khởi động static preview, dùng lại
+gameplay/seed tests và thêm entry/settings/replay acceptance.
+
 ## Trách nhiệm và vị trí module
 
 Nhóm là ranh giới trách nhiệm; không yêu cầu mỗi nhóm thành một package hay

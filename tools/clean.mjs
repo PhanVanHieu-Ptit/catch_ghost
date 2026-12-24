@@ -9,3 +9,4 @@ for (const project of projects) {
   await rm(`${project}/dist`, { recursive: true, force: true });
   await rm(`${project}/tsconfig.tsbuildinfo`, { force: true });
 }
+await rm('dist/lite', { recursive: true, force: true });

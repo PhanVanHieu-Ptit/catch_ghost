@@ -13,6 +13,12 @@ quay về vòng xanh ở cửa vào; được rút sớm. Một map liên tục,
 ba loại cổ vật/sáu instance, hai cửa và hai chỗ nấp. Không cần capture/minigame.
 Lượt Lite không đọc/ghi ví, XP, base, story hoặc tiến trình online.
 
+**Bản MVP web Sprint 2 — 24/12/2026:** `pnpm build:lite` đóng gói cùng game
+vào `dist/lite/`, chạy bằng static HTTP, không cần backend. Màn chuẩn bị có
+Thiết lập dùng chung với pause (VI/EN, sensitivity, reduced motion, captions
+và mixer). Bản này không có nút về bàn trực; new run/replay vẫn trong solo.
+Bản full/dev giữ bàn trực/deep links cũ. Luật/tuning bên dưới không đổi.
+
 | Bộ đồ    |   Ô | Kg tối đa | Hệ số tiếng động |
 | -------- | --: | --------: | ---------------: |
 | Túi rộng |   4 |       6,5 |                1 |
