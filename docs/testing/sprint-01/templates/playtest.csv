@@ -1,0 +1,1 @@
+participant_id,build_commit,config_hash,device,os,browser,input,seed,kit,round,goal_understood_seconds,first_pickup_seconds,help_requested,help_at_seconds,help_given,threat_cue_noticed,greed_or_retreat_decision,outcome,elapsed_seconds,recovered_value,understood_outcome,wants_another_round,stopped_early,observation,participant_words,interpretation,suggested_fix

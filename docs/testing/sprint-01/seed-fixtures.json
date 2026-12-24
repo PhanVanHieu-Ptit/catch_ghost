@@ -1,0 +1,293 @@
+[
+  {
+    "seed": "sprint-01-a",
+    "version": "lite-1",
+    "initiallyOpen": "door.west",
+    "loot": [
+      {
+        "definitionId": "chuong_lech",
+        "value": 25,
+        "weight": 1.2,
+        "behavior": "rattle",
+        "color": "#dab06a",
+        "id": "loot.0",
+        "position": {
+          "x": -3,
+          "y": 0.55,
+          "z": 3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "chuong_lech",
+        "value": 25,
+        "weight": 1.2,
+        "behavior": "rattle",
+        "color": "#dab06a",
+        "id": "loot.1",
+        "position": {
+          "x": 7,
+          "y": 0.55,
+          "z": -3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ve_chua_bam",
+        "value": 35,
+        "weight": 1.55,
+        "behavior": "glow",
+        "color": "#85c9b6",
+        "id": "loot.2",
+        "position": {
+          "x": 10,
+          "y": 0.55,
+          "z": -9
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ca_muc_day",
+        "value": 45,
+        "weight": 1.9,
+        "behavior": "quiet",
+        "color": "#bba5ec",
+        "id": "loot.3",
+        "position": {
+          "x": -7,
+          "y": 0.55,
+          "z": -3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ca_muc_day",
+        "value": 45,
+        "weight": 1.9,
+        "behavior": "quiet",
+        "color": "#bba5ec",
+        "id": "loot.4",
+        "position": {
+          "x": -5,
+          "y": 0.55,
+          "z": -13
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ve_chua_bam",
+        "value": 35,
+        "weight": 1.55,
+        "behavior": "glow",
+        "color": "#85c9b6",
+        "id": "loot.5",
+        "position": {
+          "x": 3,
+          "y": 0.55,
+          "z": -5
+        },
+        "custody": "world"
+      }
+    ],
+    "ghostSockets": ["spawn.0", "spawn.1"],
+    "navigation": {
+      "nodes": 139,
+      "edges": 238
+    },
+    "kits": ["carrier", "quiet"]
+  },
+  {
+    "seed": "sprint-01-b",
+    "version": "lite-1",
+    "initiallyOpen": "door.west",
+    "loot": [
+      {
+        "definitionId": "chuong_lech",
+        "value": 25,
+        "weight": 1.2,
+        "behavior": "rattle",
+        "color": "#dab06a",
+        "id": "loot.0",
+        "position": {
+          "x": -3,
+          "y": 0.55,
+          "z": 3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ca_muc_day",
+        "value": 45,
+        "weight": 1.9,
+        "behavior": "quiet",
+        "color": "#bba5ec",
+        "id": "loot.1",
+        "position": {
+          "x": -5,
+          "y": 0.55,
+          "z": -13
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ca_muc_day",
+        "value": 45,
+        "weight": 1.9,
+        "behavior": "quiet",
+        "color": "#bba5ec",
+        "id": "loot.2",
+        "position": {
+          "x": 5,
+          "y": 0.55,
+          "z": -13
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ve_chua_bam",
+        "value": 35,
+        "weight": 1.55,
+        "behavior": "glow",
+        "color": "#85c9b6",
+        "id": "loot.3",
+        "position": {
+          "x": -7,
+          "y": 0.55,
+          "z": -3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ve_chua_bam",
+        "value": 35,
+        "weight": 1.55,
+        "behavior": "glow",
+        "color": "#85c9b6",
+        "id": "loot.4",
+        "position": {
+          "x": 10,
+          "y": 0.55,
+          "z": -9
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "chuong_lech",
+        "value": 25,
+        "weight": 1.2,
+        "behavior": "rattle",
+        "color": "#dab06a",
+        "id": "loot.5",
+        "position": {
+          "x": -10,
+          "y": 0.55,
+          "z": -9
+        },
+        "custody": "world"
+      }
+    ],
+    "ghostSockets": ["spawn.0", "spawn.1"],
+    "navigation": {
+      "nodes": 139,
+      "edges": 238
+    },
+    "kits": ["carrier", "quiet"]
+  },
+  {
+    "seed": "sprint-01-c",
+    "version": "lite-1",
+    "initiallyOpen": "door.west",
+    "loot": [
+      {
+        "definitionId": "chuong_lech",
+        "value": 25,
+        "weight": 1.2,
+        "behavior": "rattle",
+        "color": "#dab06a",
+        "id": "loot.0",
+        "position": {
+          "x": -3,
+          "y": 0.55,
+          "z": 3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ve_chua_bam",
+        "value": 35,
+        "weight": 1.55,
+        "behavior": "glow",
+        "color": "#85c9b6",
+        "id": "loot.1",
+        "position": {
+          "x": 3,
+          "y": 0.55,
+          "z": -5
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "chuong_lech",
+        "value": 25,
+        "weight": 1.2,
+        "behavior": "rattle",
+        "color": "#dab06a",
+        "id": "loot.2",
+        "position": {
+          "x": -10,
+          "y": 0.55,
+          "z": -9
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ca_muc_day",
+        "value": 45,
+        "weight": 1.9,
+        "behavior": "quiet",
+        "color": "#bba5ec",
+        "id": "loot.3",
+        "position": {
+          "x": 7,
+          "y": 0.55,
+          "z": -3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ca_muc_day",
+        "value": 45,
+        "weight": 1.9,
+        "behavior": "quiet",
+        "color": "#bba5ec",
+        "id": "loot.4",
+        "position": {
+          "x": -7,
+          "y": 0.55,
+          "z": -3
+        },
+        "custody": "world"
+      },
+      {
+        "definitionId": "ve_chua_bam",
+        "value": 35,
+        "weight": 1.55,
+        "behavior": "glow",
+        "color": "#85c9b6",
+        "id": "loot.5",
+        "position": {
+          "x": 5,
+          "y": 0.55,
+          "z": -13
+        },
+        "custody": "world"
+      }
+    ],
+    "ghostSockets": ["spawn.0", "spawn.1"],
+    "navigation": {
+      "nodes": 139,
+      "edges": 238
+    },
+    "kits": ["carrier", "quiet"]
+  }
+]

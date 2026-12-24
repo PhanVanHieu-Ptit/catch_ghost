@@ -1,0 +1,4729 @@
+{
+  "phase": "sprint1-web-quota",
+  "recordedAt": "2026-12-24T12:24:41.704Z",
+  "commit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "workingTree": "M README.md\n M apps/client/index.html\n M apps/client/public/assets/manifest.json\n M apps/client/src/performance/RenderAudit.tsx\n M apps/client/src/runtime/LiteSession.ts\n M assets/licenses.json\n M docs/ORIGINALITY.md\n M docs/PRODUCT_BRIEF.md\n M docs/ROADMAP.md\n M package.json\n M tests/e2e/lite-game.spec.ts\n M tools/README.md\n M tools/performance-audit.mjs\n M tools/performance-soak.mjs\n?? apps/client/src/performance/source-textures.test.ts\n?? apps/client/src/performance/source-textures.ts\n?? docs/WEB_LITE_REASSESSMENT.md\n?? docs/performance/sprint1-baseline-pilot-reload.json\n?? docs/performance/sprint1-baseline-pilot.json\n?? docs/performance/sprint1-web-deadline.json\n?? docs/performance/sprint1-web-replay-audio-soak.json\n?? docs/performance/sprint1-web-replay-soak.json\n?? docs/performance/sprint1-web-startup-final.json\n?? docs/performance/sprint1-web-startup-verified.json\n?? docs/performance/sprint1-web-startup.json\n?? docs/reviews/\n?? docs/sprints/\n?? docs/testing/sprint-01/\n?? tests/e2e/lite-baseline.spec.ts\n?? tools/performance-lite-driver.mjs\n?? tools/performance-lite.mjs\n?? tools/performance-server.mjs\n?? tools/performance-server.test.mjs\n?? tools/performance-support.mjs\n?? tools/performance-support.test.mjs",
+  "sourceHashes": {
+    "tools/performance-audit.mjs": "cc350bae4d0478b824b425949b2059ceaaeafeb3b41f7d2e3188386332bd45ec",
+    "tools/performance-lite.mjs": "2ff54f2391efdb3c4eebe1539584c0d7bedcb36a4a44c67ada20ed0e1754597c",
+    "tools/performance-lite-driver.mjs": "463ff929668f7323261254187ab64c06945ed82dff904f31b67712e261cfc2b4",
+    "tools/performance-support.mjs": "178ad7686e2c7dc4ca5b573415578778fa8d3b2a05ce3a4d61fcee06ab475790",
+    "apps/client/src/runtime/LiteSession.ts": "d1de46586019cac1cc3a229a9a39a3a27a0a2f345a48909f3d6021714e4e0440",
+    "apps/client/src/performance/source-textures.ts": "bfbb94896c1ab68d1d1ee4fdae7df38b87acbe0e53b089e45b7948719cf23524",
+    "packages/content/src/lite.default.json": "4bc14ac4cfa12544969465623859e4ca6d0bb824d70dfd575ff81ba93be68146"
+  },
+  "environment": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 34359738368,
+    "node": "v22.22.3",
+    "browser": "159.0.8154.6",
+    "channel": "chromium",
+    "headless": true,
+    "viewport": [1280, 800],
+    "mobileEmulation": false,
+    "realMobileDevice": false
+  },
+  "adaptiveResolution": false,
+  "seconds": 2,
+  "warmupSeconds": null,
+  "results": [
+    {
+      "scene": "lite",
+      "quality": "low",
+      "warmupSeconds": 0,
+      "measurementMode": "input-route",
+      "config": {
+        "startupRuns": 1,
+        "mbps": 10,
+        "latencyMs": 80,
+        "scenario": "quota",
+        "kit": "carrier",
+        "seed": "browser-lite-13",
+        "seconds": 2
+      },
+      "networkProfile": {
+        "downloadMbps": 10,
+        "uploadMbps": 10,
+        "latencyMs": 80,
+        "method": "CDP emulateNetworkConditions"
+      },
+      "startup": [
+        {
+          "pair": 0,
+          "cache": "cold",
+          "preparationVisibleMs": 2252.2774170000002,
+          "startPressedMs": 2291.097667,
+          "playableMs": 3222.620334,
+          "startToPlayableMs": 931.5226670000002,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2576231,
+            "decodedBodyBytes": 6595442,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 596,
+                "decodedBytes": 522,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/station-grid.svg",
+                "encodedBytes": 478,
+                "decodedBytes": 283,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/svg+xml",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 396849,
+                "decodedBytes": 396849,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          },
+          "networkIdleMs": 4302.481542,
+          "settledTransfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 3296378,
+            "decodedBodyBytes": 7315342,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 596,
+                "decodedBytes": 522,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/station-grid.svg",
+                "encodedBytes": 478,
+                "decodedBytes": 283,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/svg+xml",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 1116996,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        },
+        {
+          "pair": 0,
+          "cache": "warm",
+          "preparationVisibleMs": 924.2095420000005,
+          "startPressedMs": 940.7905420000006,
+          "playableMs": 1805.3252920000004,
+          "startToPlayableMs": 864.5347499999998,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 596,
+            "decodedBodyBytes": 7315342,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 596,
+                "decodedBytes": 522,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/station-grid.svg",
+                "encodedBytes": 0,
+                "decodedBytes": 283,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/svg+xml",
+                "encoding": "gzip",
+                "fromCache": true
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity"
+              }
+            ]
+          },
+          "networkIdleMs": 1805.6619580000006,
+          "settledTransfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 596,
+            "decodedBodyBytes": 7315342,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 596,
+                "decodedBytes": 522,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/station-grid.svg",
+                "encodedBytes": 0,
+                "decodedBytes": 283,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/svg+xml",
+                "encoding": "gzip",
+                "fromCache": true
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity"
+              }
+            ]
+          }
+        }
+      ],
+      "observations": [
+        {
+          "atMs": 6945.709958,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0, 0.86, 4],
+            "yaw": -0.8960553845713439,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "4:00",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {},
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 53,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 6640981.333333328,
+              "liteSessionActive": 1
+            },
+            "fps": null
+          }
+        },
+        {
+          "atMs": 7949.187708,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0, 0.86, 4],
+            "yaw": -0.8960553845713439,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:59",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 60,
+                "mean": 16.644999999801318,
+                "p50": 16.599999994039536,
+                "p95": 17.599999994039536,
+                "max": 17.799999982118607
+              },
+              "gpuMs": {
+                "samples": 60,
+                "mean": 0.6138523000000001,
+                "p50": 0.543625,
+                "p95": 1.208999,
+                "max": 1.229583
+              },
+              "frameCpuMs": {
+                "samples": 60,
+                "mean": 1.5366666679581007,
+                "p50": 1.7000000178813934,
+                "p95": 2.4000000059604645,
+                "max": 2.5999999940395355
+              },
+              "drawCalls": {
+                "samples": 60,
+                "mean": 53,
+                "p50": 53,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 60,
+                "mean": 6350,
+                "p50": 6350,
+                "p95": 6350,
+                "max": 6350
+              },
+              "physicsStepMs": {
+                "samples": 30,
+                "mean": 0.16333333055178326,
+                "p50": 0.19999998807907104,
+                "p95": 0.20000001788139343,
+                "max": 0.30000001192092896
+              },
+              "liteRulesMs": {
+                "samples": 30,
+                "mean": 0.02666666607062022,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.29999998211860657
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 53,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.07810153270871
+          }
+        },
+        {
+          "atMs": 8955.776541,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0, 0.86, 4],
+            "yaw": -0.8960553845713439,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:58",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 121,
+                "mean": 16.660330578561656,
+                "p50": 16.69999998807907,
+                "p95": 17.599999994039536,
+                "max": 17.799999982118607
+              },
+              "gpuMs": {
+                "samples": 121,
+                "mean": 0.6892047190082646,
+                "p50": 0.588875,
+                "p95": 1.229583,
+                "max": 1.255624
+              },
+              "frameCpuMs": {
+                "samples": 121,
+                "mean": 1.6371900833342685,
+                "p50": 1.7000000178813934,
+                "p95": 2.399999976158142,
+                "max": 3.2000000178813934
+              },
+              "drawCalls": {
+                "samples": 121,
+                "mean": 53,
+                "p50": 53,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 121,
+                "mean": 6350,
+                "p50": 6350,
+                "p95": 6350,
+                "max": 6350
+              },
+              "physicsStepMs": {
+                "samples": 60,
+                "mean": 0.15499999821186067,
+                "p50": 0.19999998807907104,
+                "p95": 0.20000001788139343,
+                "max": 0.30000001192092896
+              },
+              "liteRulesMs": {
+                "samples": 60,
+                "mean": 0.03333333233992259,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.29999998211860657
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 53,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.0228185920146
+          }
+        },
+        {
+          "atMs": 9961.97775,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [1.88, 0.87, 3.62],
+            "yaw": -1.3734008435557192,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:57",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 181,
+                "mean": 16.661878453104535,
+                "p50": 16.69999998807907,
+                "p95": 17.599999994039536,
+                "max": 17.799999982118607
+              },
+              "gpuMs": {
+                "samples": 179,
+                "mean": 0.7530942178770952,
+                "p50": 0.680375,
+                "p95": 1.251999,
+                "max": 1.430333
+              },
+              "frameCpuMs": {
+                "samples": 181,
+                "mean": 1.5226519336687268,
+                "p50": 1.5999999940395355,
+                "p95": 2.300000011920929,
+                "max": 3.2000000178813934
+              },
+              "drawCalls": {
+                "samples": 181,
+                "mean": 49.9060773480663,
+                "p50": 53,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 181,
+                "mean": 6294.552486187846,
+                "p50": 6350,
+                "p95": 6350,
+                "max": 6350
+              },
+              "physicsStepMs": {
+                "samples": 90,
+                "mean": 0.1600000000662274,
+                "p50": 0.19999998807907104,
+                "p95": 0.29999998211860657,
+                "max": 0.30000001192092896
+              },
+              "liteRulesMs": {
+                "samples": 90,
+                "mean": 0.03666666580571069,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 53,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.01724252247647
+          }
+        },
+        {
+          "atMs": 10966.510875,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.4, 0.85, 3.12],
+            "yaw": -1.3734008435557192,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:56",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 241,
+                "mean": 16.66390041493776,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 17.799999982118607
+              },
+              "gpuMs": {
+                "samples": 238,
+                "mean": 0.7805924495798319,
+                "p50": 0.71225,
+                "p95": 1.277416,
+                "max": 1.430333
+              },
+              "frameCpuMs": {
+                "samples": 241,
+                "mean": 1.4962655605122261,
+                "p50": 1.5999999940395355,
+                "p95": 2.300000011920929,
+                "max": 3.2000000178813934
+              },
+              "drawCalls": {
+                "samples": 241,
+                "mean": 45.75933609958506,
+                "p50": 53,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 241,
+                "mean": 6060.157676348547,
+                "p50": 6350,
+                "p95": 6350,
+                "max": 6350
+              },
+              "physicsStepMs": {
+                "samples": 120,
+                "mean": 0.17416666696468988,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 0.30000001192092896
+              },
+              "liteRulesMs": {
+                "samples": 120,
+                "mean": 0.039999999354283014,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 53,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00996015936255
+          }
+        },
+        {
+          "atMs": 11972.849833,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.73, 0.85, 2.84],
+            "yaw": -0.06001369755962574,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:55",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 302,
+                "mean": 16.66192052982106,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 17.799999982118607
+              },
+              "gpuMs": {
+                "samples": 294,
+                "mean": 0.7891039353741497,
+                "p50": 0.736666,
+                "p95": 1.282833,
+                "max": 1.430333
+              },
+              "frameCpuMs": {
+                "samples": 302,
+                "mean": 1.4877483450024334,
+                "p50": 1.5999999940395355,
+                "p95": 2.300000011920929,
+                "max": 3.2000000178813934
+              },
+              "drawCalls": {
+                "samples": 302,
+                "mean": 44.1953642384106,
+                "p50": 46,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 302,
+                "mean": 5904.682119205298,
+                "p50": 6276,
+                "p95": 6374,
+                "max": 6386
+              },
+              "physicsStepMs": {
+                "samples": 151,
+                "mean": 0.18543046357615894,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 151,
+                "mean": 0.03642384046750353,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.017090959606165
+          }
+        },
+        {
+          "atMs": 12980.630041,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.86, 0.85, 0.72],
+            "yaw": -0.06001369755962574,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:54",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 362,
+                "mean": 16.66243093925945,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 354,
+                "mean": 0.8264715932203393,
+                "p50": 0.750958,
+                "p95": 1.294749,
+                "max": 1.864749
+              },
+              "frameCpuMs": {
+                "samples": 362,
+                "mean": 1.4991712716732235,
+                "p50": 1.5999999940395355,
+                "p95": 2.300000011920929,
+                "max": 3.2000000178813934
+              },
+              "drawCalls": {
+                "samples": 362,
+                "mean": 44.950276243093924,
+                "p50": 49,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 362,
+                "mean": 5982.165745856353,
+                "p50": 6350,
+                "p95": 6374,
+                "max": 6386
+              },
+              "physicsStepMs": {
+                "samples": 181,
+                "mean": 0.18895027601257872,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 181,
+                "mean": 0.038674032984517555,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.01525249499064
+          }
+        },
+        {
+          "atMs": 13986.543541,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.97, 0.84, -1.1],
+            "yaw": -0.06001369755962574,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:53",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 422,
+                "mean": 16.663270142194218,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 413,
+                "mean": 0.8379491428571427,
+                "p50": 0.75525,
+                "p95": 1.299374,
+                "max": 1.864749
+              },
+              "frameCpuMs": {
+                "samples": 422,
+                "mean": 1.4834123231223408,
+                "p50": 1.5,
+                "p95": 2.300000011920929,
+                "max": 3.2000000178813934
+              },
+              "drawCalls": {
+                "samples": 422,
+                "mean": 44.96208530805687,
+                "p50": 46,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 422,
+                "mean": 6033.905213270142,
+                "p50": 6346,
+                "p95": 6374,
+                "max": 6386
+              },
+              "physicsStepMs": {
+                "samples": 211,
+                "mean": 0.19146919349358546,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 211,
+                "mean": 0.03744075832208751,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.012229980466486
+          }
+        },
+        {
+          "atMs": 14991.70175,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [5.04, 0.85, -1.33],
+            "yaw": -1.4330599622080633,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:52",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 483,
+                "mean": 16.66521739132903,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 469,
+                "mean": 0.8333465031982942,
+                "p50": 0.753166,
+                "p95": 1.299374,
+                "max": 1.864749
+              },
+              "frameCpuMs": {
+                "samples": 483,
+                "mean": 1.4987577649747363,
+                "p50": 1.5,
+                "p95": 2.300000011920929,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 483,
+                "mean": 44.38509316770186,
+                "p50": 45,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 483,
+                "mean": 6059.527950310559,
+                "p50": 6346,
+                "p95": 6374,
+                "max": 6386
+              },
+              "physicsStepMs": {
+                "samples": 241,
+                "mean": 0.19294605673101434,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 241,
+                "mean": 0.036514523118363375,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.005217844941136
+          }
+        },
+        {
+          "atMs": 15997.693541,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [6.29, 0.85, -1.5],
+            "yaw": -1.4330599622080633,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:51",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 543,
+                "mean": 16.665009208092155,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 529,
+                "mean": 0.8387302722117205,
+                "p50": 0.754749,
+                "p95": 1.294833,
+                "max": 1.864749
+              },
+              "frameCpuMs": {
+                "samples": 543,
+                "mean": 1.4707182330211443,
+                "p50": 1.5,
+                "p95": 2.300000011920929,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 543,
+                "mean": 43.01657458563536,
+                "p50": 45,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 543,
+                "mean": 6058.696132596685,
+                "p50": 6346,
+                "p95": 6374,
+                "max": 6386
+              },
+              "physicsStepMs": {
+                "samples": 271,
+                "mean": 0.19557195450986883,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 271,
+                "mean": 0.035793358109534004,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00596744431575
+          }
+        },
+        {
+          "atMs": 17002.405125,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [6.73, 0.85, -1.56],
+            "yaw": -0.185348048145563,
+            "pitch": -0.5508642578125,
+            "threat": "Dormant",
+            "remaining": "3:50",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 603,
+                "mean": 16.664013267008226,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 584,
+                "mean": 0.8370526438356167,
+                "p50": 0.753083,
+                "p95": 1.293541,
+                "max": 1.864749
+              },
+              "frameCpuMs": {
+                "samples": 603,
+                "mean": 1.442620232923707,
+                "p50": 1.4000000059604645,
+                "p95": 2.300000011920929,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 603,
+                "mean": 41.94195688225539,
+                "p50": 45,
+                "p95": 53,
+                "max": 53
+              },
+              "triangles": {
+                "samples": 603,
+                "mean": 6014.006633499171,
+                "p50": 6276,
+                "p95": 6374,
+                "max": 6386
+              },
+              "physicsStepMs": {
+                "samples": 301,
+                "mean": 0.1940199328815422,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 301,
+                "mean": 0.03621262490155293,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.6000000238418579
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00955375976696
+          }
+        },
+        {
+          "atMs": 18007.850375,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [6.73, 0.86, -1.56],
+            "yaw": 0.593865819041937,
+            "pitch": -0.3060356445312502,
+            "threat": "Dormant",
+            "remaining": "3:49",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 664,
+                "mean": 16.66566265060241,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 640,
+                "mean": 0.8358065843750004,
+                "p50": 0.752458,
+                "p95": 1.294999,
+                "max": 1.864749
+              },
+              "frameCpuMs": {
+                "samples": 664,
+                "mean": 1.4302710848579925,
+                "p50": 1.4000000059604645,
+                "p95": 2.2999999821186066,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 664,
+                "mean": 41.8539156626506,
+                "p50": 44,
+                "p95": 53,
+                "max": 57
+              },
+              "triangles": {
+                "samples": 664,
+                "mean": 6033.864457831325,
+                "p50": 6222,
+                "p95": 6374,
+                "max": 6478
+              },
+              "physicsStepMs": {
+                "samples": 332,
+                "mean": 0.19277108370898718,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 332,
+                "mean": 0.04156626554497753,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 70,
+              "textures": 7,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00361467558287
+          }
+        },
+        {
+          "atMs": 19016.485958,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.59, 0.86, -1.57],
+            "yaw": 1.5678831530263126,
+            "pitch": 1.2207031230976328e-7,
+            "threat": "Idle",
+            "remaining": "3:48",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 724,
+                "mean": 16.665193370157514,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 698,
+                "mean": 0.8483794999999995,
+                "p50": 0.753083,
+                "p95": 1.301291,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 724,
+                "mean": 1.4272099453029712,
+                "p50": 1.4000000059604645,
+                "p95": 2.2999999821186066,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 724,
+                "mean": 43.280386740331494,
+                "p50": 45,
+                "p95": 59,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 724,
+                "mean": 6080.32044198895,
+                "p50": 6346,
+                "p95": 6616,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 362,
+                "mean": 0.19116022046758324,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 362,
+                "mean": 0.042265193897057636,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00530433632456
+          }
+        },
+        {
+          "atMs": 20021.590541,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [1.5, 0.86, -1.58],
+            "yaw": 1.5678831530263126,
+            "pitch": 1.2207031230976328e-7,
+            "threat": "Idle",
+            "remaining": "3:47",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 785,
+                "mean": 16.66522292992112,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 759,
+                "mean": 0.8474764835309612,
+                "p50": 0.750999,
+                "p95": 1.301291,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 785,
+                "mean": 1.4191082808622129,
+                "p50": 1.4000000059604645,
+                "p95": 2.2000000178813934,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 785,
+                "mean": 43.964331210191084,
+                "p50": 45,
+                "p95": 58,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 785,
+                "mean": 6109.526114649681,
+                "p50": 6346,
+                "p95": 6582,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 392,
+                "mean": 0.1915816325618296,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 392,
+                "mean": 0.04336734747095984,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00519790254814
+          }
+        },
+        {
+          "atMs": 21027.669041,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-1.38, 0.86, -1.58],
+            "yaw": 1.5678831530263126,
+            "pitch": 1.2207031230976328e-7,
+            "threat": "Interact",
+            "remaining": "3:46",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 845,
+                "mean": 16.665443786996356,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 819,
+                "mean": 0.8538452319902314,
+                "p50": 0.753083,
+                "p95": 1.305249,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 845,
+                "mean": 1.4273372787695664,
+                "p50": 1.4000000059604645,
+                "p95": 2.2000000178813934,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 845,
+                "mean": 44.259171597633134,
+                "p50": 45,
+                "p95": 57,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 845,
+                "mean": 6122.463905325444,
+                "p50": 6346,
+                "p95": 6552,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 422,
+                "mean": 0.1931279622265513,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 422,
+                "mean": 0.0464454978986939,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.004402689850714
+          }
+        },
+        {
+          "atMs": 22035.02,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-4.47, 0.86, -1.59],
+            "yaw": 1.5678831530263126,
+            "pitch": 1.2207031230976328e-7,
+            "threat": "Interact",
+            "remaining": "3:45",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 905,
+                "mean": 16.66541436462771,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 879,
+                "mean": 0.8478744891922628,
+                "p50": 0.750041,
+                "p95": 1.303541,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 905,
+                "mean": 1.4226519342944108,
+                "p50": 1.4000000059604645,
+                "p95": 2.2000000178813934,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 905,
+                "mean": 44.28508287292818,
+                "p50": 45,
+                "p95": 57,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 905,
+                "mean": 6125.916022099447,
+                "p50": 6328,
+                "p95": 6552,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 452,
+                "mean": 0.19424778796666492,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1
+              },
+              "liteRulesMs": {
+                "samples": 452,
+                "mean": 0.04623893833002158,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00450862610994
+          }
+        },
+        {
+          "atMs": 23040.827583,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-6.51, 0.86, -1.6],
+            "yaw": 1.5678831530263126,
+            "pitch": 1.2207031230976328e-7,
+            "threat": "Retreat",
+            "remaining": "3:44",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 966,
+                "mean": 16.665424430654163,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 938,
+                "mean": 0.8443034648187624,
+                "p50": 0.746,
+                "p95": 1.302499,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 966,
+                "mean": 1.4100414085709037,
+                "p50": 1.4000000059604645,
+                "p95": 2.2000000178813934,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 966,
+                "mean": 43.68530020703934,
+                "p50": 45,
+                "p95": 56,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 966,
+                "mean": 6118.813664596273,
+                "p50": 6236,
+                "p95": 6540,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 483,
+                "mean": 0.19689441011065528,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 483,
+                "mean": 0.047619047865857744,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00447238299033
+          }
+        },
+        {
+          "atMs": 24049.399,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-6.79, 0.86, -1.6],
+            "yaw": 0.14889023310443736,
+            "pitch": -0.5713032836914064,
+            "threat": "Retreat",
+            "remaining": "3:43",
+            "value": "45 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1026,
+                "mean": 16.66549707603501,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 996,
+                "mean": 0.8556524377510032,
+                "p50": 0.753,
+                "p95": 1.306124,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1026,
+                "mean": 1.3969785582136225,
+                "p50": 1.4000000059604645,
+                "p95": 2.199999988079071,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 1026,
+                "mean": 43.20272904483431,
+                "p50": 45,
+                "p95": 56,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 1026,
+                "mean": 6117.8654970760235,
+                "p50": 6222,
+                "p95": 6478,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 513,
+                "mean": 0.195906432748538,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 513,
+                "mean": 0.047368421250151845,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00421082177022
+          }
+        },
+        {
+          "atMs": 25055.76175,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-6.79, 0.86, -1.6],
+            "yaw": -0.9975672864268128,
+            "pitch": -0.19043438720703132,
+            "threat": "Idle",
+            "remaining": "3:42",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1087,
+                "mean": 16.66531738729354,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.099999994039536
+              },
+              "gpuMs": {
+                "samples": 1053,
+                "mean": 0.8693759135802462,
+                "p50": 0.75525,
+                "p95": 1.3125,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1087,
+                "mean": 1.386476541645722,
+                "p50": 1.399999976158142,
+                "p95": 2.199999988079071,
+                "max": 3.4000000059604645
+              },
+              "drawCalls": {
+                "samples": 1087,
+                "mean": 43.121435142594294,
+                "p50": 45,
+                "p95": 55,
+                "max": 63
+              },
+              "triangles": {
+                "samples": 1087,
+                "mean": 6128.839006439743,
+                "p50": 6264,
+                "p95": 6460,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 543,
+                "mean": 0.1931860036393336,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 543,
+                "mean": 0.04732965012501177,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 1.4000000059604645
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.004857799014935
+          }
+        },
+        {
+          "atMs": 26064.4215,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-4.55, 0.86, -1.6],
+            "yaw": -1.5707960461924373,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:41",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1147,
+                "mean": 16.665562336535274,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1112,
+                "mean": 0.8852518489208624,
+                "p50": 0.764833,
+                "p95": 1.323083,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1147,
+                "mean": 1.3939843075163176,
+                "p50": 1.399999976158142,
+                "p95": 2.199999988079071,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1147,
+                "mean": 43.942458587619875,
+                "p50": 45,
+                "p95": 60,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1147,
+                "mean": 6141.447253705318,
+                "p50": 6312,
+                "p95": 6460,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 573,
+                "mean": 0.1917975565733918,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 573,
+                "mean": 0.06335078525709648,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.003975851912195
+          }
+        },
+        {
+          "atMs": 27068.149291,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-1.67, 0.86, -1.6],
+            "yaw": -1.5707960461924373,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:40",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1207,
+                "mean": 16.66578293288653,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1172,
+                "mean": 0.8839816015358356,
+                "p50": 0.764416,
+                "p95": 1.322291,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1207,
+                "mean": 1.398094449516358,
+                "p50": 1.399999976158142,
+                "p95": 2.199999988079071,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1207,
+                "mean": 44.12841756420878,
+                "p50": 45,
+                "p95": 60,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1207,
+                "mean": 6146.082850041425,
+                "p50": 6256,
+                "p95": 6458,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 603,
+                "mean": 0.19104477614905704,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 603,
+                "mean": 0.06733001627732273,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.003181610310286
+          }
+        },
+        {
+          "atMs": 28073.96,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [1.44, 0.86, -1.6],
+            "yaw": -1.5707960461924373,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:39",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1268,
+                "mean": 16.665220820189276,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1233,
+                "mean": 0.8909327785888068,
+                "p50": 0.768875,
+                "p95": 1.328249,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1268,
+                "mean": 1.3992113568805369,
+                "p50": 1.399999976158142,
+                "p95": 2.199999988079071,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1268,
+                "mean": 44.10094637223975,
+                "p50": 45,
+                "p95": 60,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1268,
+                "mean": 6146.566246056782,
+                "p50": 6238,
+                "p95": 6458,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 634,
+                "mean": 0.19022082017987307,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 634,
+                "mean": 0.07066246035159199,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00520549889975
+          }
+        },
+        {
+          "atMs": 29080.683541,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.38, 0.85, -1.6],
+            "yaw": -1.5707960461924373,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:38",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1328,
+                "mean": 16.665436746978976,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1291,
+                "mean": 0.8895694585592547,
+                "p50": 0.767458,
+                "p95": 1.330166,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1328,
+                "mean": 1.3918674701308629,
+                "p50": 1.399999976158142,
+                "p95": 2.199999988079071,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1328,
+                "mean": 43.64081325301205,
+                "p50": 45,
+                "p95": 59,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1328,
+                "mean": 6139.5376506024095,
+                "p50": 6226,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 664,
+                "mean": 0.18960843365415034,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 664,
+                "mean": 0.07259036124829786,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00442803764353
+          }
+        },
+        {
+          "atMs": 30087.7245,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.77, 0.85, -1.6],
+            "yaw": -2.6860772961924377,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:37",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1389,
+                "mean": 16.66594672426206,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1347,
+                "mean": 0.8900647512991815,
+                "p50": 0.766124,
+                "p95": 1.330166,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1389,
+                "mean": 1.3807055436938336,
+                "p50": 1.300000011920929,
+                "p95": 2.199999988079071,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1389,
+                "mean": 43.066234701223905,
+                "p50": 45,
+                "p95": 59,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1389,
+                "mean": 6131.766738660907,
+                "p50": 6224,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 694,
+                "mean": 0.18818443803175725,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 694,
+                "mean": 0.07377521590643726,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00259190461791
+          }
+        },
+        {
+          "atMs": 31097.397166,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.89, 0.85, 0.85],
+            "yaw": -3.0916340588877507,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Interact",
+            "remaining": "3:36",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1449,
+                "mean": 16.66521739130846,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1406,
+                "mean": 0.892507932432431,
+                "p50": 0.768125,
+                "p95": 1.337249,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1449,
+                "mean": 1.3614906832174731,
+                "p50": 1.300000011920929,
+                "p95": 2.100000023841858,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1449,
+                "mean": 42.75155279503105,
+                "p50": 44,
+                "p95": 59,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1449,
+                "mean": 6107.982056590752,
+                "p50": 6222,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 724,
+                "mean": 0.1859116022840389,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 724,
+                "mean": 0.07223756887142171,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00521784501519
+          }
+        },
+        {
+          "atMs": 32103.040583,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.98, 0.85, 2.68],
+            "yaw": -3.0916340588877507,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Retreat",
+            "remaining": "3:35",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1510,
+                "mean": 16.66576158941187,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1466,
+                "mean": 0.8990298990450191,
+                "p50": 0.773458,
+                "p95": 1.341249,
+                "max": 3.241875
+              },
+              "frameCpuMs": {
+                "samples": 1510,
+                "mean": 1.3573509933143262,
+                "p50": 1.300000011920929,
+                "p95": 2.100000023841858,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1510,
+                "mean": 42.18741721854305,
+                "p50": 43,
+                "p95": 59,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1510,
+                "mean": 6016.715231788079,
+                "p50": 6208,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 755,
+                "mean": 0.18582781474321883,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 755,
+                "mean": 0.07430463543790855,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00325845506649
+          }
+        },
+        {
+          "atMs": 33118.170333,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [4.44, 0.85, 3.05],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Retreat",
+            "remaining": "3:34",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1570,
+                "mean": 16.665350318467542,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1521,
+                "mean": 0.9101296942800778,
+                "p50": 0.775291,
+                "p95": 1.367416,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1570,
+                "mean": 1.3575159234036307,
+                "p50": 1.300000011920929,
+                "p95": 2.100000023841858,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1570,
+                "mean": 42.08789808917197,
+                "p50": 43,
+                "p95": 59,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1570,
+                "mean": 5985.025477707007,
+                "p50": 6208,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 785,
+                "mean": 0.18535031862319654,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 785,
+                "mean": 0.07464968125531628,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00473922782529
+          }
+        },
+        {
+          "atMs": 34126.3165,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [2.4, 0.85, 4.04],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Idle",
+            "remaining": "3:33",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1631,
+                "mean": 16.665665236044195,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1582,
+                "mean": 0.9213433318584058,
+                "p50": 0.780791,
+                "p95": 1.394374,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1631,
+                "mean": 1.357878601876305,
+                "p50": 1.300000011920929,
+                "p95": 2.100000023841858,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1631,
+                "mean": 42.23298589822195,
+                "p50": 44,
+                "p95": 59,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1631,
+                "mean": 5970.6965052115265,
+                "p50": 6222,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 815,
+                "mean": 0.18490797562833214,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 815,
+                "mean": 0.07325153343516624,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00360536687239
+          }
+        },
+        {
+          "atMs": 35132.556166,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0.37, 0.84, 5.02],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Idle",
+            "remaining": "3:32",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1691,
+                "mean": 16.665819041990513,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1641,
+                "mean": 0.9278694887263854,
+                "p50": 0.785833,
+                "p95": 1.408625,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1691,
+                "mean": 1.352158485944281,
+                "p50": 1.300000011920929,
+                "p95": 2.0999999940395355,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1691,
+                "mean": 41.827321111768185,
+                "p50": 43,
+                "p95": 58,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1691,
+                "mean": 5896.188054405677,
+                "p50": 6208,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 845,
+                "mean": 0.18355029613308652,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 845,
+                "mean": 0.0725443784301803,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00305160403104
+          }
+        },
+        {
+          "atMs": 36141.492416,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [0.17, 0.85, 5.11],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:31",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1752,
+                "mean": 16.665239726027398,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1701,
+                "mean": 0.9288965637860076,
+                "p50": 0.787958,
+                "p95": 1.405624,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1752,
+                "mean": 1.3526255706639867,
+                "p50": 1.300000011920929,
+                "p95": 2.0999999940395355,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1752,
+                "mean": 41.31164383561644,
+                "p50": 42,
+                "p95": 57,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1752,
+                "mean": 5821.470319634704,
+                "p50": 6206,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 875,
+                "mean": 0.18331428602763586,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 875,
+                "mean": 0.08159999976839338,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.005137426149496
+          }
+        },
+        {
+          "atMs": 37148.156541,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [0.17, 0.85, 5.11],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:30",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1800,
+                "mean": 16.6662777777844,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1761,
+                "mean": 0.9274419023282224,
+                "p50": 0.785666,
+                "p95": 1.397875,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1800,
+                "mean": 1.3573888887133863,
+                "p50": 1.300000011920929,
+                "p95": 2.0999999940395355,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1800,
+                "mean": 40.75666666666667,
+                "p50": 40,
+                "p95": 57,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1800,
+                "mean": 5748.897777777778,
+                "p50": 6200,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 906,
+                "mean": 0.18443708638218592,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 906,
+                "mean": 0.08222958044237386,
+                "p50": 0,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00140003264359
+          }
+        },
+        {
+          "atMs": 38155.748708,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [0.17, 0.85, 5.11],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:29",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1800,
+                "mean": 16.6656111111078,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1800,
+                "mean": 0.9316734716666661,
+                "p50": 0.788708,
+                "p95": 1.394374,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1800,
+                "mean": 1.3398888886968294,
+                "p50": 1.2999999821186066,
+                "p95": 2.0999999940395355,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1800,
+                "mean": 39.87555555555556,
+                "p50": 40,
+                "p95": 57,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1800,
+                "mean": 5660.786666666667,
+                "p50": 6138,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 936,
+                "mean": 0.18504273515735936,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 936,
+                "mean": 0.08344017090196283,
+                "p50": 0.09999999403953552,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.003800240693835
+          }
+        },
+        {
+          "atMs": 39162.446708,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [0.17, 0.86, 5.11],
+            "yaw": -4.26167507451275,
+            "pitch": 6.103515616528998e-8,
+            "threat": "Patrol",
+            "remaining": "3:28",
+            "value": "80 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1800,
+                "mean": 16.665777777781088,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1800,
+                "mean": 0.9363669872222214,
+                "p50": 0.794874,
+                "p95": 1.400333,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1800,
+                "mean": 1.3159999998244973,
+                "p50": 1.2999999821186066,
+                "p95": 2,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1800,
+                "mean": 39.04555555555555,
+                "p50": 39,
+                "p95": 57,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1800,
+                "mean": 5574.736666666667,
+                "p50": 6096,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 966,
+                "mean": 0.18354037277570176,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 966,
+                "mean": 0.08364389225933122,
+                "p50": 0.09999999403953552,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.003200170663845
+          }
+        },
+        {
+          "atMs": 40169.817916,
+          "run": {
+            "phase": null,
+            "state": null,
+            "position": null,
+            "yaw": 0,
+            "pitch": 0,
+            "threat": null,
+            "remaining": null,
+            "value": null,
+            "outcome": "Success",
+            "resultValue": "80 / 70",
+            "elapsed": "0:34"
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 1800,
+                "mean": 16.66594444445438,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.30000001192093
+              },
+              "gpuMs": {
+                "samples": 1800,
+                "mean": 0.9360667322222224,
+                "p50": 0.794874,
+                "p95": 1.400333,
+                "max": 8.237041
+              },
+              "frameCpuMs": {
+                "samples": 1800,
+                "mean": 1.313277777582407,
+                "p50": 1.2999999821186066,
+                "p95": 2,
+                "max": 10.900000005960464
+              },
+              "drawCalls": {
+                "samples": 1800,
+                "mean": 38.84722222222222,
+                "p50": 38,
+                "p95": 57,
+                "max": 64
+              },
+              "triangles": {
+                "samples": 1800,
+                "mean": 5546.433333333333,
+                "p50": 6078,
+                "p95": 6456,
+                "max": 6656
+              },
+              "physicsStepMs": {
+                "samples": 977,
+                "mean": 0.18259979541982574,
+                "p50": 0.19999998807907104,
+                "p95": 0.30000001192092896,
+                "max": 1.300000011920929
+              },
+              "liteRulesMs": {
+                "samples": 977,
+                "mean": 0.08352098247167886,
+                "p50": 0.09999999403953552,
+                "p95": 0.19999998807907104,
+                "max": 9.699999988079071
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 0,
+              "liteSessionActive": 0
+            },
+            "fps": 60.00260011263578
+          }
+        }
+      ],
+      "errors": [],
+      "notes": [
+        "Startup p75 uses nearest rank; five samples per cache mode are exploratory.",
+        "Playable is PLAYING plus visible canvas; pending image fallback is allowed and in-flight requests are listed.",
+        "Full-interval rAF samples include automation interaction and final results transition; not a hardware GPU benchmark.",
+        "Opt-in in-app metrics are bounded recent windows, not whole-run distributions. Raw rAF covers the measured interval.",
+        "Headless/mobile viewport emulation does not certify physical mobile hardware."
+      ],
+      "coldStartup": {
+        "playableMs": {
+          "samples": 1,
+          "mean": 3222.620334,
+          "p50": 3222.620334,
+          "p75": 3222.620334,
+          "p95": 3222.620334,
+          "max": 3222.620334
+        },
+        "transferBytes": {
+          "samples": 1,
+          "mean": 2576231,
+          "p50": 2576231,
+          "p75": 2576231,
+          "p95": 2576231,
+          "max": 2576231
+        },
+        "settledTransferBytes": {
+          "samples": 1,
+          "mean": 3296378,
+          "p50": 3296378,
+          "p75": 3296378,
+          "p95": 3296378,
+          "max": 3296378
+        }
+      },
+      "warmStartup": {
+        "playableMs": {
+          "samples": 1,
+          "mean": 1805.3252920000004,
+          "p50": 1805.3252920000004,
+          "p75": 1805.3252920000004,
+          "p95": 1805.3252920000004,
+          "max": 1805.3252920000004
+        },
+        "transferBytes": {
+          "samples": 1,
+          "mean": 596,
+          "p50": 596,
+          "p75": 596,
+          "p95": 596,
+          "max": 596
+        },
+        "settledTransferBytes": {
+          "samples": 1,
+          "mean": 596,
+          "p50": 596,
+          "p75": 596,
+          "p95": 596,
+          "max": 596
+        }
+      },
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "elapsedSeconds": 32.895649459,
+      "frameSamplesMs": [
+        16.700000000000045, 16.700000000000045, 16.59999999999991, 16.700000000000045,
+        16.59999999999991, 16.700000000000045, 16.700000000000045, 16.59999999999991,
+        16.700000000000045, 16.600000000000136, 16.699999999999818, 16.700000000000045,
+        16.700000000000045, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.59999999999991,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.59999999999991,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.59999999999991, 16.800000000000182, 16.59999999999991, 16.59999999999991,
+        16.700000000000273, 16.699999999999818, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.59999999999991, 16.800000000000182, 16.59999999999991,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.699999999999818, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.699999999999818, 16.700000000000273, 16.699999999999818, 16.59999999999991,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.700000000000273, 16.59999999999991, 16.800000000000182, 16.59999999999991,
+        16.699999999999818, 16.59999999999991, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.59999999999991,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.600000000000364,
+        16.799999999999727, 16.59999999999991, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.700000000000273, 16.59999999999991, 16.699999999999818, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.699999999999818, 16.700000000000728,
+        16.599999999999454, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.600000000000364,
+        16.800000000000182, 16.599999999999454, 16.699999999999818, 16.600000000000364,
+        16.800000000000182, 16.599999999999454, 16.600000000000364, 16.699999999999818,
+        16.600000000000364, 16.800000000000182, 16.599999999999454, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.700000000000728,
+        16.599999999999454, 16.699999999999818, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.599999999999454, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.800000000000182,
+        16.599999999999454, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.599999999999454, 16.800000000000182,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.599999999999454, 16.700000000000728, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.699999999999818, 16.5,
+        16.800000000000182, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.599999999999454, 16.800000000000182,
+        16.600000000000364, 16.599999999999454, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.699999999999818, 16.599999999999454,
+        16.700000000000728, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.599999999999454, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.699999999999818, 16.599999999999454,
+        16.700000000000728, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.599999999999454, 16.800000000000182, 16.600000000000364, 16.699999999999818,
+        16.599999999999454, 16.700000000000728, 16.599999999999454, 16.699999999999818,
+        16.700000000000728, 16.699999999999818, 16.599999999999454, 16.700000000000728,
+        16.599999999999454, 16.699999999999818, 16.700000000000728, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.599999999999454,
+        16.700000000000728, 16.599999999999454, 16.800000000000182, 16.600000000000364,
+        16.699999999999818, 16.599999999999454, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.699999999999818, 16.599999999999454,
+        16.700000000000728, 16.599999999999454, 16.699999999999818, 16.700000000000728,
+        16.599999999999454, 16.699999999999818, 16.700000000000728, 16.699999999999818,
+        16.599999999999454, 16.700000000000728, 16.699999999999818, 16.599999999999454,
+        16.600000000000364, 16.699999999999818, 16.800000000000182, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.599999999999454,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.800000000000182, 16.599999999999454, 16.600000000000364,
+        16.800000000000182, 16.599999999999454, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.800000000000182, 16.599999999999454,
+        16.700000000000728, 16.699999999999818, 16.599999999999454, 16.600000000000364,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.700000000000728, 16.599999999999454, 16.600000000000364, 16.699999999999818,
+        16.800000000000182, 16.599999999999454, 16.600000000000364, 16.799999999999272, 16.5,
+        16.80000000000109, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.80000000000109, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.80000000000109, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.80000000000109, 16.600000000000364, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.80000000000109, 16.5, 16.69999999999891,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.599999999998545, 16.600000000000364, 16.80000000000109, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.80000000000109, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.799999999999272,
+        16.600000000000364, 16.600000000000364, 16.799999999999272, 16.600000000000364,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.799999999999272, 16.600000000000364, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.799999999999272, 16.600000000000364, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.80000000000109, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.80000000000109,
+        16.599999999998545, 16.600000000000364, 16.80000000000109, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.600000000000364, 16.799999999999272,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.5, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.799999999999272, 16.600000000000364,
+        16.600000000000364, 16.799999999999272, 16.600000000000364, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.69999999999891, 16.700000000000728,
+        16.600000000002183, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.599999999998545, 16.799999999999272, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.799999999999272,
+        16.600000000002183, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.80000000000291, 16.599999999998545, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.600000000002183, 16.799999999999272,
+        16.599999999998545, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.600000000002183, 16.799999999999272, 16.5,
+        16.799999999999272, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.799999999999272,
+        16.700000000000728, 16.599999999998545, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.799999999999272,
+        16.599999999998545, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.69999999999709, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.799999999999272, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.80000000000291, 16.599999999998545,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.80000000000291, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.80000000000291, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.600000000002183, 16.799999999999272, 16.599999999998545,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.799999999999272, 16.599999999998545, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.600000000002183, 16.799999999999272,
+        16.599999999998545, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.799999999999272, 16.600000000002183, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.600000000002183, 16.599999999998545, 16.799999999999272,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.599999999998545, 16.80000000000291, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.80000000000291, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.599999999998545,
+        16.80000000000291, 16.599999999998545, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.80000000000291,
+        16.599999999998545, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.799999999999272, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.799999999999272, 16.599999999998545, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.599999999998545,
+        16.799999999999272, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.600000000002183, 16.599999999998545, 16.799999999999272, 16.600000000002183,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.700000000000728, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.799999999999272, 16.600000000002183,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.80000000000291, 16.69999999999709, 16.600000000002183,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.80000000000291,
+        16.69999999999709, 16.600000000002183, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.799999999999272, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.600000000002183, 16.799999999999272, 16.599999999998545,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.700000000000728, 16.600000000002183, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.600000000002183,
+        16.799999999999272, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000002183,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.700000000000728, 16.600000000002183, 16.69999999999709, 16.700000000000728,
+        16.600000000002183, 16.69999999999709, 16.700000000000728, 16.600000000002183,
+        16.599999999998545, 16.799999999999272, 16.600000000002183, 16.69999999999709,
+        16.600000000002183, 16.799999999999272, 16.599999999998545, 16.600000000002183,
+        16.799999999999272, 16.599999999998545, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.69999999999709,
+        16.600000000002183, 16.700000000000728, 16.69999999999709, 16.600000000002183,
+        16.799999999999272, 16.599999999998545, 16.600000000002183, 16.700000000000728,
+        16.69999999999709, 16.600000000002183, 16.700000000000728, 16.599999999998545,
+        16.80000000000291, 16.599999999998545, 16.599999999998545, 16.69999999999709,
+        16.700000000004366, 16.599999999998545, 16.69999999999709, 16.700000000004366,
+        16.69999999999709, 16.599999999998545, 16.700000000004366, 16.599999999998545,
+        16.69999999999709, 16.700000000004366, 16.599999999998545, 16.80000000000291,
+        16.599999999998545, 16.69999999999709, 16.599999999998545, 16.700000000004366,
+        16.69999999999709, 16.700000000004366, 16.599999999998545, 16.69999999999709,
+        16.599999999998545, 16.60000000000582, 16.69999999999709, 16.69999999999709,
+        16.700000000004366, 16.69999999999709, 16.599999999998545, 16.60000000000582,
+        16.799999999995634, 16.599999999998545, 16.700000000004366, 16.69999999999709,
+        16.700000000004366, 16.599999999998545, 16.69999999999709, 16.599999999998545,
+        16.700000000004366, 16.599999999998545, 16.69999999999709, 16.700000000004366,
+        16.69999999999709, 16.599999999998545, 16.700000000004366, 16.599999999998545,
+        16.69999999999709, 16.700000000004366, 16.599999999998545, 16.69999999999709,
+        16.60000000000582, 16.69999999999709, 16.69999999999709, 16.700000000004366,
+        16.599999999998545, 16.69999999999709, 16.700000000004366, 16.599999999998545,
+        16.69999999999709, 16.700000000004366, 16.599999999998545, 16.69999999999709,
+        16.700000000004366, 16.599999999998545, 16.599999999998545, 16.80000000000291,
+        16.599999999998545, 16.599999999998545, 16.700000000004366, 16.69999999999709,
+        16.69999999999709, 16.700000000004366, 16.599999999998545, 16.69999999999709,
+        16.60000000000582, 16.799999999995634, 16.599999999998545, 16.60000000000582,
+        16.69999999999709, 16.69999999999709, 16.700000000004366, 16.599999999998545,
+        16.69999999999709, 16.60000000000582, 16.69999999999709, 16.69999999999709,
+        16.700000000004366, 16.599999999998545, 16.69999999999709, 16.60000000000582,
+        16.799999999995634, 16.5, 16.80000000000291, 16.69999999999709, 16.599999999998545,
+        16.60000000000582, 16.69999999999709, 16.69999999999709, 16.60000000000582,
+        16.69999999999709, 16.69999999999709, 16.60000000000582, 16.69999999999709,
+        16.599999999998545, 16.80000000000291, 16.599999999998545, 16.599999999998545,
+        16.700000000004366, 16.69999999999709, 16.69999999999709, 16.60000000000582,
+        16.69999999999709, 16.69999999999709, 16.60000000000582
+      ],
+      "frameDistribution": {
+        "samples": 1973,
+        "mean": 16.665990876837302,
+        "p50": 16.69999999999891,
+        "p75": 16.700000000000728,
+        "p95": 16.700000000004366,
+        "max": 16.80000000000291
+      },
+      "fps": 60.00243294203516,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Success",
+        "resultValue": "80 / 70",
+        "elapsed": "0:34"
+      },
+      "wholeDeadlineCompleted": false
+    }
+  ],
+  "bundle": [
+    {
+      "name": "AnomalyHud-CAz_YdKG.js",
+      "bytes": 5812,
+      "gzipBytes": 2364
+    },
+    {
+      "name": "AnomalyHud-D0l_kuu7.css",
+      "bytes": 1293,
+      "gzipBytes": 547
+    },
+    {
+      "name": "AnomalyLab-BugHl8dF.js",
+      "bytes": 11892,
+      "gzipBytes": 4005
+    },
+    {
+      "name": "ArchiveEnvironment-d97U-DSX.js",
+      "bytes": 4245,
+      "gzipBytes": 1843
+    },
+    {
+      "name": "ArchivePreview-BjjYpN7c.js",
+      "bytes": 1463,
+      "gzipBytes": 820
+    },
+    {
+      "name": "ArtifactLab--1PvJhnK.js",
+      "bytes": 2941,
+      "gzipBytes": 1303
+    },
+    {
+      "name": "BaseHub-CjDiuawF.js",
+      "bytes": 27531,
+      "gzipBytes": 9463
+    },
+    {
+      "name": "BaseHub-Djekwz-Y.css",
+      "bytes": 3395,
+      "gzipBytes": 1144
+    },
+    {
+      "name": "CameraController-DPDosAqt.js",
+      "bytes": 950,
+      "gzipBytes": 477
+    },
+    {
+      "name": "CaptureLab-DVoeq-r5.css",
+      "bytes": 6951,
+      "gzipBytes": 2036
+    },
+    {
+      "name": "CaptureLab-DWbQuNm6.js",
+      "bytes": 16369,
+      "gzipBytes": 5184
+    },
+    {
+      "name": "CharacterRig--u9IvWJj.js",
+      "bytes": 3610,
+      "gzipBytes": 1024
+    },
+    {
+      "name": "CharacterScreen-0-Ls8Jo1.js",
+      "bytes": 17646,
+      "gzipBytes": 6297
+    },
+    {
+      "name": "CharacterScreen-Du8xBOpc.css",
+      "bytes": 5680,
+      "gzipBytes": 1478
+    },
+    {
+      "name": "EconomyController-CJavHl55.js",
+      "bytes": 10767,
+      "gzipBytes": 3757
+    },
+    {
+      "name": "EconomyScreen-Bi3o3OYN.js",
+      "bytes": 7363,
+      "gzipBytes": 2625
+    },
+    {
+      "name": "EconomyScreen-DIf9h-mR.css",
+      "bytes": 2206,
+      "gzipBytes": 800
+    },
+    {
+      "name": "FixtureDetails-D2NkezxP.js",
+      "bytes": 1356,
+      "gzipBytes": 545
+    },
+    {
+      "name": "GameplayAudio-Dl5DuGiB.js",
+      "bytes": 3253,
+      "gzipBytes": 1346
+    },
+    {
+      "name": "GhostLab-C2WVZkae.css",
+      "bytes": 2122,
+      "gzipBytes": 725
+    },
+    {
+      "name": "GhostLab-D53dL3e9.js",
+      "bytes": 21580,
+      "gzipBytes": 7010
+    },
+    {
+      "name": "GhostScene-D_w6IzLn.js",
+      "bytes": 2981,
+      "gzipBytes": 1234
+    },
+    {
+      "name": "GltfFixture-Bx4AoGJ4.js",
+      "bytes": 135835,
+      "gzipBytes": 47042
+    },
+    {
+      "name": "HudScreen-BrdFTgZQ.js",
+      "bytes": 1911,
+      "gzipBytes": 750
+    },
+    {
+      "name": "InventoryPanel-CZjEcWvx.js",
+      "bytes": 30882,
+      "gzipBytes": 10587
+    },
+    {
+      "name": "InventoryPanel-jEljYDZ0.css",
+      "bytes": 3587,
+      "gzipBytes": 1012
+    },
+    {
+      "name": "Line-BIyMTtJu.js",
+      "bytes": 19899,
+      "gzipBytes": 6119
+    },
+    {
+      "name": "LiteGame-D_0ZL1EK.js",
+      "bytes": 39769,
+      "gzipBytes": 12308
+    },
+    {
+      "name": "LiteGame-DkbUNA6a.css",
+      "bytes": 16821,
+      "gzipBytes": 4416
+    },
+    {
+      "name": "LiteScene-DRsENdHs.js",
+      "bytes": 5860,
+      "gzipBytes": 2121
+    },
+    {
+      "name": "MapDebugViewer-AWSaTwlU.css",
+      "bytes": 3738,
+      "gzipBytes": 1142
+    },
+    {
+      "name": "MapDebugViewer-mu2xxTvJ.js",
+      "bytes": 20040,
+      "gzipBytes": 7266
+    },
+    {
+      "name": "MapPreview-W-VQ_r9p.js",
+      "bytes": 2510,
+      "gzipBytes": 1247
+    },
+    {
+      "name": "MissionOperations-D9Q3sEFI.js",
+      "bytes": 60006,
+      "gzipBytes": 18247
+    },
+    {
+      "name": "MissionOperations-dFjtc8BT.css",
+      "bytes": 2627,
+      "gzipBytes": 872
+    },
+    {
+      "name": "MultiplayerLobby-Bc1hTdQg.css",
+      "bytes": 2432,
+      "gzipBytes": 870
+    },
+    {
+      "name": "MultiplayerLobby-BlgVnsDm.js",
+      "bytes": 50103,
+      "gzipBytes": 16412
+    },
+    {
+      "name": "OrbitControls-DGdNt8WT.js",
+      "bytes": 15541,
+      "gzipBytes": 4773
+    },
+    {
+      "name": "PerspectiveCamera-DSH4yg_h.js",
+      "bytes": 1504,
+      "gzipBytes": 810
+    },
+    {
+      "name": "PlayerAnimations-BBZcp5pK.js",
+      "bytes": 4339,
+      "gzipBytes": 1901
+    },
+    {
+      "name": "PlayerAvatar-BsX5iCRV.js",
+      "bytes": 1703,
+      "gzipBytes": 808
+    },
+    {
+      "name": "PrototypeGame-D-D1rUm8.js",
+      "bytes": 15391,
+      "gzipBytes": 4779
+    },
+    {
+      "name": "PrototypeGame-DlZtp2E2.css",
+      "bytes": 1538,
+      "gzipBytes": 608
+    },
+    {
+      "name": "SelectiveBloom-CIuTqFAr.js",
+      "bytes": 20824,
+      "gzipBytes": 5279
+    },
+    {
+      "name": "SessionSettings-BmHaZqTL.js",
+      "bytes": 849,
+      "gzipBytes": 488
+    },
+    {
+      "name": "SignalEffects-1CKKdbHi.js",
+      "bytes": 3333,
+      "gzipBytes": 1419
+    },
+    {
+      "name": "SpiritModel-BSA-Yfdp.js",
+      "bytes": 10854,
+      "gzipBytes": 4551
+    },
+    {
+      "name": "StaticInstances-Cid56a4v.js",
+      "bytes": 606,
+      "gzipBytes": 398
+    },
+    {
+      "name": "StoryOperations-BtjYqH0x.js",
+      "bytes": 7372,
+      "gzipBytes": 2508
+    },
+    {
+      "name": "StoryOperations-CHEOv2A0.css",
+      "bytes": 604,
+      "gzipBytes": 322
+    },
+    {
+      "name": "Tutorial-bZDjomUH.js",
+      "bytes": 10779,
+      "gzipBytes": 4292
+    },
+    {
+      "name": "VisualWorkshop-Boi0fbZf.css",
+      "bytes": 1806,
+      "gzipBytes": 733
+    },
+    {
+      "name": "VisualWorkshop-FLwLp5RN.js",
+      "bytes": 13662,
+      "gzipBytes": 4363
+    },
+    {
+      "name": "basis_transcoder-o4Hde_L7.js",
+      "bytes": 57529,
+      "gzipBytes": 15169
+    },
+    {
+      "name": "bindSessionRuntime-D4QvLSFN.js",
+      "bytes": 6166,
+      "gzipBytes": 2434
+    },
+    {
+      "name": "capture-bench-CfOVsPVD.js",
+      "bytes": 769,
+      "gzipBytes": 375
+    },
+    {
+      "name": "evidence-C5YEvtYd.js",
+      "bytes": 10295,
+      "gzipBytes": 3727
+    },
+    {
+      "name": "extends-CPatYYQO.js",
+      "bytes": 937278,
+      "gzipBytes": 252037
+    },
+    {
+      "name": "frame-observations-BwvLQtQu.js",
+      "bytes": 883,
+      "gzipBytes": 511
+    },
+    {
+      "name": "index-DJzV3CBa.js",
+      "bytes": 731753,
+      "gzipBytes": 214994
+    },
+    {
+      "name": "index-DOHbg83S.css",
+      "bytes": 40549,
+      "gzipBytes": 8784
+    },
+    {
+      "name": "index-hL_eAWyT.js",
+      "bytes": 175633,
+      "gzipBytes": 55566
+    },
+    {
+      "name": "loop-D7NJRWc9.js",
+      "bytes": 1394,
+      "gzipBytes": 602
+    },
+    {
+      "name": "navigation-Bb1Dz_ck.js",
+      "bytes": 3374,
+      "gzipBytes": 1499
+    },
+    {
+      "name": "physics-rapier-OnF19VgH.js",
+      "bytes": 4334395,
+      "gzipBytes": 1644491
+    },
+    {
+      "name": "player-CZZz3Ieh.js",
+      "bytes": 4186,
+      "gzipBytes": 1316
+    },
+    {
+      "name": "prototype-Bf0rbG2u.css",
+      "bytes": 8315,
+      "gzipBytes": 2157
+    },
+    {
+      "name": "prototype-eNvn8Qvn.js",
+      "bytes": 32215,
+      "gzipBytes": 10910
+    },
+    {
+      "name": "safety-Dw52-caG.js",
+      "bytes": 3946,
+      "gzipBytes": 1920
+    },
+    {
+      "name": "seed-POxHj91D.js",
+      "bytes": 1015,
+      "gzipBytes": 607
+    },
+    {
+      "name": "system-CWrw145v.js",
+      "bytes": 17678,
+      "gzipBytes": 5632
+    },
+    {
+      "name": "useInputPreferences-BlYMKJZh.js",
+      "bytes": 33435,
+      "gzipBytes": 10287
+    },
+    {
+      "name": "useSceneAudio-apkhZzZu.js",
+      "bytes": 295,
+      "gzipBytes": 238
+    }
+  ]
+}

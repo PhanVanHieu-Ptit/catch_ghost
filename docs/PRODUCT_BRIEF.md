@@ -2,7 +2,13 @@
 
 **Tên tiếng Việt:** Dạ Hành – Hồ sơ dị giới.
 **Trạng thái:** Brief sản phẩm đã được ghi nhận; có [GDD đề xuất v0.1](game-design-document.md)
-và [đặc tả chuyên sâu](design/README.md); chưa có implementation.
+và [đặc tả chuyên sâu](design/README.md). Đã có [prototype Lite solo](LITE_GAMEPLAY.md)
+và các runtime/lab riêng; chưa hoàn tất sản phẩm co-op theo tầm nhìn bên dưới.
+
+**Ưu tiên đề xuất 23/12/2026:** [Đánh giá lại theo hướng web lite](WEB_LITE_REASSESSMENT.md)
+theo yêu cầu tham khảo Tiểu Đội Quậy Ma: tập trung khám phá/thu hồi/né ma/rút lui,
+kiểm chứng bản solo nhỏ rồi tích hợp co-op cùng map. Đây là đề xuất thu gọn
+phát hành, chưa thay luật runtime, balance hoặc canon của brief dài hạn.
 
 ## Tầm nhìn
 
@@ -81,5 +87,5 @@ thống đặc trưng, nội dung nguyên bản, hỗ trợ thiết bị/ngôn n
 đã được kiểm chứng, kiểm thử và quy trình vận hành phù hợp.
 
 Phạm vi từng mốc, các điều kiện nghiệm thu và phần chưa có được theo dõi ở
-`roadmap.md`. Tài liệu này giữ yêu cầu sản phẩm; không chứng minh tính năng
+[roadmap](ROADMAP.md). Tài liệu này giữ yêu cầu sản phẩm; không chứng minh tính năng
 đã được triển khai.

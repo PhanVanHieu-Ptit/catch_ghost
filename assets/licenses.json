@@ -29,7 +29,8 @@
         "apps/client/src/rendering/GameCanvas.tsx",
         "apps/client/src/rendering/AssetManager.ts",
         "apps/client/src/rendering/AudioManager.ts",
-        "apps/client/src/audio/AudioManager.ts"
+        "apps/client/src/audio/AudioManager.ts",
+        "apps/client/index.html"
       ],
       "kind": "procedural-3d-texture-animation-and-audio",
       "title": "Test chamber 13 sandbox kit, tile texture, sample turn and synthesized cues",
@@ -38,7 +39,7 @@
       "license": "Project-internal original work; no separate open-source license assigned",
       "licenseEvidence": "docs/ORIGINALITY.md#buồng-kiểm-định-engine--dh-des-engine-001",
       "attribution": "",
-      "modifications": "Original primitive geometry/layout, SVG tile, animation keyframes and Web Audio oscillator cues authored directly. No third-party content imported.",
+      "modifications": "Original primitive geometry/layout, SVG tile, animation keyframes and Web Audio oscillator cues authored directly. No third-party content imported. On 2026-12-24, reused the existing station-grid.svg unchanged as the prototype browser tab icon to remove the missing favicon request; no new image was created.",
       "createdOrAcquiredOn": "2026-12-01",
       "provenanceNotes": "Technical M0 sandbox, separate from proposed canon and mission balance. No external model, texture, font, recording or reference game asset. Software dependencies retain their own licenses.",
       "status": "prototype-in-use"

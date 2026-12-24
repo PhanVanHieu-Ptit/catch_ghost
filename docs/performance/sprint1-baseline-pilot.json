@@ -1,0 +1,689 @@
+{
+  "phase": "sprint1-baseline-pilot",
+  "recordedAt": "2026-12-23T23:38:16.781Z",
+  "commit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "environment": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 34359738368,
+    "node": "v22.22.3",
+    "browser": "159.0.8154.6",
+    "channel": "chromium",
+    "headless": true,
+    "viewport": [1280, 800],
+    "mobileEmulation": false,
+    "realMobileDevice": false
+  },
+  "adaptiveResolution": false,
+  "seconds": 2,
+  "warmupSeconds": 3,
+  "results": [
+    {
+      "scene": "lite",
+      "quality": "low",
+      "config": {
+        "startupRuns": 1,
+        "mbps": 10,
+        "latencyMs": 80,
+        "scenario": "withdraw",
+        "kit": "carrier",
+        "seed": "sprint-01-a",
+        "seconds": 2
+      },
+      "networkProfile": {
+        "downloadMbps": 10,
+        "uploadMbps": 10,
+        "latencyMs": 80,
+        "method": "CDP emulateNetworkConditions"
+      },
+      "startup": [
+        {
+          "pair": 0,
+          "cache": "cold",
+          "preparationVisibleMs": 2253.246667,
+          "startPressedMs": 2284.883792,
+          "playableMs": 3238.5157080000004,
+          "startToPlayableMs": 953.6319160000003,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2613224,
+            "decodedBodyBytes": 6633743,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 562,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DXiOk_jc.js",
+                "encodedBytes": 215292,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-CBJ4u83v.js",
+                "encodedBytes": 12504,
+                "decodedBytes": 39574,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-m70JiNwl.js",
+                "encodedBytes": 2722,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-Ca66CHhx.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-DyQGvZrL.js",
+                "encodedBytes": 891,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-CzdHB8P6.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-B0GXdvnH.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/favicon.ico",
+                "encodedBytes": 143,
+                "decodedBytes": 0,
+                "finished": true,
+                "status": 404,
+                "contentType": "text/plain",
+                "encoding": "identity",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BWhy_WB_.js",
+                "encodedBytes": 1106,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-PLyvBYie.js",
+                "encodedBytes": 2133,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-hcA75rHQ.js",
+                "encodedBytes": 252276,
+                "decodedBytes": 937134,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-DSBu3UDN.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig-D8VhJhis.js",
+                "encodedBytes": 1312,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DsVuUoVp.js",
+                "encodedBytes": 1097,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-D6NSHqtf.js",
+                "encodedBytes": 2411,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-BFLqVECL.js",
+                "encodedBytes": 769,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-DFgL_4rw.js",
+                "encodedBytes": 4839,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 434349,
+                "decodedBytes": 435849,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        }
+      ],
+      "observations": [],
+      "errors": [],
+      "notes": [
+        "Startup p75 uses nearest rank; five samples per cache mode are exploratory.",
+        "Playable is PLAYING plus visible canvas; pending image fallback is allowed and in-flight requests are listed.",
+        "Full-interval rAF samples include automation interaction and final results transition; not a hardware GPU benchmark.",
+        "Opt-in in-app metrics are bounded recent windows, not whole-run distributions. Raw rAF covers the measured interval.",
+        "Headless/mobile viewport emulation does not certify physical mobile hardware."
+      ],
+      "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Chuẩn bị ca trực', exact: true }) to be visible\u001b[22m\n"
+    }
+  ],
+  "bundle": [
+    {
+      "name": "AnomalyHud-C7Fhqw4o.js",
+      "bytes": 5812,
+      "gzipBytes": 2364
+    },
+    {
+      "name": "AnomalyHud-D0l_kuu7.css",
+      "bytes": 1293,
+      "gzipBytes": 547
+    },
+    {
+      "name": "AnomalyLab-PWYbQPzD.js",
+      "bytes": 11892,
+      "gzipBytes": 4002
+    },
+    {
+      "name": "ArchiveEnvironment-PLyvBYie.js",
+      "bytes": 4245,
+      "gzipBytes": 1844
+    },
+    {
+      "name": "ArchivePreview-BWhy_WB_.js",
+      "bytes": 1463,
+      "gzipBytes": 818
+    },
+    {
+      "name": "ArtifactLab-DGEPG0ze.js",
+      "bytes": 2941,
+      "gzipBytes": 1307
+    },
+    {
+      "name": "BaseHub-Bg4dEpvb.js",
+      "bytes": 27531,
+      "gzipBytes": 9465
+    },
+    {
+      "name": "BaseHub-Djekwz-Y.css",
+      "bytes": 3395,
+      "gzipBytes": 1144
+    },
+    {
+      "name": "CameraController-BFLqVECL.js",
+      "bytes": 950,
+      "gzipBytes": 481
+    },
+    {
+      "name": "CaptureLab-CwrUwZyM.js",
+      "bytes": 16369,
+      "gzipBytes": 5182
+    },
+    {
+      "name": "CaptureLab-DVoeq-r5.css",
+      "bytes": 6951,
+      "gzipBytes": 2036
+    },
+    {
+      "name": "CharacterRig-D8VhJhis.js",
+      "bytes": 3610,
+      "gzipBytes": 1023
+    },
+    {
+      "name": "CharacterScreen-Du8xBOpc.css",
+      "bytes": 5680,
+      "gzipBytes": 1478
+    },
+    {
+      "name": "CharacterScreen-Dv9nEADJ.js",
+      "bytes": 17646,
+      "gzipBytes": 6296
+    },
+    {
+      "name": "EconomyController-BRbkrN8G.js",
+      "bytes": 10767,
+      "gzipBytes": 3755
+    },
+    {
+      "name": "EconomyScreen-B2a84T83.js",
+      "bytes": 7363,
+      "gzipBytes": 2623
+    },
+    {
+      "name": "EconomyScreen-DIf9h-mR.css",
+      "bytes": 2206,
+      "gzipBytes": 800
+    },
+    {
+      "name": "FixtureDetails-qnNZ-VlD.js",
+      "bytes": 1356,
+      "gzipBytes": 546
+    },
+    {
+      "name": "GameplayAudio-Dl5DuGiB.js",
+      "bytes": 3253,
+      "gzipBytes": 1346
+    },
+    {
+      "name": "GhostLab-C2WVZkae.css",
+      "bytes": 2122,
+      "gzipBytes": 725
+    },
+    {
+      "name": "GhostLab-DSg3woSQ.js",
+      "bytes": 21580,
+      "gzipBytes": 7005
+    },
+    {
+      "name": "GhostScene-Bwaq3kCR.js",
+      "bytes": 2981,
+      "gzipBytes": 1234
+    },
+    {
+      "name": "GltfFixture-Cycpj9ZE.js",
+      "bytes": 135835,
+      "gzipBytes": 47041
+    },
+    {
+      "name": "HudScreen-BgmVbggT.js",
+      "bytes": 1911,
+      "gzipBytes": 749
+    },
+    {
+      "name": "InventoryPanel-jEljYDZ0.css",
+      "bytes": 3587,
+      "gzipBytes": 1012
+    },
+    {
+      "name": "InventoryPanel-mfZy2NHA.js",
+      "bytes": 30882,
+      "gzipBytes": 10584
+    },
+    {
+      "name": "Line-DQGBuddw.js",
+      "bytes": 19899,
+      "gzipBytes": 6119
+    },
+    {
+      "name": "LiteGame-CBJ4u83v.js",
+      "bytes": 39574,
+      "gzipBytes": 12214
+    },
+    {
+      "name": "LiteGame-DkbUNA6a.css",
+      "bytes": 16821,
+      "gzipBytes": 4416
+    },
+    {
+      "name": "LiteScene-D6NSHqtf.js",
+      "bytes": 5860,
+      "gzipBytes": 2122
+    },
+    {
+      "name": "MapDebugViewer-AWSaTwlU.css",
+      "bytes": 3738,
+      "gzipBytes": 1142
+    },
+    {
+      "name": "MapDebugViewer-rDRHvm4k.js",
+      "bytes": 20040,
+      "gzipBytes": 7265
+    },
+    {
+      "name": "MapPreview-DXw3GBXI.js",
+      "bytes": 2510,
+      "gzipBytes": 1247
+    },
+    {
+      "name": "MissionOperations-B-3NXTYM.js",
+      "bytes": 60006,
+      "gzipBytes": 18247
+    },
+    {
+      "name": "MissionOperations-dFjtc8BT.css",
+      "bytes": 2627,
+      "gzipBytes": 872
+    },
+    {
+      "name": "MultiplayerLobby-Bc1hTdQg.css",
+      "bytes": 2432,
+      "gzipBytes": 870
+    },
+    {
+      "name": "MultiplayerLobby-MFcuWOnX.js",
+      "bytes": 50103,
+      "gzipBytes": 16414
+    },
+    {
+      "name": "OrbitControls-Cl2fB4Uc.js",
+      "bytes": 15541,
+      "gzipBytes": 4773
+    },
+    {
+      "name": "PerspectiveCamera-DsVuUoVp.js",
+      "bytes": 1504,
+      "gzipBytes": 809
+    },
+    {
+      "name": "PlayerAnimations-nPe_HWiB.js",
+      "bytes": 4339,
+      "gzipBytes": 1902
+    },
+    {
+      "name": "PlayerAvatar-FHBOVPau.js",
+      "bytes": 1703,
+      "gzipBytes": 808
+    },
+    {
+      "name": "PrototypeGame-DKVN5qVE.js",
+      "bytes": 15391,
+      "gzipBytes": 4779
+    },
+    {
+      "name": "PrototypeGame-DlZtp2E2.css",
+      "bytes": 1538,
+      "gzipBytes": 608
+    },
+    {
+      "name": "SelectiveBloom-DQzdLC2x.js",
+      "bytes": 20824,
+      "gzipBytes": 5280
+    },
+    {
+      "name": "SessionSettings-TCTCDJk_.js",
+      "bytes": 849,
+      "gzipBytes": 487
+    },
+    {
+      "name": "SignalEffects-DHXz7EPm.js",
+      "bytes": 3333,
+      "gzipBytes": 1418
+    },
+    {
+      "name": "SpiritModel-DFgL_4rw.js",
+      "bytes": 10854,
+      "gzipBytes": 4550
+    },
+    {
+      "name": "StaticInstances-DSBu3UDN.js",
+      "bytes": 606,
+      "gzipBytes": 398
+    },
+    {
+      "name": "StoryOperations-CHEOv2A0.css",
+      "bytes": 604,
+      "gzipBytes": 322
+    },
+    {
+      "name": "StoryOperations-f1DeZDuz.js",
+      "bytes": 7372,
+      "gzipBytes": 2507
+    },
+    {
+      "name": "Tutorial-5Q7_AP2p.js",
+      "bytes": 10779,
+      "gzipBytes": 4290
+    },
+    {
+      "name": "VisualWorkshop-Boi0fbZf.css",
+      "bytes": 1806,
+      "gzipBytes": 733
+    },
+    {
+      "name": "VisualWorkshop-pdUJNvHt.js",
+      "bytes": 13662,
+      "gzipBytes": 4366
+    },
+    {
+      "name": "basis_transcoder-o4Hde_L7.js",
+      "bytes": 57529,
+      "gzipBytes": 15169
+    },
+    {
+      "name": "bindSessionRuntime-m70JiNwl.js",
+      "bytes": 6166,
+      "gzipBytes": 2433
+    },
+    {
+      "name": "capture-bench-CfOVsPVD.js",
+      "bytes": 769,
+      "gzipBytes": 375
+    },
+    {
+      "name": "evidence-C5YEvtYd.js",
+      "bytes": 10295,
+      "gzipBytes": 3727
+    },
+    {
+      "name": "extends-hcA75rHQ.js",
+      "bytes": 937134,
+      "gzipBytes": 251985
+    },
+    {
+      "name": "frame-observations-BwvLQtQu.js",
+      "bytes": 883,
+      "gzipBytes": 511
+    },
+    {
+      "name": "index-D-579Aor.js",
+      "bytes": 175633,
+      "gzipBytes": 55566
+    },
+    {
+      "name": "index-DOHbg83S.css",
+      "bytes": 40549,
+      "gzipBytes": 8784
+    },
+    {
+      "name": "index-DXiOk_jc.js",
+      "bytes": 731753,
+      "gzipBytes": 215001
+    },
+    {
+      "name": "loop-DyQGvZrL.js",
+      "bytes": 1394,
+      "gzipBytes": 603
+    },
+    {
+      "name": "navigation-Bb1Dz_ck.js",
+      "bytes": 3374,
+      "gzipBytes": 1499
+    },
+    {
+      "name": "physics-rapier-OnF19VgH.js",
+      "bytes": 4334395,
+      "gzipBytes": 1644491
+    },
+    {
+      "name": "player-CZZz3Ieh.js",
+      "bytes": 4186,
+      "gzipBytes": 1316
+    },
+    {
+      "name": "prototype-1GgAnApx.js",
+      "bytes": 32215,
+      "gzipBytes": 10911
+    },
+    {
+      "name": "prototype-Bf0rbG2u.css",
+      "bytes": 8315,
+      "gzipBytes": 2157
+    },
+    {
+      "name": "safety-Dw52-caG.js",
+      "bytes": 3946,
+      "gzipBytes": 1920
+    },
+    {
+      "name": "seed-Ca66CHhx.js",
+      "bytes": 1015,
+      "gzipBytes": 607
+    },
+    {
+      "name": "system-B0GXdvnH.js",
+      "bytes": 17678,
+      "gzipBytes": 5632
+    },
+    {
+      "name": "useInputPreferences-CzdHB8P6.js",
+      "bytes": 33435,
+      "gzipBytes": 10287
+    },
+    {
+      "name": "useSceneAudio-C7bFBrO8.js",
+      "bytes": 295,
+      "gzipBytes": 237
+    }
+  ]
+}

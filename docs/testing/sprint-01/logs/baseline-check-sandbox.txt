@@ -1,0 +1,459 @@
+
+> da-hanh@0.0.0 check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm format:check && pnpm lint && pnpm assets:visual:check && pnpm content:packs:check && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm content:anomaly:check && pnpm content:inventory:check && pnpm content:missions:check && pnpm content:characters:check && pnpm content:base:check && pnpm content:economy:check && pnpm content:multiplayer:check && pnpm content:story:check && pnpm content:lite:check && pnpm typecheck && pnpm test && pnpm build
+
+
+> da-hanh@0.0.0 format:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> da-hanh@0.0.0 lint /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> eslint . --max-warnings 0 && node tools/check-boundaries.mjs
+
+Workspace dependencies, client layer boundaries and runtime cycle checks passed.
+
+> da-hanh@0.0.0 assets:visual:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/build-visual-assets.mjs --check && node tools/check-visual-assets.mjs && node --test tools/visual-assets.test.mjs && node --test tools/spirit-sprite.test.mjs
+
+Visual GLB/glTF, LOD and local Basis decoders verified.
+Visual provenance, license files and usage status verified.
+TAP version 13
+# Subtest: shipped GLB parses with baked vertex colors and bounded geometry
+ok 1 - shipped GLB parses with baked vertex colors and bounded geometry
+  ---
+  duration_ms: 3.380416
+  type: 'test'
+  ...
+# Subtest: external-buffer glTF LOD has fewer vertices and every buffer range is valid
+ok 2 - external-buffer glTF LOD has fewer vertices and every buffer range is valid
+  ---
+  duration_ms: 0.980625
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.102375
+TAP version 13
+# Subtest: the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+ok 1 - the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+  ---
+  duration_ms: 4.885292
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39.838417
+
+> da-hanh@0.0.0 content:packs:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/validate-content-packs.mjs --complete --schema
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+PASS pack-01-station-zero v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-02-unnamed-school v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-03-endless-market v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-04-floor-thirteen v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-05-dry-puppet-theatre v1.0.0 — references, rules, assets, eight generated layouts
+PASS pack-06-fog-village v1.0.0 — references, rules, assets, eight generated layouts
+{
+  "counts": {
+    "maps": 6,
+    "ghosts": 24,
+    "artifacts": 100,
+    "equipment": 20,
+    "roles": 4,
+    "regularMissions": 40,
+    "storyMissions": 12,
+    "events": 30,
+    "decorations": 50
+  },
+  "targets": {
+    "maps": 6,
+    "ghosts": 24,
+    "artifacts": 100,
+    "equipment": 20,
+    "roles": 4,
+    "regularMissions": 40,
+    "storyMissions": 12,
+    "events": 30,
+    "decorations": 50
+  },
+  "readiness": "headless simulation + map blockout; not mission-world integration"
+}
+
+> da-hanh@0.0.0 content:artifacts:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-artifact-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Artifact runtime/design config matches.
+
+> da-hanh@0.0.0 content:ghosts:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-ghost-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Ghost runtime/design config matches.
+
+> da-hanh@0.0.0 content:capture:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-capture-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Capture runtime/design config matches.
+
+> da-hanh@0.0.0 content:anomaly:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-anomaly-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Anomaly runtime/design config matches.
+
+> da-hanh@0.0.0 content:inventory:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-inventory-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Inventory runtime/design config matches.
+
+> da-hanh@0.0.0 content:missions:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-mission-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Mission runtime/design config matches.
+
+> da-hanh@0.0.0 content:characters:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-character-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Character runtime/design config matches.
+
+> da-hanh@0.0.0 content:base:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-base-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Base runtime/design config matches.
+
+> da-hanh@0.0.0 content:economy:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-economy-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Economy runtime/design config matches.
+
+> da-hanh@0.0.0 content:multiplayer:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-multiplayer-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Multiplayer runtime/design config matches.
+
+> da-hanh@0.0.0 content:story:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-story-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Story and game mode runtime/design config matches.
+
+> da-hanh@0.0.0 content:lite:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-lite-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Lite runtime/design config matches.
+
+> da-hanh@0.0.0 typecheck /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+Scope: 7 of 8 workspace projects
+packages/shared typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/shared typecheck: Done
+packages/ui typecheck: Done
+packages/content typecheck$ tsc -p tsconfig.json --noEmit
+packages/protocol typecheck$ tsc -p tsconfig.json --noEmit
+packages/game-core typecheck$ tsc -p tsconfig.json --noEmit
+packages/protocol typecheck: Done
+packages/game-core typecheck: Done
+packages/content typecheck: Done
+apps/client typecheck$ tsc --noEmit
+apps/server typecheck$ tsc -p tsconfig.json --noEmit
+apps/server typecheck: Done
+apps/client typecheck: Done
+
+> da-hanh@0.0.0 test /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && vitest run && node --test tools/dependency-graph.test.mjs && node --test tools/check-content-assets.test.mjs && node --test tools/visual-assets.test.mjs && node --test tools/spirit-sprite.test.mjs
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+
+ RUN  v4.1.12 /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+
+stderr | apps/server/src/security/SessionExpiry.test.ts
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/security/SessionExpiry.test.ts (1 test | 1 skipped) 9ms
+stderr | apps/server/src/rooms/MissionRoom.test.ts
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/rooms/MissionRoom.test.ts (6 tests | 6 skipped) 9ms
+stderr | apps/server/src/rooms/CaptureRoom.test.ts
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/rooms/CaptureRoom.test.ts (3 tests | 3 skipped) 13ms
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > authenticates signed guest sessions, rejects forgery, incompatible versions and duplicate active identity
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > lists only public rooms, hides private codes and enforces private invites even for direct room IDs
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > caps concurrent reservations at four and also respects solo room capacity
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > requires every player ready, resets readiness on preparation changes, cancels countdown and freezes roster
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > rejects forged state and replayed messages without granting authority
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > reconnects the same authoritative entity and equipment, reserving capacity while disconnected
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > migrates lobby host on drop, releases expired sessions and removes empty rooms
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > continues the mission across all-client drop and reconnect without resetting actor state
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > runs Loading → Playing → Extracting → Results → Closed with server-owned, single settlement
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > aborts stuck loading, then expires the results room instead of leaking it
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > expires an idle occupied lobby and removes its invite and identity binding
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > cleans up after every socket drops and the reconnection grace expires
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > replicates authoritative movement, rotation, animation and door versions over the real socket
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > replicates safe team communication and consensual pair custody over real sockets, including disconnect recovery
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > enforces privacy, report access, host moderation and session bans at the socket boundary
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+stderr | apps/server/src/rooms/MultiplayerRoom.test.ts > keeps block effective on rejoin and defaults to disabling social signals
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/rooms/MultiplayerRoom.test.ts (16 tests | 16 failed) 39ms
+   × authenticates signed guest sessions, rejects forgery, incompatible versions and duplicate active identity 13ms
+   × lists only public rooms, hides private codes and enforces private invites even for direct room IDs 3ms
+   × caps concurrent reservations at four and also respects solo room capacity 1ms
+   × requires every player ready, resets readiness on preparation changes, cancels countdown and freezes roster 1ms
+   × rejects forged state and replayed messages without granting authority 0ms
+   × reconnects the same authoritative entity and equipment, reserving capacity while disconnected 1ms
+   × migrates lobby host on drop, releases expired sessions and removes empty rooms 2ms
+   × continues the mission across all-client drop and reconnect without resetting actor state 3ms
+   × runs Loading → Playing → Extracting → Results → Closed with server-owned, single settlement 8ms
+   × aborts stuck loading, then expires the results room instead of leaking it 1ms
+   × expires an idle occupied lobby and removes its invite and identity binding 0ms
+   × cleans up after every socket drops and the reconnection grace expires 0ms
+   × replicates authoritative movement, rotation, animation and door versions over the real socket 0ms
+   × replicates safe team communication and consensual pair custody over real sockets, including disconnect recovery 0ms
+   × enforces privacy, report access, host moderation and session bans at the socket boundary 2ms
+   × keeps block effective on rejoin and defaults to disabling social signals 2ms
+stderr | apps/server/src/rooms/InventoryRoom.test.ts
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/rooms/InventoryRoom.test.ts (1 test | 1 skipped) 22ms
+stderr | apps/server/src/security/HttpBoundary.test.ts
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/security/HttpBoundary.test.ts (4 tests | 4 skipped) 11ms
+stderr | apps/server/src/server.test.ts
+Error: listen EPERM: operation not permitted 127.0.0.1
+    at HttpBoundary.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+ ❯ apps/server/src/server.test.ts (2 tests | 2 skipped) 10ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/server/src/server.test.ts [ apps/server/src/server.test.ts ]
+ FAIL  apps/server/src/rooms/CaptureRoom.test.ts [ apps/server/src/rooms/CaptureRoom.test.ts ]
+ FAIL  apps/server/src/rooms/InventoryRoom.test.ts [ apps/server/src/rooms/InventoryRoom.test.ts ]
+ FAIL  apps/server/src/rooms/MissionRoom.test.ts [ apps/server/src/rooms/MissionRoom.test.ts ]
+ FAIL  apps/server/src/security/HttpBoundary.test.ts [ apps/server/src/security/HttpBoundary.test.ts ]
+ FAIL  apps/server/src/security/SessionExpiry.test.ts [ apps/server/src/security/SessionExpiry.test.ts ]
+Error: listen EPERM: operation not permitted 127.0.0.1
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > authenticates signed guest sessions, rejects forgery, incompatible versions and duplicate active identity
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > lists only public rooms, hides private codes and enforces private invites even for direct room IDs
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > caps concurrent reservations at four and also respects solo room capacity
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > requires every player ready, resets readiness on preparation changes, cancels countdown and freezes roster
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > rejects forged state and replayed messages without granting authority
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > reconnects the same authoritative entity and equipment, reserving capacity while disconnected
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > migrates lobby host on drop, releases expired sessions and removes empty rooms
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > continues the mission across all-client drop and reconnect without resetting actor state
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > runs Loading → Playing → Extracting → Results → Closed with server-owned, single settlement
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > aborts stuck loading, then expires the results room instead of leaking it
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > expires an idle occupied lobby and removes its invite and identity binding
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > cleans up after every socket drops and the reconnection grace expires
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > replicates authoritative movement, rotation, animation and door versions over the real socket
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > replicates safe team communication and consensual pair custody over real sockets, including disconnect recovery
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > enforces privacy, report access, host moderation and session bans at the socket boundary
+ FAIL  apps/server/src/rooms/MultiplayerRoom.test.ts > keeps block effective on rejoin and defaults to disabling social signals
+Error: listen EPERM: operation not permitted 127.0.0.1
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+
+ Test Files  7 failed | 79 passed | 1 skipped (87)
+      Tests  16 failed | 595 passed | 28 skipped (639)
+   Start at  06:31:10
+   Duration  7.93s (transform 4.43s, setup 0ms, import 19.58s, tests 21.42s, environment 5ms)
+
+ ELIFECYCLE  Test failed. See above for more details.
+ ELIFECYCLE  Command failed with exit code 1.

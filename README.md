@@ -1,5 +1,17 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Sprint 1 — 24/12/2026:** [Báo cáo engineering và QA web](docs/testing/sprint-01/README.md)
+ghi benchmark/soak Lite, regression, diagnostics và phần playtest người mới còn
+chờ. [Chạy lại phép đo trên bản web](tools/README.md#benchmark-web-lite--sprint-1).
+
+**Kế hoạch thực hiện:** [Backlog Sprint 1 — kiểm chứng và ổn định solo Lite](docs/sprints/SPRINT_01.md),
+có task, phụ thuộc, tiêu chí nghiệm thu và phần cần thiết bị/người chơi thật.
+
+**Đánh giá định hướng 23/12/2026:** [Dạ Hành theo hướng web lite](docs/WEB_LITE_REASSESSMENT.md)
+đối chiếu Tiểu Đội Quậy Ma với code hiện tại: giữ vòng solo nhỏ, đo độ vui/hiệu
+năng, tách build Lite rồi tích hợp co-op hai người cùng map trước khi mở lên bốn.
+Đây là đề xuất ưu tiên, chưa thay gameplay hoặc triển khai co-op map Lite.
+
 **Dạ Hành — bản chơi thử solo:** mở `/` hoặc `/#lite` để vào màn chuẩn bị
 thám hiểm với kho 3D. Chọn **Về bàn trực** (`/#station`) để truy cập các hệ
 thống/công cụ cũ; nút **Vào ca trực** quay lại lượt solo. Lượt chơi có kit/seed,

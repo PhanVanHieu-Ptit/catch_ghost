@@ -1,0 +1,16 @@
+
+> da-hanh@0.0.0 perf:audit /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/performance-audit.mjs --channel=chromium --scenes=lite --qualities=low --url=http://127.0.0.1:4183 --phase=sprint1-web-startup-verified --startup-runs=5 --seconds=2
+
+lite low cold 1/5: 3290 ms
+lite low warm 1/5: 1824 ms
+lite low cold 2/5: 3158 ms
+lite low warm 2/5: 1805 ms
+lite low cold 3/5: 3174 ms
+lite low warm 3/5: 1806 ms
+lite low cold 4/5: 3159 ms
+lite low warm 4/5: 1804 ms
+lite low cold 5/5: 3164 ms
+lite low warm 5/5: 1803 ms
+lite/low: Withdrawn
+docs/performance/sprint1-web-startup-verified.json 261031

@@ -1,5 +1,13 @@
 # Thiết kế nguyên bản và nguồn gốc tài sản
 
+## Tái sử dụng icon tab web — 24/12/2026
+
+Sprint 1 dùng lại nguyên trạng `apps/client/public/assets/station-grid.svg`
+của `DH-DES-ENGINE-001` / manifest `dh-engine-kit-001` làm icon tab prototype
+qua `apps/client/index.html`. Sửa request favicon mặc định bị 404; không tạo
+hoặc nhập hình ảnh, âm thanh, nhạc hay thiết kế nhận diện mới. SVG vẫn là
+tài sản nội bộ đã có nguồn gốc, chưa phải logo/branding cuối cùng của dự án.
+
 ## Resonance Capture — DH-DES-CAPTURE-001
 
 Ngày **06/12/2026**, theo yêu cầu chủ dự án, Codex viết trực tiếp UI buồng

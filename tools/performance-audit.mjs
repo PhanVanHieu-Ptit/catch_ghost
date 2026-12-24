@@ -3,7 +3,9 @@ import { readdir, readFile, mkdir, stat, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { cpus, platform, release, totalmem } from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+import { auditLite } from './performance-lite.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => {
@@ -12,7 +14,7 @@ const args = Object.fromEntries(
   }),
 );
 const seconds = Number(args.seconds ?? 8);
-if (!Number.isFinite(seconds) || seconds < 2 || seconds > 120) throw new Error('seconds: 2–120');
+if (!Number.isFinite(seconds) || seconds < 2 || seconds > 600) throw new Error('seconds: 2–600');
 const base = args.url ?? 'http://127.0.0.1:4173';
 const phase = args.phase ?? 'current';
 if (!/^[a-z0-9-]+$/.test(phase)) throw new Error('Invalid phase');
@@ -22,9 +24,17 @@ const scenes = (
 const qualities = (args.qualities ?? 'medium').split(',');
 if (
   !scenes.every((scene) =>
-    ['main', 'visuals', 'prototype', 'artifacts', 'ghosts', 'base', 'map', 'multiplayer'].includes(
-      scene,
-    ),
+    [
+      'main',
+      'visuals',
+      'prototype',
+      'artifacts',
+      'ghosts',
+      'base',
+      'map',
+      'multiplayer',
+      'lite',
+    ].includes(scene),
   )
 )
   throw new Error('Unknown scene');
@@ -43,6 +53,25 @@ const output = {
   phase,
   recordedAt: new Date().toISOString(),
   commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+  workingTree: execFileSync('git', ['status', '--short'], { encoding: 'utf8' }).trim(),
+  sourceHashes: Object.fromEntries(
+    await Promise.all(
+      [
+        'tools/performance-audit.mjs',
+        'tools/performance-lite.mjs',
+        'tools/performance-lite-driver.mjs',
+        'tools/performance-support.mjs',
+        'apps/client/src/runtime/LiteSession.ts',
+        'apps/client/src/performance/source-textures.ts',
+        'packages/content/src/lite.default.json',
+      ].map(async (path) => [
+        path,
+        createHash('sha256')
+          .update(await readFile(path))
+          .digest('hex'),
+      ]),
+    ),
+  ),
   environment: {
     platform: platform(),
     release: release(),
@@ -59,7 +88,7 @@ const output = {
   },
   adaptiveResolution: args.adaptive === 'true',
   seconds,
-  warmupSeconds: 3,
+  warmupSeconds: scenes.includes('lite') ? null : 3,
   results: [],
   bundle: [],
 };
@@ -106,6 +135,12 @@ async function launchLobby(page, members) {
 try {
   for (const scene of scenes)
     for (const quality of qualities) {
+      if (scene === 'lite') {
+        const result = await auditLite(browser, args, quality);
+        output.results.push(result);
+        console.log(`lite/${quality}: ${result.error ?? result.terminal?.outcome}`);
+        continue;
+      }
       const context = await browser.newContext({
         viewport:
           args.mobile === 'true' ? { width: 390, height: 844 } : { width: 1280, height: 800 },
@@ -222,6 +257,7 @@ try {
           firstFrameMs,
           initialTransferBytes,
           elapsedSeconds,
+          warmupSeconds: 3,
           warmRender,
           measurementMode:
             scene === 'map' ? 'demand-idle' : scene === 'main' ? 'ui-idle' : 'continuous',

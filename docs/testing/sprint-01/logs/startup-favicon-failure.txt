@@ -1,0 +1,17 @@
+
+> da-hanh@0.0.0 perf:audit /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/performance-audit.mjs --channel=chromium --scenes=lite --qualities=low --url=http://127.0.0.1:4183 --phase=sprint1-web-startup-final --startup-runs=5 --seconds=2
+
+lite low cold 1/5: 3236 ms
+lite low warm 1/5: 1822 ms
+lite low cold 2/5: 3198 ms
+lite low warm 2/5: 1825 ms
+lite low cold 3/5: 3198 ms
+lite low warm 3/5: 1365 ms
+lite low cold 4/5: 3185 ms
+lite low warm 4/5: 1316 ms
+lite low cold 5/5: 3223 ms
+lite low warm 5/5: 1553 ms
+lite/low: Withdrawn
+docs/performance/sprint1-web-startup-final.json 257821
+ ELIFECYCLE  Command failed with exit code 1.

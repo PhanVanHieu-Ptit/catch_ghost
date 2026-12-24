@@ -1,0 +1,1713 @@
+{
+  "scene": "lite",
+  "recordedAt": "2026-12-24T00:46:40.825Z",
+  "commit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "environment": {
+    "platform": "darwin",
+    "os": "24.6.0",
+    "cpu": "Apple M4",
+    "browser": "159.0.8154.6",
+    "headless": true,
+    "realMobileDevice": false
+  },
+  "config": {
+    "startupRuns": 1,
+    "mbps": 10,
+    "latencyMs": 80,
+    "scenario": "withdraw",
+    "kit": "carrier",
+    "seed": "sprint-01-a",
+    "seconds": 8
+  },
+  "quality": "low",
+  "rounds": 10,
+  "samples": [
+    {
+      "round": 0,
+      "warmup": true,
+      "elapsedWallSeconds": 11.824093249999999,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 50,
+            "mean": 20.85399999976158,
+            "p50": 16.600000023841858,
+            "p95": 17.200000017881393,
+            "max": 225.80000001192093
+          },
+          "frameCpuMs": {
+            "samples": 50,
+            "mean": 2.2320000010728838,
+            "p50": 0.5999999940395355,
+            "p95": 2,
+            "max": 42.29999998211861
+          },
+          "drawCalls": {
+            "samples": 50,
+            "mean": 54.1,
+            "p50": 54,
+            "p95": 54,
+            "max": 59
+          },
+          "triangles": {
+            "samples": 50,
+            "mean": 6520.28,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 30,
+            "mean": 0.163333327571551,
+            "p50": 0.09999999403953552,
+            "p95": 0.4000000059604645,
+            "max": 0.5999999940395355
+          },
+          "liteRulesMs": {
+            "samples": 29,
+            "mean": 0.017241379310344827,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.30000001192092896
+          },
+          "gpuMs": {
+            "samples": 46,
+            "mean": 1.2989352173913042,
+            "p50": 1.168125,
+            "p95": 1.820333,
+            "max": 3.394166
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 47.95243118880947
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 630,
+            "mean": 16.997936507917586,
+            "p50": 16.69999998807907,
+            "p95": 17.399999976158142,
+            "max": 225.80000001192093
+          },
+          "frameCpuMs": {
+            "samples": 630,
+            "mean": 0.6633333337685419,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 42.29999998211861
+          },
+          "drawCalls": {
+            "samples": 630,
+            "mean": 36.00952380952381,
+            "p50": 30,
+            "p95": 54,
+            "max": 59
+          },
+          "triangles": {
+            "samples": 630,
+            "mean": 4729.006349206349,
+            "p50": 3858,
+            "p95": 6524,
+            "max": 6574
+          },
+          "physicsStepMs": {
+            "samples": 319,
+            "mean": 0.08150469976532795,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.5999999940395355
+          },
+          "liteRulesMs": {
+            "samples": 318,
+            "mean": 0.02421383578447426,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 1.9000000059604645
+          },
+          "gpuMs": {
+            "samples": 621,
+            "mean": 1.1952319533011284,
+            "p50": 1.197624,
+            "p95": 1.813749,
+            "max": 4.516125
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 58.83067038956188
+      },
+      "jsHeapBytes": 17866792,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "elapsedWallSeconds": 11.742532416999998,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 26,
+            "mean": 16.503846153616905,
+            "p50": 16.5,
+            "p95": 17,
+            "max": 43.599999994039536
+          },
+          "gpuMs": {
+            "samples": 25,
+            "mean": 0.6690610400000001,
+            "p50": 0.465416,
+            "p95": 1.16025,
+            "max": 2.978875
+          },
+          "physicsStepMs": {
+            "samples": 13,
+            "mean": 0.08461538415688735,
+            "p50": 0.09999999403953552,
+            "p95": 0.10000002384185791,
+            "max": 0.10000002384185791
+          },
+          "liteRulesMs": {
+            "samples": 13,
+            "mean": 0.007692307233810425,
+            "p50": 0,
+            "p95": 0,
+            "max": 0.09999999403953552
+          },
+          "frameCpuMs": {
+            "samples": 26,
+            "mean": 0.5615384590167266,
+            "p50": 0.5,
+            "p95": 0.7999999821186066,
+            "max": 1.4000000059604645
+          },
+          "drawCalls": {
+            "samples": 26,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 26,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 60.591936612354125
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 603,
+            "mean": 16.659369817568887,
+            "p50": 16.69999998807907,
+            "p95": 17.399999976158142,
+            "max": 43.599999994039536
+          },
+          "gpuMs": {
+            "samples": 595,
+            "mean": 1.1919962773109245,
+            "p50": 1.195833,
+            "p95": 1.808375,
+            "max": 3.594624
+          },
+          "physicsStepMs": {
+            "samples": 301,
+            "mean": 0.07375415100211717,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.20000001788139343
+          },
+          "liteRulesMs": {
+            "samples": 301,
+            "mean": 0.017607972966476135,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 1
+          },
+          "frameCpuMs": {
+            "samples": 603,
+            "mean": 0.5424543934477305,
+            "p50": 0.5,
+            "p95": 0.8999999761581421,
+            "max": 14.300000011920929
+          },
+          "drawCalls": {
+            "samples": 603,
+            "mean": 35.43615257048093,
+            "p50": 30,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 603,
+            "mean": 4672.706467661692,
+            "p50": 3846,
+            "p95": 6520,
+            "max": 6572
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.0262801624948
+      },
+      "jsHeapBytes": 18213384,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "elapsedWallSeconds": 12.409705208,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 29,
+            "mean": 16.68620689675726,
+            "p50": 16.799999982118607,
+            "p95": 17.100000023841858,
+            "max": 37.900000005960464
+          },
+          "gpuMs": {
+            "samples": 28,
+            "mean": 1.3976751071428575,
+            "p50": 1.169041,
+            "p95": 1.805374,
+            "max": 2.327583
+          },
+          "physicsStepMs": {
+            "samples": 15,
+            "mean": 0.046666665871938066,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.10000002384185791
+          },
+          "liteRulesMs": {
+            "samples": 15,
+            "mean": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "frameCpuMs": {
+            "samples": 29,
+            "mean": 0.5206896570222131,
+            "p50": 0.5,
+            "p95": 0.7000000178813934,
+            "max": 0.800000011920929
+          },
+          "drawCalls": {
+            "samples": 29,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 29,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 59.9297375483422
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 644,
+            "mean": 16.66677018634466,
+            "p50": 16.700000017881393,
+            "p95": 17.5,
+            "max": 37.900000005960464
+          },
+          "gpuMs": {
+            "samples": 639,
+            "mean": 1.292016579029734,
+            "p50": 1.204583,
+            "p95": 1.822,
+            "max": 3.456583
+          },
+          "physicsStepMs": {
+            "samples": 322,
+            "mean": 0.07049689539100813,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.20000001788139343
+          },
+          "liteRulesMs": {
+            "samples": 322,
+            "mean": 0.016459626810891286,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.9000000059604645
+          },
+          "frameCpuMs": {
+            "samples": 644,
+            "mean": 0.5142857150539107,
+            "p50": 0.4000000059604645,
+            "p95": 0.8999999761581421,
+            "max": 10.800000011920929
+          },
+          "drawCalls": {
+            "samples": 644,
+            "mean": 35.33229813664596,
+            "p50": 30,
+            "p95": 54,
+            "max": 57
+          },
+          "triangles": {
+            "samples": 644,
+            "mean": 4645.186335403727,
+            "p50": 3858,
+            "p95": 6524,
+            "max": 6540
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 59.99962733147394
+      },
+      "jsHeapBytes": 18563856,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "elapsedWallSeconds": 11.929210416999995,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 22,
+            "mean": 16.263636364178225,
+            "p50": 16.69999998807907,
+            "p95": 17.299999982118607,
+            "max": 37.20000001788139
+          },
+          "gpuMs": {
+            "samples": 21,
+            "mean": 0.6090312380952382,
+            "p50": 0.522958,
+            "p95": 1.124791,
+            "max": 1.191499
+          },
+          "frameCpuMs": {
+            "samples": 22,
+            "mean": 0.6590909077362581,
+            "p50": 0.5999999940395355,
+            "p95": 1.0999999940395355,
+            "max": 1.399999976158142
+          },
+          "drawCalls": {
+            "samples": 22,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 22,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.12727271968668158,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.19999998807907104
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.009090908549048683,
+            "p50": 0,
+            "p95": 0,
+            "max": 0.09999999403953552
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 61.48686416787876
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 621,
+            "mean": 16.65104669889198,
+            "p50": 16.69999998807907,
+            "p95": 17.200000017881393,
+            "max": 37.20000001788139
+          },
+          "gpuMs": {
+            "samples": 606,
+            "mean": 0.9404239719471958,
+            "p50": 0.798499,
+            "p95": 1.765416,
+            "max": 3.526041
+          },
+          "frameCpuMs": {
+            "samples": 621,
+            "mean": 1.1280193214639183,
+            "p50": 1,
+            "p95": 1.800000011920929,
+            "max": 19.900000005960464
+          },
+          "drawCalls": {
+            "samples": 621,
+            "mean": 35.18357487922705,
+            "p50": 30,
+            "p95": 54,
+            "max": 57
+          },
+          "triangles": {
+            "samples": 621,
+            "mean": 4608.714975845411,
+            "p50": 3858,
+            "p95": 6478,
+            "max": 6548
+          },
+          "physicsStepMs": {
+            "samples": 310,
+            "mean": 0.16193548383251313,
+            "p50": 0.19999998807907104,
+            "p95": 0.30000001192092896,
+            "max": 0.7000000178813934
+          },
+          "liteRulesMs": {
+            "samples": 310,
+            "mean": 0.047096774558867176,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 3.4000000059604645
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.05628463383887
+      },
+      "jsHeapBytes": 18701016,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 4,
+      "warmup": false,
+      "elapsedWallSeconds": 11.567204040999997,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 23,
+            "mean": 16.217391304347824,
+            "p50": 16.599999994039536,
+            "p95": 17.19999998807907,
+            "max": 34
+          },
+          "gpuMs": {
+            "samples": 22,
+            "mean": 1.8521851363636364,
+            "p50": 1.370624,
+            "p95": 2.04225,
+            "max": 10.304291
+          },
+          "frameCpuMs": {
+            "samples": 23,
+            "mean": 0.917391300201416,
+            "p50": 0.7999999821186066,
+            "p95": 1.4000000059604645,
+            "max": 2
+          },
+          "drawCalls": {
+            "samples": 23,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 23,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.16363635930148038,
+            "p50": 0.19999998807907104,
+            "p95": 0.19999998807907104,
+            "max": 0.30000001192092896
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.009090908549048683,
+            "p50": 0,
+            "p95": 0,
+            "max": 0.09999999403953552
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 61.66219839142091
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 600,
+            "mean": 16.649166666666666,
+            "p50": 16.69999998807907,
+            "p95": 17.30000001192093,
+            "max": 34
+          },
+          "gpuMs": {
+            "samples": 591,
+            "mean": 0.9719877935702195,
+            "p50": 0.876708,
+            "p95": 1.807958,
+            "max": 10.304291
+          },
+          "frameCpuMs": {
+            "samples": 600,
+            "mean": 1.0583333327869575,
+            "p50": 1,
+            "p95": 1.7000000178813934,
+            "max": 8.900000005960464
+          },
+          "drawCalls": {
+            "samples": 600,
+            "mean": 35.22833333333333,
+            "p50": 30,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 600,
+            "mean": 4636.613333333334,
+            "p50": 3858,
+            "p95": 6520,
+            "max": 6572
+          },
+          "physicsStepMs": {
+            "samples": 300,
+            "mean": 0.14833333263794582,
+            "p50": 0.10000002384185791,
+            "p95": 0.30000001192092896,
+            "max": 0.4000000059604645
+          },
+          "liteRulesMs": {
+            "samples": 300,
+            "mean": 0.04833333293596904,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 3.5
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.063066219530505
+      },
+      "jsHeapBytes": 18984408,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 5,
+      "warmup": false,
+      "elapsedWallSeconds": 11.743805125000007,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 22,
+            "mean": 16.686363637447357,
+            "p50": 16.599999994039536,
+            "p95": 17.5,
+            "max": 36.20000001788139
+          },
+          "gpuMs": {
+            "samples": 21,
+            "mean": 1.0391780476190475,
+            "p50": 0.937291,
+            "p95": 1.896125,
+            "max": 1.980875
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.11818181384693492,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.30000001192092896
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.027272728356448086,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.10000002384185791
+          },
+          "frameCpuMs": {
+            "samples": 22,
+            "mean": 0.9500000002709302,
+            "p50": 0.9000000059604645,
+            "p95": 1.399999976158142,
+            "max": 1.7000000178813934
+          },
+          "drawCalls": {
+            "samples": 22,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 22,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 59.9291746079302
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 612,
+            "mean": 16.665522875836473,
+            "p50": 16.69999998807907,
+            "p95": 17.5,
+            "max": 36.20000001788139
+          },
+          "gpuMs": {
+            "samples": 596,
+            "mean": 0.974024395973154,
+            "p50": 0.888875,
+            "p95": 1.74525,
+            "max": 2.285166
+          },
+          "physicsStepMs": {
+            "samples": 306,
+            "mean": 0.1238562096567715,
+            "p50": 0.09999999403953552,
+            "p95": 0.29999998211860657,
+            "max": 0.4000000059604645
+          },
+          "liteRulesMs": {
+            "samples": 306,
+            "mean": 0.0333333337813421,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 2.5
+          },
+          "frameCpuMs": {
+            "samples": 612,
+            "mean": 0.9202614382298944,
+            "p50": 0.800000011920929,
+            "p95": 1.7000000178813934,
+            "max": 21.599999994039536
+          },
+          "drawCalls": {
+            "samples": 612,
+            "mean": 35.071895424836605,
+            "p50": 30,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 612,
+            "mean": 4629.816993464052,
+            "p50": 3846,
+            "p95": 6478,
+            "max": 6572
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.00411792959171
+      },
+      "jsHeapBytes": 19068768,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 6,
+      "warmup": false,
+      "elapsedWallSeconds": 11.294885083,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:10"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 22,
+            "mean": 16.572727272456344,
+            "p50": 16.400000005960464,
+            "p95": 17.5,
+            "max": 32.69999998807907
+          },
+          "gpuMs": {
+            "samples": 21,
+            "mean": 1.2895986666666663,
+            "p50": 1.328,
+            "p95": 2.23275,
+            "max": 2.560249
+          },
+          "frameCpuMs": {
+            "samples": 22,
+            "mean": 0.5818181823600422,
+            "p50": 0.5,
+            "p95": 0.800000011920929,
+            "max": 0.800000011920929
+          },
+          "drawCalls": {
+            "samples": 22,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 22,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.06363636526194485,
+            "p50": 0.09999999403953552,
+            "p95": 0.10000002384185791,
+            "max": 0.19999998807907104
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.009090908549048683,
+            "p50": 0,
+            "p95": 0,
+            "max": 0.09999999403953552
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 60.340098739329825
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 584,
+            "mean": 16.663013698660755,
+            "p50": 16.600000023841858,
+            "p95": 17.599999994039536,
+            "max": 32.69999998807907
+          },
+          "gpuMs": {
+            "samples": 579,
+            "mean": 1.0779869844559586,
+            "p50": 1.180874,
+            "p95": 1.909999,
+            "max": 3.226791
+          },
+          "frameCpuMs": {
+            "samples": 584,
+            "mean": 0.8808219196555549,
+            "p50": 0.800000011920929,
+            "p95": 1.600000023841858,
+            "max": 12.599999994039536
+          },
+          "drawCalls": {
+            "samples": 584,
+            "mean": 34.9263698630137,
+            "p50": 29,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 584,
+            "mean": 4612.791095890411,
+            "p50": 3810,
+            "p95": 6478,
+            "max": 6572
+          },
+          "physicsStepMs": {
+            "samples": 291,
+            "mean": 0.1158075604037321,
+            "p50": 0.09999999403953552,
+            "p95": 0.20000001788139343,
+            "max": 0.30000001192092896
+          },
+          "liteRulesMs": {
+            "samples": 291,
+            "mean": 0.03436426075873096,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 1
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.013153567795015
+      },
+      "jsHeapBytes": 19167724,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 7,
+      "warmup": false,
+      "elapsedWallSeconds": 11.651309333000013,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 22,
+            "mean": 16.527272727001797,
+            "p50": 16.5,
+            "p95": 17.400000005960464,
+            "max": 32.900000005960464
+          },
+          "gpuMs": {
+            "samples": 21,
+            "mean": 1.1327672857142859,
+            "p50": 1.169416,
+            "p95": 1.83,
+            "max": 2.230833
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.118181819265539,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.4000000059604645
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.027272725647146053,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.09999999403953552
+          },
+          "frameCpuMs": {
+            "samples": 22,
+            "mean": 0.8181818195364692,
+            "p50": 0.7999999821186066,
+            "p95": 1.300000011920929,
+            "max": 1.5999999940395355
+          },
+          "drawCalls": {
+            "samples": 22,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 22,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 60.506050606052376
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 604,
+            "mean": 16.661589403963642,
+            "p50": 16.799999982118607,
+            "p95": 17.299999982118607,
+            "max": 32.900000005960464
+          },
+          "gpuMs": {
+            "samples": 591,
+            "mean": 1.167120343485618,
+            "p50": 1.182916,
+            "p95": 2.071499,
+            "max": 2.715375
+          },
+          "physicsStepMs": {
+            "samples": 302,
+            "mean": 0.16192053110394256,
+            "p50": 0.19999998807907104,
+            "p95": 0.30000001192092896,
+            "max": 0.5
+          },
+          "liteRulesMs": {
+            "samples": 302,
+            "mean": 0.04172185408753275,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 0.8999999761581421
+          },
+          "frameCpuMs": {
+            "samples": 604,
+            "mean": 1.0844370863887647,
+            "p50": 1,
+            "p95": 1.800000011920929,
+            "max": 19.899999976158142
+          },
+          "drawCalls": {
+            "samples": 604,
+            "mean": 35.264900662251655,
+            "p50": 30,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 604,
+            "mean": 4639.251655629139,
+            "p50": 3846,
+            "p95": 6520,
+            "max": 6572
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.01828371560453
+      },
+      "jsHeapBytes": 19453660,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 8,
+      "warmup": false,
+      "elapsedWallSeconds": 11.773004834000007,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 23,
+            "mean": 16.034782609213952,
+            "p50": 16.600000023841858,
+            "p95": 17.400000005960464,
+            "max": 32.900000005960464
+          },
+          "gpuMs": {
+            "samples": 22,
+            "mean": 1.187582727272727,
+            "p50": 0.804291,
+            "p95": 1.707041,
+            "max": 6.812333
+          },
+          "frameCpuMs": {
+            "samples": 23,
+            "mean": 0.7999999989633975,
+            "p50": 0.7999999821186066,
+            "p95": 1.4000000059604645,
+            "max": 2.4000000059604645
+          },
+          "drawCalls": {
+            "samples": 23,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 23,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.11818181655623695,
+            "p50": 0.09999999403953552,
+            "p95": 0.19999998807907104,
+            "max": 0.20000001788139343
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.03636363690549677,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.10000002384185791
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 62.36442516067397
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 612,
+            "mean": 16.642156862745097,
+            "p50": 16.69999998807907,
+            "p95": 17.400000005960464,
+            "max": 32.900000005960464
+          },
+          "gpuMs": {
+            "samples": 592,
+            "mean": 0.9122954543918927,
+            "p50": 0.804291,
+            "p95": 1.675958,
+            "max": 6.812333
+          },
+          "frameCpuMs": {
+            "samples": 612,
+            "mean": 1.143954249330206,
+            "p50": 1.0999999940395355,
+            "p95": 1.800000011920929,
+            "max": 20.5
+          },
+          "drawCalls": {
+            "samples": 612,
+            "mean": 35.06699346405229,
+            "p50": 30,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 612,
+            "mean": 4623.526143790849,
+            "p50": 3846,
+            "p95": 6478,
+            "max": 6572
+          },
+          "physicsStepMs": {
+            "samples": 306,
+            "mean": 0.15228758041375604,
+            "p50": 0.10000002384185791,
+            "p95": 0.29999998211860657,
+            "max": 0.5
+          },
+          "liteRulesMs": {
+            "samples": 306,
+            "mean": 0.044444444424965805,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 2.699999988079071
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.08836524300442
+      },
+      "jsHeapBytes": 19682492,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 9,
+      "warmup": false,
+      "elapsedWallSeconds": 11.842820833999998,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 23,
+            "mean": 16.07391304295996,
+            "p50": 16.5,
+            "p95": 17.400000005960464,
+            "max": 32.599999994039536
+          },
+          "gpuMs": {
+            "samples": 22,
+            "mean": 1.3247778636363632,
+            "p50": 1.182041,
+            "p95": 1.941624,
+            "max": 4.991374
+          },
+          "frameCpuMs": {
+            "samples": 23,
+            "mean": 0.7434782619061677,
+            "p50": 0.7000000178813934,
+            "p95": 1.2000000178813934,
+            "max": 1.5
+          },
+          "drawCalls": {
+            "samples": 23,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 23,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.118181819265539,
+            "p50": 0.09999999403953552,
+            "p95": 0.30000001192092896,
+            "max": 0.30000001192092896
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.009090908549048683,
+            "p50": 0,
+            "p95": 0,
+            "max": 0.09999999403953552
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 62.21260481672067
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 617,
+            "mean": 16.643111831461784,
+            "p50": 16.69999998807907,
+            "p95": 17.400000005960464,
+            "max": 32.599999994039536
+          },
+          "gpuMs": {
+            "samples": 600,
+            "mean": 1.1991238683333327,
+            "p50": 1.21475,
+            "p95": 1.955458,
+            "max": 4.991374
+          },
+          "frameCpuMs": {
+            "samples": 617,
+            "mean": 1.2435980549314614,
+            "p50": 1.199999988079071,
+            "p95": 1.9000000059604645,
+            "max": 18.69999998807907
+          },
+          "drawCalls": {
+            "samples": 617,
+            "mean": 35.306320907617504,
+            "p50": 30,
+            "p95": 54,
+            "max": 57
+          },
+          "triangles": {
+            "samples": 617,
+            "mean": 4628.59319286872,
+            "p50": 3858,
+            "p95": 6478,
+            "max": 6548
+          },
+          "physicsStepMs": {
+            "samples": 308,
+            "mean": 0.1649350644899653,
+            "p50": 0.19999998807907104,
+            "p95": 0.30000001192092896,
+            "max": 0.5
+          },
+          "liteRulesMs": {
+            "samples": 308,
+            "mean": 0.04805194799389158,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 2.5999999940395355
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.08491741968718
+      },
+      "jsHeapBytes": 19714376,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    },
+    {
+      "round": 10,
+      "warmup": false,
+      "elapsedWallSeconds": 11.82037141600001,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:11"
+      },
+      "live": {
+        "series": {
+          "frameMs": {
+            "samples": 23,
+            "mean": 16.130434782608695,
+            "p50": 16.599999994039536,
+            "p95": 17.599999994039536,
+            "max": 33
+          },
+          "gpuMs": {
+            "samples": 22,
+            "mean": 1.2679445000000003,
+            "p50": 1.171749,
+            "p95": 1.841874,
+            "max": 3.805375
+          },
+          "frameCpuMs": {
+            "samples": 23,
+            "mean": 0.8260869604089985,
+            "p50": 0.7000000178813934,
+            "p95": 1.699999988079071,
+            "max": 1.800000011920929
+          },
+          "drawCalls": {
+            "samples": 23,
+            "mean": 54,
+            "p50": 54,
+            "p95": 54,
+            "max": 54
+          },
+          "triangles": {
+            "samples": 23,
+            "mean": 6524,
+            "p50": 6524,
+            "p95": 6524,
+            "max": 6524
+          },
+          "physicsStepMs": {
+            "samples": 11,
+            "mean": 0.13636364178224045,
+            "p50": 0.10000002384185791,
+            "p95": 0.20000001788139343,
+            "max": 0.29999998211860657
+          },
+          "liteRulesMs": {
+            "samples": 11,
+            "mean": 0.027272728356448086,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "max": 0.10000002384185791
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 54,
+          "textures": 5,
+          "programs": 6,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 6640981.333333328,
+          "liteSessionActive": 1
+        },
+        "fps": 61.99460916442049
+      },
+      "liveAudio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 5 / 5 · Bộ nhớ PCM: 1926724 B",
+      "after": {
+        "series": {
+          "frameMs": {
+            "samples": 615,
+            "mean": 16.646016260133525,
+            "p50": 16.69999998807907,
+            "p95": 17.400000005960464,
+            "max": 33
+          },
+          "gpuMs": {
+            "samples": 596,
+            "mean": 1.059586958053692,
+            "p50": 0.959625,
+            "p95": 2.021833,
+            "max": 3.805375
+          },
+          "frameCpuMs": {
+            "samples": 615,
+            "mean": 1.3013008133667272,
+            "p50": 1.2000000178813934,
+            "p95": 2,
+            "max": 19
+          },
+          "drawCalls": {
+            "samples": 615,
+            "mean": 35.03577235772358,
+            "p50": 30,
+            "p95": 54,
+            "max": 58
+          },
+          "triangles": {
+            "samples": 615,
+            "mean": 4619.983739837398,
+            "p50": 3858,
+            "p95": 6478,
+            "max": 6572
+          },
+          "physicsStepMs": {
+            "samples": 307,
+            "mean": 0.17426710049181884,
+            "p50": 0.19999998807907104,
+            "p95": 0.30000001192092896,
+            "max": 0.5
+          },
+          "liteRulesMs": {
+            "samples": 307,
+            "mean": 0.04853420265334437,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "max": 2.7000000178813934
+          }
+        },
+        "gauges": {
+          "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+          "gpuMs": null,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0,
+          "dpr": 1,
+          "sourceTextureBytesEstimate": 0,
+          "liteSessionActive": 0
+        },
+        "fps": 60.07443368867516
+      },
+      "jsHeapBytes": 19729980,
+      "nodes": 193,
+      "documents": 1,
+      "listeners": 190,
+      "canvases": 0,
+      "audio": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B"
+    }
+  ],
+  "errors": [],
+  "note": "One warmup then measured withdraw/replay cycles with real pickup/extraction. Short runs, not whole missions. Explicit GC is Chromium diagnostic only; GPU counts are not VRAM.",
+  "audioEnabled": true,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+}

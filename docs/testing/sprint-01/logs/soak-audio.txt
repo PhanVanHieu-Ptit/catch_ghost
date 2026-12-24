@@ -1,0 +1,16 @@
+
+> da-hanh@0.0.0 perf:soak /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/performance-soak.mjs --channel=chromium --scene=lite --url=http://127.0.0.1:4183 --phase=sprint1-web-replay-audio --rounds=10 --audio=true
+
+lite soak 0/10: Withdrawn, heap 17866792, listeners 190
+lite soak 1/10: Withdrawn, heap 18213384, listeners 190
+lite soak 2/10: Withdrawn, heap 18563856, listeners 190
+lite soak 3/10: Withdrawn, heap 18701016, listeners 190
+lite soak 4/10: Withdrawn, heap 18984408, listeners 190
+lite soak 5/10: Withdrawn, heap 19068768, listeners 190
+lite soak 6/10: Withdrawn, heap 19167724, listeners 190
+lite soak 7/10: Withdrawn, heap 19453660, listeners 190
+lite soak 8/10: Withdrawn, heap 19682492, listeners 190
+lite soak 9/10: Withdrawn, heap 19714376, listeners 190
+lite soak 10/10: Withdrawn, heap 19729980, listeners 190
+docs/performance/sprint1-web-replay-audio-soak.json

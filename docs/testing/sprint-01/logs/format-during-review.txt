@@ -1,0 +1,15 @@
+
+> da-hanh@0.0.0 check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm format:check && pnpm lint && pnpm assets:visual:check && pnpm content:packs:check && pnpm content:artifacts:check && pnpm content:ghosts:check && pnpm content:capture:check && pnpm content:anomaly:check && pnpm content:inventory:check && pnpm content:missions:check && pnpm content:characters:check && pnpm content:base:check && pnpm content:economy:check && pnpm content:multiplayer:check && pnpm content:story:check && pnpm content:lite:check && pnpm typecheck && pnpm test && pnpm build
+
+
+> da-hanh@0.0.0 format:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> prettier --check .
+
+Checking formatting...
+[warn] docs/performance/sprint1-web-startup-final.json
+[warn] docs/sprints/SPRINT_01.md
+[warn] docs/testing/sprint-01/README.md
+[warn] Code style issues found in 3 files. Run Prettier with --write to fix.
+ ELIFECYCLE  Command failed with exit code 1.
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-12-23T23:30:22.939Z",
+  "commit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "initialWorkingTree": "M README.md\n M docs/PRODUCT_BRIEF.md\n M docs/ROADMAP.md\n?? docs/WEB_LITE_REASSESSMENT.md\n?? docs/reviews/\n?? docs/sprints/",
+  "node": "v22.22.3",
+  "pnpm": "10.33.0",
+  "host": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "24.6.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 34359738368
+  },
+  "files": {
+    "pnpm-lock.yaml": "adb3ccee35e36576f81873acbe7914a9a1036ad8786540745117520697a13a5b",
+    "packages/content/src/lite.default.json": "4bc14ac4cfa12544969465623859e4ca6d0bb824d70dfd575ff81ba93be68146",
+    "docs/design/config/lite.default.json": "e2c8882f5b574d0cdb72d523bd028f363f5558f60fec2e19541d35bfbc5cd164"
+  },
+  "seeds": ["sprint-01-a", "sprint-01-b", "sprint-01-c"],
+  "kits": ["carrier", "quiet"],
+  "profile": {
+    "version": "lite-1",
+    "deadlineSeconds": 240,
+    "quota": 70,
+    "fixedStepHz": 30,
+    "hudHz": 10
+  },
+  "scope": "Desktop web first per user clarification 2026-12-24; mobile emulation supplementary, physical mobile QA deferred. Human playtest pending; no synthetic participants."
+}

@@ -18,6 +18,7 @@ import { AudioManager, setAudioEnabled } from '../audio/AudioManager.js';
 import { LiteAudioPresenter } from '../audio/LiteAudioPresenter.js';
 import { LiteWorldAdapter, liteWorldDefinition } from '../world/LiteWorld.js';
 import type { LiteView, LiteSessionController, LiteSceneState } from '../contracts/LiteSession.js';
+import { audit, auditEnabled } from '../performance/frame-observations.js';
 
 export type { LiteView } from '../contracts/LiteSession.js';
 export { liteWorldDefinition } from '../world/LiteWorld.js';
@@ -105,6 +106,10 @@ export class LiteSession implements LiteSessionController {
       this.audio.setOcclusionQuery((a, b) => !this.physics.lineOfSight(a, b));
       lifecycle.transition('READY');
       bindSessionRuntime(lifecycle, this);
+      if (auditEnabled) {
+        audit.gauge('liteSessionActive', 1);
+        this.resources.own({ dispose: () => audit.gauge('liteSessionActive', 0) });
+      }
     } catch (error) {
       lifecycle.fail();
       throw error;
@@ -186,6 +191,7 @@ export class LiteSession implements LiteSessionController {
       z: -Math.cos(input.yaw) * Math.cos(input.pitch),
     };
     const target = this.physics.trace(eye, direction, this.config.reach);
+    const rulesStarted = auditEnabled ? performance.now() : 0;
     this.run.step(dt, {
       position: player.position,
       eyeY: eye.y,
@@ -195,6 +201,7 @@ export class LiteSession implements LiteSessionController {
       footstep: this.motor.footstep,
       target,
     });
+    if (auditEnabled) audit.record('liteRulesMs', performance.now() - rulesStarted);
     if (input.use) this.run.toggleLight();
     if (input.drop) {
       const item = this.run.bag.at(-1);

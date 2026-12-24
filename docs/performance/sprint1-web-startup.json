@@ -1,0 +1,4357 @@
+{
+  "phase": "sprint1-web-startup",
+  "recordedAt": "2026-12-23T23:40:01.567Z",
+  "commit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "environment": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 34359738368,
+    "node": "v22.22.3",
+    "browser": "159.0.8154.6",
+    "channel": "chromium",
+    "headless": true,
+    "viewport": [1280, 800],
+    "mobileEmulation": false,
+    "realMobileDevice": false
+  },
+  "adaptiveResolution": false,
+  "seconds": 2,
+  "warmupSeconds": 3,
+  "results": [
+    {
+      "scene": "lite",
+      "quality": "low",
+      "config": {
+        "startupRuns": 5,
+        "mbps": 10,
+        "latencyMs": 80,
+        "scenario": "withdraw",
+        "kit": "carrier",
+        "seed": "sprint-01-a",
+        "seconds": 2
+      },
+      "networkProfile": {
+        "downloadMbps": 10,
+        "uploadMbps": 10,
+        "latencyMs": 80,
+        "method": "CDP emulateNetworkConditions"
+      },
+      "startup": [
+        {
+          "pair": 0,
+          "cache": "cold",
+          "preparationVisibleMs": 2251.9270420000003,
+          "startPressedMs": 2295.133917,
+          "playableMs": 3208.664167,
+          "startToPlayableMs": 913.5302499999998,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2569863,
+            "decodedBodyBytes": 6590582,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/favicon.ico",
+                "encodedBytes": 143,
+                "decodedBytes": 0,
+                "finished": true,
+                "status": 404,
+                "contentType": "text/plain",
+                "encoding": "identity",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 390849,
+                "decodedBytes": 392349,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        },
+        {
+          "pair": 0,
+          "cache": "warm",
+          "preparationVisibleMs": 941.510209,
+          "startPressedMs": 956.7981669999999,
+          "playableMs": 1816.8751670000001,
+          "startToPlayableMs": 860.0770000000002,
+          "transfer": {
+            "requestCount": 24,
+            "encodedTransferBytes": 563,
+            "decodedBodyBytes": 7314982,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": true
+              }
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "cache": "cold",
+          "preparationVisibleMs": 2246.723,
+          "startPressedMs": 2280.670084000001,
+          "playableMs": 3200.8405839999996,
+          "startToPlayableMs": 920.1704999999984,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2572863,
+            "decodedBodyBytes": 6593582,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/favicon.ico",
+                "encodedBytes": 143,
+                "decodedBytes": 0,
+                "finished": true,
+                "status": 404,
+                "contentType": "text/plain",
+                "encoding": "identity",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 393849,
+                "decodedBytes": 395349,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        },
+        {
+          "pair": 1,
+          "cache": "warm",
+          "preparationVisibleMs": 939.6744579999995,
+          "startPressedMs": 953.8769159999993,
+          "playableMs": 1806.4025000000001,
+          "startToPlayableMs": 852.5255840000009,
+          "transfer": {
+            "requestCount": 24,
+            "encodedTransferBytes": 563,
+            "decodedBodyBytes": 7314982,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": true
+              }
+            ]
+          }
+        },
+        {
+          "pair": 2,
+          "cache": "cold",
+          "preparationVisibleMs": 2237.3899579999998,
+          "startPressedMs": 2251.436458,
+          "playableMs": 3155.929083000001,
+          "startToPlayableMs": 904.4926250000008,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2562363,
+            "decodedBodyBytes": 6583082,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/favicon.ico",
+                "encodedBytes": 143,
+                "decodedBytes": 0,
+                "finished": true,
+                "status": 404,
+                "contentType": "text/plain",
+                "encoding": "identity",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 383349,
+                "decodedBytes": 384849,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        },
+        {
+          "pair": 2,
+          "cache": "warm",
+          "preparationVisibleMs": 938.5047500000001,
+          "startPressedMs": 954.4753330000021,
+          "playableMs": 1832.533625,
+          "startToPlayableMs": 878.0582919999979,
+          "transfer": {
+            "requestCount": 24,
+            "encodedTransferBytes": 563,
+            "decodedBodyBytes": 7314982,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": true
+              }
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "cache": "cold",
+          "preparationVisibleMs": 2218.642083999999,
+          "startPressedMs": 2248.90525,
+          "playableMs": 3136.7860839999994,
+          "startToPlayableMs": 887.8808339999996,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2569863,
+            "decodedBodyBytes": 6590582,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/favicon.ico",
+                "encodedBytes": 143,
+                "decodedBytes": 0,
+                "finished": true,
+                "status": 404,
+                "contentType": "text/plain",
+                "encoding": "identity",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 390849,
+                "decodedBytes": 392349,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        },
+        {
+          "pair": 3,
+          "cache": "warm",
+          "preparationVisibleMs": 450.88024999999834,
+          "startPressedMs": 461.4167500000003,
+          "playableMs": 1304.4577499999978,
+          "startToPlayableMs": 843.0409999999974,
+          "transfer": {
+            "requestCount": 24,
+            "encodedTransferBytes": 563,
+            "decodedBodyBytes": 7314982,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": true
+              }
+            ]
+          }
+        },
+        {
+          "pair": 4,
+          "cache": "cold",
+          "preparationVisibleMs": 2238.2623340000027,
+          "startPressedMs": 2273.0603340000016,
+          "playableMs": 3179.708625000003,
+          "startToPlayableMs": 906.6482910000013,
+          "transfer": {
+            "requestCount": 25,
+            "encodedTransferBytes": 2563863,
+            "decodedBodyBytes": 6584582,
+            "pendingCount": 1,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 215285,
+                "decodedBytes": 731753,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 9066,
+                "decodedBytes": 40549,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 12598,
+                "decodedBytes": 39769,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 2723,
+                "decodedBytes": 6166,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 895,
+                "decodedBytes": 1015,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 890,
+                "decodedBytes": 1394,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 10577,
+                "decodedBytes": 33435,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 1605,
+                "decodedBytes": 4186,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 1644783,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 799,
+                "decodedBytes": 883,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 5921,
+                "decodedBytes": 17678,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 1788,
+                "decodedBytes": 3374,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 4698,
+                "decodedBytes": 16821,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/favicon.ico",
+                "encodedBytes": 143,
+                "decodedBytes": 0,
+                "finished": true,
+                "status": 404,
+                "contentType": "text/plain",
+                "encoding": "identity",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 1108,
+                "decodedBytes": 1463,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 2132,
+                "decodedBytes": 4245,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 252328,
+                "decodedBytes": 937278,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 686,
+                "decodedBytes": 606,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 1313,
+                "decodedBytes": 3610,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 1098,
+                "decodedBytes": 1504,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 2410,
+                "decodedBytes": 5860,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 765,
+                "decodedBytes": 950,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 4840,
+                "decodedBytes": 10854,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 384849,
+                "decodedBytes": 386349,
+                "finished": false,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": false
+              }
+            ]
+          }
+        },
+        {
+          "pair": 4,
+          "cache": "warm",
+          "preparationVisibleMs": 942.7327909999985,
+          "startPressedMs": 958.7575829999987,
+          "playableMs": 1837.955915999999,
+          "startToPlayableMs": 879.1983330000003,
+          "transfer": {
+            "requestCount": 24,
+            "encodedTransferBytes": 563,
+            "decodedBodyBytes": 7314982,
+            "pendingCount": 0,
+            "compressionObserved": true,
+            "requests": [
+              {
+                "url": "http://127.0.0.1:4183/?perf",
+                "encodedBytes": 563,
+                "decodedBytes": 445,
+                "finished": true,
+                "status": 200,
+                "contentType": "text/html",
+                "encoding": "gzip",
+                "fromCache": false
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DJzV3CBa.js",
+                "encodedBytes": 0,
+                "decodedBytes": 731753,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/index-DOHbg83S.css",
+                "encodedBytes": 0,
+                "decodedBytes": 40549,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-D_0ZL1EK.js",
+                "encodedBytes": 0,
+                "decodedBytes": 39769,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/bindSessionRuntime-D4QvLSFN.js",
+                "encodedBytes": 0,
+                "decodedBytes": 6166,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/seed-POxHj91D.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1015,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/loop-D7NJRWc9.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1394,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/useInputPreferences-BlYMKJZh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 33435,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/player-CZZz3Ieh.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4186,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/physics-rapier-OnF19VgH.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4334395,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/frame-observations-BwvLQtQu.js",
+                "encodedBytes": 0,
+                "decodedBytes": 883,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/system-CWrw145v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 17678,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/navigation-Bb1Dz_ck.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3374,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteGame-DkbUNA6a.css",
+                "encodedBytes": 0,
+                "decodedBytes": 16821,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/css",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchivePreview-BjjYpN7c.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1463,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/ArchiveEnvironment-d97U-DSX.js",
+                "encodedBytes": 0,
+                "decodedBytes": 4245,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/extends-CPatYYQO.js",
+                "encodedBytes": 0,
+                "decodedBytes": 937278,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/StaticInstances-Cid56a4v.js",
+                "encodedBytes": 0,
+                "decodedBytes": 606,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CharacterRig--u9IvWJj.js",
+                "encodedBytes": 0,
+                "decodedBytes": 3610,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/PerspectiveCamera-DSH4yg_h.js",
+                "encodedBytes": 0,
+                "decodedBytes": 1504,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/LiteScene-DRsENdHs.js",
+                "encodedBytes": 0,
+                "decodedBytes": 5860,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/CameraController-DPDosAqt.js",
+                "encodedBytes": 0,
+                "decodedBytes": 950,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/SpiritModel-BSA-Yfdp.js",
+                "encodedBytes": 0,
+                "decodedBytes": 10854,
+                "finished": true,
+                "fromCache": true,
+                "status": 200,
+                "contentType": "text/javascript",
+                "encoding": "gzip"
+              },
+              {
+                "url": "http://127.0.0.1:4183/assets/spirits/archive-keeper-v1.png",
+                "encodedBytes": 0,
+                "decodedBytes": 1116749,
+                "finished": true,
+                "status": 200,
+                "contentType": "image/png",
+                "encoding": "identity",
+                "fromCache": true
+              }
+            ]
+          }
+        }
+      ],
+      "observations": [
+        {
+          "atMs": 31262.872125,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0, 0.86, 4],
+            "yaw": 0.8960553845713439,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "4:00",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {},
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 54,
+              "textures": 5,
+              "programs": 6,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 6640981.333333328,
+              "liteSessionActive": 1
+            },
+            "fps": null
+          }
+        },
+        {
+          "atMs": 32270.377167,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0, 0.86, 4],
+            "yaw": 0.8960553845713439,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:59",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 61,
+                "mean": 16.64918032777114,
+                "p50": 16.599999994039536,
+                "p95": 17.599999994039536,
+                "max": 17.900000005960464
+              },
+              "gpuMs": {
+                "samples": 61,
+                "mean": 0.7956914262295084,
+                "p50": 0.648999,
+                "p95": 1.213458,
+                "max": 1.245541
+              },
+              "physicsStepMs": {
+                "samples": 31,
+                "mean": 0.16774194086751631,
+                "p50": 0.10000002384185791,
+                "p95": 0.5,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 31,
+                "mean": 0.006451613480044949,
+                "p50": 0,
+                "p95": 0,
+                "max": 0.10000002384185791
+              },
+              "frameCpuMs": {
+                "samples": 61,
+                "mean": 0.8213114767778115,
+                "p50": 0.5999999940395355,
+                "p95": 1.699999988079071,
+                "max": 2.300000011920929
+              },
+              "drawCalls": {
+                "samples": 61,
+                "mean": 54,
+                "p50": 54,
+                "p95": 54,
+                "max": 54
+              },
+              "triangles": {
+                "samples": 61,
+                "mean": 6524,
+                "p50": 6524,
+                "p95": 6524,
+                "max": 6524
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 54,
+              "textures": 5,
+              "programs": 6,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.063016936154
+          }
+        },
+        {
+          "atMs": 33272.823542,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [0, 0.86, 4],
+            "yaw": 0.8960553845713439,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:58",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 122,
+                "mean": 16.65901639349148,
+                "p50": 16.69999998807907,
+                "p95": 17.599999994039536,
+                "max": 17.900000005960464
+              },
+              "gpuMs": {
+                "samples": 122,
+                "mean": 0.7727624754098361,
+                "p50": 0.646125,
+                "p95": 1.182,
+                "max": 1.245541
+              },
+              "physicsStepMs": {
+                "samples": 61,
+                "mean": 0.11147541247430395,
+                "p50": 0.09999999403953552,
+                "p95": 0.30000001192092896,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 61,
+                "mean": 0.0049180329823103105,
+                "p50": 0,
+                "p95": 0,
+                "max": 0.10000002384185791
+              },
+              "frameCpuMs": {
+                "samples": 122,
+                "mean": 0.6352459040821575,
+                "p50": 0.5,
+                "p95": 1.5,
+                "max": 2.300000011920929
+              },
+              "drawCalls": {
+                "samples": 122,
+                "mean": 54,
+                "p50": 54,
+                "p95": 54,
+                "max": 54
+              },
+              "triangles": {
+                "samples": 122,
+                "mean": 6524,
+                "p50": 6524,
+                "p95": 6524,
+                "max": 6524
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 54,
+              "textures": 5,
+              "programs": 6,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.02755363099892
+          }
+        },
+        {
+          "atMs": 34294.65725,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-1.92, 0.87, 4],
+            "yaw": 1.570796473438532,
+            "pitch": 0,
+            "threat": "Dormant",
+            "remaining": "3:57",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 182,
+                "mean": 16.66153846157121,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 17.900000005960464
+              },
+              "gpuMs": {
+                "samples": 182,
+                "mean": 0.8016606483516485,
+                "p50": 0.670624,
+                "p95": 1.206874,
+                "max": 1.247333
+              },
+              "physicsStepMs": {
+                "samples": 91,
+                "mean": 0.09670329912678226,
+                "p50": 0.09999999403953552,
+                "p95": 0.29999998211860657,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 91,
+                "mean": 0.007692307888806521,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.20000001788139343
+              },
+              "frameCpuMs": {
+                "samples": 182,
+                "mean": 0.5807692333237156,
+                "p50": 0.5,
+                "p95": 1.300000011920929,
+                "max": 2.300000011920929
+              },
+              "drawCalls": {
+                "samples": 182,
+                "mean": 50.934065934065934,
+                "p50": 54,
+                "p95": 54,
+                "max": 54
+              },
+              "triangles": {
+                "samples": 182,
+                "mean": 6431.9670329670325,
+                "p50": 6524,
+                "p95": 6524,
+                "max": 6524
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 5,
+              "programs": 6,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.01846722056531
+          }
+        },
+        {
+          "atMs": 35296.808042,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-2.73, 0.86, 4],
+            "yaw": 0.5251289929697818,
+            "pitch": -0.576665283203125,
+            "threat": "Dormant",
+            "remaining": "3:56",
+            "value": "0 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 242,
+                "mean": 16.66322314049587,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 17.900000005960464
+              },
+              "gpuMs": {
+                "samples": 241,
+                "mean": 0.7810382074688796,
+                "p50": 0.66525,
+                "p95": 1.206874,
+                "max": 1.247333
+              },
+              "physicsStepMs": {
+                "samples": 121,
+                "mean": 0.0942148773138188,
+                "p50": 0.09999999403953552,
+                "p95": 0.29999998211860657,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 121,
+                "mean": 0.012396694953776589,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.20000001788139343
+              },
+              "frameCpuMs": {
+                "samples": 242,
+                "mean": 0.561983473537382,
+                "p50": 0.5,
+                "p95": 1.300000011920929,
+                "max": 2.300000011920929
+              },
+              "drawCalls": {
+                "samples": 242,
+                "mean": 47.107438016528924,
+                "p50": 54,
+                "p95": 54,
+                "max": 54
+              },
+              "triangles": {
+                "samples": 242,
+                "mean": 6013.157024793389,
+                "p50": 6524,
+                "p95": 6524,
+                "max": 6524
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 55,
+              "textures": 5,
+              "programs": 6,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.01239925604464
+          }
+        },
+        {
+          "atMs": 36299.554667,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-2.73, 0.86, 4],
+            "yaw": 0.26371212285259427,
+            "pitch": -0.7208316040039063,
+            "threat": "Dormant",
+            "remaining": "3:55",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 303,
+                "mean": 16.666006600699408,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 301,
+                "mean": 0.8135351860465116,
+                "p50": 0.670624,
+                "p95": 1.208375,
+                "max": 1.331124
+              },
+              "physicsStepMs": {
+                "samples": 152,
+                "mean": 0.08881579006188794,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 152,
+                "mean": 0.017105263510816975,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 303,
+                "mean": 0.588448846989339,
+                "p50": 0.5,
+                "p95": 1.2000000178813934,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 303,
+                "mean": 46.08910891089109,
+                "p50": 46,
+                "p95": 54,
+                "max": 54
+              },
+              "triangles": {
+                "samples": 303,
+                "mean": 6074.5082508250825,
+                "p50": 6328,
+                "p95": 6524,
+                "max": 6524
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 62,
+              "textures": 6,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00237633159426
+          }
+        },
+        {
+          "atMs": 37318.758083,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-1.85, 0.86, 4.39],
+            "yaw": -1.9849353380849064,
+            "pitch": -6.103515660590975e-8,
+            "threat": "Dormant",
+            "remaining": "3:54",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 364,
+                "mean": 16.664835164835164,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 356,
+                "mean": 0.81786068258427,
+                "p50": 0.670624,
+                "p95": 1.211374,
+                "max": 1.435041
+              },
+              "physicsStepMs": {
+                "samples": 182,
+                "mean": 0.08571428650028103,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 182,
+                "mean": 0.015384615613864018,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 364,
+                "mean": 0.5766483531384677,
+                "p50": 0.5,
+                "p95": 1.199999988079071,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 364,
+                "mean": 45.956043956043956,
+                "p50": 46,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 364,
+                "mean": 5920.4670329670325,
+                "p50": 6328,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00659413122321
+          }
+        },
+        {
+          "atMs": 38321.227583,
+          "run": {
+            "phase": "Exploring",
+            "state": "PLAYING",
+            "position": [-0.42, 0.85, 5.01],
+            "yaw": -1.9849353380849064,
+            "pitch": -6.103515660590975e-8,
+            "threat": "Dormant",
+            "remaining": "3:53",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 424,
+                "mean": 16.664386792495,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 416,
+                "mean": 0.826360370192308,
+                "p50": 0.677374,
+                "p95": 1.212083,
+                "max": 1.497458
+              },
+              "physicsStepMs": {
+                "samples": 212,
+                "mean": 0.08207547228853658,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 212,
+                "mean": 0.015566037932656845,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 424,
+                "mean": 0.5570754730757678,
+                "p50": 0.5,
+                "p95": 1.199999988079071,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 424,
+                "mean": 43.7122641509434,
+                "p50": 42,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 424,
+                "mean": 5627.504716981132,
+                "p50": 6328,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00820866990206
+          }
+        },
+        {
+          "atMs": 39324.202333,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [-0.17, 0.86, 5.13],
+            "yaw": -1.9849353380849064,
+            "pitch": -6.103515660590975e-8,
+            "threat": "Dormant",
+            "remaining": "3:52",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 484,
+                "mean": 16.664256198347108,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 476,
+                "mean": 0.8196841974789913,
+                "p50": 0.674499,
+                "p95": 1.212083,
+                "max": 1.850958
+              },
+              "physicsStepMs": {
+                "samples": 241,
+                "mean": 0.0804979258305799,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 241,
+                "mean": 0.015767635027897308,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 484,
+                "mean": 0.5464876048451612,
+                "p50": 0.5,
+                "p95": 1.0999999940395355,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 484,
+                "mean": 41.888429752066116,
+                "p50": 42,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 484,
+                "mean": 5402.194214876033,
+                "p50": 6266,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00867894116918
+          }
+        },
+        {
+          "atMs": 40328.729667,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [-0.17, 0.86, 5.13],
+            "yaw": -1.9849353380849064,
+            "pitch": -6.103515660590975e-8,
+            "threat": "Dormant",
+            "remaining": "3:51",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 544,
+                "mean": 16.664889705915222,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 536,
+                "mean": 0.8280609888059698,
+                "p50": 0.677374,
+                "p95": 1.214375,
+                "max": 1.850958
+              },
+              "physicsStepMs": {
+                "samples": 271,
+                "mean": 0.07785977934559334,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 271,
+                "mean": 0.016974170159589762,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 544,
+                "mean": 0.531801472472794,
+                "p50": 0.4000000059604645,
+                "p95": 1,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 544,
+                "mean": 40.466911764705884,
+                "p50": 40,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 544,
+                "mean": 5226.58455882353,
+                "p50": 6158,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.006397740817256
+          }
+        },
+        {
+          "atMs": 41332.632708,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [-0.17, 0.86, 5.13],
+            "yaw": -1.9849353380849064,
+            "pitch": -6.103515660590975e-8,
+            "threat": "Dormant",
+            "remaining": "3:50",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 605,
+                "mean": 16.664958677705656,
+                "p50": 16.69999998807907,
+                "p95": 17.5,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 597,
+                "mean": 0.8293952278056946,
+                "p50": 0.678541,
+                "p95": 1.216166,
+                "max": 1.850958
+              },
+              "physicsStepMs": {
+                "samples": 302,
+                "mean": 0.07582781547742175,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 302,
+                "mean": 0.01721854340161709,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 605,
+                "mean": 0.5191735556795577,
+                "p50": 0.4000000059604645,
+                "p95": 0.9000000059604645,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 605,
+                "mean": 39.31074380165289,
+                "p50": 39,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 605,
+                "mean": 5083.7553719008265,
+                "p50": 4350,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.0061493904451
+          }
+        },
+        {
+          "atMs": 42337.067917,
+          "run": {
+            "phase": "Extracting",
+            "state": "EXTRACTING",
+            "position": [-0.17, 0.86, 5.13],
+            "yaw": -1.9849353380849064,
+            "pitch": -6.103515660590975e-8,
+            "threat": "Dormant",
+            "remaining": "3:49",
+            "value": "25 / 70",
+            "outcome": null,
+            "resultValue": null,
+            "elapsed": null
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 665,
+                "mean": 16.6652631579037,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 657,
+                "mean": 0.8366250060882802,
+                "p50": 0.700041,
+                "p95": 1.213499,
+                "max": 1.850958
+              },
+              "physicsStepMs": {
+                "samples": 332,
+                "mean": 0.07439759140273175,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 332,
+                "mean": 0.01656626532953906,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 665,
+                "mean": 0.506466167313712,
+                "p50": 0.4000000059604645,
+                "p95": 0.9000000059604645,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 665,
+                "mean": 38.38045112781955,
+                "p50": 33,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 665,
+                "mean": 4968.83007518797,
+                "p50": 3954,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 76,
+              "textures": 8,
+              "programs": 7,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 14678208,
+              "liteSessionActive": 1
+            },
+            "fps": 60.00505305706727
+          }
+        },
+        {
+          "atMs": 43346.0265,
+          "run": {
+            "phase": null,
+            "state": null,
+            "position": null,
+            "yaw": 0,
+            "pitch": 0,
+            "threat": null,
+            "remaining": null,
+            "value": null,
+            "outcome": "Withdrawn",
+            "resultValue": "25 / 70",
+            "elapsed": "0:13"
+          },
+          "metrics": {
+            "series": {
+              "frameMs": {
+                "samples": 699,
+                "mean": 16.665808297576483,
+                "p50": 16.69999998807907,
+                "p95": 17.400000005960464,
+                "max": 18.19999998807907
+              },
+              "gpuMs": {
+                "samples": 691,
+                "mean": 0.8424817120115777,
+                "p50": 0.726375,
+                "p95": 1.212083,
+                "max": 1.850958
+              },
+              "physicsStepMs": {
+                "samples": 349,
+                "mean": 0.07363896938654618,
+                "p50": 0.09999999403953552,
+                "p95": 0.20000001788139343,
+                "max": 0.800000011920929
+              },
+              "liteRulesMs": {
+                "samples": 349,
+                "mean": 0.016905444570120564,
+                "p50": 0,
+                "p95": 0.09999999403953552,
+                "max": 0.5
+              },
+              "frameCpuMs": {
+                "samples": 699,
+                "mean": 0.5014306171683965,
+                "p50": 0.4000000059604645,
+                "p95": 0.9000000059604645,
+                "max": 12.199999988079071
+              },
+              "drawCalls": {
+                "samples": 699,
+                "mean": 37.9241773962804,
+                "p50": 32,
+                "p95": 54,
+                "max": 59
+              },
+              "triangles": {
+                "samples": 699,
+                "mean": 4912.4635193133045,
+                "p50": 3870,
+                "p95": 6524,
+                "max": 6574
+              }
+            },
+            "gauges": {
+              "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+              "gpuMs": null,
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0,
+              "dpr": 1,
+              "sourceTextureBytesEstimate": 0,
+              "liteSessionActive": 0
+            },
+            "fps": 60.00309028788112
+          }
+        }
+      ],
+      "errors": [],
+      "notes": [
+        "Startup p75 uses nearest rank; five samples per cache mode are exploratory.",
+        "Playable is PLAYING plus visible canvas; pending image fallback is allowed and in-flight requests are listed.",
+        "Full-interval rAF samples include automation interaction and final results transition; not a hardware GPU benchmark.",
+        "Opt-in in-app metrics are bounded recent windows, not whole-run distributions. Raw rAF covers the measured interval.",
+        "Headless/mobile viewport emulation does not certify physical mobile hardware."
+      ],
+      "coldStartup": {
+        "playableMs": {
+          "samples": 5,
+          "mean": 3176.3857086000003,
+          "p50": 3179.708625000003,
+          "p75": 3200.8405839999996,
+          "p95": 3208.664167,
+          "max": 3208.664167
+        },
+        "transferBytes": {
+          "samples": 5,
+          "mean": 2567763,
+          "p50": 2569863,
+          "p75": 2569863,
+          "p95": 2572863,
+          "max": 2572863
+        }
+      },
+      "warmStartup": {
+        "playableMs": {
+          "samples": 5,
+          "mean": 1719.6449915999995,
+          "p50": 1816.8751670000001,
+          "p75": 1832.533625,
+          "p95": 1837.955915999999,
+          "max": 1837.955915999999
+        },
+        "transferBytes": {
+          "samples": 5,
+          "mean": 563,
+          "p50": 563,
+          "p75": 563,
+          "p95": 563,
+          "max": 563
+        }
+      },
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "elapsedSeconds": 12.078079833,
+      "frameSamplesMs": [
+        16.700000000000045, 16.600000000000136, 16.799999999999955, 16.59999999999991,
+        16.700000000000045, 16.59999999999991, 16.700000000000045, 16.600000000000136,
+        16.699999999999818, 16.600000000000136, 16.799999999999955, 16.59999999999991,
+        16.700000000000273, 16.59999999999991, 16.699999999999818, 16.700000000000273,
+        16.699999999999818, 16.59999999999991, 16.700000000000273, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.699999999999818, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.59999999999991,
+        16.700000000000273, 16.699999999999818, 16.700000000000273, 16.59999999999991,
+        16.699999999999818, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.59999999999991, 16.800000000000182,
+        16.59999999999991, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.699999999999818, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.59999999999991,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.700000000000273,
+        16.59999999999991, 16.800000000000182, 16.59999999999991, 16.699999999999818,
+        16.59999999999991, 16.700000000000273, 16.699999999999818, 16.700000000000273,
+        16.59999999999991, 16.59999999999991, 16.699999999999818, 16.700000000000273,
+        16.699999999999818, 16.59999999999991, 16.700000000000273, 16.699999999999818,
+        16.700000000000273, 16.59999999999991, 16.59999999999991, 16.800000000000182, 16.5,
+        16.799999999999727, 16.700000000000273, 16.59999999999991, 16.59999999999991,
+        16.699999999999818, 16.700000000000273, 16.59999999999991, 16.800000000000182,
+        16.59999999999991, 16.699999999999818, 16.700000000000273, 16.59999999999991,
+        16.699999999999818, 16.59999999999991, 16.700000000000273, 16.59999999999991,
+        16.699999999999818, 16.700000000000273, 16.699999999999818, 16.700000000000273,
+        16.59999999999991, 16.59999999999991, 16.699999999999818, 16.600000000000364,
+        16.799999999999727, 16.59999999999991, 16.700000000000273, 16.59999999999991,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.799999999999727, 16.59999999999991, 16.700000000000273,
+        16.59999999999991, 16.699999999999818, 16.700000000000273, 16.59999999999991,
+        16.699999999999818, 16.700000000000273, 16.59999999999991, 16.699999999999818,
+        16.700000000000273, 16.699999999999818, 16.59999999999991, 16.699999999999818,
+        16.700000000000728, 16.599999999999454, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.600000000000364, 16.799999999999272, 16.600000000000364, 16.600000000000364,
+        16.799999999999272, 16.600000000000364, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.599999999999454, 16.700000000000728,
+        16.699999999999818, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.600000000000364, 16.799999999999272, 16.600000000000364,
+        16.699999999999818, 16.600000000000364, 16.599999999999454, 16.700000000000728,
+        16.699999999999818, 16.599999999999454, 16.700000000000728, 16.799999999999272, 16.5,
+        16.700000000000728, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.599999999999454, 16.700000000000728, 16.699999999999818,
+        16.599999999999454, 16.700000000000728, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.599999999999454, 16.700000000000728, 16.699999999999818, 16.599999999999454,
+        16.700000000000728, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.599999999999454, 16.800000000000182, 16.600000000000364,
+        16.599999999999454, 16.800000000000182, 16.600000000000364, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.599999999999454, 16.800000000000182, 16.600000000000364,
+        16.599999999999454, 16.699999999999818, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.599999999999454, 16.699999999999818,
+        16.600000000000364, 16.800000000000182, 16.599999999999454, 16.700000000000728,
+        16.599999999999454, 16.699999999999818, 16.600000000000364, 16.800000000000182,
+        16.599999999999454, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.700000000000728, 16.599999999999454, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.700000000000728, 16.699999999999818,
+        16.599999999999454, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.700000000000728,
+        16.699999999999818, 16.599999999999454, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.600000000000364,
+        16.800000000000182, 16.699999999999818, 16.599999999999454, 16.700000000000728,
+        16.599999999999454, 16.699999999999818, 16.700000000000728, 16.599999999999454,
+        16.699999999999818, 16.700000000000728, 16.599999999999454, 16.699999999999818,
+        16.700000000000728, 16.599999999999454, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.699999999999818, 16.600000000000364, 16.699999999999818, 16.699999999999818,
+        16.600000000000364, 16.699999999999818, 16.699999999999818, 16.600000000000364,
+        16.699999999999818, 16.699999999999818, 16.600000000000364, 16.699999999999818,
+        16.600000000000364, 16.800000000000182, 16.599999999999454, 16.600000000000364,
+        16.800000000000182, 16.599999999999454, 16.699999999999818, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.5, 16.799999999999272,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.600000000000364, 16.799999999999272, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.80000000000109,
+        16.69999999999891, 16.600000000000364, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.80000000000109, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.600000000000364, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.600000000000364, 16.799999999999272, 16.600000000000364,
+        16.600000000000364, 16.799999999999272, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.799999999999272,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.799999999999272, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.799999999999272, 16.600000000000364, 16.600000000000364, 16.799999999999272,
+        16.600000000000364, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.600000000000364, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.600000000000364, 16.700000000000728, 16.599999999998545, 16.80000000000109,
+        16.600000000000364, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.69999999999891,
+        16.700000000000728, 16.5, 16.799999999999272, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.600000000000364, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.80000000000109, 16.600000000000364, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.600000000000364, 16.799999999999272,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.600000000000364, 16.69999999999891, 16.700000000000728, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.700000000000728, 16.599999999998545,
+        16.700000000000728, 16.700000000000728, 16.599999999998545, 16.700000000000728,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.700000000000728,
+        16.599999999998545, 16.700000000000728, 16.600000000000364, 16.69999999999891,
+        16.700000000000728, 16.700000000000728, 16.69999999999891, 16.600000000000364,
+        16.700000000000728, 16.69999999999891, 16.600000000000364, 16.600000000000364,
+        16.799999999999272, 16.600000000000364, 16.700000000000728, 16.599999999998545,
+        16.600000000000364, 16.700000000000728, 16.69999999999891, 16.700000000000728,
+        16.700000000000728, 16.599999999998545, 16.700000000000728, 16.600000000000364,
+        16.69999999999891, 16.700000000000728, 16.600000000000364, 16.69999999999891
+      ],
+      "frameDistribution": {
+        "samples": 724,
+        "mean": 16.666022099447513,
+        "p50": 16.699999999999818,
+        "p75": 16.700000000000728,
+        "p95": 16.700000000000728,
+        "max": 16.80000000000109
+      },
+      "fps": 60.002320531733275,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Withdrawn",
+        "resultValue": "25 / 70",
+        "elapsed": "0:13"
+      },
+      "wholeDeadlineCompleted": false
+    },
+    {
+      "scene": "main",
+      "quality": "low",
+      "members": null,
+      "firstFrameMs": 131.93041699999594,
+      "initialTransferBytes": 224914,
+      "elapsedSeconds": 2.0014995839999976,
+      "warmRender": null,
+      "measurementMode": "ui-idle",
+      "fps": null,
+      "series": {},
+      "gauges": {},
+      "renderer": null,
+      "navigation": {
+        "name": "http://127.0.0.1:4183/?perf#station",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 81,
+        "navigationId": 4589,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "gzip",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedRouterSource": "",
+        "workerFinalRouterSource": "",
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.4000000059604645,
+        "domainLookupStart": 0.4000000059604645,
+        "domainLookupEnd": 0.4000000059604645,
+        "connectStart": 0.4000000059604645,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.4000000059604645,
+        "requestStart": 1,
+        "responseStart": 3.9000000059604645,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 3.9000000059604645,
+        "responseEnd": 4.0999999940395355,
+        "transferSize": 594,
+        "encodedBodySize": 294,
+        "decodedBodySize": 445,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 10.200000017881393,
+        "domContentLoadedEventStart": 80.90000000596046,
+        "domContentLoadedEventEnd": 80.90000000596046,
+        "domComplete": 81,
+        "loadEventStart": 81,
+        "loadEventEnd": 81,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "rendererCpuPercentOfOneCore": 0.3703722978140773,
+      "cpuTaskPercentOfOneCore": 0.22623037427521123,
+      "jsHeapBytes": 10207288,
+      "audioDiagnostics": "Âm đồng thời: 0 / 24 · Lớp nhạc / môi trường: 0 / 5 · Bộ nhớ PCM: 0 B",
+      "domNodes": 587,
+      "eventListeners": 255,
+      "network": {
+        "payloadRxBytesPerSecond": 0,
+        "payloadTxBytesPerSecond": 0,
+        "rxMessagesPerSecond": 0,
+        "txMessagesPerSecond": 0
+      },
+      "errors": []
+    }
+  ],
+  "bundle": [
+    {
+      "name": "AnomalyHud-CAz_YdKG.js",
+      "bytes": 5812,
+      "gzipBytes": 2364
+    },
+    {
+      "name": "AnomalyHud-D0l_kuu7.css",
+      "bytes": 1293,
+      "gzipBytes": 547
+    },
+    {
+      "name": "AnomalyLab-BugHl8dF.js",
+      "bytes": 11892,
+      "gzipBytes": 4005
+    },
+    {
+      "name": "ArchiveEnvironment-d97U-DSX.js",
+      "bytes": 4245,
+      "gzipBytes": 1843
+    },
+    {
+      "name": "ArchivePreview-BjjYpN7c.js",
+      "bytes": 1463,
+      "gzipBytes": 820
+    },
+    {
+      "name": "ArtifactLab--1PvJhnK.js",
+      "bytes": 2941,
+      "gzipBytes": 1303
+    },
+    {
+      "name": "BaseHub-CjDiuawF.js",
+      "bytes": 27531,
+      "gzipBytes": 9463
+    },
+    {
+      "name": "BaseHub-Djekwz-Y.css",
+      "bytes": 3395,
+      "gzipBytes": 1144
+    },
+    {
+      "name": "CameraController-DPDosAqt.js",
+      "bytes": 950,
+      "gzipBytes": 477
+    },
+    {
+      "name": "CaptureLab-DVoeq-r5.css",
+      "bytes": 6951,
+      "gzipBytes": 2036
+    },
+    {
+      "name": "CaptureLab-DWbQuNm6.js",
+      "bytes": 16369,
+      "gzipBytes": 5184
+    },
+    {
+      "name": "CharacterRig--u9IvWJj.js",
+      "bytes": 3610,
+      "gzipBytes": 1024
+    },
+    {
+      "name": "CharacterScreen-0-Ls8Jo1.js",
+      "bytes": 17646,
+      "gzipBytes": 6297
+    },
+    {
+      "name": "CharacterScreen-Du8xBOpc.css",
+      "bytes": 5680,
+      "gzipBytes": 1478
+    },
+    {
+      "name": "EconomyController-CJavHl55.js",
+      "bytes": 10767,
+      "gzipBytes": 3757
+    },
+    {
+      "name": "EconomyScreen-Bi3o3OYN.js",
+      "bytes": 7363,
+      "gzipBytes": 2625
+    },
+    {
+      "name": "EconomyScreen-DIf9h-mR.css",
+      "bytes": 2206,
+      "gzipBytes": 800
+    },
+    {
+      "name": "FixtureDetails-D2NkezxP.js",
+      "bytes": 1356,
+      "gzipBytes": 545
+    },
+    {
+      "name": "GameplayAudio-Dl5DuGiB.js",
+      "bytes": 3253,
+      "gzipBytes": 1346
+    },
+    {
+      "name": "GhostLab-C2WVZkae.css",
+      "bytes": 2122,
+      "gzipBytes": 725
+    },
+    {
+      "name": "GhostLab-D53dL3e9.js",
+      "bytes": 21580,
+      "gzipBytes": 7010
+    },
+    {
+      "name": "GhostScene-D_w6IzLn.js",
+      "bytes": 2981,
+      "gzipBytes": 1234
+    },
+    {
+      "name": "GltfFixture-Bx4AoGJ4.js",
+      "bytes": 135835,
+      "gzipBytes": 47042
+    },
+    {
+      "name": "HudScreen-BrdFTgZQ.js",
+      "bytes": 1911,
+      "gzipBytes": 750
+    },
+    {
+      "name": "InventoryPanel-CZjEcWvx.js",
+      "bytes": 30882,
+      "gzipBytes": 10587
+    },
+    {
+      "name": "InventoryPanel-jEljYDZ0.css",
+      "bytes": 3587,
+      "gzipBytes": 1012
+    },
+    {
+      "name": "Line-BIyMTtJu.js",
+      "bytes": 19899,
+      "gzipBytes": 6119
+    },
+    {
+      "name": "LiteGame-D_0ZL1EK.js",
+      "bytes": 39769,
+      "gzipBytes": 12308
+    },
+    {
+      "name": "LiteGame-DkbUNA6a.css",
+      "bytes": 16821,
+      "gzipBytes": 4416
+    },
+    {
+      "name": "LiteScene-DRsENdHs.js",
+      "bytes": 5860,
+      "gzipBytes": 2121
+    },
+    {
+      "name": "MapDebugViewer-AWSaTwlU.css",
+      "bytes": 3738,
+      "gzipBytes": 1142
+    },
+    {
+      "name": "MapDebugViewer-mu2xxTvJ.js",
+      "bytes": 20040,
+      "gzipBytes": 7266
+    },
+    {
+      "name": "MapPreview-W-VQ_r9p.js",
+      "bytes": 2510,
+      "gzipBytes": 1247
+    },
+    {
+      "name": "MissionOperations-D9Q3sEFI.js",
+      "bytes": 60006,
+      "gzipBytes": 18247
+    },
+    {
+      "name": "MissionOperations-dFjtc8BT.css",
+      "bytes": 2627,
+      "gzipBytes": 872
+    },
+    {
+      "name": "MultiplayerLobby-Bc1hTdQg.css",
+      "bytes": 2432,
+      "gzipBytes": 870
+    },
+    {
+      "name": "MultiplayerLobby-BlgVnsDm.js",
+      "bytes": 50103,
+      "gzipBytes": 16412
+    },
+    {
+      "name": "OrbitControls-DGdNt8WT.js",
+      "bytes": 15541,
+      "gzipBytes": 4773
+    },
+    {
+      "name": "PerspectiveCamera-DSH4yg_h.js",
+      "bytes": 1504,
+      "gzipBytes": 810
+    },
+    {
+      "name": "PlayerAnimations-BBZcp5pK.js",
+      "bytes": 4339,
+      "gzipBytes": 1901
+    },
+    {
+      "name": "PlayerAvatar-BsX5iCRV.js",
+      "bytes": 1703,
+      "gzipBytes": 808
+    },
+    {
+      "name": "PrototypeGame-D-D1rUm8.js",
+      "bytes": 15391,
+      "gzipBytes": 4779
+    },
+    {
+      "name": "PrototypeGame-DlZtp2E2.css",
+      "bytes": 1538,
+      "gzipBytes": 608
+    },
+    {
+      "name": "SelectiveBloom-CIuTqFAr.js",
+      "bytes": 20824,
+      "gzipBytes": 5279
+    },
+    {
+      "name": "SessionSettings-BmHaZqTL.js",
+      "bytes": 849,
+      "gzipBytes": 488
+    },
+    {
+      "name": "SignalEffects-1CKKdbHi.js",
+      "bytes": 3333,
+      "gzipBytes": 1419
+    },
+    {
+      "name": "SpiritModel-BSA-Yfdp.js",
+      "bytes": 10854,
+      "gzipBytes": 4551
+    },
+    {
+      "name": "StaticInstances-Cid56a4v.js",
+      "bytes": 606,
+      "gzipBytes": 398
+    },
+    {
+      "name": "StoryOperations-BtjYqH0x.js",
+      "bytes": 7372,
+      "gzipBytes": 2508
+    },
+    {
+      "name": "StoryOperations-CHEOv2A0.css",
+      "bytes": 604,
+      "gzipBytes": 322
+    },
+    {
+      "name": "Tutorial-bZDjomUH.js",
+      "bytes": 10779,
+      "gzipBytes": 4292
+    },
+    {
+      "name": "VisualWorkshop-Boi0fbZf.css",
+      "bytes": 1806,
+      "gzipBytes": 733
+    },
+    {
+      "name": "VisualWorkshop-FLwLp5RN.js",
+      "bytes": 13662,
+      "gzipBytes": 4363
+    },
+    {
+      "name": "basis_transcoder-o4Hde_L7.js",
+      "bytes": 57529,
+      "gzipBytes": 15169
+    },
+    {
+      "name": "bindSessionRuntime-D4QvLSFN.js",
+      "bytes": 6166,
+      "gzipBytes": 2434
+    },
+    {
+      "name": "capture-bench-CfOVsPVD.js",
+      "bytes": 769,
+      "gzipBytes": 375
+    },
+    {
+      "name": "evidence-C5YEvtYd.js",
+      "bytes": 10295,
+      "gzipBytes": 3727
+    },
+    {
+      "name": "extends-CPatYYQO.js",
+      "bytes": 937278,
+      "gzipBytes": 252037
+    },
+    {
+      "name": "frame-observations-BwvLQtQu.js",
+      "bytes": 883,
+      "gzipBytes": 511
+    },
+    {
+      "name": "index-DJzV3CBa.js",
+      "bytes": 731753,
+      "gzipBytes": 214994
+    },
+    {
+      "name": "index-DOHbg83S.css",
+      "bytes": 40549,
+      "gzipBytes": 8784
+    },
+    {
+      "name": "index-hL_eAWyT.js",
+      "bytes": 175633,
+      "gzipBytes": 55566
+    },
+    {
+      "name": "loop-D7NJRWc9.js",
+      "bytes": 1394,
+      "gzipBytes": 602
+    },
+    {
+      "name": "navigation-Bb1Dz_ck.js",
+      "bytes": 3374,
+      "gzipBytes": 1499
+    },
+    {
+      "name": "physics-rapier-OnF19VgH.js",
+      "bytes": 4334395,
+      "gzipBytes": 1644491
+    },
+    {
+      "name": "player-CZZz3Ieh.js",
+      "bytes": 4186,
+      "gzipBytes": 1316
+    },
+    {
+      "name": "prototype-Bf0rbG2u.css",
+      "bytes": 8315,
+      "gzipBytes": 2157
+    },
+    {
+      "name": "prototype-eNvn8Qvn.js",
+      "bytes": 32215,
+      "gzipBytes": 10910
+    },
+    {
+      "name": "safety-Dw52-caG.js",
+      "bytes": 3946,
+      "gzipBytes": 1920
+    },
+    {
+      "name": "seed-POxHj91D.js",
+      "bytes": 1015,
+      "gzipBytes": 607
+    },
+    {
+      "name": "system-CWrw145v.js",
+      "bytes": 17678,
+      "gzipBytes": 5632
+    },
+    {
+      "name": "useInputPreferences-BlYMKJZh.js",
+      "bytes": 33435,
+      "gzipBytes": 10287
+    },
+    {
+      "name": "useSceneAudio-apkhZzZu.js",
+      "bytes": 295,
+      "gzipBytes": 238
+    }
+  ]
+}

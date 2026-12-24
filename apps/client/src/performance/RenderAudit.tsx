@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
-import { CompressedTexture, Mesh, Texture, type WebGLRenderer } from 'three';
+import type { WebGLRenderer } from 'three';
 import { audit } from './frame-observations';
+import { sourceTextureBytes } from './source-textures.js';
 
 interface TimerExtension {
   TIME_ELAPSED_EXT: number;
@@ -51,31 +52,7 @@ export function RenderAudit() {
       audit.gauge('dpr', gl.getPixelRatio());
       if (performance.now() >= current.nextResources) {
         current.nextResources = performance.now() + 1000;
-        const textures = new Set<Texture>();
-        scene.traverse((object) => {
-          if (!(object instanceof Mesh)) return;
-          for (const material of Array.isArray(object.material)
-            ? object.material
-            : [object.material])
-            for (const value of Object.values(material))
-              if (value instanceof Texture) textures.add(value);
-        });
-        let bytes = 0;
-        for (const texture of textures) {
-          // Source texture estimate, excludes framebuffer/shadow/composer allocations and driver padding.
-          if (texture.isRenderTargetTexture) continue;
-          if (texture instanceof CompressedTexture) {
-            for (const mip of texture.mipmaps) bytes += mip.data.byteLength;
-          } else {
-            const image = texture.image as { width?: number; height?: number } | undefined;
-            bytes +=
-              (image?.width ?? 0) *
-              (image?.height ?? 0) *
-              4 *
-              (texture.generateMipmaps ? 4 / 3 : 1);
-          }
-        }
-        audit.gauge('sourceTextureBytesEstimate', bytes);
+        audit.gauge('sourceTextureBytesEstimate', sourceTextureBytes(scene));
       }
     });
     return () => {
@@ -86,6 +63,8 @@ export function RenderAudit() {
       current.active = false;
       current.pending = false;
       restoreCounters();
+      for (const name of ['geometries', 'textures', 'programs', 'sourceTextureBytesEstimate'])
+        audit.gauge(name, 0);
     };
   }, [context, ext, gl, scene, state]);
   useFrame((_, delta) => {

@@ -1,0 +1,8 @@
+
+> da-hanh@0.0.0 perf:audit /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/performance-audit.mjs --channel=chromium --scenes=lite --qualities=low --url=http://127.0.0.1:4183 --phase=sprint1-web-quota --startup-runs=1 --scenario=quota --seconds=2
+
+lite low cold 1/1: 3223 ms
+lite low warm 1/1: 1805 ms
+lite/low: Success
+docs/performance/sprint1-web-quota.json 191880

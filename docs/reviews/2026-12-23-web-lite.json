@@ -1,0 +1,72 @@
+{
+  "recordedAt": "2026-12-23T13:16:22.003Z",
+  "sourceCommit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "initialWorkingTree": "clean",
+  "environment": {
+    "node": "v22.22.3",
+    "pnpm": "10.33.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "build": {
+    "command": "pnpm build",
+    "exitCode": 0,
+    "warnings": [
+      "Chunks larger than 500 kB after minification",
+      "Rollup removed dependency Zod PURE annotations"
+    ],
+    "logDuringSession": "/tmp/da-hanh-reassessment-build.log"
+  },
+  "bundle": {
+    "distBytes": 9380018,
+    "jsChunkCount": 57,
+    "totalJsBytes": 6965231,
+    "sumJsGzipBytes": 2429930,
+    "largestJs": [
+      {
+        "file": "physics-rapier-OnF19VgH.js",
+        "bytes": 4334395,
+        "gzipBytes": 1644491
+      },
+      {
+        "file": "extends-hcA75rHQ.js",
+        "bytes": 937134,
+        "gzipBytes": 251985
+      },
+      {
+        "file": "index-DXiOk_jc.js",
+        "bytes": 731753,
+        "gzipBytes": 215001
+      },
+      {
+        "file": "index-D-579Aor.js",
+        "bytes": 175633,
+        "gzipBytes": 55566
+      },
+      {
+        "file": "GltfFixture-Cycpj9ZE.js",
+        "bytes": 135835,
+        "gzipBytes": 47041
+      }
+    ],
+    "method": "Production files on disk; gzipSync defaults, each JS file compressed independently. These are not browser network transfer or runtime measurements."
+  },
+  "tests": {
+    "command": "pnpm exec vitest run apps/client/src/runtime/LiteRun.test.ts apps/client/src/runtime/LiteSession.test.ts packages/content/src/lite.test.ts",
+    "exitCode": 0,
+    "filesPassed": 3,
+    "testsPassed": 30,
+    "testsSkipped": 0,
+    "logDuringSession": "/tmp/da-hanh-reassessment-lite-tests.log"
+  },
+  "notMeasured": [
+    "Initial or playable network transfer",
+    "Cold/warm startup latency",
+    "FPS or frame times",
+    "Whole-run memory or GPU usage",
+    "Physical mobile/tablet/controller compatibility",
+    "Player enjoyment or balance",
+    "Reference game runtime"
+  ],
+  "notRerun": ["Full workspace lint", "Full workspace test suite", "Browser E2E suite"]
+}

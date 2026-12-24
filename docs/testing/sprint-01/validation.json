@@ -1,0 +1,225 @@
+{
+  "recordedAt": "2026-12-24T12:27:59.546899+00:00",
+  "sourceCommit": "2d2f3e6ddf0a44bc4be64d0c3cc51aafe454be36",
+  "status": "Engineering web complete; new-player validation pending. Not full Sprint 1 acceptance.",
+  "scope": "Desktop web first per user clarification; physical mobile deferred, no Android app.",
+  "checks": [
+    {
+      "command": "pnpm check (baseline sandbox)",
+      "exitCode": 1,
+      "note": "EPERM localhost; not a source pass",
+      "log": "logs/baseline-check-sandbox.txt"
+    },
+    {
+      "command": "pnpm check (baseline with localhost)",
+      "exitCode": 0,
+      "vitestPassed": 628,
+      "vitestSkipped": 11,
+      "log": "logs/baseline-check.txt"
+    },
+    {
+      "command": "Lite E2E baseline --repeat-each=2 --workers=1",
+      "exitCode": 0,
+      "passed": 26,
+      "log": "logs/baseline-e2e.txt"
+    },
+    {
+      "command": "pnpm check (final after favicon/provenance)",
+      "exitCode": 0,
+      "vitestPassed": 630,
+      "vitestSkipped": 11,
+      "note": "Includes format, lint/boundaries, assets/content gates, typecheck, Node tests, build; PostgreSQL skipped without fixture",
+      "log": "logs/check-verified.txt"
+    },
+    {
+      "command": "Lite + baseline + visual-quality + architecture E2E --repeat-each=2 --workers=1",
+      "exitCode": 0,
+      "passed": 50,
+      "note": "Before favicon-only HTML/provenance patch; runtime JS unchanged by that patch",
+      "log": "logs/e2e.txt"
+    },
+    {
+      "command": "Entry/history E2E after favicon --repeat-each=2 --workers=1",
+      "exitCode": 0,
+      "passed": 2,
+      "log": "logs/favicon-e2e.txt"
+    },
+    {
+      "command": "pnpm format:check and git diff --check after final evidence/doc updates",
+      "exitCode": 0,
+      "log": "logs/format-final.txt"
+    }
+  ],
+  "performance": {
+    "startupVerified": {
+      "artifact": "../../performance/sprint1-web-startup-verified.json",
+      "exitCode": 0,
+      "cold": {
+        "playableMs": {
+          "samples": 5,
+          "mean": 3188.9588333999995,
+          "p50": 3163.535500000002,
+          "p75": 3173.7077919999992,
+          "p95": 3290.1565,
+          "max": 3290.1565
+        },
+        "transferBytes": {
+          "samples": 5,
+          "mean": 2593031,
+          "p50": 2591231,
+          "p75": 2597231,
+          "p95": 2598731,
+          "max": 2598731
+        },
+        "settledTransferBytes": {
+          "samples": 5,
+          "mean": 3296378,
+          "p50": 3296378,
+          "p75": 3296378,
+          "p95": 3296378,
+          "max": 3296378
+        }
+      },
+      "warm": {
+        "playableMs": {
+          "samples": 5,
+          "mean": 1808.5856832000004,
+          "p50": 1805.2171660000004,
+          "p75": 1805.8680000000022,
+          "p95": 1824.2031670000006,
+          "max": 1824.2031670000006
+        },
+        "transferBytes": {
+          "samples": 5,
+          "mean": 596,
+          "p50": 596,
+          "p75": 596,
+          "p95": 596,
+          "max": 596
+        },
+        "settledTransferBytes": {
+          "samples": 5,
+          "mean": 596,
+          "p50": 596,
+          "p75": 596,
+          "p95": 596,
+          "max": 596
+        }
+      },
+      "errors": []
+    },
+    "wholeClock": {
+      "artifact": "../../performance/sprint1-web-deadline.json",
+      "exitCode": 0,
+      "outcome": "Timeout",
+      "simulationElapsed": "4:00",
+      "rafIntervalSeconds": 239.772387291,
+      "frames": {
+        "samples": 14376,
+        "mean": 16.677594602114635,
+        "p50": 16.69999999999709,
+        "p75": 16.700000000004366,
+        "p95": 16.70000000001164,
+        "max": 183.20000000000073
+      },
+      "note": "Entrance idle. Older root warmupSeconds=3 is legacy metadata, not a Lite warm-up."
+    },
+    "quota": {
+      "artifact": "../../performance/sprint1-web-quota.json",
+      "exitCode": 0,
+      "terminal": {
+        "phase": null,
+        "state": null,
+        "position": null,
+        "yaw": 0,
+        "pitch": 0,
+        "threat": null,
+        "remaining": null,
+        "value": null,
+        "outcome": "Success",
+        "resultValue": "80 / 70",
+        "elapsed": "0:34"
+      },
+      "elapsedWallSeconds": 32.895649459,
+      "fps": 60.00243294203516,
+      "frames": {
+        "samples": 1973,
+        "mean": 16.665990876837302,
+        "p50": 16.69999999999891,
+        "p75": 16.700000000000728,
+        "p95": 16.700000000004366,
+        "max": 16.80000000000291
+      }
+    },
+    "replayAudio": {
+      "artifact": "../../performance/sprint1-web-replay-audio-soak.json",
+      "exitCode": 0,
+      "warmupRounds": 1,
+      "measuredRounds": 10,
+      "liveAudioVerifiedEachRound": true,
+      "firstMeasuredHeapBytes": 18213384,
+      "lastMeasuredHeapBytes": 19729980,
+      "listeners": [190],
+      "nodes": [193],
+      "note": "No leaked canvas/session counters observed; rising heap is not a proof of no memory leak."
+    },
+    "legacySoak": {
+      "artifact": "../../performance/sprint1-legacy-prototype-soak.json",
+      "exitCode": 0,
+      "warmupRounds": 1,
+      "measuredRounds": 3
+    },
+    "retainedFailure": {
+      "artifact": "../../performance/sprint1-web-startup-final.json",
+      "exitCode": 1,
+      "reason": "Missing favicon HTTP 404; corrected HTML and reran under a new phase"
+    },
+    "renderProfile": "Lite forces Low/adaptive on; global preference metadata may say adaptive off. Actual sampled DPR was 1."
+  },
+  "unchangedRuntimeInputs": {
+    "pnpm-lock.yaml": {
+      "baseline": "adb3ccee35e36576f81873acbe7914a9a1036ad8786540745117520697a13a5b",
+      "current": "adb3ccee35e36576f81873acbe7914a9a1036ad8786540745117520697a13a5b",
+      "unchanged": true
+    },
+    "packages/content/src/lite.default.json": {
+      "baseline": "4bc14ac4cfa12544969465623859e4ca6d0bb824d70dfd575ff81ba93be68146",
+      "current": "4bc14ac4cfa12544969465623859e4ca6d0bb824d70dfd575ff81ba93be68146",
+      "unchanged": true
+    },
+    "docs/design/config/lite.default.json": {
+      "baseline": "e2c8882f5b574d0cdb72d523bd028f363f5558f60fec2e19541d35bfbc5cd164",
+      "current": "e2c8882f5b574d0cdb72d523bd028f363f5558f60fec2e19541d35bfbc5cd164",
+      "unchanged": true
+    }
+  },
+  "reusedSvgUnchangedFromHead": true,
+  "sourceHashes": {
+    "apps/client/index.html": "281dd4df9d1b41c4f9e3f927a4ef070c42227cf67923c81c2d819757be6c4d23",
+    "apps/client/src/performance/RenderAudit.tsx": "ec5eb9e3446b449fb49f855355a726b16d3a117355b42e3371ba5229196bffa6",
+    "apps/client/src/performance/source-textures.ts": "bfbb94896c1ab68d1d1ee4fdae7df38b87acbe0e53b089e45b7948719cf23524",
+    "apps/client/src/runtime/LiteSession.ts": "d1de46586019cac1cc3a229a9a39a3a27a0a2f345a48909f3d6021714e4e0440",
+    "tools/performance-audit.mjs": "cc350bae4d0478b824b425949b2059ceaaeafeb3b41f7d2e3188386332bd45ec",
+    "tools/performance-lite.mjs": "2ff54f2391efdb3c4eebe1539584c0d7bedcb36a4a44c67ada20ed0e1754597c",
+    "tools/performance-lite-driver.mjs": "463ff929668f7323261254187ab64c06945ed82dff904f31b67712e261cfc2b4",
+    "tools/performance-support.mjs": "178ad7686e2c7dc4ca5b573415578778fa8d3b2a05ce3a4d61fcee06ab475790",
+    "tools/performance-server.mjs": "cc8428db0d84639ab383184075dd650245cb7a67badc526c5cec8b46ae5dda17",
+    "tools/performance-soak.mjs": "340e4122b9343571d2ae8ba0b30a8db156dba965bda2b52eed523471805cb19b",
+    "tests/e2e/lite-game.spec.ts": "d8986620091a680a4b213f7e2f2e3976d1eeab5887a5479bc2c149795a6a084c",
+    "tests/e2e/lite-baseline.spec.ts": "aca41407d795fde3a2019a6e030fbcc8ef9612bbc80b8c9b57a68335d1b32800",
+    "assets/licenses.json": "e6694067a34876f04fe09cf09c910b8cf26777573bb152e3d914722c23d01a09",
+    "apps/client/public/assets/manifest.json": "e6694067a34876f04fe09cf09c910b8cf26777573bb152e3d914722c23d01a09",
+    "package.json": "9024a2be2b47e2a49857ed8bf63eb6efd4bf60d2bf332148f1edc61f23a93e81"
+  },
+  "humanPlaytest": {
+    "participants": 0,
+    "status": "Pending; prepared guide and blank CSV template only"
+  },
+  "notCertified": [
+    "Public hosting/CDN",
+    "Physical mobile/tablet/controller",
+    "Other desktop browsers",
+    "Player enjoyment or balance",
+    "No leaks in WASM/native/GPU memory"
+  ]
+}

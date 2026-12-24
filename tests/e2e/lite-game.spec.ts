@@ -101,6 +101,10 @@ async function go(page: Page, x: number, z: number) {
 test('opens directly into the expedition and can visit the station and return through browser history', async ({
   page,
 }) => {
+  const failedRequests: string[] = [];
+  page.on('response', (response) => {
+    if (response.status() >= 400) failedRequests.push(`${response.status()} ${response.url()}`);
+  });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Bắt đầu lượt', exact: true })).toBeEnabled();
@@ -113,6 +117,7 @@ test('opens directly into the expedition and can visit the station and return th
   await page.goBack();
   await expect(page).toHaveURL(/#station$/);
   await expect(page.getByRole('button', { name: 'Vào ca trực', exact: true })).toBeVisible();
+  expect(failedRequests).toEqual([]);
 });
 test('explores through a real doorway, recovers a quota in the north archive and extracts Success', async ({
   page,

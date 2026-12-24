@@ -1,0 +1,8 @@
+
+> da-hanh@0.0.0 perf:soak /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/performance-soak.mjs --channel=chromium --scene=prototype --url=http://127.0.0.1:4183 --phase=sprint1-legacy-prototype --rounds=3
+
+round 0: heap 16271752; listeners 280
+round 1: heap 16719352; listeners 280
+round 2: heap 17044248; listeners 280
+round 3: heap 17302972; listeners 280
