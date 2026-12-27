@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fixedStepHz": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 60
+    },
+    "hudHz": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 600
+    },
+    "slots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "health": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "reach": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "radius": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 40
+    },
+    "walkSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "sprintSpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "heavySpeedFactor": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "lanternLightFactor": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "staminaDrain": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "staminaRegen": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "damageGrace": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "hideSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 20
+    },
+    "extractionSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "grid": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 48
+    },
+    "map": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "spawn": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "exit": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "safe": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "x": {
+              "type": "number",
+              "minimum": 0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0
+            },
+            "w": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "h": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "x",
+            "y",
+            "w",
+            "h"
+          ],
+          "additionalProperties": false
+        },
+        "walls": {
+          "minItems": 4,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              },
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hiding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "spawn",
+        "exit",
+        "safe",
+        "walls",
+        "hiding"
+      ],
+      "additionalProperties": false
+    },
+    "relics": {
+      "minItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "bell",
+              "ticket",
+              "cup"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "behavior": {
+            "type": "string",
+            "enum": [
+              "noise",
+              "glow",
+              "heavy"
+            ]
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "kind",
+          "value",
+          "behavior",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ghosts": {
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "bell",
+              "lantern"
+            ]
+          },
+          "patrol": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "speed": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "chaseSpeed": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "hearing": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "wake": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "warning": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "memory": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "patrol",
+          "speed",
+          "chaseSpeed",
+          "sight",
+          "hearing",
+          "wake",
+          "warning",
+          "memory"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "fixedStepHz",
+    "hudHz",
+    "seconds",
+    "slots",
+    "health",
+    "reach",
+    "radius",
+    "walkSpeed",
+    "sprintSpeed",
+    "heavySpeedFactor",
+    "lanternLightFactor",
+    "staminaDrain",
+    "staminaRegen",
+    "damageGrace",
+    "hideSeconds",
+    "extractionSeconds",
+    "grid",
+    "map",
+    "relics",
+    "ghosts"
+  ],
+  "additionalProperties": false
+}

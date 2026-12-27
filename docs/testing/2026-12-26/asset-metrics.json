@@ -1,0 +1,65 @@
+{
+  "scope": "glTF asset metadata; shared POSITION accessors counted once. Not runtime draw calls, GPU memory or device performance.",
+  "items": [
+    {
+      "file": "apps/client/public/assets/models/nightshift/mai-khue.glb",
+      "bytes": 817456,
+      "verticesUniquePositionAccessors": 12997,
+      "triangles": 20570,
+      "primitives": 18,
+      "materials": 15,
+      "bones": 11,
+      "clips": 12
+    },
+    {
+      "file": "apps/client/public/assets/models/nightshift/mai-khue-low.glb",
+      "bytes": 370788,
+      "verticesUniquePositionAccessors": 5355,
+      "triangles": 7266,
+      "primitives": 18,
+      "materials": 15,
+      "bones": 11,
+      "clips": 12
+    },
+    {
+      "file": "apps/client/public/assets/models/nightshift/ma-chuong.glb",
+      "bytes": 107680,
+      "verticesUniquePositionAccessors": 3125,
+      "triangles": 4248,
+      "primitives": 8,
+      "materials": 8,
+      "bones": 0,
+      "clips": 0
+    },
+    {
+      "file": "apps/client/public/assets/models/nightshift/ma-chuong-low.glb",
+      "bytes": 58520,
+      "verticesUniquePositionAccessors": 1693,
+      "triangles": 1784,
+      "primitives": 8,
+      "materials": 8,
+      "bones": 0,
+      "clips": 0
+    },
+    {
+      "file": "apps/client/public/assets/models/nightshift/ticket-cabinet.glb",
+      "bytes": 264084,
+      "verticesUniquePositionAccessors": 9672,
+      "triangles": 4836,
+      "primitives": 5,
+      "materials": 5,
+      "bones": 0,
+      "clips": 0
+    },
+    {
+      "file": "apps/client/public/assets/models/nightshift/ticket-cabinet-low.glb",
+      "bytes": 98184,
+      "verticesUniquePositionAccessors": 3528,
+      "triangles": 1764,
+      "primitives": 5,
+      "materials": 5,
+      "bones": 0,
+      "clips": 0
+    }
+  ]
+}

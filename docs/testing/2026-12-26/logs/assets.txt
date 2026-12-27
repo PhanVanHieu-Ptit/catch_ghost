@@ -1,0 +1,74 @@
+
+> da-hanh@0.0.0 assets:visual:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> node tools/build-visual-assets.mjs --check && node tools/build-nightshift-assets.mjs --check && node tools/check-visual-assets.mjs && node --test tools/visual-assets.test.mjs && node --test tools/spirit-sprite.test.mjs && node --test tools/nightshift-assets.test.mjs
+
+Visual GLB/glTF, LOD and local Basis decoders verified.
+THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.
+Verified mai-khue.glb: 817456 bytes
+THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.
+Verified mai-khue-low.glb: 370788 bytes
+Verified ma-chuong.glb: 107680 bytes
+Verified ma-chuong-low.glb: 58520 bytes
+Verified ticket-cabinet.glb: 264084 bytes
+Verified ticket-cabinet-low.glb: 98184 bytes
+Visual provenance, license files and usage status verified.
+TAP version 13
+# Subtest: shipped GLB parses with baked vertex colors and bounded geometry
+ok 1 - shipped GLB parses with baked vertex colors and bounded geometry
+  ---
+  duration_ms: 5.456292
+  type: 'test'
+  ...
+# Subtest: external-buffer glTF LOD has fewer vertices and every buffer range is valid
+ok 2 - external-buffer glTF LOD has fewer vertices and every buffer range is valid
+  ---
+  duration_ms: 1.427584
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.496375
+TAP version 13
+# Subtest: the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+ok 1 - the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+  ---
+  duration_ms: 6.36325
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.117708
+TAP version 13
+# Subtest: shipped investigator GLB binds a normalized skin and actually moves vertices during animation
+ok 1 - shipped investigator GLB binds a normalized skin and actually moves vertices during animation
+  ---
+  duration_ms: 22.641708
+  type: 'test'
+  ...
+# Subtest: both LODs parse, retain animation and reduce vertex counts without changing fixture bounds
+ok 2 - both LODs parse, retain animation and reduce vertex counts without changing fixture bounds
+  ---
+  duration_ms: 30.800792
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.617792

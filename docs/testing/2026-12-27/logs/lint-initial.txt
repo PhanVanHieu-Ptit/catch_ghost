@@ -1,0 +1,54 @@
+
+> da-hanh@0.0.0 lint /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> eslint . --max-warnings 0 && node tools/check-boundaries.mjs
+
+
+/Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client/src/rendering/MiniScene.tsx
+  160:13  error    Error: Cannot modify local variables after render completes
+
+This argument is a function which may reassign or mutate `camera` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+/Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client/src/rendering/MiniScene.tsx:160:13
+  158 |     set({ camera });
+  159 |   }, [camera, set]);
+> 160 |   useEffect(() => {
+      |             ^^^^^^^
+> 161 |     const aspect = size.width / Math.max(1, size.height),
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 162 |       follow = aspect < 1.1;
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 170 |     camera.updateProjectionMatrix();
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 171 |   }, [camera, size]);
+      | ^^^^ This function may (indirectly) reassign or modify `camera` after render
+  172 |   useEffect(() => {
+  173 |     const failed = (event: Event) => {
+  174 |       event.preventDefault();
+
+/Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client/src/rendering/MiniScene.tsx:166:5
+  164 |       w = h * aspect;
+  165 |     view.current = { w, h, follow };
+> 166 |     camera.left = -w / 2;
+      |     ^^^^^^ This modifies `camera`
+  167 |     camera.right = w / 2;
+  168 |     camera.top = h / 2;
+  169 |     camera.bottom = -h / 2;  react-hooks/immutability
+  166:5   error    Error: This value cannot be modified
+
+Modifying a value previously passed as an argument to a hook is not allowed. Consider moving the modification before calling the hook.
+
+/Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client/src/rendering/MiniScene.tsx:166:5
+  164 |       w = h * aspect;
+  165 |     view.current = { w, h, follow };
+> 166 |     camera.left = -w / 2;
+      |     ^^^^^^ `camera` cannot be modified
+  167 |     camera.right = w / 2;
+  168 |     camera.top = h / 2;
+  169 |     camera.bottom = -h / 2;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/immutability
+  180:6   warning  React Hook useEffect has a missing dependency: 'props'. Either include it or remove the dependency array. However, 'props' will change when *any* prop changes, so the preferred fix is to destructure the 'props' object outside of the useEffect call and refer to those specific props inside useEffect                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+  317:6   warning  React Hook useEffect has a missing dependency: 'props'. Either include it or remove the dependency array. However, 'props' will change when *any* prop changes, so the preferred fix is to destructure the 'props' object outside of the useEffect call and refer to those specific props inside useEffect                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+
+✖ 4 problems (2 errors, 2 warnings)
+
+ ELIFECYCLE  Command failed with exit code 1.

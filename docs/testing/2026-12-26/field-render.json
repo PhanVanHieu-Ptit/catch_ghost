@@ -1,0 +1,55 @@
+{
+  "scope": "headless Chromium smoke, not a device performance acceptance",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+  "viewport": [1280, 720],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "metrics": {
+    "series": {
+      "frameMs": {
+        "samples": 36,
+        "mean": 38.39722222224292,
+        "p50": 37.80000000074506,
+        "p95": 40.80000000074506,
+        "max": 46.19999999925494
+      },
+      "physicsStepMs": {
+        "samples": 41,
+        "mean": 0.06829268294500142,
+        "p50": 0,
+        "p95": 0.30000000074505806,
+        "max": 0.7000000029802322
+      },
+      "frameCpuMs": {
+        "samples": 36,
+        "mean": 0.7749999999586079,
+        "p50": 0.6999999992549419,
+        "p95": 1,
+        "max": 1.300000000745058
+      },
+      "drawCalls": {
+        "samples": 36,
+        "mean": 108,
+        "p50": 108,
+        "p95": 108,
+        "max": 108
+      },
+      "triangles": {
+        "samples": 36,
+        "mean": 12614,
+        "p50": 12614,
+        "p95": 12614,
+        "max": 12614
+      }
+    },
+    "gauges": {
+      "gpuTimer": "unavailable",
+      "gpuMs": null,
+      "geometries": 109,
+      "textures": 12,
+      "programs": 7,
+      "dpr": 1,
+      "sourceTextureBytesEstimate": 10485760
+    },
+    "fps": 26.04355060405165
+  }
+}

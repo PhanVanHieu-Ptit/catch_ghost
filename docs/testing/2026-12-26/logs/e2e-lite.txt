@@ -1,0 +1,31 @@
+[WebServer] (node:36656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36669) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36685) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:36695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/lite-game.spec.ts:117:1 › explores through a real doorway, recovers a quota in the north archive and extracts Success (1.3m)
+  ✓   2 [chromium] › tests/e2e/lite-game.spec.ts:156:1 › prepares a quiet expedition in English and carries the selected kit into the live HUD (6.9s)
+  ✓   3 [chromium] › tests/e2e/lite-game.spec.ts:193:1 › keeps the expedition lobby usable on a narrow viewport in both languages (2.9s)
+  ✓   4 [chromium] › tests/e2e/lite-game.spec.ts:215:1 › shows the field guide before launching and pauses the run while reading it (8.3s)
+  ✓   5 [chromium] › tests/e2e/lite-game.spec.ts:242:1 › uses saved interaction bindings in the guide and the live pickup tip (22.0s)
+  ✓   6 [chromium] › tests/e2e/lite-game.spec.ts:266:1 › prepares, walks to real loot, withdraws with it and starts a clean replay (31.7s)
+  ✓   7 [chromium] › tests/e2e/lite-game.spec.ts:294:1 › pauses, resumes, confirms abandonment and recovers from WebGL loss (7.3s)
+  ✓   8 [chromium] › tests/e2e/lite-game.spec.ts:326:1 › moves with arrows and requires a fresh key press after closing the menu (6.2s)
+  ✓   9 [chromium] › tests/e2e/lite-game.spec.ts:350:3 › Lite touch › releases the joystick on resize/menu and ignores the old finger after resuming (7.3s)
+  ✓  10 [chromium] › tests/e2e/lite-game.spec.ts:389:3 › Lite touch › uses independent joystick/look pointers and keeps VI/EN controls within the viewport (5.0s)
+  ✓  11 [chromium] › tests/e2e/lite-game.spec.ts:439:1 › can end a run while the 3D renderer chunk is still loading (630ms)
+  ✓  12 [chromium] › tests/e2e/lite-game.spec.ts:461:1 › keeps one world through resize, pauses on focus/tab loss, and restarts after returning to preparation (9.5s)
+  ✓  13 [chromium] › tests/lite/mvp.spec.ts:3:1 › player entry keeps legacy links in solo and makes no backend requests (5.3s)
+  ✓  14 [chromium] › tests/lite/mvp.spec.ts:36:1 › preparation settings persist on reload and match the real pause settings (6.4s)
+  ✓  15 [chromium] › tests/lite/mvp.spec.ts:86:1 › three consecutive runs reset results, movement, health, bag and muted audio (10.8s)
+  ✓  16 [chromium] › tests/lite/nightshift-art.spec.ts:3:1 › loads Mai Khue with working views, six expressions and poses without starting a run (3.2s)
+  ✓  17 [chromium] › tests/lite/nightshift-art.spec.ts:48:1 › a missing investigator GLB keeps a usable fallback and the real solo run (5.6s)
+  ✓  18 [chromium] › tests/lite/nightshift-art.spec.ts:105:1 › character controls fit a narrow viewport and support keyboard selection (2.1s)
+
+  18 passed (3.7m)

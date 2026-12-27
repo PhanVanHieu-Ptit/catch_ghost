@@ -1,0 +1,9 @@
+
+> da-hanh@0.0.0 content:mini2d:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && node tools/sync-mini2d-config.mjs --check
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+2D mini-game runtime, design config and schema match.
