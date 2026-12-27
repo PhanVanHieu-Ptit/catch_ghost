@@ -1,0 +1,42 @@
+
+> da-hanh@0.0.0 build:lite /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && pnpm --filter @da-hanh/client build:lite
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+
+> @da-hanh/client@0.0.0 build:lite /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/apps/client
+> tsc --noEmit && vite build --mode lite
+
+vite v7.3.7 building client environment for lite...
+transforming...
+../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 280 modules transformed.
+rendering chunks...
+computing gzip size...
+../../dist/lite/index.html                             0.45 kB │ gzip:     0.29 kB
+../../dist/lite/assets/LiteApp-CHfxudzB.css           12.61 kB │ gzip:     3.75 kB
+../../dist/lite/assets/index-DOHbg83S.css             40.55 kB │ gzip:     8.78 kB
+../../dist/lite/assets/LiteApp-CQUWm6pO.js           254.84 kB │ gzip:    63.23 kB
+../../dist/lite/assets/index-095jrh0G.js             412.36 kB │ gzip:   130.62 kB
+../../dist/lite/assets/MiniScene-D5a7vs71.js         936.15 kB │ gzip:   251.25 kB
+../../dist/lite/assets/physics-rapier-OnF19VgH.js  4,334.40 kB │ gzip: 1,644.49 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.36s

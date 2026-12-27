@@ -1,8 +1,10 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Ưu tiên runtime 27/12/2026:** Theo yêu cầu mới, entry mặc định chuyển sang [mini-game solo 2D](MINI_GAME_2D.md): một ga, Mai Khuê, hai linh thể, ba loại cổ vật, ca 180 giây và extraction thật. Tầm nhìn 3D/co-op bên dưới là định hướng dài hạn, không phải hiện trạng entry này.
+
 **Tên tiếng Việt:** Dạ Hành – Hồ sơ dị giới.
 **Trạng thái:** Brief sản phẩm đã được ghi nhận; có [GDD đề xuất v0.1](game-design-document.md)
-và [đặc tả chuyên sâu](design/README.md); chưa có implementation.
+và [đặc tả chuyên sâu](design/README.md). Hiện trạng runtime được ghi trong các contract theo ngày; không suy ra toàn bộ brief đã triển khai.
 
 ## Tầm nhìn
 

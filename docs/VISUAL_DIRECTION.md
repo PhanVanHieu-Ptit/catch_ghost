@@ -1,5 +1,24 @@
 # Visual direction & asset pipeline — 14/12/2026
 
+**Hướng hiện hành 27/12/2026:** Chủ dự án yêu cầu 2D. Entry mới dùng ga vẽ tay nhìn từ trên xuống, atlas Mai Khuê bốn hướng/hai bước, hai ma với ba trạng thái và ba cổ vật. Đây là asset runtime, không chỉ concept; [ảnh chơi thực](testing/2026-12-27/mini2d.md). Hướng 3D dưới đây được giữ làm lịch sử, không phải tiêu chí tiếp tục cho entry mặc định.
+
+**Triển khai 26/12/2026:** [Nightshift art slice](NIGHTSHIFT_ART_SLICE.md) thêm
+GLB Mai Khuê có skeleton/clip, Ma Chuông và tủ vé có Low thật. Lite thay ma
+bằng model mới khi tải thành công; sprite cũ chỉ là fallback cho Lite và vẫn
+giữ ở các consumer khác. Nhân vật chuẩn bị có front/side/back/face, pose,
+expression và ánh sáng hiện trường; actor/collider gameplay không đổi.
+Đây là art prototype cần review, chưa phải production character/24 loài.
+
+**Phác thảo 26/12/2026:** [Storyboard và brief mỹ thuật](plans/2026-12-26/visual-storyboard.md)
+đề xuất nâng chất lượng nhân vật có mặt/dáng/trang phục riêng, không gian và
+24 loài trong pack. [Concept 01](plans/2026-12-26/assets/da-hanh-concept-01.png)
+do image_gen tạo là hình tiền sản xuất, chưa phải model hoặc ảnh trong engine;
+chưa thay rig/sprite/preset đang chạy. [Kế hoạch](plans/2026-12-26/README.md)
+yêu cầu kiểm một nhân vật và một phòng dưới ánh sáng gameplay trước khi làm
+hàng loạt. Những mục runtime dưới đây vẫn mô tả tài sản hiện có.
+
+**Cập nhật 25/12/2026:** [Ready room và field presentation](LITE_GAMEPLAY.md#ready-room-và-field-presentation--25122026) thay nhân viên khối bằng rig mềm hơn, outfit theo kit, bề mặt canvas có seed, đạo cụ cổ vật và HUD. Preview có idle qua refs (giảm chuyển động dùng demand); gameplay giữ cap Low, có hai practical point lights và một torch spotlight. Đây là art prototype, chưa đạt nghiệm thu thẩm mỹ hoặc trải nghiệm co-op như game tham chiếu.
+
 **Cập nhật 22/12/2026:** `/#lite` có lớp trình bày thám hiểm trong lượt solo:
 surface dressing, biển chữ VI/EN sinh nội bộ, đèn/găng góc nhìn thứ nhất và
 màn chuẩn bị dùng cảnh 3D tĩnh. HUD hướng dẫn theo túi thật. Chi tiết/giới hạn:
@@ -20,13 +39,13 @@ các route và runtime hiện có.
 
 | Lớp          | Quy tắc và triển khai                                                                                                                                                                                                                                                           |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Characters   | Nhân viên bảo trì tỷ lệ người trưởng thành; vai áo sáu cạnh, túi sửa chữa lệch bên, băng tên đồng, găng và giày lao động. Mắt/mày/miệng là geometry, đọc được khi bỏ bloom. Không thay capsule gameplay.                                                                        |
+| Characters   | Nhân viên bảo trì với áo đi mưa, bảng tên, túi đeo lệch, găng/giày và mặt geometry. Từ 25/12 rig dùng capsule/sphere mềm hơn, giữ tên joint/animation hiện có; outfit carrier/quiet của cùng nhân viên theo kit thật. Không thay capsule gameplay.                              |
 | Ghosts       | Cập nhật theo phép mới 23/12/2026: sprite 2D camera-facing, atlas alpha 2 × 2 với hai khung lơ lửng/hai khung truy đuổi. Vị trí/AI vẫn ở world 3D; tường che bằng depth test. Sculpt trước được giữ làm fallback/ngụy trang. Chưa có góc lưng/hông hoặc art riêng cho mọi loài. |
 | Environments | Sơn xanh mực, chân tường tối, viền đồng, cửa gió, ống, quạt chậm và practical lamps. Chi tiết chỉ trang trí, không thêm collider hoặc thay clearance của map. Map preview vẫn là công cụ blockout/debug.                                                                        |
 | Artifacts    | Giữ primitive/kích thước định nghĩa hiện có, thêm vòng khóa, thẻ giấy và đinh tán trên đồ hộp; mặt nhám không dùng noise texture. Không biến ảo ảnh thành vật nhặt.                                                                                                             |
 | Equipment    | Polymer xanh tối, màn đọc ngọc ổn định, núm sáu cạnh và vạch đồng. Các đèn mesh không tự tạo point light.                                                                                                                                                                       |
 | Lighting     | Fog xanh đêm, hemisphere bounce, một key ấm có shadow và tối đa ba practical point lights trong rig. Đọc hình qua giá trị sáng tối, không phụ thuộc bloom.                                                                                                                      |
-| Materials    | Flat shading cho mặt vát; roughness khoảng 0.9–1, metalness thấp. Emissive có chọn lọc; tránh phủ neon toàn cảnh. Palette từ `src/config/visual.ts` và CSS tokens tương ứng.                                                                                                    |
+| Materials    | Flat shading cho prop mặt vát; nhân viên dùng bề mặt bo, kho Lite có canvas plaster/tile/wood sinh bằng seed cố định. Roughness chủ yếu 0.9–1, emissive có chọn lọc. Palette/outfit từ `src/config/visual.ts` và CSS tokens tương ứng.                                          |
 | UI           | Bảng nghiệp vụ nền mực, viền đồng, điểm nhấn ngọc/tím. VI/EN, focus, tương phản cao, cỡ chữ và responsive giữ nguyên; bổ sung preset và controls VFX có tác dụng thật.                                                                                                          |
 | VFX          | Capture: lục giác co hướng vào, hạt bay lên, vòng tiến trình. Anomaly: contour tam giác và hạt tỏa. Luôn có cue hình học ổn định; decoration không quyết định gameplay.                                                                                                         |
 

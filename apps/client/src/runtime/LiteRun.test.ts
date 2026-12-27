@@ -78,6 +78,30 @@ function setup(overrides: Partial<LiteConfig> = {}, kit: LiteKit = 'carrier') {
   };
 }
 describe('Lite authority and complete run', () => {
+  it('reveals detached item facts only for a reachable visible pickup, then clears them after custody changes', () => {
+    const s = setup();
+    const item = s.run.layout.loot[0]!;
+    s.tick(1 / 30, {
+      position: { ...item.position, y: 0.85, z: item.position.z + 1 },
+      target: item.id,
+    });
+    const facts = s.run.snapshot().prompt?.item;
+    expect(facts).toEqual({
+      definitionId: item.definitionId,
+      value: item.value,
+      weight: item.weight,
+      behavior: item.behavior,
+    });
+    Object.assign(facts!, { value: 999 });
+    expect(s.run.snapshot().prompt?.item?.value).toBe(item.value);
+    s.visible(false);
+    expect(s.run.snapshot().prompt).toBeNull();
+    s.visible(true);
+    s.tick(1 / 30, { position: { x: item.position.x + 5, y: 0.85, z: item.position.z } });
+    expect(s.run.snapshot().prompt).toBeNull();
+    s.collect(0);
+    expect(s.run.snapshot().prompt?.item).toBeUndefined();
+  });
   it('emits ordered detached notices and one terminal receipt; preserves snapshot compatibility', () => {
     const s = setup();
     const notices: LiteEvents['notice'][] = [];

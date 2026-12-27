@@ -78,6 +78,8 @@ export const palette = {
   stable: '#85c9b6',
   danger: '#ef957a',
 } as const;
+/** Presentation colors only. Slot, weight and noise rules live in the Lite content config. */
+export const fieldKitColors = { carrier: '#c99343', quiet: '#4c8582' } as const;
 /** Frame-rate independent, bounded response for doors, gaze and presentation poses. */
 export function approach(current: number, target: number, dt: number, response = 10): number {
   return current + (target - current) * (1 - Math.exp(-response * Math.max(0, Math.min(dt, 0.1))));

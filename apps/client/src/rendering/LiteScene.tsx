@@ -2,11 +2,15 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera } from '@react-three/drei';
 import type { Group, Mesh, SpotLight } from 'three';
+import type { LiteKit } from '@da-hanh/shared';
 import type { LiteSceneState } from '../contracts/LiteSession.js';
 import { CameraController } from './CameraController';
 import { ArtCanvas } from './visual/ArtCanvas';
 import { SpiritModel } from './visual/SpiritModel';
-import { StaticInstances } from './visual/StaticInstances';
+import { NightshiftBellSpirit } from './visual/NightshiftAssets';
+import { ArchiveLighting } from './ArchiveLighting';
+import { ArchiveShell } from './ArchiveSurfaces';
+import { ArchiveRelic } from './ArchiveRelic';
 import { VisualContext, useVisuals } from './visual/VisualContext';
 import { qualityPresets } from '../config/visual';
 import { ArchiveEnvironment, FieldTorch, type ArchiveLabels } from './ArchiveEnvironment';
@@ -19,6 +23,7 @@ interface Props extends LiteSceneState {
   fieldOfView: number;
   label: string;
   signs: ArchiveLabels;
+  kit: LiteKit;
 }
 function World(props: Props) {
   const { gl } = useThree();
@@ -27,7 +32,7 @@ function World(props: Props) {
     lamp = useRef<SpotLight>(null),
     aim = useRef<Group>(null),
     lampTarget = useRef<Group>(null);
-  const lootMeshes = useRef(new Map<string, Mesh>()),
+  const lootMeshes = useRef(new Map<string, Group>()),
     doorMeshes = useRef(new Map<string, Mesh>());
   const onReady = props.onReady,
     onFailure = props.onFailure;
@@ -41,19 +46,6 @@ function World(props: Props) {
     if (lamp.current && lampTarget.current) lamp.current.target = lampTarget.current;
     return () => gl.domElement.removeEventListener('webglcontextlost', failed);
   }, [gl, onReady, onFailure]);
-  const clusters = useMemo(() => {
-    const result = new Map<
-      string,
-      { position: [number, number, number]; scale: [number, number, number] }[]
-    >();
-    for (const definition of props.fixtures.geometry) {
-      if (definition.kind === 'door') continue;
-      const key = definition.color;
-      if (!result.has(key)) result.set(key, []);
-      result.get(key)!.push({ position: [...definition.position], scale: [...definition.size] });
-    }
-    return [...result];
-  }, [props.fixtures]);
   useFrame(({ camera }, delta) => {
     const alpha = props.onFrame(delta);
     if (!props.registry.entities.has('player')) return;
@@ -102,14 +94,13 @@ function World(props: Props) {
   return (
     <>
       <PerspectiveCamera makeDefault fov={props.fieldOfView} near={0.06} far={65} />
-      <color attach="background" args={['#101b24']} />
-      <fog attach="fog" args={['#101b24', 9, 34]} />
-      <hemisphereLight args={['#b8d5d0', '#27313a', 0.75]} />
-      <directionalLight position={[3, 10, 5]} intensity={1.05} color="#e9d0a7" />
+      <color attach="background" args={['#121f27']} />
+      <fog attach="fog" args={['#121f27', 7, 30]} />
+      <ArchiveLighting />
       <group ref={aim}>
         <spotLight
           ref={lamp}
-          position={[0.15, -0.12, 0]}
+          position={[0.3, -0.3, -0.91]}
           intensity={20}
           angle={0.55}
           penumbra={0.7}
@@ -118,15 +109,10 @@ function World(props: Props) {
         />
         <group ref={lampTarget} position={[0, 0, -10]} />
         <group visible={!props.run.hidden}>
-          <FieldTorch />
+          <FieldTorch color="#397e78" lit={props.run.flashlight && props.run.light > 0.5} />
         </group>
       </group>
-      {clusters.map(([color, transforms]) => (
-        <StaticInstances key={color} transforms={transforms}>
-          <boxGeometry />
-          <meshStandardMaterial color={color} roughness={1} flatShading />
-        </StaticInstances>
-      ))}
+      <ArchiveShell geometry={props.fixtures.geometry} />
       <ArchiveEnvironment geometry={props.fixtures.geometry} labels={props.signs} />
       {[...props.registry.entities.values()]
         .filter((e) => e.definition.kind === 'door')
@@ -155,44 +141,16 @@ function World(props: Props) {
           </mesh>
         ))}
       {props.run.layout.loot.map((item) => (
-        <mesh
+        <group
           key={item.id}
-          ref={(mesh) => {
-            if (mesh) lootMeshes.current.set(item.id, mesh);
+          ref={(group) => {
+            if (group) lootMeshes.current.set(item.id, group);
             else lootMeshes.current.delete(item.id);
           }}
           position={[item.position.x, item.position.y, item.position.z]}
         >
-          {item.behavior === 'rattle' ? (
-            <cylinderGeometry args={[0.15, 0.25, 0.6, 6]} />
-          ) : item.behavior === 'glow' ? (
-            <boxGeometry args={[0.4, 0.6, 0.1]} />
-          ) : (
-            <cylinderGeometry args={[0.24, 0.21, 0.45, 8]} />
-          )}
-          <meshStandardMaterial
-            color={item.color}
-            emissive={item.color}
-            emissiveIntensity={0.18}
-            flatShading
-          />
-          {item.behavior === 'rattle' ? (
-            <mesh position={[0, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[0.09, 0.023, 5, 8]} />
-              <meshStandardMaterial color="#7b6041" />
-            </mesh>
-          ) : item.behavior === 'glow' ? (
-            <mesh position={[0, 0.1, 0.056]}>
-              <boxGeometry args={[0.25, 0.025, 0.012]} />
-              <meshStandardMaterial color="#283f43" />
-            </mesh>
-          ) : (
-            <mesh position={[0.26, 0, 0]}>
-              <torusGeometry args={[0.12, 0.04, 4, 8]} />
-              <meshStandardMaterial color={item.color} />
-            </mesh>
-          )}
-        </mesh>
+          <ArchiveRelic behavior={item.behavior} color={item.color} />
+        </group>
       ))}
       {props.fixtures.hiding.map((h) => (
         <group key={h.id} position={[...h.position]}>
@@ -227,11 +185,17 @@ function World(props: Props) {
         </mesh>
       </group>
       <group ref={ghost}>
-        <SpiritModel
-          identity="ma-chuong"
+        <NightshiftBellSpirit
           state={currentGhost?.state ?? 'Dormant'}
-          color="#dab06a"
           paused={props.paused || !props.run.active}
+          fallback={
+            <SpiritModel
+              identity="ma-chuong"
+              state={currentGhost?.state ?? 'Dormant'}
+              color="#dab06a"
+              paused={props.paused || !props.run.active}
+            />
+          }
         />
       </group>
     </>

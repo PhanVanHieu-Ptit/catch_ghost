@@ -154,3 +154,27 @@ OpenAI image_gen; prompted, selected and integrated by Codex at the project owne
 Project-internal AI-generated asset; no separate open-source license assigned
 docs/ORIGINALITY.md#animated-2d-spirit--dh-art-sprite-001
 generated-art-in-use
+
+Station 13 ready room, rain-jacket operator, damp archive surfaces and field relics
+Codex, authored directly for the project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#ready-room-and-field-art--dh-art-field-001
+prototype-in-use
+
+Da Hanh Concept 01: four original investigators, night station, exploration and extraction
+OpenAI image_gen; prompted and selected by Codex at the project owner’s request
+Project-internal AI-generated concept; no separate open-source license assigned
+docs/ORIGINALITY.md#experience-concept--dh-des-experience-002
+proposal-concept-only
+
+Nightshift art slice: Mai Khue, Ma Chuong and ticket office GLB models with low LODs
+Codex, authored directly for the Dạ Hành project at the project owner’s request
+Project-internal original work; no separate open-source license assigned
+docs/ORIGINALITY.md#nightshift-art-slice--dh-art-nightshift-001
+prototype-in-use
+
+Dạ Hành 2D: ga đêm, Mai Khuê, Ma Chuông, Đèn Lạc và ba loại cổ vật
+OpenAI image_gen; prompted and selected by Codex at the project owner’s request
+Project-internal AI-generated art; no separate open-source license assigned
+docs/ORIGINALITY.md#mini-game-2d--dh-art-mini2d-001
+generated-art-in-use

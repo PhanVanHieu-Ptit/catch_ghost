@@ -221,6 +221,12 @@ export class LiteRun {
       return {
         target: item.id,
         action: 'pickup',
+        item: {
+          definitionId: item.definitionId,
+          value: item.value,
+          weight: item.weight,
+          behavior: item.behavior,
+        },
         disabled:
           this.bag.length >= this.config.kits[this.kit].slots
             ? 'bagFull'

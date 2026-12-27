@@ -1,0 +1,393 @@
+{
+  "version": "mini2d-1",
+  "fixedStepHz": 30,
+  "hudHz": 10,
+  "seconds": 180,
+  "slots": 3,
+  "health": 3,
+  "reach": 52,
+  "radius": 16,
+  "walkSpeed": 145,
+  "sprintSpeed": 210,
+  "heavySpeedFactor": 0.86,
+  "lanternLightFactor": 1.65,
+  "staminaDrain": 28,
+  "staminaRegen": 19,
+  "damageGrace": 2.5,
+  "hideSeconds": 8,
+  "extractionSeconds": 1.4,
+  "grid": 12,
+  "map": {
+    "width": 1600,
+    "height": 1000,
+    "spawn": {
+      "x": 250,
+      "y": 890
+    },
+    "exit": {
+      "x": 250,
+      "y": 890
+    },
+    "safe": {
+      "id": "safe",
+      "x": 45,
+      "y": 780,
+      "w": 600,
+      "h": 200
+    },
+    "walls": [
+      {
+        "id": "north",
+        "x": 0,
+        "y": 0,
+        "w": 1600,
+        "h": 78
+      },
+      {
+        "id": "south",
+        "x": 0,
+        "y": 986,
+        "w": 1600,
+        "h": 14
+      },
+      {
+        "id": "west",
+        "x": 0,
+        "y": 0,
+        "w": 65,
+        "h": 1000
+      },
+      {
+        "id": "east",
+        "x": 1535,
+        "y": 0,
+        "w": 65,
+        "h": 1000
+      },
+      {
+        "id": "upper-west",
+        "x": 65,
+        "y": 78,
+        "w": 610,
+        "h": 157
+      },
+      {
+        "id": "upper-east",
+        "x": 925,
+        "y": 78,
+        "w": 610,
+        "h": 157
+      },
+      {
+        "id": "divider-west",
+        "x": 65,
+        "y": 356,
+        "w": 610,
+        "h": 125
+      },
+      {
+        "id": "divider-east",
+        "x": 925,
+        "y": 356,
+        "w": 610,
+        "h": 125
+      },
+      {
+        "id": "roof-west",
+        "x": 65,
+        "y": 650,
+        "w": 610,
+        "h": 130
+      },
+      {
+        "id": "roof-east",
+        "x": 925,
+        "y": 650,
+        "w": 610,
+        "h": 130
+      },
+      {
+        "id": "spine-w1",
+        "x": 657,
+        "y": 78,
+        "w": 43,
+        "h": 192
+      },
+      {
+        "id": "spine-w2",
+        "x": 657,
+        "y": 350,
+        "w": 43,
+        "h": 175
+      },
+      {
+        "id": "spine-w3",
+        "x": 657,
+        "y": 650,
+        "w": 43,
+        "h": 245
+      },
+      {
+        "id": "spine-e1",
+        "x": 902,
+        "y": 78,
+        "w": 28,
+        "h": 192
+      },
+      {
+        "id": "spine-e2",
+        "x": 902,
+        "y": 350,
+        "w": 28,
+        "h": 175
+      },
+      {
+        "id": "spine-e3",
+        "x": 902,
+        "y": 650,
+        "w": 28,
+        "h": 245
+      },
+      {
+        "id": "pillar-w",
+        "x": 670,
+        "y": 895,
+        "w": 38,
+        "h": 38
+      },
+      {
+        "id": "pillar-e",
+        "x": 900,
+        "y": 895,
+        "w": 32,
+        "h": 38
+      },
+      {
+        "id": "shelves-nw",
+        "x": 83,
+        "y": 230,
+        "w": 145,
+        "h": 95
+      },
+      {
+        "id": "locker",
+        "x": 248,
+        "y": 230,
+        "w": 78,
+        "h": 95
+      },
+      {
+        "id": "desk-nw",
+        "x": 495,
+        "y": 230,
+        "w": 140,
+        "h": 65
+      },
+      {
+        "id": "plant-north",
+        "x": 718,
+        "y": 214,
+        "w": 42,
+        "h": 64
+      },
+      {
+        "id": "desk-ne",
+        "x": 965,
+        "y": 230,
+        "w": 108,
+        "h": 75
+      },
+      {
+        "id": "cabinet-ne",
+        "x": 1110,
+        "y": 230,
+        "w": 250,
+        "h": 42
+      },
+      {
+        "id": "desk-far-ne",
+        "x": 1400,
+        "y": 230,
+        "w": 105,
+        "h": 80
+      },
+      {
+        "id": "window-sw",
+        "x": 90,
+        "y": 477,
+        "w": 346,
+        "h": 80
+      },
+      {
+        "id": "bench-sw",
+        "x": 510,
+        "y": 480,
+        "w": 126,
+        "h": 105
+      },
+      {
+        "id": "desk-se",
+        "x": 1010,
+        "y": 477,
+        "w": 130,
+        "h": 110
+      },
+      {
+        "id": "shelf-se",
+        "x": 1380,
+        "y": 477,
+        "w": 142,
+        "h": 105
+      },
+      {
+        "id": "plant-south",
+        "x": 858,
+        "y": 625,
+        "w": 44,
+        "h": 58
+      },
+      {
+        "id": "bench-porch-west",
+        "x": 420,
+        "y": 790,
+        "w": 215,
+        "h": 100
+      },
+      {
+        "id": "bench-porch-east",
+        "x": 960,
+        "y": 790,
+        "w": 525,
+        "h": 100
+      }
+    ],
+    "hiding": [
+      {
+        "x": 352,
+        "y": 312,
+        "id": "locker-corner"
+      },
+      {
+        "x": 1320,
+        "y": 612,
+        "id": "quiet-corner"
+      }
+    ]
+  },
+  "relics": [
+    {
+      "kind": "cup",
+      "value": 20,
+      "behavior": "heavy",
+      "position": {
+        "x": 795,
+        "y": 575
+      }
+    },
+    {
+      "kind": "ticket",
+      "value": 35,
+      "behavior": "glow",
+      "position": {
+        "x": 418,
+        "y": 320
+      }
+    },
+    {
+      "kind": "bell",
+      "value": 50,
+      "behavior": "noise",
+      "position": {
+        "x": 378,
+        "y": 615
+      }
+    },
+    {
+      "kind": "ticket",
+      "value": 35,
+      "behavior": "glow",
+      "position": {
+        "x": 1230,
+        "y": 318
+      }
+    },
+    {
+      "kind": "bell",
+      "value": 50,
+      "behavior": "noise",
+      "position": {
+        "x": 1260,
+        "y": 613
+      }
+    },
+    {
+      "kind": "cup",
+      "value": 20,
+      "behavior": "heavy",
+      "position": {
+        "x": 790,
+        "y": 180
+      }
+    }
+  ],
+  "ghosts": [
+    {
+      "id": "bell-keeper",
+      "kind": "bell",
+      "patrol": [
+        {
+          "x": 1240,
+          "y": 610
+        },
+        {
+          "x": 965,
+          "y": 612
+        },
+        {
+          "x": 800,
+          "y": 610
+        },
+        {
+          "x": 800,
+          "y": 324
+        },
+        {
+          "x": 1240,
+          "y": 318
+        }
+      ],
+      "speed": 56,
+      "chaseSpeed": 118,
+      "sight": 160,
+      "hearing": 230,
+      "wake": 12,
+      "warning": 1.05,
+      "memory": 4
+    },
+    {
+      "id": "lost-lantern",
+      "kind": "lantern",
+      "patrol": [
+        {
+          "x": 418,
+          "y": 320
+        },
+        {
+          "x": 460,
+          "y": 324
+        },
+        {
+          "x": 352,
+          "y": 320
+        }
+      ],
+      "speed": 34,
+      "chaseSpeed": 102,
+      "sight": 110,
+      "hearing": 110,
+      "wake": 18,
+      "warning": 1.3,
+      "memory": 3
+    }
+  ]
+}

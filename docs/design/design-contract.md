@@ -1,5 +1,19 @@
 # Design contract — luật dùng chung
 
+## Mini-game 2D — 27/12/2026
+
+[Contract đầy đủ](../MINI_GAME_2D.md#luật-mini2d-1) là nguồn luật cho entry mặc định: 180 giây, ba HP/ô túi, ba loại cổ vật có hiệu ứng riêng, AI có telegraph/LOS/hearing, trốn hữu hạn, cửa rút 1,4 giây có hủy/xác nhận rút sớm. Deadline/damage trước extraction, kết quả đóng một lần; không ghi economy/save cũ. Config và schema có gate drift, simulation độc lập renderer. Contract Lite 3D cũ chỉ áp dụng `/#lite3d`.
+
+## Nightshift art slice — 26/12/2026
+
+[Đặc tả presentation](../NIGHTSHIFT_ART_SLICE.md): Mai Khuê trong preparation,
+Ma Chuông/tủ vé trong Lite có GLB/Low và fallback. Camera/góc/pose/expression
+portrait không ghi world, kit, evidence, story, reward hoặc save. Field preview
+dùng ánh sáng nền/key và preset Low như Lite; portrait thêm một fill light.
+Overlay bám solid fixtures hiện có, không tạo lối đi/interaction mới.
+Không đổi gameplay rules hoặc tuning/schema; skeleton/mixer/GPU cleanup thuộc
+model owner. Chưa nghiệm thu art production, full campaign hoặc co-op cùng map.
+
 ## Cải tổ module — 19/12/2026
 
 Luật Lite và seed `lite-1` giữ nguyên. [Kiến trúc](../ARCHITECTURE.md) chuẩn hóa

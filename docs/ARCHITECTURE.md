@@ -1,5 +1,14 @@
 # Kiến trúc modular game
 
+**Runtime 27/12/2026:** Entry mặc định dùng [mini-game 2D](MINI_GAME_2D.md). MiniRun thuần trong game-core, config Zod tại content, MiniCollisionWorld adapter Rapier, MiniSession sở hữu clock/input/audio/world, MiniScene orthographic chia sẻ ba texture, UI snapshot Zustand. Không đổi dependency stack; 3D cũ giữ ở `/#lite3d` trong full build.
+
+Presentation 26/12/2026: [Nightshift art slice](NIGHTSHIFT_ART_SLICE.md) dùng
+ModelPipeline load GLB theo owner; InvestigatorPresentation sở hữu mixer và
+facial bindings; disposeModel giải phóng cả skeleton/bone texture có dedup.
+ArchiveLighting dùng chung ánh sáng nền/key cho Lite và field preview.
+TicketOfficeDetails chỉ dress geometry thật; không thêm world/collider hoặc
+quyền gameplay. UI chọn góc/pose/expression không tạo session hoặc progression.
+
 Cập nhật **19/12/2026**, dựa trên [audit hiện trạng](audit/current-state.md) và
 [ma trận tái sử dụng](audit/reuse-matrix.md). Đây là mô tả code đang có; các mục
 chưa tích hợp trong audit vẫn giữ phạm vi đó. Giữ React/TypeScript strict/Vite,
@@ -12,7 +21,7 @@ Refactor không ghép chúng thành một full-map multiplayer hoặc nghiệm t
 
 Entry 22/12/2026: `/` và `/#lite` mở chuẩn bị/lượt solo trực tiếp; `/#station`
 giữ bàn trực và công cụ cũ. `navigation/routes.ts` sở hữu hai entry, back/forward
-và deep link. Preview kho chỉ render tĩnh, không tạo session hoặc quyền gameplay.
+và deep link. Preview kho không tạo session hoặc quyền gameplay. Từ 25/12, chân dung nhân viên có idle bằng refs; reduced motion giữ tĩnh. ArchiveShell/Surfaces/Relic chỉ sở hữu presentation. LitePrompt.item cung cấp metadata detached sau cùng kiểm tra reach/LOS/custody để HUD không đọc state mutable của renderer.
 
 Sprint 2 — 24/12/2026: `pnpm build:lite` dùng Vite mode `lite`, xuất `dist/lite/`
 ở root repository. Bootstrap lazy-load `app/LiteApp.tsx` thay `app/App.tsx`;

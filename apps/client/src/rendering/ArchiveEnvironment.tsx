@@ -2,12 +2,16 @@ import { useEffect, useMemo } from 'react';
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import type { EntityDefinition } from '@da-hanh/game-core';
 import { StaticInstances, type InstanceTransform } from './visual/StaticInstances';
+import { ArchiveMaterial } from './ArchiveSurfaces';
+import { TicketOfficeDetails } from './TicketOfficeDetails';
 
 export interface ArchiveLabels {
   archive: string;
   west: string;
   east: string;
   exit: string;
+  tickets?: string;
+  shift?: string;
 }
 
 /** Local canvas lettering: no font download, gameplay state or persistent GPU cache. */
@@ -72,19 +76,12 @@ export function ArchiveEnvironment({
       if (!groups.has(color)) groups.set(color, []);
       groups.get(color)!.push({ position, scale });
     };
-    // Tile seams and small wear variations remain coplanar with the authored floor.
-    for (let x = -11; x <= 11; x += 2) {
-      for (let z = -15; z <= 7; z += 2) {
-        const alternate = ((x + z + 26) / 2) % 3 === 0;
-        box(alternate ? '#344749' : '#2c3d40', [x, 0.003, z], [1.97, 0.005, 1.97]);
-      }
-    }
     for (const e of geometry) {
       if (e.id.startsWith('wall.')) {
         const [x, , z] = e.position;
         const [w, , d] = e.size;
-        box('#23383b', [x, 0.38, z], [w + 0.014, 0.76, d + 0.014]);
-        box('#9b865d', [x, 0.79, z], [w + 0.025, 0.035, d + 0.025]);
+        box('#344c4a', [x, 0.38, z], [w + 0.014, 0.76, d + 0.014]);
+        box('#8b9277', [x, 0.79, z], [w + 0.025, 0.035, d + 0.025]);
         box('#2b3d3d', [x, 3.12, z], [w + 0.025, 0.18, d + 0.025]);
         // Fine plaster joints create scale without covering an aperture.
         const horizontal = w > d;
@@ -97,7 +94,7 @@ export function ArchiveEnvironment({
           );
         }
       }
-      if (e.id.includes('shelf')) {
+      if (e.id.includes('shelf') && !e.id.startsWith('cover.')) {
         const [x, , z] = e.position;
         // Drawer faces fit the solid shelf silhouette: no see-through shelves over solid colliders.
         for (const side of [-1, 1]) {
@@ -149,14 +146,31 @@ export function ArchiveEnvironment({
     }
     return [...groups];
   }, [geometry]);
+  const tiles = useMemo(() => {
+    const result: InstanceTransform[] = [];
+    for (let x = -11; x <= 11; x += 2)
+      for (let z = -15; z <= 7; z += 2)
+        result.push({ position: [x, 0.003, z], scale: [1.97, 0.005, 1.97] });
+    return result;
+  }, []);
   return (
     <>
+      <StaticInstances transforms={tiles} receiveShadow>
+        <boxGeometry />
+        <ArchiveMaterial kind="tile" />
+      </StaticInstances>
       {clusters.map(([color, transforms]) => (
         <StaticInstances key={color} transforms={transforms}>
           <boxGeometry />
           <meshStandardMaterial color={color} roughness={0.92} />
         </StaticInstances>
       ))}
+      <ArchiveFittings />
+      <TicketOfficeDetails geometry={geometry} />
+      {labels.shift && <ArchiveSign text={labels.shift} position={[0, 1.96, 0.19]} width={2.9} />}
+      {labels.tickets && (
+        <ArchiveSign text={labels.tickets} position={[-7, 2.34, -7]} width={3.3} />
+      )}
       <ArchiveSign text={labels.archive} position={[0, 2.42, 0.14]} width={5.6} />
       <ArchiveSign text={labels.west} position={[-5, 2.78, 0.16]} width={1.7} />
       <ArchiveSign text={labels.east} position={[5, 2.78, 0.16]} width={1.7} />
@@ -181,33 +195,119 @@ export function ArchiveEnvironment({
         color="#9fe3bd"
       />
       <pointLight position={[0, 2.9, 3]} color="#efc488" intensity={45} distance={15} decay={2} />
+      <pointLight position={[0, 2.8, -10]} color="#86b7bc" intensity={24} distance={14} decay={2} />
+    </>
+  );
+}
+
+/** Fixtures sit on wall/ceiling surfaces, outside the traversable player volume. */
+function ArchiveFittings() {
+  return (
+    <>
+      {[-5, 5].map((x) => (
+        <group key={x} position={[x, 0, 0]}>
+          {[-1, 1].map((side) => (
+            <mesh key={side} position={[side * 1.05, 1.5, 0]}>
+              <boxGeometry args={[0.15, 3, 0.38]} />
+              <meshStandardMaterial color="#495c59" metalness={0.2} roughness={0.8} />
+            </mesh>
+          ))}
+          <mesh position={[0, 3.08, 0.24]}>
+            <boxGeometry args={[2.3, 0.12, 0.5]} />
+            <meshStandardMaterial color="#3c4d49" />
+          </mesh>
+          <mesh position={[0, 2.98, 0.35]}>
+            <boxGeometry args={[1.5, 0.045, 0.16]} />
+            <meshBasicMaterial color="#f3d197" />
+          </mesh>
+        </group>
+      ))}
+      {[-11.78, 11.78].map((x) => (
+        <group key={x} position={[x, 0, 1.8]}>
+          <mesh position={[0, 2.84, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.045, 0.045, 6, 8]} />
+            <meshStandardMaterial color="#8a7260" roughness={0.8} />
+          </mesh>
+          <mesh position={[0, 2.05, 0]}>
+            <boxGeometry args={[0.08, 0.68, 1.15]} />
+            <meshStandardMaterial color="#273c40" />
+          </mesh>
+          {Array.from({ length: 7 }, (_, i) => (
+            <mesh key={i} position={[-Math.sign(x) * 0.05, 1.8 + i * 0.075, 0]}>
+              <boxGeometry args={[0.025, 0.02, 0.95]} />
+              <meshStandardMaterial color="#7b8e83" />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {[-11.3, 11.3].map((x) => (
+        <group key={x} position={[x, 0.08, -8]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.05, 0.05, 14, 8]} />
+            <meshStandardMaterial color="#6c6251" roughness={0.8} />
+          </mesh>
+        </group>
+      ))}
+      {[-9.2, -2.6, 2.6, 9.2].map((x) => (
+        <mesh key={x} position={[x, 2.55, 0.16]}>
+          <boxGeometry args={[0.1, 0.24, 0.1]} />
+          <meshBasicMaterial color="#bdcbbb" />
+        </mesh>
+      ))}
     </>
   );
 }
 
 /** Presentation only; the session continues to own the actual spotlight and battery. */
-export function FieldTorch() {
+export function FieldTorch({ lit = true, color = '#c99343' }: { lit?: boolean; color?: string }) {
   return (
-    <group position={[0.28, -0.27, -0.65]} rotation={[-Math.PI / 2, 0, -0.1]}>
-      <mesh position={[0, -0.08, 0]}>
-        <cylinderGeometry args={[0.048, 0.043, 0.22, 8]} />
-        <meshStandardMaterial color="#233c3c" roughness={0.72} />
+    <group position={[0.3, -0.3, -0.8]} scale={0.8}>
+      <group rotation={[-Math.PI / 2, 0.06, -0.1]}>
+        <mesh position={[0, -0.08, 0]}>
+          <cylinderGeometry args={[0.043, 0.043, 0.23, 16]} />
+          <meshStandardMaterial color="#263d41" metalness={0.2} roughness={0.7} />
+        </mesh>
+        {[-0.14, -0.1, -0.06, -0.02].map((y) => (
+          <mesh key={y} position={[0, y, 0]}>
+            <cylinderGeometry args={[0.045, 0.045, 0.014, 16]} />
+            <meshStandardMaterial color="#16292f" roughness={1} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.06, 0]}>
+          <cylinderGeometry args={[0.072, 0.047, 0.09, 20]} />
+          <meshStandardMaterial color="#837963" metalness={0.5} roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.11, 0]}>
+          <cylinderGeometry args={[0.075, 0.075, 0.018, 20]} />
+          <meshStandardMaterial color="#2c4248" roughness={0.65} />
+        </mesh>
+        <mesh position={[0, 0.121, 0]} userData={{ fieldLens: true }}>
+          <cylinderGeometry args={[0.06, 0.06, 0.004, 20]} />
+          <meshStandardMaterial
+            color={lit ? '#d9e4ce' : '#456372'}
+            emissive={lit ? '#d9d6a7' : '#000000'}
+            emissiveIntensity={lit ? 0.2 : 0}
+            roughness={0.35}
+          />
+        </mesh>
+      </group>
+      <mesh position={[0.01, -0.035, 0.07]} scale={[0.9, 1.1, 0.65]}>
+        <sphereGeometry args={[0.07, 14, 10]} />
+        <meshStandardMaterial color="#796548" roughness={1} />
       </mesh>
-      <mesh position={[0, 0.06, 0]}>
-        <cylinderGeometry args={[0.075, 0.05, 0.07, 8]} />
-        <meshStandardMaterial color="#b5a071" metalness={0.4} roughness={0.55} />
+      {[0.02, 0.06, 0.1].map((z) => (
+        <mesh key={z} position={[0.015, -0.005, z]} rotation={[0, 0, 1.4]}>
+          <capsuleGeometry args={[0.016, 0.055, 3, 8]} />
+          <meshStandardMaterial color="#8a7555" roughness={1} />
+        </mesh>
+      ))}
+      <mesh position={[0.08, -0.22, 0.27]} rotation={[-0.9, 0, -0.2]}>
+        <capsuleGeometry args={[0.075, 0.24, 4, 12]} />
+        <meshStandardMaterial color={color} roughness={0.95} />
       </mesh>
-      <mesh position={[0, 0.096, 0]} userData={{ fieldLens: true }}>
-        <cylinderGeometry args={[0.061, 0.061, 0.006, 12]} />
-        <meshStandardMaterial color="#d5d8be" roughness={0.25} />
-      </mesh>
-      <mesh position={[0, -0.16, 0.04]} rotation={[0, 0, -0.18]}>
-        <boxGeometry args={[0.1, 0.14, 0.08]} />
-        <meshStandardMaterial color="#35423c" roughness={1} />
-      </mesh>
-      <mesh position={[0, -0.25, 0.055]}>
-        <boxGeometry args={[0.12, 0.12, 0.1]} />
-        <meshStandardMaterial color="#2b4a50" roughness={1} />
+      <mesh position={[0.03, -0.09, 0.13]} rotation={[-0.9, 0, -0.2]}>
+        <cylinderGeometry args={[0.074, 0.074, 0.035, 12]} />
+        <meshStandardMaterial color="#d6c49a" roughness={1} />
       </mesh>
     </group>
   );

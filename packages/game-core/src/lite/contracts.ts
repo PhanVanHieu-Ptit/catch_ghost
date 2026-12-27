@@ -33,6 +33,13 @@ export interface LitePrompt {
   readonly target: string;
   readonly action: 'pickup' | 'door' | 'hide' | 'leaveHide' | 'extract';
   readonly disabled: 'bagFull' | 'overweight' | 'seen' | null;
+  /** Detached presentation data, revealed only for the reachable, visible pickup target. */
+  readonly item?: {
+    readonly definitionId: string;
+    readonly value: number;
+    readonly weight: number;
+    readonly behavior: 'rattle' | 'glow' | 'quiet';
+  };
 }
 export interface LiteSnapshot {
   readonly phase: LitePhase;

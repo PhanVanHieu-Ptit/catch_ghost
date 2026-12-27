@@ -1,5 +1,15 @@
 # Dạ Hành — Web Lite
 
+**Entry mới 27/12/2026:** `/` và `/#lite` hiện mở [mini-game 2D](MINI_GAME_2D.md). Các luật 3D ở tài liệu này áp dụng cho bản cũ `/#lite3d` trong full build. Build standalone Lite dùng 2D; không tải model GLB nhân vật. Xem contract 2D để biết đúng stamina, damage, AI, loot, extraction và giới hạn.
+
+**Presentation 26/12/2026:** [Nightshift art slice](NIGHTSHIFT_ART_SLICE.md)
+thêm GLB Mai Khuê ở preparation, Ma Chuông 3D/tủ vé Low trong lượt solo và
+bảng giao ca bám geometry cũ. Hồ sơ nhân vật xem góc/pose/expression và ánh
+sáng hiện trường, không ghi gameplay/progression. Rig/sprite cũ là fallback;
+kit, collider, AI, extraction, balance và save không đổi. Đây chưa phải map
+Ga tàu số 0/campaign/co-op; [báo cáo](testing/2026-12-26/nightshift-slice.md)
+phân biệt nghiệm thu kỹ thuật với review mỹ thuật còn lại.
+
 Ngày 17/12/2026. Runtime solo `/#lite` trong repository Dạ Hành. Tuning là
 baseline để playtest, chưa được cân bằng thực nghiệm hoặc trở thành canon.
 Không nghiệm thu co-op/capture/base/campaign của GDD cũ từ bản Lite này.
@@ -293,3 +303,46 @@ Nguồn ảnh/prompt và quyền sử dụng ghi ở `DH-ART-SPRITE-001` trong
 [Originality](ORIGINALITY.md), manifest `dh-spirit-sprite-001`. Không đổi tuning
 hoặc schema gameplay. Acceptance VIS-09 kiểm tra atlas alpha thật, UV, animation,
 pause/captured và gameplay regression.
+
+## Ready room và field presentation — 25/12/2026
+
+Theo phản hồi cần gần hơn về **toàn bộ cảm giác chơi**, sảnh chuyển sang ba
+vùng: brief ngắn, chân dung nhân viên 3D, chuẩn bị trang bị. Cùng một nhân
+viên đổi áo/túi theo kit carrier/quiet; số ô, kg và phần trăm tiếng động lấy
+trực tiếp từ config. Đó là trang phục của kit, không phải hai nhân vật hoặc
+nghề mới. Tay áo trong lượt dùng cùng bảng màu. Hướng dẫn ba bước mở qua
+**Cách chơi** hoặc **Đọc hướng dẫn** trước khi bắt đầu, và tiếp tục nằm trong
+pause khi đang chơi. Đóng hướng dẫn trả focus về nút mở.
+
+Preview không tạo session, input hoặc audio. Chạy một canvas với AA và budget
+Low; thở/xoay rất nhẹ bằng refs. Giảm chuyển động chuyển sang `frameloop=demand`
+và giữ pose tĩnh. Canvas/mesh/material được giải phóng khi bắt đầu lượt hoặc
+rời sảnh; kit/locale đổi không tạo runtime mới. Đây thay thế preview tĩnh của
+bản 22/12, không chứng minh FPS hoặc mức sử dụng pin trên thiết bị thật.
+
+`ArchiveShell` render đúng bounds geometry của world. `ArchiveSurfaces` sinh
+canvas 256 px với seed cố định cho sơn ẩm/gạch/gỗ; texture là JSX con của
+material, R3F sở hữu cleanup. `ArchiveEnvironment` có fitting trên tường/trần,
+hai practical point lights, cộng một spotlight của đèn pin trong lượt; không
+shadow/bloom động. `ArchiveRelic` thay primitive bằng chuông, vé và ca men nội
+bộ; glyph trong HUD tương ứng với đồ trong túi thật. Atlas ma 2D theo phép
+23/12 tiếp tục dùng nguyên tài sản hiện có.
+
+**Read contract bổ sung:** `LitePrompt.item` là bản sao metadata
+`definitionId/value/weight/behavior`, chỉ có khi target pickup đã qua cùng
+kiểm tra reach/LOS/custody hiện có. HUD hiển thị tên VI/EN, điểm và kg; mất
+target hoặc nhặt xong thì thẻ biến mất. Không đọc loot xuyên tường, không cấp
+quyền nhặt từ UI, không đưa tham chiếu item mutable vào snapshot. Tương tác
+vẫn revalidate tới lúc commit. Không đổi quota, clock, AI, seed, tải trọng,
+hitbox, nguy hiểm, economy hoặc schema tuning.
+
+Acceptance: LITE-11 được cập nhật cho hướng dẫn mở bằng nút; LITE-13 kiểm
+kit preview → thông số thật khi vào lượt, metadata có reach/LOS/custody,
+remap, focus, VI/EN và viewport hẹp. Provenance `DH-ART-FIELD-001`, manifest
+`dh-ready-room-001`. Báo cáo kiểm tra: [Field presentation](testing/2026-12-25/field-presentation.md).
+
+**Khoảng cách còn lại so với mong muốn đầy đủ:** Lite vẫn là solo một map,
+một linh thể và ba cổ vật. Co-op buồng theo node của bản full chưa cùng world
+Rapier với Lite; chưa party thám hiểm cùng bản đồ, roster nhân vật art final,
+content/nhịp chơi đa dạng hoặc playtest độ vui. Thay đổi trình bày này không
+nghiệm thu các hạng mục đó. Tuning tiếp tục chờ playtest theo contract.

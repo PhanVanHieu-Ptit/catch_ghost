@@ -21,6 +21,14 @@ import { useInputPreferences } from './useInputPreferences';
 import type { InputAction } from '../input/InputManager';
 import { liteGuidance } from './liteGuidance';
 import './lite.css';
+import {
+  investigatorExpressions,
+  investigatorPoses,
+  investigatorViews,
+  type InvestigatorExpression,
+  type InvestigatorView,
+} from '../rendering/visual/InvestigatorPresentation';
+import type { ModelStatus } from '../rendering/visual/NightshiftAssets';
 
 const LiteScene = lazy(() => import('../rendering/LiteScene'));
 const ArchivePreview = lazy(() => import('../rendering/ArchivePreview'));
@@ -64,6 +72,52 @@ function useCopy(config = liteConfig) {
       .replaceAll('{crouch}', keyLabel('crouch'));
 }
 
+function RelicGlyph({ type }: { type: 'rattle' | 'glow' | 'quiet' }) {
+  return (
+    <svg
+      className={`lite-relic-glyph relic-${type}`}
+      width="36"
+      height="36"
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+    >
+      {type === 'rattle' ? (
+        <>
+          <path
+            d="M18 8h4l1 5c6 3 3 12 8 15H9c5-3 2-12 8-15l1-5Z"
+            fill="#b6965c"
+            stroke="#f0d399"
+            strokeWidth="1.5"
+          />
+          <path d="M8 29h24M18 32h4" stroke="#f0d399" strokeWidth="2" strokeLinecap="round" />
+        </>
+      ) : type === 'glow' ? (
+        <>
+          <path
+            d="m12 5 20 4-5 28-20-4 1-8c4 0 5-4 1-6l3-14Z"
+            fill="#8cc2af"
+            stroke="#d1e1bc"
+            strokeWidth="1.5"
+          />
+          <path d="m15 12 12 2m-13 4 10 2m-12 5 10 2" stroke="#3b706a" strokeWidth="2" />
+        </>
+      ) : (
+        <>
+          <path d="M27 14h4c9 0 8 13-1 13h-3" stroke="#aabfc6" strokeWidth="3" />
+          <path
+            d="M9 12h19v18c0 6-19 6-19 0V12Z"
+            fill="#b7c5c1"
+            stroke="#e0e5cf"
+            strokeWidth="1.5"
+          />
+          <ellipse cx="18.5" cy="12" rx="9.5" ry="3.5" fill="#314657" stroke="#d0d8c8" />
+          <path d="M10 27h17" stroke="#6b869e" strokeWidth="3" />
+        </>
+      )}
+    </svg>
+  );
+}
 function FieldGuide({ t }: { t(key: LiteCopyKey): string }) {
   return (
     <section className="lite-how-to" aria-label={t('howToPlay')}>
@@ -271,12 +325,15 @@ function LiveRun({
               onFailure={onFailure}
               paused={paused}
               fieldOfView={fov}
+              kit={session.kit}
               label={t('view')}
               signs={{
                 archive: t('archiveSign'),
                 west: t('westSign'),
                 east: t('eastSign'),
                 exit: t('exitSign'),
+                tickets: t('ticketSign'),
+                shift: t('shiftSign'),
               }}
             />
           </Suspense>
@@ -287,13 +344,16 @@ function LiveRun({
           <span className="dh-eyebrow">{t('stationLabel')}</span>
           <strong>{t('location')}</strong>
         </div>
-        <div className="lite-clock">
+        <div className="lite-clock" role="timer" aria-label={t('time')} aria-live="off">
           <span>{t('time')}</span>
           <strong data-testid="lite-timer">{clock(snapshot.remaining)}</strong>
         </div>
         <div className="dh-actions">
           <button type="button" onClick={() => setPaused(true)}>
-            {t('howToPlay')}
+            <span className="lite-button-label">{t('howToPlay')}</span>
+            <span className="lite-button-icon">
+              <Icon name="help" />
+            </span>
           </button>
           <button
             type="button"
@@ -379,6 +439,19 @@ function LiveRun({
         +
       </div>
       <div className="lite-context">
+        {prompt?.item && (
+          <div className="lite-item-prompt" data-testid="lite-target-item">
+            <RelicGlyph type={prompt.item.behavior} />
+            <div>
+              <strong>{liteArtifactName(locale, prompt.item.definitionId)}</strong>
+              <span>
+                {t('itemFacts')
+                  .replace('{value}', String(prompt.item.value))
+                  .replace('{weight}', String(prompt.item.weight))}
+              </span>
+            </div>
+          </div>
+        )}
         <p>
           {interactLabel} {prompt && <kbd>{bindings.interact[0]?.replace('Key', '')}</kbd>}
         </p>
@@ -459,7 +532,15 @@ function LiveRun({
             <li key={index} className={item ? 'is-occupied' : ''}>
               <span>{String(index + 1).padStart(2, '0')}</span>
               {item ? (
-                <strong>{liteArtifactName(locale, item.definitionId)}</strong>
+                <>
+                  <RelicGlyph
+                    type={
+                      session.config.artifacts.find((a) => a.definitionId === item.definitionId)
+                        ?.behavior ?? 'quiet'
+                    }
+                  />
+                  <strong>{liteArtifactName(locale, item.definitionId)}</strong>
+                </>
               ) : (
                 <small>—</small>
               )}
@@ -576,10 +657,16 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
     setLocale = useUiStore((s) => s.setLocale);
   const [seed, setSeed] = useState('ca-13'),
     [kit, setKit] = useState<LiteKit>('carrier');
+  const [portraitView, setPortraitView] = useState<InvestigatorView>('front');
+  const [portraitPose, setPortraitPose] = useState<(typeof investigatorPoses)[number]>('Idle');
+  const [portraitExpression, setPortraitExpression] = useState<InvestigatorExpression>('neutral');
+  const [portraitStatus, setPortraitStatus] = useState<ModelStatus>('loading');
+  const [fieldLighting, setFieldLighting] = useState(false);
   const [attempt, setAttempt] = useState(0),
     [playing, setPlaying] = useState(false),
     [failed, setFailed] = useState(false),
-    [settings, setSettings] = useState(false);
+    [settings, setSettings] = useState(false),
+    [guide, setGuide] = useState(false);
   const [loaded, setLoaded] = useState<{ session: LiteSessionController; attempt: number } | null>(
     null,
   );
@@ -614,28 +701,131 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
   if (!playing)
     return (
       <main className="lite-lobby" aria-labelledby="lite-title">
-        <div className="lite-lobby-scene" aria-hidden="true">
-          <CanvasBoundary onFailure={() => undefined}>
-            <Suspense fallback={null}>
-              <ArchivePreview
-                labels={{
-                  archive: t('archiveSign'),
-                  west: t('westSign'),
-                  east: t('eastSign'),
-                  exit: t('exitSign'),
-                }}
-              />
-            </Suspense>
-          </CanvasBoundary>
-        </div>
+        <section
+          className="lite-character-stage"
+          aria-label={t('loadoutPreview')}
+          data-kit={kit}
+          data-testid="lite-character-model"
+          data-model-status={portraitStatus}
+          data-view={portraitView}
+          data-pose={portraitPose}
+          data-expression={portraitExpression}
+        >
+          <div className="lite-lobby-scene" aria-hidden="true">
+            <CanvasBoundary onFailure={() => undefined}>
+              <Suspense fallback={null}>
+                <ArchivePreview
+                  kit={kit}
+                  view={portraitView}
+                  pose={portraitPose}
+                  expression={portraitExpression}
+                  fieldLighting={fieldLighting}
+                  onStatus={setPortraitStatus}
+                  labels={{
+                    archive: t('archiveSign'),
+                    west: t('westSign'),
+                    east: t('eastSign'),
+                    exit: t('exitSign'),
+                    tickets: t('ticketSign'),
+                    shift: t('shiftSign'),
+                  }}
+                />
+              </Suspense>
+            </CanvasBoundary>
+          </div>
+          <div className="lite-operator-caption">
+            <span className="lite-ready">
+              <span />
+              {t('readyStatus')}
+            </span>
+            <h2>{t('operator')}</h2>
+            <p>{t('loadoutNote')}</p>
+            {portraitStatus !== 'ready' && (
+              <p role="status">
+                {t(portraitStatus === 'loading' ? 'portraitLoading' : 'portraitFallback')}
+              </p>
+            )}
+            <strong>
+              <Icon name={kit === 'carrier' ? 'bag' : 'eye'} />
+              {t(kit)}
+            </strong>
+            <details className="lite-portrait-controls">
+              <summary>{t('portraitDetails')}</summary>
+              <p>{t('characterBio')}</p>
+              <label>
+                <span>{t('portraitFieldLight')}</span>
+                <input
+                  type="checkbox"
+                  checked={fieldLighting}
+                  onChange={(event) => setFieldLighting(event.target.checked)}
+                />
+              </label>
+              <div className="lite-portrait-views" role="group" aria-label={t('portraitView')}>
+                {investigatorViews.map((view) => (
+                  <button
+                    type="button"
+                    key={view}
+                    aria-pressed={view === portraitView}
+                    onClick={() => setPortraitView(view)}
+                  >
+                    {t(`portraitView${view}`)}
+                  </button>
+                ))}
+              </div>
+              <label>
+                {t('portraitPose')}
+                <select
+                  aria-label={t('portraitPose')}
+                  value={portraitPose}
+                  onChange={(event) =>
+                    setPortraitPose(
+                      investigatorPoses.find((pose) => pose === event.target.value) ?? 'Idle',
+                    )
+                  }
+                >
+                  {investigatorPoses.map((pose) => (
+                    <option key={pose} value={pose}>
+                      {t(`portraitPose${pose}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t('portraitExpression')}
+                <select
+                  aria-label={t('portraitExpression')}
+                  value={portraitExpression}
+                  onChange={(event) =>
+                    setPortraitExpression(
+                      investigatorExpressions.find(
+                        (expression) => expression === event.target.value,
+                      ) ?? 'neutral',
+                    )
+                  }
+                >
+                  {investigatorExpressions.map((expression) => (
+                    <option key={expression} value={expression}>
+                      {t(`portraitExpression${expression}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </details>
+          </div>
+        </section>
         <header className="lite-lobby-top">
           <span className="lite-station-seal" aria-hidden="true">
             13
           </span>
           <span className="dh-eyebrow">{t('stationLabel')}</span>
+          <button className="lite-lobby-help" type="button" onClick={() => setGuide(true)}>
+            <Icon name="help" />
+            {t('howToPlay')}
+          </button>
           <label>
             <span className="sr-only">{t('language')}</span>
             <select
+              aria-label={t('language')}
               value={locale}
               onChange={(event) => setLocale(event.target.value === 'en' ? 'en' : 'vi')}
             >
@@ -655,7 +845,19 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
               <strong>{t('location')}</strong>
             </div>
           </div>
-          <FieldGuide t={t} />
+          <div className="lite-brief-card">
+            <p className="dh-eyebrow">{t('contractNumber')}</p>
+            <h2>{t('quickBrief')}</h2>
+            <p>{t('guideShort')}</p>
+            <div className="lite-relic-line" aria-hidden="true">
+              <RelicGlyph type="rattle" />
+              <RelicGlyph type="glow" />
+              <RelicGlyph type="quiet" />
+            </div>
+            <button type="button" onClick={() => setGuide(true)}>
+              {t('viewGuide')} <Icon name="arrow" size={16} />
+            </button>
+          </div>
         </section>
         <form
           className="lite-preparation"
@@ -666,7 +868,10 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
             setPlaying(true);
           }}
         >
-          <p className="dh-eyebrow">{t('missionType')}</p>
+          <p className="dh-eyebrow">
+            <Icon name="bag" size={16} />
+            {t('missionType')}
+          </p>
           <h2>{t('prepare')}</h2>
           <p className="lite-mission-hook">{t('objective')}</p>
           <div className="lite-mission-meta">
@@ -694,11 +899,19 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
                   checked={kit === id}
                   onChange={() => setKit(id)}
                 />
+                <span className="lite-kit-icon" aria-hidden="true">
+                  <Icon name={id === 'carrier' ? 'bag' : 'eye'} size={26} />
+                </span>
                 <strong>{t(id)}</strong>
                 <span>
                   {liteConfig.kits[id].slots} {t('slots')} · {liteConfig.kits[id].maxWeight} kg
                 </span>
-                <small>{t(id === 'carrier' ? 'carrierHint' : 'quietHint')}</small>
+                <small className="lite-kit-noise">
+                  {t('kitNoise').replace(
+                    '{noise}',
+                    String(Math.round(liteConfig.kits[id].noiseMultiplier * 100)),
+                  )}
+                </small>
               </label>
             ))}
           </fieldset>
@@ -732,14 +945,18 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
           >
             {t('start')} <span aria-hidden="true">↗</span>
           </GameButton>
-          <GameButton className="lite-back" type="button" onClick={() => setSettings(true)}>
-            {t('settings')}
-          </GameButton>
-          {onExit && (
-            <GameButton className="lite-back" type="button" onClick={onExit}>
-              {t('station')}
+          <div className="lite-secondary-actions">
+            <GameButton className="lite-back" type="button" onClick={() => setSettings(true)}>
+              <Icon name="settings" size={16} />
+              {t('settings')}
             </GameButton>
-          )}
+            {onExit && (
+              <GameButton className="lite-back" type="button" onClick={onExit}>
+                <Icon name="back" size={16} />
+                {t('station')}
+              </GameButton>
+            )}
+          </div>
           <small className="lite-prototype-note">{t('scope')}</small>
         </form>
         <footer className="lite-lobby-bottom">
@@ -749,6 +966,14 @@ export default function LiteGame({ onExit }: { onExit?: () => void }) {
           </div>
           <span>{t('prototype')}</span>
         </footer>
+        <GameModal
+          open={guide}
+          title={t('howToPlay')}
+          closeLabel={t('close')}
+          onClose={() => setGuide(false)}
+        >
+          <FieldGuide t={t} />
+        </GameModal>
         <GameModal
           open={settings}
           title={t('settings')}

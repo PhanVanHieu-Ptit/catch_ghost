@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 async function start(page: Page) {
-  await page.goto('/#lite');
+  await page.goto('/#lite3d');
   await expect(page.getByRole('heading', { name: 'Chuẩn bị ca trực' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Mã ca trực' }).fill('browser-lite-13');
   await page.getByRole('button', { name: 'Bắt đầu lượt', exact: true }).click();
@@ -103,13 +103,13 @@ test('opens directly into the expedition and can visit the station and return th
 }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Bắt đầu lượt', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Nhận ca', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Về bàn trực', exact: true }).click();
   await expect(page).toHaveURL(/#station$/);
   await expect(page.getByRole('button', { name: 'Vào ca trực', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Vào ca trực', exact: true }).click();
   await expect(page).toHaveURL(/#lite$/);
-  await expect(page.getByRole('heading', { name: 'Chuẩn bị ca trực', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Nhận ca', exact: true })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(/#station$/);
   await expect(page.getByRole('button', { name: 'Vào ca trực', exact: true })).toBeVisible();
@@ -158,10 +158,18 @@ test('prepares a quiet expedition in English and carries the selected kit into t
 }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/#lite');
+  await page.goto('/#lite3d');
   await expect(page.getByRole('heading', { name: 'DẠ HÀNH', exact: true })).toBeVisible();
   await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
+  const preview = page.getByRole('region', {
+    name: 'Mai Khue and selected field kit',
+    exact: true,
+  });
+  await expect(preview).toContainText('Larger bag');
   await page.getByRole('radio', { name: /Quiet soles/ }).check();
+  await expect(preview).toContainText('Quiet soles');
+  await expect(page.getByRole('radio', { name: /Quiet soles/ })).toBeChecked();
+  await expect(page.getByText('60% movement noise', { exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Shift code', exact: true }).fill('   ');
   await expect(page.getByRole('button', { name: 'Start run', exact: true })).toBeDisabled();
   await page.getByRole('textbox', { name: 'Shift code', exact: true }).fill('expedition-13');
@@ -186,7 +194,7 @@ test('keeps the expedition lobby usable on a narrow viewport in both languages',
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/#lite');
+  await page.goto('/#lite3d');
   for (const locale of ['vi', 'en']) {
     await page.locator('.lite-lobby-top select').selectOption(locale);
     const launch = page.getByRole('button', {
@@ -207,12 +215,15 @@ test('keeps the expedition lobby usable on a narrow viewport in both languages',
 test('shows the field guide before launching and pauses the run while reading it', async ({
   page,
 }, testInfo) => {
-  await page.goto('/');
+  await page.goto('/#lite3d');
   const guide = page.getByRole('region', { name: 'Cách chơi', exact: true });
+  await page.getByRole('button', { name: 'Cách chơi', exact: true }).click();
   await expect(guide).toBeVisible();
   await expect(guide).toContainText('bấm E một lần');
   await expect(guide).toContainText('70 điểm');
   await page.screenshot({ path: testInfo.outputPath('lite-how-to-play.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Đóng', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Cách chơi', exact: true })).toBeFocused();
   await start(page);
   await page.getByRole('button', { name: 'Cách chơi', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Ca trực đã tạm dừng', exact: true });
@@ -229,23 +240,28 @@ test('shows the field guide before launching and pauses the run while reading it
 });
 
 test('uses saved interaction bindings in the guide and the live pickup tip', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#lite3d');
   await page.getByRole('button', { name: 'Thiết lập', exact: true }).click();
   await page.getByText('Đổi phím', { exact: true }).click();
   const interact = page.getByRole('textbox', { name: 'Tương tác', exact: true });
   await interact.focus();
   await page.keyboard.press('f');
   await expect(interact).toHaveValue('KeyF');
-  await page.goto('/');
+  await page.goto('/#lite3d');
+  await page.getByRole('button', { name: 'Cách chơi', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Cách chơi', exact: true })).toContainText(
     'bấm F một lần',
   );
+  await page.getByRole('button', { name: 'Đóng', exact: true }).click();
   await start(page);
   await go(page, -3, 4);
   await face(page, -3, 3, 0.55);
   await expect(page.getByTestId('lite-guidance')).toContainText('Bấm F');
+  await expect(page.getByTestId('lite-target-item')).toContainText('Chuông Lệch');
+  await expect(page.getByTestId('lite-target-item')).toContainText('25 điểm · 1.2 kg');
   await page.keyboard.press('f');
   await expect(page.getByTestId('lite-value')).toHaveText('25 / 70');
+  await expect(page.getByTestId('lite-target-item')).toHaveCount(0);
 });
 test('prepares, walks to real loot, withdraws with it and starts a clean replay', async ({
   page,
@@ -411,6 +427,8 @@ test.describe('Lite touch', () => {
       const action = await page.getByRole('button', { name: 'Đèn ●', exact: true }).boundingBox();
       expect(action!.x).toBeGreaterThanOrEqual(0);
       expect(action!.x + action!.width).toBeLessThanOrEqual(viewport.width);
+      const timer = (await page.getByTestId('lite-timer').boundingBox())!;
+      expect(timer.height).toBeLessThanOrEqual(30); // Keep the countdown readable on one line.
     }
     await page.getByRole('button', { name: 'Tạm dừng / Thiết lập', exact: true }).tap();
     await page.getByRole('combobox', { name: 'Ngôn ngữ', exact: true }).selectOption('en');
@@ -428,7 +446,7 @@ test('can end a run while the 3D renderer chunk is still loading', async ({ page
     await route.continue().catch(() => {});
   });
   try {
-    await page.goto('/#lite');
+    await page.goto('/#lite3d');
     await page.getByRole('button', { name: 'Bắt đầu lượt', exact: true }).click();
     await expect(page.getByTestId('lite-run')).toHaveAttribute('data-phase', 'Preparing');
     await page.getByRole('button', { name: 'Kết thúc lượt này', exact: true }).click();

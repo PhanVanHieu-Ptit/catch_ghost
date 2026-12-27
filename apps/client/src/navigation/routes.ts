@@ -2,6 +2,7 @@ import type { Screen } from '../ui/store.js';
 
 export const sceneHashes = {
   lite: '#lite',
+  lite3d: '#lite3d',
   tutorial: '#tutorial',
   visuals: '#visuals',
   story: '#story',

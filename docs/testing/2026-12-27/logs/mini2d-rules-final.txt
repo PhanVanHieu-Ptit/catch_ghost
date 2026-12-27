@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  10:38:11
+   Duration  624ms (transform 356ms, setup 0ms, import 600ms, tests 141ms, environment 0ms)
+

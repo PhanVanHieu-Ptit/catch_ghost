@@ -37,7 +37,8 @@ import type HudScreen from '@/ui/HudScreen';
 import { liteTranslate } from '@/i18n/lite';
 import { useAppNavigation } from '../navigation/useAppNavigation.js';
 
-const LiteGame = lazy(() => import('./LiteGame'));
+const LiteGame = lazy(() => import('./MiniGame2D'));
+const LegacyLiteGame = lazy(() => import('./LiteGame'));
 const Tutorial = lazy(() => import('./Tutorial'));
 const VisualWorkshop = lazy(() => import('./VisualWorkshop'));
 const StoryOperations = lazy(() => import('./StoryOperations'));
@@ -177,16 +178,18 @@ export function App({ serverUrl, log }: { serverUrl: string; log: Logger }) {
     openScreen(next);
   };
 
-  if (route.scene === 'lite')
+  if (route.scene === 'lite' || route.scene === 'lite3d') {
+    const Expedition = route.scene === 'lite3d' ? LegacyLiteGame : LiteGame;
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>
-        <LiteGame
+        <Expedition
           onExit={() => {
             openScene('station', true);
           }}
         />
       </Suspense>
     );
+  }
   if (route.scene === 'tutorial')
     return (
       <Suspense fallback={<main role="status">{t('engineLoading')}</main>}>

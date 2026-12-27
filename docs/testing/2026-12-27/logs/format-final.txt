@@ -1,0 +1,6 @@
+
+> da-hanh@0.0.0 format:check /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
