@@ -1,5 +1,7 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**Ưu tiên 27/12/2026 — mini-game 2D:** [Contract hiện hành](MINI_GAME_2D.md) thay presentation và vòng chơi mặc định bằng ca solo 180 giây. Không xem đây là triển khai đủ bốn nhân vật/sáu chương hoặc nghiệm thu P1. Các hệ thống 3D bên dưới giữ phạm vi lịch sử và route riêng.
+
 **Runtime 14/12/2026 — Audio System:** [Contract](AUDIO_SYSTEM.md) bổ sung Web Audio
 buses, motif/ambience original, spatial/occlusion và cues theo sự kiện thật trong
 sandbox/labs/mission/chambers/base; volume lưu, autoplay opt-in, chỉ báo/phụ đề

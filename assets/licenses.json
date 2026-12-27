@@ -559,6 +559,111 @@
       "usageScope": "Shared spirit presentation in Lite, Ghost Lab, multiplayer chambers and the visual workshop. Uses one four-frame atlas; not four unique species.",
       "provenanceNotes": "User explicitly authorized flat moving 2D presentation. New fictional archive-keeper design; no existing game character, silhouette, screenshot or reference asset supplied to image generation. Full generation prompt retained in assets/source/archive-keeper-v1.prompt.txt. No third-party attribution item added; this record does not assert exclusive copyright or canon approval.",
       "sha256": "3f526bf0247c5d66513d1ac0765dcae7967fac95461e147ec72e3e7a46441ea7"
+    },
+    {
+      "id": "dh-ready-room-001",
+      "paths": [
+        "apps/client/src/rendering/visual/CharacterRig.tsx",
+        "apps/client/src/rendering/ArchivePreview.tsx",
+        "apps/client/src/rendering/ArchiveSurfaces.tsx",
+        "apps/client/src/rendering/ArchiveRelic.tsx",
+        "apps/client/src/rendering/ArchiveEnvironment.tsx",
+        "apps/client/src/rendering/LiteScene.tsx",
+        "apps/client/src/app/LiteGame.tsx",
+        "apps/client/src/app/lite.css",
+        "apps/client/src/i18n/lite.ts",
+        "apps/client/src/config/visual.ts"
+      ],
+      "kind": "original-procedural-character-surfaces-props-and-interface",
+      "title": "Station 13 ready room, rain-jacket operator, damp archive surfaces and field relics",
+      "creator": "Codex, authored directly for the project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#ready-room-and-field-art--dh-art-field-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#ready-room-and-field-art--dh-art-field-001",
+      "attribution": "",
+      "modifications": "2026-12-25: replaced the internal maintenance blockout with rounded capsule/sphere geometry, original facial features, rain jacket, satchel and existing named animation joints; carrier/quiet outfit preview and glove color follow selected kit. Authored seeded canvas plaster/tile/wood surfaces, wall fittings, original bell/ticket/enamel-cup meshes and SVG glyphs, detailed field torch and glove, ready-room layout and compact HUD. Original VI/EN copy uses actual kit values. No music or audio created or edited.",
+      "createdOrAcquiredOn": "2026-12-25",
+      "provenanceNotes": "User requested a closer overall genre experience to https://quayma.garena.vn/VN/vn. The public promotional site was viewed for genre comparison only. No third-party images, models, textures, silhouettes, layouts, fonts, music, sound recordings or source code were imported or reproduced. Existing internal archive layout, spirit atlas, kit rules, AI and animation names are retained. Art prototype for review, not a claim of commercial parity or approved canon.",
+      "status": "prototype-in-use",
+      "usageScope": "Ready-room preview and existing solo field presentation. Shared CharacterRig also appears in the existing station, workshop and multiplayer chamber."
+    },
+    {
+      "id": "dh-concept-experience-001",
+      "paths": [
+        "docs/plans/2026-12-26/assets/da-hanh-concept-01.png",
+        "docs/plans/2026-12-26/assets/concept-prompt.txt"
+      ],
+      "kind": "ai-generated-preproduction-concept-board",
+      "title": "Da Hanh Concept 01: four original investigators, night station, exploration and extraction",
+      "creator": "OpenAI image_gen; prompted and selected by Codex at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#experience-concept--dh-des-experience-002",
+      "license": "Project-internal AI-generated concept; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#experience-concept--dh-des-experience-002",
+      "attribution": "",
+      "modifications": "Generated with the built-in image_gen tool on 2026-12-26 without reference images. PNG copied byte-for-byte into the documentation folder; no runtime asset replaced.",
+      "createdOrAcquiredOn": "2026-12-26",
+      "status": "proposal-concept-only",
+      "usageScope": "Documentation and art direction review only; not shipped gameplay art, a 3D model, a screenshot, or an approved logo.",
+      "provenanceNotes": "Original fictional Vietnamese investigators and environments from the retained prompt. No third-party game artwork supplied to the generator. OpenAI Terms of Use reference: https://openai.com/policies/terms-of-use/ (Content); actual account terms remain applicable. This record does not assert exclusive copyright or canon approval.",
+      "sha256": "6ba00d14566e123ad7464266cd059f49404152e6d608b31b23834c8c9f1e873d"
+    },
+    {
+      "id": "dh-nightshift-slice-001",
+      "paths": [
+        "tools/build-nightshift-assets.mjs",
+        "apps/client/src/rendering/visual/InvestigatorPresentation.ts",
+        "apps/client/src/rendering/visual/NightshiftAssets.tsx",
+        "apps/client/src/rendering/TicketOfficeDetails.tsx",
+        "apps/client/src/rendering/ArchiveLighting.tsx",
+        "apps/client/public/assets/models/nightshift/ma-chuong-low.glb",
+        "apps/client/public/assets/models/nightshift/ma-chuong.glb",
+        "apps/client/public/assets/models/nightshift/mai-khue-low.glb",
+        "apps/client/public/assets/models/nightshift/mai-khue.glb",
+        "apps/client/public/assets/models/nightshift/ticket-cabinet-low.glb",
+        "apps/client/public/assets/models/nightshift/ticket-cabinet.glb"
+      ],
+      "kind": "original-skinned-character-animation-spirit-and-environment-models",
+      "title": "Nightshift art slice: Mai Khue, Ma Chuong and ticket office GLB models with low LODs",
+      "creator": "Codex, authored directly for the Dạ Hành project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#nightshift-art-slice--dh-art-nightshift-001",
+      "license": "Project-internal original work; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#nightshift-art-slice--dh-art-nightshift-001",
+      "attribution": "",
+      "modifications": "2026-12-26: original sculpt/loft geometry, skeleton, twelve animation clips, six facial poses, local GLB export with actual low LODs, model loading/fallback/disposal and fixture-aligned ticket office dressing. Uses existing Three.js exporter; no external model, image texture, motion capture, font, recording or music imported.",
+      "createdOrAcquiredOn": "2026-12-26",
+      "status": "prototype-in-use",
+      "usageScope": "Mai Khue in solo preparation; Ma Chuong and cabinets in the existing Lite world. Art prototype only, not a completed railway map, campaign, co-op world or approved final art.",
+      "provenanceNotes": "Based on project-owned DH-DES-EXPERIENCE-002. Original 3D assets authored in repository code, not image-to-3D reconstruction or imported third-party IP. Existing internal rig and sprite remain fallbacks and retain their existing manifest records. No separate public asset license assigned."
+    },
+    {
+      "id": "dh-mini2d-001",
+      "paths": [
+        "apps/client/public/assets/mini2d/station.png",
+        "apps/client/public/assets/mini2d/mai-khue.png",
+        "apps/client/public/assets/mini2d/spirits-relics.png",
+        "assets/source/mini2d/mai-khue.prompt.txt",
+        "assets/source/mini2d/reference-concept.png",
+        "assets/source/mini2d/spirits-relics.prompt.txt",
+        "assets/source/mini2d/station-door.prompt.txt",
+        "assets/source/mini2d/station.prompt.txt"
+      ],
+      "kind": "ai-generated-original-2d-background-and-sprite-atlases",
+      "title": "Dạ Hành 2D: ga đêm, Mai Khuê, Ma Chuông, Đèn Lạc và ba loại cổ vật",
+      "creator": "OpenAI image_gen; prompted and selected by Codex at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#mini-game-2d--dh-art-mini2d-001",
+      "license": "Project-internal AI-generated art; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#mini-game-2d--dh-art-mini2d-001",
+      "attribution": "",
+      "modifications": "Generated 2026-12-27 using built-in image_gen. Own original mockup used as reference. Runtime PNGs copied byte-for-byte, alpha retained. Atlas cells and foreground strips selected by UV during rendering; no offline image editing. Original VI/EN UI, simulation and collision authored separately.",
+      "createdOrAcquiredOn": "2026-12-27",
+      "status": "generated-art-in-use",
+      "usageScope": "Default solo 2D mini-game only. One station, one playable investigator, two spirits and three relic types. No third-party game artwork, music or recordings imported.",
+      "provenanceNotes": "User explicitly requested 2D after rejecting the earlier 3D presentation. Reference concept and all four prompts retained locally. Original fictional Vietnamese station and characters; no protected reference-game images supplied to image generation. This record does not assert exclusive copyright or final canon approval.",
+      "checksums": {
+        "apps/client/public/assets/mini2d/station.png": "2abc59ffb08b5a9ad82e60acbdf1ed3a4a00ae57e18f0d1ad64daf21a640daed",
+        "apps/client/public/assets/mini2d/mai-khue.png": "f1340c07750ccf956817ab4343b02581234884c04131659591cf1dfe658e37aa",
+        "apps/client/public/assets/mini2d/spirits-relics.png": "f488ea809d6cbe39a0c490c40f3fa10886525c734ab4a787462902b6ea3676f4"
+      }
     }
   ]
 }

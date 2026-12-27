@@ -1,6 +1,6 @@
-import LiteGame from './LiteGame';
+import MiniGame2D from './MiniGame2D';
 
 /** Player build: the same solo game, with no station or backend composition. */
 export default function LiteApp() {
-  return <LiteGame />;
+  return <MiniGame2D />;
 }

@@ -182,3 +182,4 @@ export * from './cooperation.js';
 
 export * from './story.js';
 export * from './lite.js';
+export * from './mini2d.js';

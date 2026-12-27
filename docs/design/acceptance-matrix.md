@@ -1,5 +1,33 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Mini-game 2D — 27/12/2026
+
+Contract: [Mini-game 2D](../MINI_GAME_2D.md). Bằng chứng: [báo cáo](../testing/2026-12-27/mini2d.md).
+
+| ID | Điều kiện đạt | Kiểm chứng |
+| --- | --- | --- |
+| MINI2D-01 | Default 2D dùng art thật, không load GLB; lỗi art có retry | Playwright mini2d smoke/load failure |
+| MINI2D-02 | Đi, chạy, stamina, va chạm và mọi loot/route ma/cửa đều tới được | core/config/physics tests |
+| MINI2D-03 | Túi đúng custody, hiệu ứng đồ, thả và nhặt lại ở cửa | core tests; E2E ba món |
+| MINI2D-04 | AI cảnh báo, damage/grace, trốn hữu hạn; deadline trước extraction | core tests |
+| MINI2D-05 | Đủ ba món rút thật, score 105; early confirm/cancel, result đóng một lần, replay sạch | core + E2E |
+| MINI2D-06 | Pause dừng thời gian, settings không reset; VI/EN, viewport hẹp | Playwright mini2d |
+| MINI2D-07 | Asset có nguồn/checksum, runtime/config/schema đồng bộ | assets + content:mini2d:check |
+| MINI2D-08 | QA cảm giác chơi/art và thiết bị di động thật | Chờ người dùng review và QA thiết bị; chưa nghiệm thu |
+
+## Nightshift art slice — 26/12/2026
+
+Contract: [Nightshift art slice](../NIGHTSHIFT_ART_SLICE.md).
+Bằng chứng/kết quả: [báo cáo](../testing/2026-12-26/nightshift-slice.md).
+Đây là gate presentation; không đóng DH26-A/B thẩm mỹ hoặc full P0/P1.
+
+| ID | Điều kiện đạt | Kiểm chứng |
+| --- | --- | --- |
+| NS-ART-01 | GLB parse thật, skin weights hợp lệ, clip làm biến dạng vertex; Low ít đỉnh hơn, transform hữu hạn, tủ vừa collider cũ | `tools/nightshift-assets.test.mjs`; generator byte parity |
+| NS-ART-02 | Pause không đổi animation/mặt; reduced motion lấy pose tĩnh; thay model hủy binding cũ; skin/bone texture giải phóng một lần | InvestigatorPresentation/ModelPipeline tests |
+| NS-ART-03 | Front/side/back/face, pose/expression/field light hoạt động, kit không đổi danh tính, VI/EN và bàn phím hẹp | `tests/lite/nightshift-art.spec.ts`; ảnh Chromium |
+| NS-ART-04 | Thiếu GLB vẫn dùng fallback và vào solo thật; model ma/tủ Low tải trong scene | `tests/lite/nightshift-art.spec.ts`; gameplay regression Lite |
+
 ## Web Lite — 17/12/2026
 
 Contract: [Lite gameplay](../LITE_GAMEPLAY.md), JSON/schema `config/lite.*`.
@@ -464,7 +492,7 @@ Không thay multiplayer authority hoặc nghiệm thu thiết bị thật.
 
 | ID | Acceptance | Bằng chứng |
 | --- | --- | --- |
-| LITE-11 | Hướng dẫn ba bước hiện trước khi bắt đầu; Cách chơi trong lượt pause clock và trả focus khi đóng; VI/EN/phím đã đổi áp dụng thật; gợi ý theo pickup, nguy hiểm, túi và quota | liteGuidance unit tests; lite-game E2E gồm pickup/rút lui và remap |
+| LITE-11 | Hướng dẫn ba bước mở bằng Cách chơi/Đọc hướng dẫn trước khi bắt đầu; đóng trả focus về nút mở; Cách chơi trong lượt pause clock và trả focus khi đóng; VI/EN/phím đã đổi áp dụng thật; gợi ý theo pickup, nguy hiểm, túi và quota | liteGuidance unit tests; lite-game E2E gồm pickup/rút lui và remap |
 | VIS-07 | Linh thể có thân áo liên tục/vạt rách, mặt/hốc mắt và tay dài; mặt đúng heading, pose cảnh báo đọc được không cần bloom; pause/reduced-motion giữ cue | Kiểm tra Chromium tại /#visuals và Lite; model vẫn là procedural prototype cần artist/player review |
 | VIS-08 | Mặt sculpt, tay năm ngón và cowl nhiều lớp; mesh/UV/normal hữu hạn, map màu/bump tái tạo xác định, Low giảm mesh/map; cận cảnh có pose/pause/captured và quay về phòng được | spiritGeometry tests; visual-quality E2E; ảnh Chromium. Cần người dùng đánh giá thẩm mỹ, chưa nghiệm thu chất lượng tương đương game tham chiếu |
 | VIS-09 | Ma 2D luôn hướng camera, có hàng ảnh lơ lửng/truy đuổi, PNG alpha thật, UV không lấy nhầm cell; pause/reduced motion/captured hoạt động; vị trí/sát thương vẫn từ AI | spiritSprite tests; visual-quality E2E decode RGBA và pause/captured; Lite/GhostSession regression. Giới hạn một atlas, không có góc lưng riêng |
@@ -474,3 +502,5 @@ Không thay multiplayer authority hoặc nghiệm thu thiết bị thật.
 | ID | Acceptance | Bằng chứng |
 | --- | --- | --- |
 | LITE-12 | Production Lite chạy qua static HTTP không backend; hash cũ không mở station/lab; settings/remap dùng chung trước và trong lượt, lưu qua reload; thắng/rút sớm/replay giữ luật cũ và ba lượt không mang state cũ | playwright.lite.config.ts: gameplay/seed suites và tests/lite/mvp.spec.ts; báo cáo docs/testing/sprint-02/README.md. Chỉ Chromium desktop, chưa mobile thật/co-op |
+
+| LITE-13 | Sảnh đổi outfit cùng kit thật, % noise/ô/kg lấy config; vào lượt dùng đúng kit; prompt metadata chỉ có cho pickup trong reach/LOS và custody world, detached, mất khi nhặt; guide modal/focus và HUD VI/EN không tràn ngang | LiteRun metadata test; lite-game E2E kit EN, remap/pickup, guide/pause, viewport hẹp; ảnh Chromium. Art prototype, chưa thẩm mỹ được người dùng duyệt hoặc QA mobile thật |

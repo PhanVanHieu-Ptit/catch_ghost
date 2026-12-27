@@ -10,8 +10,8 @@ export default defineConfig({
   ...fullConfig,
   metadata: { ...fullConfig.metadata, solo: true },
   testDir: './tests',
-  testMatch: ['**/e2e/lite-game.spec.ts', '**/e2e/lite-baseline.spec.ts', '**/lite/*.spec.ts'],
-  // Station navigation belongs to the full/dev build; every gameplay test is reused.
+  testMatch: ['**/mini2d/*.spec.ts'],
+  // Station navigation is checked separately in the full/dev build.
   grepInvert: /can visit the station and return through browser history/,
   outputDir: 'test-results/lite',
   use: { ...fullConfig.use, baseURL },

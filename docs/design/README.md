@@ -1,5 +1,19 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Mini-game 2D — 27/12/2026:** [Đặc tả runtime](../MINI_GAME_2D.md), config/schema `config/mini2d.*.json`, gate `content:mini2d:check`. Đây là luật riêng của entry mặc định; không áp dụng balance 3D/Lite cũ cho map 2D.
+
+**Triển khai 26/12/2026:** [Nightshift art slice](../NIGHTSHIFT_ART_SLICE.md)
+đưa model/rig/clip Mai Khuê và model Ma Chuông/tủ vé có Low vào Lite.
+Contract/matrix NS-ART và [báo cáo kiểm chứng](../testing/2026-12-26/nightshift-slice.md)
+giữ phạm vi presentation; chưa đóng gate thẩm mỹ hoặc DH26-C–G.
+
+**Đề xuất 26/12/2026:** [Kế hoạch phác thảo toàn bộ trải nghiệm](../plans/2026-12-26/README.md),
+[nhân vật và cốt truyện](../plans/2026-12-26/characters-and-story.md),
+[storyboard](../plans/2026-12-26/visual-storyboard.md) đáp ứng yêu cầu về hình
+ảnh, nhân vật, kinh dị/hài, co-op và truyện. Đây là tiền sản xuất, chưa chốt
+canon, sửa gameplay/config hoặc nghiệm thu acceptance runtime. Khi triển khai
+luật mới phải cập nhật contract, đặc tả, tuning/schema và matrix cùng patch.
+
 **Web Lite 17/12/2026:** [Thiết kế và module gameplay](../LITE_GAMEPLAY.md)
 định nghĩa profile solo mới `/#lite`: preparation, map 3D liên tục, cổ vật/túi,
 AI cùng collision/LOS, hiding và extraction/results. Tuning/schema tại

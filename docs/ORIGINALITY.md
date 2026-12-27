@@ -1,5 +1,56 @@
 # Thiết kế nguyên bản và nguồn gốc tài sản
 
+## Nightshift art slice — DH-ART-NIGHTSHIFT-001
+
+Ngày **26/12/2026**, theo yêu cầu triển khai [roadmap](plans/2026-12-26/README.md),
+Codex author trực tiếp geometry/rig/animation bằng mã trong
+`tools/build-nightshift-assets.mjs`. Tài sản mới gồm Mai Khuê có skeleton,
+mặt sculpt liền, tóc bob, áo mưa, scanner/cuộn dây, 12 clip; Ma Chuông với
+các đoạn chuông rỗng và thẻ vé; tủ vé có ngăn kéo. Mỗi loại có GLB thường
+và Low, dùng glTF exporter từ dependency Three.js đang cài, không thêm
+dependency, model, mocap, texture, font hoặc recording bên ngoài.
+
+Lớp phòng vé/bảng giao ca nằm trên geometry/cover hiện có; chữ lấy từ i18n
+VI/EN, không là evidence hoặc mục tiêu mới. Mai Khuê dùng trong chuẩn bị,
+Ma Chuông và tủ vé trong Lite; các rig/sprite cũ giữ fallback và các consumer
+khác. Danh tính/ngoại hình là prototype theo concept nội bộ
+`DH-DES-EXPERIENCE-002`, không tự xác nhận đã duyệt canon hay art production.
+Không đổi collision, AI, loot, balance, reward, save hoặc authority.
+
+Manifest `dh-nightshift-slice-001` liệt kê source và sáu GLB thực tế. Tool
+gốc nằm trong repository, asset generation có kiểm byte parity và test parse,
+normalized skin weights, deformation, LOD/bounds. Open-source dependencies
+giữ giấy phép riêng; không tự gán giấy phép công khai cho nội dung dự án.
+Không có âm thanh/nhạc mới trong đợt triển khai này.
+
+## Experience concept — DH-DES-EXPERIENCE-002
+
+Ngày **26/12/2026**, Codex soạn theo yêu cầu chủ dự án về kế hoạch/phác thảo
+toàn bộ trải nghiệm, đầy đủ nhân vật và cốt truyện. [Kế hoạch](plans/2026-12-26/README.md),
+[hồ sơ truyện](plans/2026-12-26/characters-and-story.md) và
+[storyboard](plans/2026-12-26/visual-storyboard.md) kế thừa thế giới, ba NPC,
+sáu chương và danh tính content pack nội bộ; bổ sung Mai Khuê, Trần Bách,
+Hà Vy, Lê Sơn, Tạ Miên, ngoại hình/quan hệ/arc, dàn dựng 12 nhiệm vụ và
+silhouette brief cho 24 loài. Tất cả chi tiết mới là đề xuất chưa duyệt canon.
+
+Đã đọc trang giới thiệu chính thức của game tham khảo qua
+[trang tiếng Việt](https://quayma.garena.vn/VN/vn) và
+[bài công bố](https://quayma.garena.vn/VN/vn/news/veVdsOI2dDY) để xác định
+nhu cầu thể loại: khám phá nhóm nhỏ, thu hồi cổ vật, rủi ro rút lui, kinh dị
+xen hài và nghỉ giữa chuyến. Không nhập ảnh, model, screenshot, font, nhạc,
+âm thanh, nhân vật, truyện hoặc UI của game đó vào repository hay prompt.
+
+Concept 01 được tạo mới bằng **OpenAI image_gen tích hợp**, không ảnh tham
+chiếu, ngày 26/12/2026. [PNG lưu trong workspace](plans/2026-12-26/assets/da-hanh-concept-01.png)
+được copy nguyên byte từ output công cụ; [prompt](plans/2026-12-26/assets/concept-prompt.txt)
+được giữ đầy đủ. Hình là bảng mỹ thuật bốn người và ba cảnh; không phải
+gameplay screenshot, model 3D, sprite hoặc logo chính thức. Các khung còn lại
+trong storyboard chỉ được mô tả bằng văn bản. Manifest `dh-concept-experience-001`
+ghi phạm vi concept và nguồn công cụ, không gán giấy phép nguồn mở hay khẳng
+định độc quyền. Điều khoản tham khảo: [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/),
+mục Content; hồ sơ không thay thế điều khoản thực tế áp dụng cho tài khoản.
+Không có nhạc/âm thanh mới trong nhiệm vụ này.
+
 ## Resonance Capture — DH-DES-CAPTURE-001
 
 Ngày **06/12/2026**, theo yêu cầu chủ dự án, Codex viết trực tiếp UI buồng
@@ -428,3 +479,49 @@ Manifest `dh-spirit-sprite-001` ghi creator là OpenAI image_gen, source, prompt
 SHA-256, các sửa đổi và trạng thái đang dùng. Đây là tài sản AI nội bộ của dự án,
 chưa được gán giấy phép mã nguồn mở riêng; hồ sơ không khẳng định độc quyền
 copyright. Không phát sinh tài sản hoặc mục attribution của game bên thứ ba.
+
+## Ready room and field art — DH-ART-FIELD-001
+
+Ngày **25/12/2026**, theo yêu cầu đưa toàn bộ cảm giác chơi gần hơn với thể
+loại trong trang tham chiếu Garena, Codex thiết kế lại lớp trình bày của DA HANH.
+Trang quảng bá được xem để đối chiếu ở cấp độ thể loại; không lấy artwork,
+nhân vật, silhouette, giao diện, bố cục, model, texture, font, âm thanh hoặc mã
+của sản phẩm đó. Screenshot đối chiếu chỉ nằm trong thư mục kiểm tra tạm,
+không đưa vào asset hay bản phân phối của dự án.
+
+Nhân viên nội bộ có áo đi mưa màu đất, bảng tên, túi kiểm kê đeo chéo, găng,
+giày, khuôn mặt và mũ riêng, dựng bằng geometry mềm hơn; giữ tên joint để dùng
+animation hiện có. Hai màu áo/túi biểu thị hai kit thật của cùng nhân viên,
+không tạo nhân vật/nghề hoặc kỹ năng mới. Sảnh là góc chân dung tại phòng vào
+của kho nội bộ, có chuyển động thở rất nhẹ qua refs, tắt khi giảm chuyển động.
+
+Sơn ẩm, gạch và vân gỗ được sinh bằng canvas với seed cố định, không dùng ảnh
+nguồn. Bell/ticket/enamel cup, glyph SVG tương ứng, khung cửa, ống, cửa gió,
+đèn pin và găng được viết riêng trong source. Geometry vật cản vẫn theo map
+hiện có; fitting nằm trên bề mặt tường/trần. Màu, vật liệu, biển chữ và shader
+không tạo luật gameplay mới. CanvasTexture khai báo qua JSX để R3F sở hữu và
+dispose; texture biển chữ tiếp tục dispose theo lifecycle hiện có.
+
+UI/copy VI/EN gồm thẻ brief, chọn kit với thông số thật, hướng dẫn mở được
+trước khi chơi, HUD biểu tượng và thẻ thông tin cổ vật đang ngắm. Không tạo
+hoặc sửa âm thanh/nhạc. Atlas linh thể nội bộ được giữ theo phép trước đó.
+Manifest `dh-ready-room-001` ghi các file thực, tác giả, ngày, nguồn và phạm vi.
+Đây là art prototype để review, chưa phải art production, canon đã duyệt hoặc
+xác nhận tương đương chất lượng với game thương mại.
+
+## Mini-game 2D — DH-ART-MINI2D-001
+
+27/12/2026: chủ dự án yêu cầu chuyển sang mini-game 2D sau khi không hài lòng
+với bản 3D. Cảnh ga đêm, Mai Khuê áo xanh, Ma Chuông, Đèn Lạc và cổ vật được
+tạo mới bằng công cụ OpenAI image_gen tích hợp. Mockup nguyên bản của dự án
+là ảnh tham chiếu; không đưa ảnh, asset hay nhân vật game Garena vào generator.
+Bốn prompt và mockup giữ tại `assets/source/mini2d/`. Background có một lượt
+sửa cửa để khớp lối chơi; PNG cuối và hai atlas được chép nguyên byte, giữ alpha.
+Renderer chọn ô atlas và dải mái bằng UV, không có bước chỉnh PNG bằng mã.
+
+Ba PNG runtime và SHA-256 ghi trong `assets/licenses.json` (`dh-mini2d-001`).
+Art dùng nội bộ dự án, không gán giấy phép nguồn mở, không tuyên bố bản quyền
+độc quyền đối với nội dung AI. Công cụ/creator được ghi đúng tên image_gen,
+không suy đoán model. Câu chuyện mở/đóng ngắn, giao diện VI/EN và gameplay do
+dự án viết riêng; chưa phải phê duyệt canon toàn bộ mùa truyện. Không tạo,
+sao chép hay lấy nhạc/âm thanh ngoài trong lần chuyển 2D này.

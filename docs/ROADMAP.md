@@ -1,5 +1,25 @@
 # Roadmap cải tổ theo khả năng tái sử dụng — Web Lite
 
+**Ưu tiên hiện hành 27/12/2026 — chuyển 2D:** [Mini-game 2D](MINI_GAME_2D.md) đã thay entry mặc định bằng ga vẽ tay, Mai Khuê, hai ma và vòng thu ba món/rút lui trong 180 giây. [Bằng chứng](testing/2026-12-27/mini2d.md) ghi kiểm tra thực chạy. Tiếp theo cần người dùng review hình ảnh/nhịp chơi và QA thiết bị thật trước khi mở rộng nhân vật/chương; không tiếp tục mặc định roadmap 3D hay coi campaign/co-op đã xong.
+
+**Triển khai 26/12/2026 — phần kỹ thuật DH26-A/B:** Có model Mai Khuê skinned
+GLB/12 clip/sáu biểu cảm, góc xem và ánh sáng hiện trường; Ma Chuông 3D và
+tủ vé GLB/Low trong Lite, bảng giao ca trên world hiện có. [Hồ sơ triển khai](NIGHTSHIFT_ART_SLICE.md)
+ghi phạm vi và giới hạn; [kiểm chứng](testing/2026-12-26/nightshift-slice.md)
+ghi kết quả thực chạy. Chưa đóng gate mỹ thuật DH26-A/B, QA thiết bị thật
+hoặc các mốc DH26-C–G; không tính art slice là sáu map/campaign/co-op đã xong.
+
+**Yêu cầu 26/12/2026 — phác thảo toàn bộ trải nghiệm:** Chủ dự án xác nhận muốn
+gần tinh thần game tham khảo ở tất cả khía cạnh, gồm đầy đủ nhân vật và truyện.
+[Kế hoạch mới](plans/2026-12-26/README.md) bao quát bốn điều tra viên, NPC,
+sáu chương/12 nhiệm vụ, brief 24 linh thể và storyboard. Thứ tự đề xuất:
+khóa art direction → nhân vật/phòng mẫu trong engine → chương solo liền mạch
+→ co-op cùng map → trạm/tiến trình → toàn mùa. Đây là kế hoạch tiền sản xuất,
+chưa đổi runtime, tuning hoặc đánh dấu hoàn thành P0/P1; các ghi chú bên dưới
+giữ ngày và phạm vi lịch sử của chúng.
+
+**Phản hồi 25/12/2026:** Chủ dự án muốn gần hơn với game tham chiếu về nhân vật, cảnh 3D, UI và nhịp chơi. [Ready room/field presentation](LITE_GAMEPLAY.md#ready-room-và-field-presentation--25122026) là phần trình bày đã sửa; vẫn cần review thẩm mỹ/playtest. Đây chưa phải co-op cùng map. Hướng phát triển tiếp là ghép authoritative co-op với world Rapier hiện có, kiểm chứng hai người rồi bốn người, và làm content/character art theo đánh giá chơi thật. Các mục đó chưa triển khai trong đợt này và không được tính đã nghiệm thu.
+
 **Ưu tiên hiện hành — 24/12/2026:** [Sprint 2 — MVP web solo chơi được](sprints/SPRINT_02.md).
 Theo yêu cầu mới của chủ dự án, bàn giao vòng chơi và bản web trước; chỉ sửa
 lỗi cản trở chơi, đóng gói tối thiểu và kiểm tra bản cuối. Tách build/dependency

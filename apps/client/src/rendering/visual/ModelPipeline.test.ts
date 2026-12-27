@@ -1,6 +1,16 @@
 import { expect, it, vi } from 'vitest';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
-import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Texture, type WebGLRenderer } from 'three';
+import {
+  Bone,
+  BoxGeometry,
+  Group,
+  Mesh,
+  SkinnedMesh,
+  Skeleton,
+  MeshStandardMaterial,
+  Texture,
+  type WebGLRenderer,
+} from 'three';
 import { disposeModel } from './ModelPipeline.js';
 it('disposes shared geometry/material/texture exactly once for each owning model', () => {
   const root = new Group(),
@@ -39,4 +49,22 @@ it('releases a late model after disposal and rejects loads on a closed owner', a
   await expect(pending).rejects.toThrow('cancelled');
   expect(geometryDisposal).toHaveBeenCalledTimes(1);
   await expect(pipeline.load('/game/other.glb')).rejects.toThrow('disposed');
+});
+
+it('releases a skeleton and its GPU bone texture once even when shared by two skins', () => {
+  const skeleton = new Skeleton([new Bone()]);
+  skeleton.computeBoneTexture();
+  const texture = skeleton.boneTexture!;
+  const release = vi.spyOn(texture, 'dispose');
+  const geometry = new BoxGeometry(),
+    material = new MeshStandardMaterial(),
+    root = new Group();
+  for (let i = 0; i < 2; i++) {
+    const skin = new SkinnedMesh(geometry, material);
+    skin.skeleton = skeleton;
+    root.add(skin);
+  }
+  disposeModel(root);
+  expect(release).toHaveBeenCalledTimes(1);
+  expect(skeleton.boneTexture).toBeNull();
 });

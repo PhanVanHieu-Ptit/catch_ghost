@@ -1,7 +1,9 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
-**MVP web solo — Sprint 2:** chơi tại Kho Lưu Trữ Mưa, thu hồi đồ, né ma,
-rút lui và chơi lại. Chạy từ repository đã cài dependency:
+**Bản hiện hành 27/12/2026 — mini-game 2D:** điều khiển Mai Khuê trong ga đêm
+vẽ tay, gom ba cổ vật, tránh hai ma và rút lui trong ba phút. Có mở/kết truyện
+ngắn VI/EN; chưa phải campaign/co-op. [Luật và phạm vi](docs/MINI_GAME_2D.md),
+[ảnh và kiểm chứng](docs/testing/2026-12-27/mini2d.md). Chạy từ repository đã cài dependency:
 
 ```sh
 pnpm build:lite
@@ -24,7 +26,8 @@ full/dev với bàn trực và các hệ thống cũ. Trong bản MVP, các hash
 ghi benchmark/soak Lite, regression, diagnostics và phần playtest người mới còn
 chờ. [Chạy lại phép đo trên bản web](tools/README.md#benchmark-web-lite--sprint-1).
 
-**Kế hoạch hiện hành:** [Sprint 2 — MVP web solo chơi được](docs/sprints/SPRINT_02.md).
+**Kế hoạch hiện hành:** [ưu tiên chuyển 2D](docs/ROADMAP.md) theo yêu cầu mới.
+[Sprint 2 — MVP web solo](docs/sprints/SPRINT_02.md) giữ phạm vi bàn giao cũ.
 Ưu tiên vòng chơi hoàn chỉnh, sửa lỗi chặn và bàn giao bản web; tối ưu sau.
 [Sprint 1](docs/sprints/SPRINT_01.md) giữ kết quả engineering và phần playtest còn chờ.
 
@@ -33,14 +36,13 @@ chờ. [Chạy lại phép đo trên bản web](tools/README.md#benchmark-web-li
 năng, tách build Lite rồi tích hợp co-op hai người cùng map trước khi mở lên bốn.
 Đây là đề xuất ưu tiên, chưa thay gameplay hoặc triển khai co-op map Lite.
 
-**Bản full/dev — lượt solo:** mở `/` hoặc `/#lite` để vào màn chuẩn bị
-thám hiểm với kho 3D. Chọn **Về bàn trực** (`/#station`) để truy cập các hệ
-thống/công cụ cũ; nút **Vào ca trực** quay lại lượt solo. Lượt chơi có kit/seed,
+**Bản full/dev:** `/` và `/#lite` mở mini-game 2D; `/#lite3d` giữ bản kho 3D cũ. Chọn **Về bàn trực** (`/#station`) để truy cập các hệ
+thống/công cụ cũ; nút **Vào ca trực** quay lại lượt solo. Lượt chơi 3D cũ có kit/seed,
 khám phá kho 3D, ba loại cổ vật/túi
 giới hạn, một linh thể có LOS/tiếng động/đòn báo trước, cover/hiding và rút lui
 về kết quả/replay. [Thiết kế, module và giới hạn](docs/LITE_GAMEPLAY.md).
 Đây là profile solo độc lập, chưa cấp tiến trình online hoặc chứng nhận mobile.
-Config drift gate: `pnpm content:lite:check`.
+Config drift gate 3D: `pnpm content:lite:check`; 2D: `pnpm content:mini2d:check`.
 
 **Security 16/12/2026:** [Audit và remediation](docs/SECURITY_REMEDIATION_REPORT.md),
 [threat model](docs/SECURITY_THREAT_MODEL.md), [checklist](docs/SECURITY_CHECKLIST.md) và

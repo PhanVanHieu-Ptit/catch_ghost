@@ -1,6 +1,8 @@
 import {
   LoadingManager,
   Mesh,
+  SkinnedMesh,
+  type Skeleton,
   Texture,
   type Object3D,
   type Material,
@@ -14,10 +16,12 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 export function disposeModel(root: Object3D): void {
   const geometries = new Set<Mesh['geometry']>(),
     materials = new Set<Material>(),
-    textures = new Set<Texture>();
+    textures = new Set<Texture>(),
+    skeletons = new Set<Skeleton>();
   root.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     geometries.add(object.geometry);
+    if (object instanceof SkinnedMesh) skeletons.add(object.skeleton);
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
       materials.add(material);
       for (const value of Object.values(material))
@@ -31,6 +35,7 @@ export function disposeModel(root: Object3D): void {
   }
   for (const material of materials) material.dispose();
   for (const geometry of geometries) geometry.dispose();
+  for (const skeleton of skeletons) skeleton.dispose();
 }
 /** Local decoder assets respect BASE_URL; no CDN requests. KTX2 workers capped per owning view. */
 export class ModelPipeline {
