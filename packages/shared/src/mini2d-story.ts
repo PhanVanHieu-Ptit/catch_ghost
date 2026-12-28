@@ -1,4 +1,4 @@
-import type { MiniRelicKind } from './mini2d.js';
+import type { MiniPoint, MiniRelicKind } from './mini2d.js';
 export interface MiniStoryText {
   readonly vi: string;
   readonly en: string;
@@ -13,6 +13,17 @@ export interface MiniStoryChapter {
   readonly hook: MiniStoryText;
   readonly briefing: readonly MiniStoryLine[];
   readonly requiredRelic: MiniRelicKind;
+  readonly operation: {
+    readonly position: MiniPoint;
+    readonly seconds: number;
+    readonly escapeSeconds: number;
+    readonly warningSeconds: number;
+    readonly chaseSpeedFactor: number;
+    readonly title: MiniStoryText;
+    readonly objective: MiniStoryText;
+    readonly transmission: MiniStoryText;
+    readonly response: MiniStoryText;
+  };
   readonly clues: readonly {
     readonly id: string;
     readonly relic: MiniRelicKind;

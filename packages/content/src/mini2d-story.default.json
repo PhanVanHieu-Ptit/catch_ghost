@@ -219,7 +219,33 @@
             "en": "Bach tests the wire before sending the station code. A ticket punch answers. Whatever sends the signal can hear them."
           }
         }
-      ]
+      ],
+      "operation": {
+        "position": {
+          "x": 800,
+          "y": 300
+        },
+        "seconds": 2,
+        "escapeSeconds": 45,
+        "warningSeconds": 2.5,
+        "chaseSpeedFactor": 1.2,
+        "title": {
+          "vi": "Máy bàn không dây",
+          "en": "The disconnected telephone"
+        },
+        "objective": {
+          "vi": "Mang vé tới máy bàn giữa sảnh. Giữ đường dây để biết ai đang gọi.",
+          "en": "Bring the ticket to the hall telephone. Hold the line to identify the caller."
+        },
+        "transmission": {
+          "vi": "Bách: Máy không nối điện. Khi em mở dây, cả ga sẽ nghe. Gom đủ đồ, nhớ đường về rồi mới gọi.",
+          "en": "Bach: There is no power. Opening the line will wake the station. Gather your cargo and plan your way home before calling."
+        },
+        "response": {
+          "vi": "Tạ Miên: Đừng ký nhận thay tôi. Tôi vẫn còn ở quầy.",
+          "en": "Ta Mien: Do not sign for me. I am still at the counter."
+        }
+      }
     },
     {
       "id": "return-ticket",
@@ -349,7 +375,33 @@
             "en": "Vy leaves an empty line for a missing account. The recording catches a chair moving aside to make room."
           }
         }
-      ]
+      ],
+      "operation": {
+        "position": {
+          "x": 1230,
+          "y": 318
+        },
+        "seconds": 2,
+        "escapeSeconds": 43,
+        "warningSeconds": 2.5,
+        "chaseSpeedFactor": 1.2,
+        "title": {
+          "vi": "Quầy vé không có người",
+          "en": "The empty ticket counter"
+        },
+        "objective": {
+          "vi": "Đưa vé khứ hồi tới quầy phía đông. Đối chiếu tên người chưa về.",
+          "en": "Take the return ticket to the east counter. Check who never came home."
+        },
+        "transmission": {
+          "vi": "Vy: Hai sổ ghi hai giờ khác nhau. Giữ tấm vé ở quầy; đừng để máy tự ghi tên Khuê vào ca sau.",
+          "en": "Vy: The two logs disagree. Hold the ticket at the counter; do not let the machine put Khue on the next shift."
+        },
+        "response": {
+          "vi": "Tạ Miên: Vé ấy mua cho hai người. Chỉ có một người lên tàu.",
+          "en": "Ta Mien: That ticket was for two people. Only one boarded."
+        }
+      }
     },
     {
       "id": "warm-tea",
@@ -479,7 +531,33 @@
             "en": "Vy records both the thanks and the uncertainty about who spoke. The empty chair stays beside the table."
           }
         }
-      ]
+      ],
+      "operation": {
+        "position": {
+          "x": 378,
+          "y": 615
+        },
+        "seconds": 2,
+        "escapeSeconds": 41,
+        "warningSeconds": 2.5,
+        "chaseSpeedFactor": 1.2,
+        "title": {
+          "vi": "Bàn trà phía tây",
+          "en": "The west tea table"
+        },
+        "objective": {
+          "vi": "Mang ca sứ tới bàn trà phía tây. Để người đang đợi nói hết.",
+          "en": "Bring the mug to the west tea table. Let the person waiting finish speaking."
+        },
+        "transmission": {
+          "vi": "Mộc: Đừng gọi đây là mẫu vật. Đặt tay lên bàn, giữ tín hiệu. Nếu ghế động, em vẫn có thể rút về.",
+          "en": "Moc: This is a person, not a specimen. Hold the signal at the table. If the chair moves, you can still retreat."
+        },
+        "response": {
+          "vi": "Tạ Miên: Tôi để trà cho người nhận ca. Chờ mãi mà không ai đến.",
+          "en": "Ta Mien: I made tea for the next clerk. Nobody ever came."
+        }
+      }
     },
     {
       "id": "bell-keeper",
@@ -609,7 +687,33 @@
             "en": "Nghi signs beside his old inspection, then repeats the measurement with Bach. This time they keep the missing page."
           }
         }
-      ]
+      ],
+      "operation": {
+        "position": {
+          "x": 1260,
+          "y": 613
+        },
+        "seconds": 2,
+        "escapeSeconds": 39,
+        "warningSeconds": 2.5,
+        "chaseSpeedFactor": 1.2,
+        "title": {
+          "vi": "Trụ chuông phía đông",
+          "en": "The east bell post"
+        },
+        "objective": {
+          "vi": "Mang chuông tới trụ phía đông. Chặn nhịp bàn giao tự động.",
+          "en": "Bring the bell to the east post. Interrupt the automatic handover."
+        },
+        "transmission": {
+          "vi": "Bách: Hai tiếng đầu là máy. Giữ chuông qua khoảng lặng thứ ba. Tiếng đáp sẽ kéo người gác tới.",
+          "en": "Bach: The first two rings are the machine. Hold through the third silence. The answer will draw the keeper."
+        },
+        "response": {
+          "vi": "Tạ Miên: Tiếng thứ ba phải do người nhận ca đánh. Nó đã tự đánh suốt một năm.",
+          "en": "Ta Mien: The third ring belongs to the next clerk. It has been ringing itself for a year."
+        }
+      }
     },
     {
       "id": "missing-page",
@@ -739,7 +843,33 @@
             "en": "Bach repairs the line. Vy keeps the original, faulty copy and measurements together. The station still owes an explanation after the final shift."
           }
         }
-      ]
+      ],
+      "operation": {
+        "position": {
+          "x": 790,
+          "y": 180
+        },
+        "seconds": 2,
+        "escapeSeconds": 37,
+        "warningSeconds": 2.5,
+        "chaseSpeedFactor": 1.2,
+        "title": {
+          "vi": "Sổ trực cuối sân ga",
+          "en": "The far platform log"
+        },
+        "objective": {
+          "vi": "Mang vé tới sổ trực phía bắc. Truy lại chữ ký của Trạm 13.",
+          "en": "Take the ticket to the north platform log. Trace Station 13’s signature."
+        },
+        "transmission": {
+          "vi": "An: Chữ ký là của trạm. Lần này tôi chịu trách nhiệm. Em xác minh trang gốc rồi rút, không ký thêm.",
+          "en": "An: That is our signature. This time I take responsibility. Verify the original page and get out. Do not sign again."
+        },
+        "response": {
+          "vi": "Tạ Miên: Các anh đã ký rằng tôi đồng ý ở lại. Không ai hỏi tôi cả.",
+          "en": "Ta Mien: You signed that I agreed to stay. Nobody asked me."
+        }
+      }
     },
     {
       "id": "last-shift",
@@ -869,7 +999,33 @@
             "en": "Son counts everyone. Bach disconnects the line only after hearing Mien pass the door. The file is preserved for a safer reopening."
           }
         }
-      ]
+      ],
+      "operation": {
+        "position": {
+          "x": 800,
+          "y": 300
+        },
+        "seconds": 2,
+        "escapeSeconds": 35,
+        "warningSeconds": 2.5,
+        "chaseSpeedFactor": 1.2,
+        "title": {
+          "vi": "Đường dây bàn giao",
+          "en": "The handover line"
+        },
+        "objective": {
+          "vi": "Mang chuông tới máy bàn. Giữ dây để Miên tự báo kết thúc ca.",
+          "en": "Bring the bell to the telephone. Hold the line so Mien can end her own shift."
+        },
+        "transmission": {
+          "vi": "An: Không ai ký thay nữa. Em giữ dây cho Miên nói, rồi đưa bằng chứng về. Sơn đang đợi ở cửa.",
+          "en": "An: No more signing for her. Hold the line for Mien, then bring the evidence home. Son is waiting at the door."
+        },
+        "response": {
+          "vi": "Tạ Miên: Tôi kết thúc ca trực. Lần này là lời của tôi. Khuê, về đi.",
+          "en": "Ta Mien: My shift is over. This time those are my words. Khue, go home."
+        }
+      }
     }
   ],
   "finales": [

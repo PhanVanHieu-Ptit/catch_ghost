@@ -19,6 +19,7 @@ import { miniArt } from '../config/mini2d';
 import { VirtualJoystick } from './VirtualJoystick';
 import { createMiniStoryStore, type MiniStoryStore } from '../runtime/MiniStoryStore';
 import { StoryShelf, StoryBriefing, StoryJournal, StoryHud, StoryDebrief } from './MiniStoryPanels';
+import { MiniOperationHud } from './MiniOperationHud';
 import './mini2d.css';
 
 const MiniScene = lazy(() => import('../rendering/MiniScene'));
@@ -338,23 +339,7 @@ function Play({
           </button>
         </div>
       </header>
-      <div className="mini-objective">
-        <span aria-hidden="true">{view.bag.length >= mini2dConfig.slots ? '✓' : '◇'}</span>
-        <strong>
-          {view.bag.length >= mini2dConfig.slots
-            ? view.bag.some((i) => i.kind === chapter.requiredRelic)
-              ? t('readyExit')
-              : t('needEvidence', { relic: t(chapter.requiredRelic) })
-            : t('objective', { count: mini2dConfig.slots })}
-        </strong>
-        <span data-testid="mini2d-count">
-          {view.bag.length}/{mini2dConfig.slots}
-        </span>
-        <small className="mini-story-required" data-testid="mini2d-required">
-          {t('evidenceTarget', { relic: t(chapter.requiredRelic) })}{' '}
-          {view.bag.some((i) => i.kind === chapter.requiredRelic) ? '✓' : '◇'}
-        </small>
-      </div>
+      <MiniOperationHud chapter={chapter} view={view} />
       <StoryHud
         chapter={chapter}
         view={view.story}
@@ -383,7 +368,7 @@ function Play({
         )}
         {view.early && (
           <div className="mini-early">
-            <p>{t('early')}</p>
+            <p>{t('missionIncomplete')}</p>
             <button onClick={() => session.confirmEarly(true)}>{t('confirm')}</button>
             <button onClick={() => session.confirmEarly(false)}>{t('continue')}</button>
           </div>
@@ -400,7 +385,12 @@ function Play({
                   <button
                     aria-label={`${t('drop')} ${t(item.kind)}`}
                     onClick={() => session.drop(item.id)}
-                    disabled={view.paused || view.hidden || view.extraction > 0}
+                    disabled={
+                      view.paused ||
+                      view.hidden ||
+                      view.extraction > 0 ||
+                      view.operation?.phase === 'linking'
+                    }
                   >
                     ×
                   </button>
@@ -418,6 +408,7 @@ function Play({
           move: 'WASD / ↑↓←→',
           interact: keyLabel('interact'),
           sprint: keyLabel('sprint'),
+          light: keyLabel('use'),
         })}
       </p>
       <div className="mini-touch-move">

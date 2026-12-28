@@ -1,5 +1,7 @@
 # Dạ Hành — mini-game 2D
 
+**Cập nhật 28/12/2026:** [Xác minh và chạy thoát](MINI_GAME_2D_PRESSURE.md) thay điều kiện thắng chỉ nhặt đồ: gom bằng chứng → giữ đường dây tại điểm của hồ sơ → linh thể nhận tín hiệu, đếm ngược 35–45s để rút. Tốc độ truy đuổi tăng, có chỉ hướng/cảnh báo/lời đáp VI/EN. Luật `mini2d-2` ưu tiên hơn phần `mini2d-1` lịch sử bên dưới.
+
 **Cốt truyện mở rộng 27/12/2026:** [Ga tàu số 0 — sáu hồ sơ](MINI_GAME_2D_STORY.md) bổ sung 18 manh mối, radio, nhật ký, lựa chọn/debrief và ba kết cục. Sáu ca dùng cùng một ga; Khuê vẫn là nhân vật điều khiển. Progress riêng được lưu trên trình duyệt, không ghi economy/account.
 
 Cập nhật 27/12/2026 theo yêu cầu trực tiếp chuyển sang 2D. `/` và `/#lite`
@@ -50,7 +52,7 @@ bản thiết kế/schema trong `docs/design/config/mini2d.*.json` được đ�
 
 ## Điều khiển và hỗ trợ
 
-WASD/phím mũi tên hoặc bấm vị trí để đi; Shift chạy, E tương tác, F đèn,
+WASD/phím mũi tên hoặc bấm vị trí để đi; Shift chạy, E tương tác, U đèn (theo binding đang lưu),
 Escape tạm dừng. Tương tác ngắt đường tự đi; di chuyển chủ động hủy rút lui.
 Binding đã lưu được đọc khi nhận ca. Màn hẹp có joystick,
 nút chạy/đèn/tương tác; camera đi theo nhân vật và chừa khoảng HUD. Có VI/EN,

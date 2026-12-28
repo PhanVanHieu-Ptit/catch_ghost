@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { MiniStoryCatalog, MiniStoryProgress } from '@da-hanh/shared';
 import defaults from './mini2d-story.default.json' with { type: 'json' };
+import { mini2dConfig } from './mini2d.js';
 const id = z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
 const text = z.strictObject({
   vi: z.string().trim().min(1).max(2000),
@@ -23,6 +24,20 @@ export const mini2dStorySchema = z
           hook: text,
           briefing: z.array(line).min(1).max(5),
           requiredRelic: relic,
+          operation: z.strictObject({
+            position: z.strictObject({
+              x: z.number().finite().min(0).max(mini2dConfig.map.width),
+              y: z.number().finite().min(0).max(mini2dConfig.map.height),
+            }),
+            seconds: z.number().finite().min(1).max(8),
+            escapeSeconds: z.number().finite().min(20).max(90),
+            warningSeconds: z.number().finite().min(1).max(5),
+            chaseSpeedFactor: z.number().finite().min(1).max(1.5),
+            title: text,
+            objective: text,
+            transmission: text,
+            response: text,
+          }),
           clues: z.array(z.strictObject({ id, relic, title: text, text })).length(3),
           radio: z
             .array(

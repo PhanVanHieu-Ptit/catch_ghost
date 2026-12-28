@@ -1,5 +1,21 @@
 import type { Locale } from '@da-hanh/shared';
 const vi = {
+  link: 'Giữ đường dây',
+  linking: 'Đang nối tín hiệu. Đứng yên; di chuyển hoặc trúng đòn sẽ ngắt.',
+  linkInterrupted: 'Tín hiệu bị ngắt. Tìm khoảng trống rồi thử lại.',
+  needCargo: 'Cần đủ ba món và bằng chứng của hồ sơ để mở đường dây.',
+  escape: 'Đường dây đã mở! Linh thể đang tới. Về cửa hiên ngay!',
+  missionCollect: '01 · Gom bằng chứng',
+  missionLink: '02 · Xác minh tại hiện trường',
+  missionEscape: '03 · Đưa bằng chứng ra khỏi ga',
+  missionRisk:
+    'Mở dây sẽ gọi linh thể tới. Bạn có tối đa {seconds} giây để rút; giữ thể lực cho đường về.',
+  missionClock: 'Cửa sổ rút lui',
+  missionRoute: 'Đi theo hướng chỉ tới {target} · {distance} m',
+  missionHold: 'Tương tác một lần, đứng yên {seconds} giây để giữ tín hiệu.',
+  exitTarget: 'Cửa hiên an toàn',
+  missionIncomplete:
+    'Hồ sơ chưa xác minh hoặc chưa đủ bằng chứng. Rút về vẫn giữ đồ, nhưng không mở hồ sơ tiếp. Bạn muốn rút?',
   needEvidence: 'Còn thiếu {relic}',
   evidenceTarget: 'Cần mang về: {relic}',
   caseFiles: 'Hồ sơ điều tra',
@@ -9,7 +25,7 @@ const vi = {
   storySessionOnly:
     'Nhật ký chỉ lưu trong phiên này: bộ nhớ trình duyệt không khả dụng hoặc bản lưu không tương thích. Bản lưu cũ được giữ nguyên.',
   caseTask:
-    'Mang đủ ba cổ vật về an toàn, trong đó có {relic}, rồi chọn cách xử lý để mở hồ sơ tiếp.',
+    'Xác minh đường dây với ba cổ vật, trong đó có {relic}, rồi đưa bằng chứng ra khỏi ga để mở hồ sơ tiếp.',
   briefing: 'Đọc giao ca',
   journal: 'Nhật ký',
   closeJournal: 'Đóng nhật ký',
@@ -38,10 +54,12 @@ const vi = {
   goal: '3 cổ vật',
   hero: 'Mai Khuê',
   role: 'Người luôn để lại đường về',
-  controls: '{move} di chuyển · {interact} tương tác · {sprint} chạy · Chạm hoặc nhấp để đi',
+  controls:
+    '{move} di chuyển · {interact} tương tác · {sprint} chạy · {light} đèn · Chạm hoặc nhấp để đi',
   guide:
-    'Gom đồ, né ma và tìm đường về. Chuông gây tiếng động, vé phát sáng, ca sứ làm bạn đi chậm. Có thể đặt đồ xuống để đổi món.',
-  miniGuide: 'Gom đủ ba món rồi quay về cửa sáng trên hiên. Ma không vào khu trạm.',
+    'Gom bằng chứng, xác minh tại điểm đánh dấu ◇, rồi thoát trước khi đường dây khép lại. Chuông gây tiếng, vé hút Đèn Lạc, ca sứ làm chậm. Giữ thể lực để chạy khi bị đuổi.',
+  miniGuide:
+    'Gom ba món có bằng chứng của hồ sơ, đến dấu ◇ và tương tác để giữ dây. Nối xong, chạy về cửa hiên trước khi hết giờ. Có thể rút sớm; ma không vào hiên.',
   settings: 'Thiết lập',
   language: 'Ngôn ngữ',
   motion: 'Giảm chuyển động',
@@ -124,6 +142,22 @@ const vi = {
   scope: 'Mini game solo · 6 hồ sơ · nhật ký lưu trên trình duyệt',
 } as const;
 const en: Record<keyof typeof vi, string> = {
+  link: 'Hold the line',
+  linking: 'Connecting. Stay still; movement or damage breaks the signal.',
+  linkInterrupted: 'Signal interrupted. Find an opening and try again.',
+  needCargo: 'You need three relics including the case evidence to open the line.',
+  escape: 'The line is open! Spirits are coming. Get to the porch door!',
+  missionCollect: '01 · Gather evidence',
+  missionLink: '02 · Verify on site',
+  missionEscape: '03 · Get the evidence out',
+  missionRisk:
+    'Opening the line draws the spirits. You have at most {seconds} seconds to escape; save stamina for the return.',
+  missionClock: 'Escape window',
+  missionRoute: 'Follow the bearing to {target} · {distance} m',
+  missionHold: 'Interact once, then stand still for {seconds} seconds to hold the signal.',
+  exitTarget: 'Safe porch door',
+  missionIncomplete:
+    'The case is unverified or evidence is missing. Retreat keeps your cargo but does not unlock the next file. Leave anyway?',
   needEvidence: 'Still need a {relic}',
   evidenceTarget: 'Recover: {relic}',
   caseFiles: 'Case files',
@@ -133,7 +167,7 @@ const en: Record<keyof typeof vi, string> = {
   storySessionOnly:
     'Journal progress lasts for this session only: browser storage is unavailable or the save is incompatible. The previous save is preserved.',
   caseTask:
-    'Return safely with three relics including a {relic}, then choose a response to open the next file.',
+    'Verify the line with three relics including a {relic}, then get the evidence out to open the next file.',
   briefing: 'Read briefing',
   journal: 'Journal',
   closeJournal: 'Close journal',
@@ -163,11 +197,12 @@ const en: Record<keyof typeof vi, string> = {
   goal: '3 relics',
   hero: 'Mai Khuê',
   role: 'Always leaves a way back',
-  controls: '{move} move · {interact} interact · {sprint} run · Tap or click to walk',
+  controls:
+    '{move} move · {interact} interact · {sprint} run · {light} light · Tap or click to walk',
   guide:
-    'Gather relics, avoid spirits and get home. Bells make noise, tickets glow, and mugs slow you down. Put one down to trade it for another.',
+    'Gather evidence, verify it at ◇, then escape before the line closes. Bells make noise, tickets attract the lantern, and mugs slow you down. Save stamina for pursuit.',
   miniGuide:
-    'Bring three relics to the warm doorway on the porch. Spirits stay outside the safe station area.',
+    'Gather three relics including your case evidence. Interact at ◇ and stay still to connect, then race to the porch door before time runs out. Early retreat is always available.',
   settings: 'Settings',
   language: 'Language',
   motion: 'Reduced motion',

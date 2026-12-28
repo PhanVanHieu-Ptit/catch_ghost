@@ -43,6 +43,10 @@ async function go(page: Page, x: number, y: number) {
     .poll(
       async () => {
         const p = await position(page);
+        const stamina = Number(await page.locator('.mini-profile meter').getAttribute('value'));
+        const danger = await page.locator('.mini-danger.is-alert').count();
+        if (danger || stamina > 65) await page.keyboard.down('Shift');
+        else await page.keyboard.up('Shift');
         return Math.hypot(p.x - x, p.y - y);
       },
       { timeout: 20000, intervals: [100] },
@@ -100,16 +104,34 @@ test('completes the final playable shift and chooses the home and sealed endings
     timeout: 30000,
   });
   await expect(page.getByTestId('mini2d-required')).toContainText('Chuông lệch');
-  await page.keyboard.press('f');
+  await page.keyboard.press('u');
+  await expect(page.getByTestId('mini2d-run')).toHaveAttribute('data-light', 'false');
   for (const [x, y] of [
     [795, 575],
-    [418, 320],
     [378, 615],
+    [418, 320],
   ]) {
     await go(page, x!, y!);
     await page.keyboard.press('e');
   }
   await expect(page.getByTestId('mini2d-clues')).toHaveText('3/3');
+  await go(page, 800, 300);
+  await page.keyboard.press('e');
+  await expect(page.getByTestId('mini2d-operation')).toHaveAttribute('data-phase', 'linking');
+  // React to a real interrupted signal; retry while damage grace provides an opening.
+  await expect
+    .poll(
+      async () => {
+        const operation = page.getByTestId('mini2d-operation');
+        const phase = await operation.getAttribute('data-phase');
+        if (phase === 'search') await page.keyboard.press('e');
+        return phase;
+      },
+      { timeout: 10000, intervals: [100] },
+    )
+    .toBe('escape');
+  await expect(page.getByTestId('mini2d-escape-timer')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('mini2d-escape.png'), fullPage: true });
   await go(page, 250, 890);
   await page.keyboard.press('e');
   await expect(page.getByTestId('mini2d-results')).toHaveAttribute('data-outcome', 'success', {

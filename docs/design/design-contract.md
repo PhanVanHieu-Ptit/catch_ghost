@@ -1,5 +1,9 @@
 # Design contract — luật dùng chung
 
+## Xác minh và chạy thoát 2D — 28/12/2026
+
+[Contract mini2d-2](../MINI_GAME_2D_PRESSURE.md) ưu tiên hơn luật cargo-only mini2d-1 bên dưới. Entry mặc định cần ba món/bằng chứng → channel tại điểm hồ sơ → thoát trong min(hạn ca, cửa sổ 35–45s). Movement/damage hủy channel; alarm báo trước 2,5s và chỉ cấp vị trí nguồn phát. Đủ túi nhưng chưa xác minh vẫn phải xác nhận Withdrawn, không mở hồ sơ. Damage/deadline trước commit, pause/replay bao gồm trạng thái operation. Save truyện v1 giữ tương thích.
+
 ## Cốt truyện Ga tàu số 0 — 27/12/2026
 
 [Luật đầy đủ](../MINI_GAME_2D_STORY.md): một dấu nhớ/loại cổ vật/hồ sơ khi nhặt thật; radio theo simulation time/alert/hide; nhật ký pause có thể bỏ đọc. Thành công với ba món và loại bằng chứng bắt buộc, sau đó chọn debrief mới mở hồ sơ kế; rút sớm/thất bại không mở. Quan sát lưu cuối ca dù thất bại, cargo vẫn theo extraction. Ba kết cục theo 18 manh mối/quyết định cuối. Local save riêng, lỗi storage giữ tiến độ trong phiên và bảo toàn bản không đọc được; không tạo reward online.

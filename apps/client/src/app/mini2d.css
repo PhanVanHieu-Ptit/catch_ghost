@@ -1094,3 +1094,93 @@ body:has(.mini-game) .audio-dock {
     font-size: 10px;
   }
 }
+
+/* Mission information stays readable without movement, flashing or audio. */
+.mini-objective.mini-operation {
+  display: grid;
+  max-width: 340px;
+  gap: 9px;
+  padding: 15px;
+  border-left: 3px solid #a8f0df;
+  background: #12382ff2;
+  color: #fff0ce;
+  line-height: 1.5;
+}
+.mini-operation-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #a8f0df;
+}
+.mini-operation p {
+  margin: 0;
+  font-size: 13px;
+}
+.mini-operation small {
+  font-size: 11px;
+}
+.mini-operation-bearing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mini-operation-bearing > span {
+  display: inline-block;
+  font-size: 25px;
+  color: #a8f0df;
+}
+.mini-operation-risk {
+  color: #e8ba86;
+  line-height: 1.6;
+}
+.mini-operation progress {
+  width: 100%;
+  accent-color: #a8f0df;
+}
+.mini-objective.is-escape {
+  border-color: #f6a284;
+  background: #442d27f5;
+}
+.mini-escape-clock {
+  color: #ffd5ab;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .mini-objective.mini-operation {
+    top: 117px;
+    left: 12px;
+    width: calc(100% - 24px);
+    max-width: none;
+    padding: 10px 12px;
+    gap: 5px;
+  }
+  .mini-operation p {
+    font-size: 12px;
+  }
+  .mini-story-toggle {
+    top: 79px;
+    left: auto;
+    right: 12px;
+  }
+  .mini-danger {
+    top: 78px;
+    left: 12px;
+    right: auto;
+  }
+  .mini-story-radio {
+    top: auto;
+    bottom: 205px;
+    width: min(285px, calc(100% - 24px));
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .mini-objective.mini-operation {
+    top: 100px;
+    max-width: 275px;
+    gap: 4px;
+    padding: 9px;
+  }
+  .mini-operation-risk {
+    font-size: 10px;
+  }
+}

@@ -164,6 +164,143 @@
               "cup"
             ]
           },
+          "operation": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1600
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "escapeSeconds": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 90
+              },
+              "warningSeconds": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "chaseSpeedFactor": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1.5
+              },
+              "title": {
+                "type": "object",
+                "properties": {
+                  "vi": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "vi",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "objective": {
+                "type": "object",
+                "properties": {
+                  "vi": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "vi",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "transmission": {
+                "type": "object",
+                "properties": {
+                  "vi": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "vi",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "response": {
+                "type": "object",
+                "properties": {
+                  "vi": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "vi",
+                  "en"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "position",
+              "seconds",
+              "escapeSeconds",
+              "warningSeconds",
+              "chaseSpeedFactor",
+              "title",
+              "objective",
+              "transmission",
+              "response"
+            ],
+            "additionalProperties": false
+          },
           "clues": {
             "minItems": 3,
             "maxItems": 3,
@@ -398,6 +535,7 @@
           "hook",
           "briefing",
           "requiredRelic",
+          "operation",
           "clues",
           "radio",
           "debrief",

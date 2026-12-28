@@ -1,5 +1,7 @@
 # Ga tàu số 0 — sáu hồ sơ 2D
 
+**Cập nhật 28/12/2026:** [Xác minh tại hiện trường](MINI_GAME_2D_PRESSURE.md) bổ sung điểm liên lạc, lời cảnh báo/lời đáp cho từng hồ sơ và cửa sổ chạy thoát. Thành công hiện cần cả xác minh và đủ bằng chứng; ghi chú “gameplay giữ tuning mini2d-1” bên dưới là lịch sử trước thay đổi này. Save nhật ký v1 giữ tương thích.
+
 Bổ sung theo yêu cầu thêm cốt truyện ngày 27/12/2026. Đây là một tuyến truyện
 nguyên bản dành riêng cho [mini-game 2D](MINI_GAME_2D.md), chơi qua sáu ca tại
 **cùng một bản đồ ga**. Không đồng nhất với sáu chương/sáu địa điểm trong kế

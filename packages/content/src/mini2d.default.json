@@ -1,5 +1,5 @@
 {
-  "version": "mini2d-1",
+  "version": "mini2d-2",
   "fixedStepHz": 30,
   "hudHz": 10,
   "seconds": 180,
@@ -357,7 +357,7 @@
         }
       ],
       "speed": 56,
-      "chaseSpeed": 118,
+      "chaseSpeed": 148,
       "sight": 160,
       "hearing": 230,
       "wake": 12,
@@ -382,7 +382,7 @@
         }
       ],
       "speed": 34,
-      "chaseSpeed": 102,
+      "chaseSpeed": 142,
       "sight": 110,
       "hearing": 110,
       "wake": 18,

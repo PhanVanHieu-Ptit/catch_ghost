@@ -1,5 +1,18 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Xác minh và chạy thoát 2D — 28/12/2026
+
+[Contract](../MINI_GAME_2D_PRESSURE.md) thay điều kiện cargo-only tại MINI2D-05 bên dưới.
+
+| ID | Điều kiện đạt | Kiểm chứng |
+| --- | --- | --- |
+| PRESSURE-01 | Sáu điểm tới được, có đường về trong hạn; config VI/EN hợp lệ | mini2d-pressure + story tests, drift gate |
+| PRESSURE-02 | Thiếu cargo/evidence không mở dây; đi/trúng đòn ngắt channel; không thả giữa channel | core pressure tests |
+| PRESSURE-03 | Alarm có cảnh báo; clock không reset do tương tác; deadline ưu tiên trước exit | core pressure tests |
+| PRESSURE-04 | Rút túi đầy khi chưa xác minh cần xác nhận, giữ đồ nhưng không mở hồ sơ | core pressure/story tests |
+| PRESSURE-05 | Chơi thật tới link/escape/success ở hồ sơ đầu và cuối; replay sạch, mobile/VI/EN/pause | Playwright mini2d suite |
+| PRESSURE-06 | Căng thẳng nhưng công bằng, đủ khác biệt để chơi lại | Chờ playtest người thật; chưa nghiệm thu |
+
 ## Truyện 2D — Ga tàu số 0
 
 Contract: [Truyện 2D](../MINI_GAME_2D_STORY.md), bằng chứng [báo cáo](../testing/2026-12-27/mini2d-story.md).

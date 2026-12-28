@@ -31,6 +31,8 @@ type SceneRun = Readonly<
     | 'facing'
     | 'elapsed'
     | 'config'
+    | 'mission'
+    | 'linked'
   >
 >;
 interface Props {
@@ -166,6 +168,7 @@ function Stage(props: Props & { images: Images }) {
   const alpha = useRef(1),
     view = useRef({ w: 1600, h: 1000, follow: false });
   const player = useRef<Group>(null);
+  const signal = useRef<Group>(null);
   useEffect(() => {
     const lens = new OrthographicCamera(-800, 800, 500, -500, 0.1, 1000);
     lens.position.set(800, -500, 100);
@@ -211,6 +214,7 @@ function Stage(props: Props & { images: Images }) {
       cone.current.rotation.z = (props.run.facing * Math.PI) / 2;
     }
     if (player.current) player.current.position.set(p.x, -p.y, 1);
+    if (signal.current) signal.current.visible = !props.run.linked;
   }, -1);
   const spriteFrame = (): [number, number] => [
     props.run.facing,
@@ -242,6 +246,25 @@ function Stage(props: Props & { images: Images }) {
           <meshBasicMaterial color="#8fd2be" transparent opacity={0.55} depthTest={false} />
         </mesh>
       ))}
+      {props.run.mission && (
+        <group
+          ref={signal}
+          position={[
+            props.run.mission.operation.position.x,
+            -props.run.mission.operation.position.y,
+            2,
+          ]}
+        >
+          <mesh renderOrder={3}>
+            <ringGeometry args={[30, 34, 32]} />
+            <meshBasicMaterial color="#a8f0df" depthTest={false} />
+          </mesh>
+          <mesh renderOrder={3} rotation={[0, 0, Math.PI / 4]}>
+            <planeGeometry args={[16, 16]} />
+            <meshBasicMaterial color="#a8f0df" depthTest={false} />
+          </mesh>
+        </group>
+      )}
       {props.run.loot.map((item) => (
         <group key={item.id}>
           <ArtSprite

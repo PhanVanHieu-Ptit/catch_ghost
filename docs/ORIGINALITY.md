@@ -540,3 +540,9 @@ hay cốt truyện game tham khảo. Logic ký ức/custody/debrief, UI nhật k
 save được viết trong repository. Không có asset hình mới, bản thu, voice,
 nhạc hoặc font bên ngoài. Asset 2D hiện có giữ nguyên byte/provenance cũ.
 Không gán giấy phép nguồn mở riêng cho văn bản nội bộ.
+
+28/12/2026: bổ sung sáu mục tiêu xác minh tại hiện trường, lời cảnh báo và lời
+đáp VI/EN nguyên bản; nối chúng vào channel/báo động/chạy thoát. Marker hình
+thoi/vòng tròn được vẽ bằng primitive Three.js nội bộ, HUD chỉ hướng bằng chữ
+và CSS. Không nhập hoặc tạo ảnh, nhạc, recording, voice hoặc font mới. Đây
+là điều chỉnh prototype theo phản hồi nhịp chơi, chưa chốt canon/balance.

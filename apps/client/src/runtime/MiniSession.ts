@@ -42,7 +42,7 @@ export class MiniSession implements MiniSessionController {
   ) {
     this.world = new MiniCollisionWorld(config);
     try {
-      this.run = new MiniRun(config, seed, this.world);
+      this.run = new MiniRun(config, seed, this.world, chapter);
     } catch (error) {
       this.world.dispose();
       this.audio.dispose();

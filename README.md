@@ -1,5 +1,7 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
+**28/12/2026 — vòng chơi có xác minh và cao trào:** Entry solo 2D yêu cầu gom bằng chứng, giữ đường dây ở điểm riêng của hồ sơ rồi chạy thoát trong 35–45 giây. Linh thể có báo trước và tốc độ đuổi mới; chưa balance bằng playtest người thật. [Luật và phạm vi](docs/MINI_GAME_2D_PRESSURE.md).
+
 **Bản hiện hành 27/12/2026 — mini-game 2D:** điều khiển Mai Khuê trong ga đêm
 vẽ tay, gom ba cổ vật, tránh hai ma và rút lui trong ba phút. Có sáu hồ sơ VI/EN trên cùng một ga, 18 manh mối, lựa chọn và ba kết cục;
 [nhật ký và luật mở truyện](docs/MINI_GAME_2D_STORY.md). Chưa có campaign nhiều map/co-op. [Luật và phạm vi](docs/MINI_GAME_2D.md),

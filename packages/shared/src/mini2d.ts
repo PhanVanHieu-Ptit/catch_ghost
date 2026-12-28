@@ -79,8 +79,12 @@ export type MiniNotice =
   | 'early'
   | 'blocked'
   | 'lightOn'
-  | 'lightOff';
-export type MiniAction = 'collect' | 'hide' | 'unhide' | 'extract';
+  | 'lightOff'
+  | 'linking'
+  | 'linkInterrupted'
+  | 'needCargo'
+  | 'escape';
+export type MiniAction = 'collect' | 'hide' | 'unhide' | 'extract' | 'link';
 export interface MiniView {
   readonly elapsed: number;
   readonly remaining: number;
@@ -101,5 +105,10 @@ export interface MiniView {
   readonly extraction: number;
   readonly early: boolean;
   readonly danger: boolean;
+  readonly operation: {
+    readonly phase: 'search' | 'linking' | 'escape';
+    readonly progress: number;
+    readonly remaining: number | null;
+  } | null;
   readonly result: MiniResult | null;
 }
