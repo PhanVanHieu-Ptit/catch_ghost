@@ -671,7 +671,8 @@
         "packages/content/src/mini2d-story.default.json",
         "packages/game-core/src/mini2d/story.ts",
         "apps/client/src/app/MiniStoryPanels.tsx",
-        "apps/client/src/runtime/MiniStoryStore.ts"
+        "apps/client/src/runtime/MiniStoryStore.ts",
+        "apps/client/src/app/MiniOperationHud.tsx"
       ],
       "kind": "original-bilingual-fiction-and-interface",
       "title": "Station Zero: six original case files, memories, radio dialogue, decisions and endings",
@@ -682,7 +683,7 @@
       "attribution": "",
       "createdOrAcquiredOn": "2026-12-27",
       "status": "in-use",
-      "modifications": "Original VI/EN writing and narrative progression added to the existing 2D station. Uses existing internal characters and the same map/art. No third-party story, dialogue, recording, music or new artwork imported.",
+      "modifications": "Original VI/EN writing and narrative progression added to the existing 2D station. Uses existing internal characters and the same map/art. No third-party story, dialogue, recording, music or new artwork imported. Updated 2026-12-28 with six original localized on-site objectives, warnings and responses, mission HUD and code-native diamond/ring waypoint. Existing art/audio unchanged; no third-party assets imported.",
       "usageScope": "Six solo case files on one 2D map, one playable hero; other cast appear in text. Local fiction progress only; not six new maps, campaign co-op or online rewards."
     }
   ]

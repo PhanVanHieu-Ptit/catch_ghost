@@ -57,6 +57,11 @@ export function StoryBriefing({ chapter }: { chapter: MiniStoryChapter }) {
   return (
     <div className="mini-story-briefing">
       <p className="mini-story-task">{t('evidenceTarget', { relic: t(chapter.requiredRelic) })}</p>
+      <p className="mini-story-task">{text(chapter.operation.objective)}</p>
+      <p>{text(chapter.operation.transmission)}</p>
+      <p className="mini-operation-risk">
+        {t('missionRisk', { seconds: chapter.operation.escapeSeconds })}
+      </p>
       <details>
         <summary>{t('briefing')}</summary>
         {chapter.briefing.map((line, i) => (

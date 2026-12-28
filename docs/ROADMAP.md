@@ -1,5 +1,7 @@
 # Roadmap cải tổ theo khả năng tái sử dụng — Web Lite
 
+**Điều chỉnh nhịp chơi 28/12/2026:** [Xác minh và chạy thoát](MINI_GAME_2D_PRESSURE.md) nối truyện với một hành động tại hiện trường, báo động và hạn thoát. Sáu hồ sơ vẫn trên một map/cùng cơ chế, chưa có nhánh world theo lựa chọn. Cần review cảm giác chơi và độ khó từ người chơi thật, chưa đóng gate chất lượng/P0/P1.
+
 **Mở rộng truyện 2D — 27/12/2026:** [Sáu hồ sơ Ga tàu số 0](MINI_GAME_2D_STORY.md) có nội dung VI/EN, manh mối từ nhặt đồ, radio, mở khóa tuần tự, quyết định và kết cục/local journal. Đây là tuyến truyện trên một map hiện có, chưa thêm map/NPC model/co-op; tiếp theo là review nhịp kể và playtest.
 
 **Ưu tiên hiện hành 27/12/2026 — chuyển 2D:** [Mini-game 2D](MINI_GAME_2D.md) đã thay entry mặc định bằng ga vẽ tay, Mai Khuê, hai ma và vòng thu ba món/rút lui trong 180 giây. [Bằng chứng](testing/2026-12-27/mini2d.md) ghi kiểm tra thực chạy. Tiếp theo cần người dùng review hình ảnh/nhịp chơi và QA thiết bị thật trước khi mở rộng nhân vật/chương; không tiếp tục mặc định roadmap 3D hay coi campaign/co-op đã xong.

@@ -1,5 +1,7 @@
 # Kiến trúc modular game
 
+**Nhịp chơi 28/12/2026:** [Mission operation 2D](MINI_GAME_2D_PRESSURE.md) thuộc MiniRun: kiểm evidence, channel có hủy, alarm và deadline; MiniSession truyền chapter data, MiniOperationHud chỉ đọc snapshot, MiniScene vẽ marker qua ref. Không thêm clock UI, dependency hoặc service.
+
 **Truyện 2D 27/12/2026:** [Contract](MINI_GAME_2D_STORY.md) tách catalog Zod, MiniStoryRun/progression pure, MiniSession snapshot và MiniStoryStore local persistence; UI nhật ký chỉ gửi lệnh. Một ga/sáu hồ sơ, không ghép story mode node cũ vào map hoặc tiến trình account.
 
 **Runtime 27/12/2026:** Entry mặc định dùng [mini-game 2D](MINI_GAME_2D.md). MiniRun thuần trong game-core, config Zod tại content, MiniCollisionWorld adapter Rapier, MiniSession sở hữu clock/input/audio/world, MiniScene orthographic chia sẻ ba texture, UI snapshot Zustand. Không đổi dependency stack; 3D cũ giữ ở `/#lite3d` trong full build.

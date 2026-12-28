@@ -109,6 +109,8 @@ describe('Station Zero story', () => {
       const run = new MiniRun(
           { ...mini2dConfig, ghosts: mini2dConfig.ghosts.map((g) => ({ ...g, wake: 999 })) },
           chapter.id,
+          undefined,
+          chapter,
         ),
         story = new MiniStoryRun(chapter);
       for (const kind of ['cup', 'ticket', 'bell'] as const) {
@@ -116,6 +118,11 @@ describe('Station Zero story', () => {
         run.interact();
         story.observe(run);
       }
+      run.position = { ...chapter.operation.position };
+      run.interact();
+      for (let i = 0; i < Math.ceil(chapter.operation.seconds * 30) + 1; i++)
+        run.step(1 / 30, { x: 0, y: 0, sprint: false, interact: false, light: false, drop: false });
+      expect(run.linked).toBe(true);
       run.position = { ...run.config.map.exit };
       run.interact();
       for (let i = 0; i < 60; i++)

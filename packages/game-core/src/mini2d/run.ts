@@ -6,6 +6,7 @@ import type {
   MiniPoint,
   MiniResult,
   MiniView,
+  MiniStoryChapter,
 } from '@da-hanh/shared';
 import { MiniGeometry, miniDistance, miniInside, type MiniWorldPort } from './geometry.js';
 export interface MiniIntent {
@@ -55,11 +56,16 @@ export class MiniRun {
   moving = false;
   travelled = 0;
   grace = 0;
+  linkProgress = 0;
+  linked = false;
+  escapeDeadline: number | null = null;
+  private linkOrigin: MiniPoint | null = null;
   private extractionOrigin: MiniPoint | null = null;
   constructor(
     readonly config: MiniConfig,
     readonly seed: string,
     readonly world: MiniWorldPort = new MiniGeometry(config),
+    readonly mission?: Pick<MiniStoryChapter, 'id' | 'requiredRelic' | 'operation'>,
   ) {
     this.geometry = new MiniGeometry(config);
     this.position = { ...config.map.spawn };
@@ -93,6 +99,12 @@ export class MiniRun {
     for (const item of this.loot)
       if (!world.fits(item.position, config.radius))
         throw new Error('Blocked mini-game relic: ' + item.id);
+    if (
+      mission &&
+      (!world.fits(mission.operation.position, config.radius) ||
+        !this.geometry.route(this.position, mission.operation.position).length)
+    )
+      throw new Error('Unreachable mini-game operation');
   }
   get bag(): MiniLoot[] {
     return this.loot.filter((i) => i.custody === 'bag');
@@ -100,6 +112,15 @@ export class MiniRun {
   private emit(notice: MiniNotice) {
     this.notice = notice;
     this.event++;
+  }
+  private get cargoReady(): boolean {
+    return (
+      this.bag.length >= this.config.slots &&
+      (!this.mission || this.bag.some((i) => i.definition.kind === this.mission!.requiredRelic))
+    );
+  }
+  private get successReady(): boolean {
+    return this.cargoReady && (!this.mission || this.linked);
   }
   canSee(g: MiniGhost): boolean {
     if (this.hidden || miniInside(this.position, this.config.map.safe)) return false;
@@ -116,19 +137,23 @@ export class MiniRun {
     if (this.hidden) return { action: 'unhide', id: 'hidden' };
     const near = (p: MiniPoint) =>
       miniDistance(this.position, p) <= this.config.reach && this.world.clearLine(this.position, p);
+    if (this.mission && !this.linked && this.cargoReady && near(this.mission.operation.position))
+      return { action: 'link', id: this.mission.id };
     const loot = this.loot
       .filter((i) => i.custody === 'world' && near(i.position))
       .sort(
         (a, b) => miniDistance(this.position, a.position) - miniDistance(this.position, b.position),
       )[0];
     if (loot) return { action: 'collect', id: loot.id };
+    if (this.mission && !this.linked && near(this.mission.operation.position))
+      return { action: 'link', id: this.mission.id };
     if (miniDistance(this.position, this.config.map.exit) < this.config.reach * 1.25)
       return { action: 'extract', id: 'exit' };
     const hide = this.config.map.hiding.find(near);
     return hide ? { action: 'hide', id: hide.id } : null;
   }
   interact(): void {
-    if (this.result || this.extractionOrigin) return;
+    if (this.result || this.extractionOrigin || this.linkOrigin) return;
     const prompt = this.prompt();
     if (!prompt) return;
     if (prompt.action === 'collect') {
@@ -138,6 +163,14 @@ export class MiniRun {
       }
       this.loot.find((i) => i.id === prompt.id)!.custody = 'bag';
       this.emit('collected');
+    } else if (prompt.action === 'link') {
+      if (!this.cargoReady) {
+        this.emit('needCargo');
+        return;
+      }
+      this.linkOrigin = { ...this.position };
+      this.linkProgress = 0;
+      this.emit('linking');
     } else if (prompt.action === 'unhide') {
       this.hidden = false;
       this.hideLeft = 0;
@@ -150,7 +183,7 @@ export class MiniRun {
       this.hidden = true;
       this.hideLeft = this.config.hideSeconds;
       this.emit('hidden');
-    } else if (this.bag.length < this.config.slots && !this.early) {
+    } else if (!this.successReady) {
       this.early = true;
       this.emit('early');
     } else this.startExtraction();
@@ -167,7 +200,7 @@ export class MiniRun {
     this.emit('extracting');
   }
   drop(id = this.bag.at(-1)?.id): void {
-    if (this.result || this.hidden || this.extractionOrigin) return;
+    if (this.result || this.hidden || this.extractionOrigin || this.linkOrigin) return;
     const item = this.bag.find((i) => i.id === id);
     if (!item) return;
     item.custody = 'world';
@@ -178,7 +211,7 @@ export class MiniRun {
     if (this.result || !Number.isFinite(dt) || dt <= 0 || dt > 0.1) return;
     this.elapsed = Math.min(this.config.seconds, this.elapsed + dt);
     this.previous = { ...this.position };
-    if (this.elapsed + 1e-8 >= this.config.seconds) {
+    if (this.elapsed + 1e-8 >= Math.min(this.config.seconds, this.escapeDeadline ?? Infinity)) {
       this.finish('timeout');
       return;
     }
@@ -227,17 +260,43 @@ export class MiniRun {
       this.extractionOrigin = null;
       this.extraction = 0;
     }
+    if (this.linkOrigin && miniDistance(this.linkOrigin, this.position) > 3) this.cancelLink();
     for (const ghost of this.ghosts) this.updateGhost(ghost, dt, run && this.moving);
     if (this.result) return;
+    if (this.linkOrigin && this.mission) {
+      this.linkProgress = Math.min(1, this.linkProgress + dt / this.mission.operation.seconds);
+      if (this.linkProgress >= 1) {
+        this.linked = true;
+        this.linkOrigin = null;
+        this.escapeDeadline = Math.min(
+          this.config.seconds,
+          this.elapsed + this.mission.operation.escapeSeconds,
+        );
+        for (const g of this.ghosts) {
+          g.state = 'alert';
+          g.warning = this.mission.operation.warningSeconds;
+          g.memory = this.mission.operation.escapeSeconds;
+          g.target = { ...this.mission.operation.position };
+          g.route = [];
+          g.repath = 0;
+        }
+        this.emit('escape');
+      }
+    }
     if (this.extractionOrigin) {
       this.extraction += dt / this.config.extractionSeconds;
-      if (this.extraction >= 1)
-        this.finish(this.bag.length >= this.config.slots ? 'success' : 'withdrawn');
+      if (this.extraction >= 1) this.finish(this.successReady ? 'success' : 'withdrawn');
     }
+  }
+  private cancelLink() {
+    if (!this.linkOrigin) return;
+    this.linkOrigin = null;
+    this.linkProgress = 0;
+    this.emit('linkInterrupted');
   }
   private updateGhost(g: MiniGhost, dt: number, running: boolean): void {
     g.previous = { ...g.position };
-    if (this.elapsed < g.definition.wake || this.result) return;
+    if ((!this.linked && this.elapsed < g.definition.wake) || this.result) return;
     const distance = miniDistance(g.position, this.position);
     const noisy =
       running || (this.moving && this.bag.some((i) => i.definition.behavior === 'noise'));
@@ -285,7 +344,9 @@ export class MiniRun {
         d = Math.hypot(dx, dy),
         step = Math.min(
           d,
-          (g.state === 'chase' ? g.definition.chaseSpeed : g.definition.speed) * dt,
+          (g.state === 'chase'
+            ? g.definition.chaseSpeed * (this.linked ? this.mission!.operation.chaseSpeedFactor : 1)
+            : g.definition.speed) * dt,
         );
       const moved = this.world.move(
         g.position,
@@ -303,6 +364,7 @@ export class MiniRun {
       this.world.clearLine(g.position, this.position)
     ) {
       this.hp--;
+      this.cancelLink();
       this.grace = this.config.damageGrace;
       this.extractionOrigin = null;
       this.extraction = 0;
@@ -328,7 +390,10 @@ export class MiniRun {
   snapshot(): MiniView {
     return {
       elapsed: this.elapsed,
-      remaining: Math.max(0, this.config.seconds - this.elapsed),
+      remaining: Math.max(
+        0,
+        Math.min(this.config.seconds, this.escapeDeadline ?? Infinity) - this.elapsed,
+      ),
       hp: this.hp,
       stamina: this.stamina,
       light: this.light,
@@ -342,6 +407,14 @@ export class MiniRun {
       extraction: this.extraction,
       early: this.early,
       danger: this.ghosts.some((g) => g.state !== 'patrol'),
+      operation: this.mission
+        ? {
+            phase: this.linked ? 'escape' : this.linkOrigin ? 'linking' : 'search',
+            progress: this.linkProgress,
+            remaining:
+              this.escapeDeadline === null ? null : Math.max(0, this.escapeDeadline - this.elapsed),
+          }
+        : null,
       result: this.result,
     };
   }
