@@ -1,8 +1,9 @@
 import type { StoreApi } from 'zustand/vanilla';
 import type { MiniRun } from '@da-hanh/game-core';
-import type { MiniPoint, MiniView } from '@da-hanh/shared';
+import type { MiniPoint, MiniView, MiniStoryView } from '@da-hanh/shared';
 import type { MiniInput } from '../input/MiniInput.js';
 export interface MiniSessionView extends MiniView {
+  readonly story: MiniStoryView;
   readonly ready: boolean;
   readonly paused: boolean;
   readonly error: boolean;

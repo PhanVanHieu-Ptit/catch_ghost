@@ -1,0 +1,143 @@
+
+> da-hanh@0.0.0 test /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> pnpm build:runtime && vitest run && node --test tools/dependency-graph.test.mjs && node --test tools/check-content-assets.test.mjs && node --test tools/visual-assets.test.mjs && node --test tools/spirit-sprite.test.mjs && node --test tools/nightshift-assets.test.mjs && node --test tools/mini2d-assets.test.mjs
+
+
+> da-hanh@0.0.0 build:runtime /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+> tsc -b tsconfig.build.json
+
+
+ RUN  v4.1.12 /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost
+
+
+ Test Files  92 passed | 1 skipped (93)
+      Tests  650 passed | 11 skipped (661)
+   Start at  19:39:23
+   Duration  26.68s (transform 11.84s, setup 0ms, import 41.16s, tests 105.75s, environment 6ms)
+
+TAP version 13
+# Subtest: follows runtime exports, side effects, mixed imports and lazy/require edges; erases type edges
+ok 1 - follows runtime exports, side effects, mixed imports and lazy/require edges; erases type edges
+  ---
+  duration_ms: 7.663708
+  type: 'test'
+  ...
+# Subtest: detects barrel cycles and self imports, but permits shared dependencies in a DAG
+ok 2 - detects barrel cycles and self imports, but permits shared dependencies in a DAG
+  ---
+  duration_ms: 12.483416
+  type: 'test'
+  ...
+# Subtest: parses TS generics and TSX scenes with their actual syntax before collecting lazy edges
+ok 3 - parses TS generics and TSX scenes with their actual syntax before collecting lazy edges
+  ---
+  duration_ms: 1.84325
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 367.4355
+TAP version 13
+# Subtest: asset preflight rejects missing, unlicensed, empty, escaping and symlinked files
+ok 1 - asset preflight rejects missing, unlicensed, empty, escaping and symlinked files
+  ---
+  duration_ms: 6.668959
+  type: 'test'
+  ...
+# Subtest: asset preflight requires real provenance documents and anchors
+ok 2 - asset preflight requires real provenance documents and anchors
+  ---
+  duration_ms: 10.074291
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.500875
+TAP version 13
+# Subtest: shipped GLB parses with baked vertex colors and bounded geometry
+ok 1 - shipped GLB parses with baked vertex colors and bounded geometry
+  ---
+  duration_ms: 6.608209
+  type: 'test'
+  ...
+# Subtest: external-buffer glTF LOD has fewer vertices and every buffer range is valid
+ok 2 - external-buffer glTF LOD has fewer vertices and every buffer range is valid
+  ---
+  duration_ms: 3.394875
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.699125
+TAP version 13
+# Subtest: the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+ok 1 - the shipped RGBA spirit atlas has local provenance, intact bytes and a bounded size
+  ---
+  duration_ms: 7.906167
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.082458
+TAP version 13
+# Subtest: shipped investigator GLB binds a normalized skin and actually moves vertices during animation
+ok 1 - shipped investigator GLB binds a normalized skin and actually moves vertices during animation
+  ---
+  duration_ms: 22.71525
+  type: 'test'
+  ...
+# Subtest: both LODs parse, retain animation and reduce vertex counts without changing fixture bounds
+ok 2 - both LODs parse, retain animation and reduce vertex counts without changing fixture bounds
+  ---
+  duration_ms: 41.501709
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144.368458
+TAP version 13
+# Subtest: 2D runtime art has intact PNG bytes, atlas dimensions, alpha and retained provenance
+ok 1 - 2D runtime art has intact PNG bytes, atlas dimensions, alpha and retained provenance
+  ---
+  duration_ms: 13.571958
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.671666

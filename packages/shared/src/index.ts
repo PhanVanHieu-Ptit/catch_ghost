@@ -84,3 +84,4 @@ export * from './content-packs.js';
 export * from './story.js';
 export * from './lite.js';
 export * from './mini2d.js';
+export * from './mini2d-story.js';

@@ -1,0 +1,910 @@
+{
+  "version": "mini2d-story-1",
+  "cast": [
+    {
+      "id": "khue",
+      "name": {
+        "vi": "Mai Khuê",
+        "en": "Mai Khuê"
+      },
+      "role": {
+        "vi": "Trinh sát · ở hiện trường",
+        "en": "Scout · on site"
+      }
+    },
+    {
+      "id": "an",
+      "name": {
+        "vi": "Lâm An",
+        "en": "Lam An"
+      },
+      "role": {
+        "vi": "Trưởng Trạm 13",
+        "en": "Station 13 chief"
+      }
+    },
+    {
+      "id": "bach",
+      "name": {
+        "vi": "Trần Bách",
+        "en": "Tran Bach"
+      },
+      "role": {
+        "vi": "Kỹ thuật · qua bộ đàm",
+        "en": "Technician · on radio"
+      }
+    },
+    {
+      "id": "vy",
+      "name": {
+        "vi": "Hà Vy",
+        "en": "Ha Vy"
+      },
+      "role": {
+        "vi": "Nghiên cứu · qua bộ đàm",
+        "en": "Researcher · on radio"
+      }
+    },
+    {
+      "id": "son",
+      "name": {
+        "vi": "Lê Sơn",
+        "en": "Le Son"
+      },
+      "role": {
+        "vi": "Hậu cần · qua bộ đàm",
+        "en": "Logistics · on radio"
+      }
+    },
+    {
+      "id": "nghi",
+      "name": {
+        "vi": "Đỗ Nghi",
+        "en": "Do Nghi"
+      },
+      "role": {
+        "vi": "Kiểm định thiết bị",
+        "en": "Equipment inspector"
+      }
+    },
+    {
+      "id": "moc",
+      "name": {
+        "vi": "Vũ Mộc",
+        "en": "Vu Moc"
+      },
+      "role": {
+        "vi": "Chăm sóc linh thể",
+        "en": "Spirit care"
+      }
+    },
+    {
+      "id": "mien",
+      "name": {
+        "vi": "Tạ Miên",
+        "en": "Ta Mien"
+      },
+      "role": {
+        "vi": "Người trực quầy vé năm 2041",
+        "en": "Ticket clerk · 2041"
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "signal",
+      "title": {
+        "vi": "Tín hiệu đầu tiên",
+        "en": "The first signal"
+      },
+      "hook": {
+        "vi": "Đường dây đã đứt. Ai vừa báo hết ca?",
+        "en": "The line is cut. Who just signed off?"
+      },
+      "requiredRelic": "ticket",
+      "briefing": [
+        {
+          "speaker": "an",
+          "text": {
+            "vi": "Ga tàu số 0 đã ngừng hoạt động từ mùa mưa 2041. Đêm qua, trạm nhận được một cuộc gọi báo bàn giao. Người gọi dùng mã của nhân viên đã mất tích.",
+            "en": "Station Zero closed during the 2041 rains. Last night someone called in a handover using a missing employee’s code."
+          }
+        },
+        {
+          "speaker": "khue",
+          "text": {
+            "vi": "Em đánh dấu cửa hiên trước. Mang vé, chuông hay ca sứ cũng được, nhưng phải có tấm vé để Bách lần tín hiệu.",
+            "en": "I’ll mark the porch door first. We can bring bells or mugs too, but Bach needs a ticket to trace the signal."
+          }
+        }
+      ],
+      "clues": [
+        {
+          "id": "signal-ticket",
+          "relic": "ticket",
+          "title": {
+            "vi": "Vé đi chưa có nơi đến",
+            "en": "A ticket without a destination"
+          },
+          "text": {
+            "vi": "Mặt trước in giờ 00:13. Mặt sau có nét bút chì: “Nếu bảng không hiện tên ga, hỏi người cầm đèn.” Mực vé mới dù giấy đã mục.",
+            "en": "The front reads 00:13. Pencil on the back says: “If the board shows no station name, ask the lantern keeper.” Fresh ink covers rotting paper."
+          }
+        },
+        {
+          "id": "signal-cup",
+          "relic": "cup",
+          "title": {
+            "vi": "Hai dấu môi",
+            "en": "Two marks on the rim"
+          },
+          "text": {
+            "vi": "Một vòng nước nằm ngoài miệng ca, như có người vô hình vừa đặt chiếc ca khác cạnh nó. Ca này không phải đồ bị bỏ quên: nó đang chờ một người ngồi xuống.",
+            "en": "A ring of water sits beside the mug, as if another cup was just placed there. This isn’t forgotten property. It is waiting for someone to sit down."
+          }
+        },
+        {
+          "id": "signal-bell",
+          "relic": "bell",
+          "title": {
+            "vi": "Một nhịp bị giữ lại",
+            "en": "A missing beat"
+          },
+          "text": {
+            "vi": "Trong thân chuông kẹp sợi chỉ đỏ. Chuông chỉ ngân hai tiếng rồi rung câm ở tiếng thứ ba. Đỗ Nghi nhận ra đó là nhịp bàn giao chưa có người đáp.",
+            "en": "A red thread is caught inside. The bell rings twice and falls silent on the third beat. Nghi recognizes an unanswered handover rhythm."
+          }
+        }
+      ],
+      "radio": [
+        {
+          "id": "signal-radio",
+          "trigger": "time",
+          "at": 25,
+          "speaker": "bach",
+          "text": {
+            "vi": "Dây tín hiệu đứt thật. Nếu đây là lỗi máy thì lỗi này biết nhấc điện thoại.",
+            "en": "The signal wire really is cut. If this is a fault, it knows how to pick up a phone."
+          }
+        },
+        {
+          "id": "signal-warning",
+          "trigger": "alert",
+          "at": 25,
+          "speaker": "an",
+          "text": {
+            "vi": "Nghe thấy không có nghĩa là phải trả lời. Nhớ vị trí cửa sáng.",
+            "en": "Hearing a call doesn’t mean you owe an answer. Remember the lit doorway."
+          }
+        },
+        {
+          "id": "signal-late",
+          "trigger": "time",
+          "at": 85,
+          "speaker": "son",
+          "text": {
+            "vi": "Trạm đếm người trước, đồ sau. Đủ ba món thì đừng tham chuyến nữa.",
+            "en": "We count people before cargo. Three relics are enough; don’t squeeze in another trip."
+          }
+        }
+      ],
+      "debrief": {
+        "vi": "Bách nối tấm vé vào máy dò. Chữ “TẠ MIÊN — CHƯA NHẬN CA” hiện lên trên màn hình không cắm điện. Lâm An tìm thấy một hồ sơ bị gạch khỏi danh sách.",
+        "en": "Bach places the ticket by his detector. “TA MIEN — HANDOVER PENDING” appears on its unpowered screen. Lam An finds a file crossed off the roster."
+      },
+      "setback": {
+        "vi": "Đường dây lại im. Ký ức bạn đã thấy được chép vào nhật ký, nhưng trạm cần mang tấm vé ra an toàn để truy được cuộc gọi.",
+        "en": "The line goes quiet. Your observations remain in the journal, but the station needs a safely recovered ticket to trace the call."
+      },
+      "choices": [
+        {
+          "id": "signal-listen",
+          "label": {
+            "vi": "Ghi lại lời gọi, chưa đáp",
+            "en": "Record the call; wait"
+          },
+          "consequence": {
+            "vi": "Khuê giữ máy thu mở. Ở cuối băng, một giọng phụ nữ nhắc: “Đừng để tên tôi vào ô người nhận.”",
+            "en": "Khue keeps the recorder running. A woman’s voice whispers at the end: “Don’t put my name in the recipient box.”"
+          }
+        },
+        {
+          "id": "signal-answer",
+          "label": {
+            "vi": "Nhờ Bách kiểm tra rồi đáp mã trạm",
+            "en": "Check the line, then answer"
+          },
+          "consequence": {
+            "vi": "Bách đo dây lần nữa trước khi gửi mã. Bên kia đáp bằng tiếng bấm vé, không phải lời người. Trạm biết tín hiệu có thể nghe thấy họ.",
+            "en": "Bach tests the wire before sending the station code. A ticket punch answers. Whatever sends the signal can hear them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-ticket",
+      "title": {
+        "vi": "Vé khứ hồi cho người vắng mặt",
+        "en": "A return ticket for the absent"
+      },
+      "hook": {
+        "vi": "Một chiếc vé hai chiều, nhưng chỉ có dấu đi.",
+        "en": "A return ticket has only an outward stamp."
+      },
+      "requiredRelic": "ticket",
+      "briefing": [
+        {
+          "speaker": "vy",
+          "text": {
+            "vi": "Tạ Miên từng trực quầy vé. Sổ lương ghi cô đã rời ga; sổ bàn giao lại không có chữ ký. Hai tờ giấy đang kể hai chuyện khác nhau.",
+            "en": "Ta Mien worked the ticket desk. Payroll says she left; the handover book has no signature. The two records disagree."
+          }
+        },
+        {
+          "speaker": "son",
+          "text": {
+            "vi": "Tìm tấm vé có dấu khứ hồi rồi mang về. Một người vắng mặt chưa chắc là một người đã rời đi.",
+            "en": "Bring back a ticket with a return mark. Being absent isn’t the same as having left."
+          }
+        }
+      ],
+      "clues": [
+        {
+          "id": "return-ticket-ticket",
+          "relic": "ticket",
+          "title": {
+            "vi": "Đích đến: chỗ cũ",
+            "en": "Destination: the old place"
+          },
+          "text": {
+            "vi": "Dưới ánh đèn, tên ga biến thành “Chỗ mẹ vẫn ngồi”. Vé không đo khoảng cách. Nó đo một lời hứa quay về sau giờ trực.",
+            "en": "In the light, the station name becomes “Where Mother Sits.” The ticket measures a promise to return after work, not a distance."
+          }
+        },
+        {
+          "id": "return-ticket-cup",
+          "relic": "cup",
+          "title": {
+            "vi": "Lời nhắn dưới đáy",
+            "en": "A note underneath"
+          },
+          "text": {
+            "vi": "Dưới đáy ca có chữ: “Miên, mẹ không đợi tàu. Mẹ đợi con tan ca.” Chữ cuối bị một dấu kiểm màu đỏ đè lên.",
+            "en": "Under the mug: “Mien, I’m not waiting for a train. I’m waiting for your shift to end.” A red check mark covers the last word."
+          }
+        },
+        {
+          "id": "return-ticket-bell",
+          "relic": "bell",
+          "title": {
+            "vi": "Biển báo bị úp",
+            "en": "The turned sign"
+          },
+          "text": {
+            "vi": "Trong tiếng chuông, Khuê nghe một câu lặp: “Quầy đã đóng.” Nhưng chiếc chuông hướng vào quầy, như nhân viên đang tự nhắc mình mà không thể rời chỗ.",
+            "en": "Inside the ringing, Khue hears “Desk closed” on a loop. The bell faces the desk, as if a clerk keeps telling herself to leave but cannot."
+          }
+        }
+      ],
+      "radio": [
+        {
+          "id": "return-ticket-radio",
+          "trigger": "time",
+          "at": 25,
+          "speaker": "vy",
+          "text": {
+            "vi": "Ký ức đồ vật cũng có chỗ sai. Đối chiếu ít nhất hai dấu trước khi kết luận.",
+            "en": "Objects can misremember too. Compare at least two traces before drawing a conclusion."
+          }
+        },
+        {
+          "id": "return-ticket-hide",
+          "trigger": "hide",
+          "at": 25,
+          "speaker": "son",
+          "text": {
+            "vi": "Cứ nấp. Không có tờ biên bản nào đáng để mất người điền nó.",
+            "en": "Stay hidden. No form is worth losing the person filling it in."
+          }
+        },
+        {
+          "id": "return-ticket-late",
+          "trigger": "time",
+          "at": 90,
+          "speaker": "bach",
+          "text": {
+            "vi": "Máy in ở trạm vừa nhả thêm một vé. Tôi rút điện rồi. Nó vẫn tính tiền giấy.",
+            "en": "The station printer just produced another ticket. I unplugged it. It is still charging for paper."
+          }
+        }
+      ],
+      "debrief": {
+        "vi": "Vé mang về trùng nét chữ trên ca sứ. Tạ Miên không lên một chuyến tàu bí mật: cô chưa từng được cho phép kết thúc ca. Vy khoanh đỏ mục “Người nhận”.",
+        "en": "The recovered ticket matches the writing on the mug. Mien never boarded a secret train: she was never allowed to end her shift. Vy circles “Recipient.”"
+      },
+      "setback": {
+        "vi": "Chưa có chiếc vé để đối chiếu. Câu chuyện về người mất tích vẫn chỉ là giả thuyết; nhật ký giữ những gì bạn đã thấy.",
+        "en": "Without a recovered ticket, the missing worker’s story remains a hypothesis. The journal keeps what you observed."
+      },
+      "choices": [
+        {
+          "id": "return-ticket-route",
+          "label": {
+            "vi": "Lần theo hành trình của Miên",
+            "en": "Trace Mien’s journey"
+          },
+          "consequence": {
+            "vi": "Khuê vẽ một đường trở về kết thúc ngay ở bàn chờ. Đường ngắn nhất ga lại là đường chưa ai đi hết.",
+            "en": "Khue draws a route home that ends at the waiting bench. The shortest route in the station is the one nobody finished."
+          }
+        },
+        {
+          "id": "return-ticket-witness",
+          "label": {
+            "vi": "Ghi lời người đợi ở bàn chờ",
+            "en": "Listen at the waiting bench"
+          },
+          "consequence": {
+            "vi": "Vy để trống một dòng cho lời kể chưa tới. Trên băng thu có tiếng ghế dịch sang bên, nhường chỗ cho một người.",
+            "en": "Vy leaves an empty line for a missing account. The recording catches a chair moving aside to make room."
+          }
+        }
+      ]
+    },
+    {
+      "id": "warm-tea",
+      "title": {
+        "vi": "Bữa trà chưa nguội",
+        "en": "Tea that never cooled"
+      },
+      "hook": {
+        "vi": "Cả ga đã lạnh, riêng chiếc ca còn ấm.",
+        "en": "The station is cold. One mug is still warm."
+      },
+      "requiredRelic": "cup",
+      "briefing": [
+        {
+          "speaker": "moc",
+          "text": {
+            "vi": "Đừng gọi mọi thứ ở lại là thứ muốn hại mình. Có linh thể chỉ giữ một việc chưa làm xong. Hãy xem ca sứ đang giữ việc gì.",
+            "en": "Not everything that remains wants to hurt us. Some spirits hold an unfinished task. Find what the mug is holding."
+          }
+        },
+        {
+          "speaker": "khue",
+          "text": {
+            "vi": "Em sẽ mang ca sứ về. Nếu nghe ai mời ngồi, em vẫn đứng gần đường rút.",
+            "en": "I’ll bring the mug back. If someone offers me a seat, I’ll stay near the way out."
+          }
+        }
+      ],
+      "clues": [
+        {
+          "id": "warm-tea-cup",
+          "relic": "cup",
+          "title": {
+            "vi": "Nhiệt ở phía tay cầm",
+            "en": "Warmth at the handle"
+          },
+          "text": {
+            "vi": "Nước lạnh nhưng tay cầm ấm. Một người đã ôm ca đợi quá lâu. Ký ức không giữ hơi trà; nó giữ hơi tay của người không nỡ rời bàn.",
+            "en": "The water is cold, the handle warm. Someone held it for too long. The memory preserves a waiting hand, not the heat of tea."
+          }
+        },
+        {
+          "id": "warm-tea-ticket",
+          "relic": "ticket",
+          "title": {
+            "vi": "Vé gấp thành chân bàn",
+            "en": "A folded table shim"
+          },
+          "text": {
+            "vi": "Tấm vé được gấp bốn để kê bàn khỏi cập kênh. Mặt trong ghi “Ca sau có người thay”. Câu hẹn giản dị ấy đã thành cái khóa.",
+            "en": "A ticket folded four times steadies a wobbly table. Inside: “The next shift will relieve you.” A simple promise has become a lock."
+          }
+        },
+        {
+          "id": "warm-tea-bell",
+          "relic": "bell",
+          "title": {
+            "vi": "Tiếng gọi ăn cơm",
+            "en": "A call to dinner"
+          },
+          "text": {
+            "vi": "Khi chuông rung, tiếng loa không đọc giờ tàu mà nhắc bữa cơm. Miên đã nghe lời nhắc ấy mỗi đêm, nhưng mục bàn giao luôn tự đánh dấu “Tiếp tục trực”.",
+            "en": "The bell brings a dinner announcement instead of a timetable. Mien hears it every night while the handover box keeps marking itself “Remain on duty.”"
+          }
+        }
+      ],
+      "radio": [
+        {
+          "id": "warm-tea-radio",
+          "trigger": "time",
+          "at": 25,
+          "speaker": "moc",
+          "text": {
+            "vi": "Mang ký ức ra không có nghĩa là giữ chủ nhân của nó lại. Trạm là chỗ chăm sóc, không phải một ga chờ khác.",
+            "en": "Recovering a memory doesn’t mean keeping its owner. Our station must not become another waiting room."
+          }
+        },
+        {
+          "id": "warm-tea-warning",
+          "trigger": "alert",
+          "at": 25,
+          "speaker": "khue",
+          "text": {
+            "vi": "Em thấy cửa. Em chưa ngồi xuống.",
+            "en": "I can see the door. I haven’t sat down."
+          }
+        },
+        {
+          "id": "warm-tea-late",
+          "trigger": "time",
+          "at": 80,
+          "speaker": "nghi",
+          "text": {
+            "vi": "Ca sứ không cần bảo hành. Cái quy trình bắt người ta cầm nó cả năm thì cần.",
+            "en": "The mug doesn’t need a warranty. The process making someone hold it for a year certainly does."
+          }
+        }
+      ],
+      "debrief": {
+        "vi": "Ca sứ nguội đi lần đầu khi Sơn đặt một chiếc ghế trống cạnh bàn nghiên cứu. Vũ Mộc đề nghị trả vật về sau khi điều tra xong. Có tiếng phụ nữ khẽ cảm ơn.",
+        "en": "The mug cools for the first time when Son places an empty chair beside the research table. Vu Moc proposes returning the object after the investigation. A woman quietly says thanks."
+      },
+      "setback": {
+        "vi": "Chưa đưa được ca sứ ra, nên trạm chưa kiểm chứng được nguồn hơi ấm. Vũ Mộc nhắc bạn giữ sức; người sống cũng cần một bữa ăn.",
+        "en": "Without the mug, the station cannot test the warmth. Vu Moc reminds you to rest; living people need dinner too."
+      },
+      "choices": [
+        {
+          "id": "warm-tea-return",
+          "label": {
+            "vi": "Hứa trả ca về bàn khi xong hồ sơ",
+            "en": "Promise to return the mug"
+          },
+          "consequence": {
+            "vi": "Vũ Mộc ghi rõ thời hạn nghiên cứu. Ký ức được lắng nghe mà không trở thành tài sản bị giữ vô hạn.",
+            "en": "Vu Moc records a research deadline. A memory can be heard without becoming property held forever."
+          }
+        },
+        {
+          "id": "warm-tea-record",
+          "label": {
+            "vi": "Ghi lời nhắn rồi giữ mẫu đối chiếu",
+            "en": "Record the message and retain a sample"
+          },
+          "consequence": {
+            "vi": "Vy ghi cả lời cảm ơn và việc chưa thể xác minh người nói. Chiếc ghế trống vẫn được để cạnh bàn.",
+            "en": "Vy records both the thanks and the uncertainty about who spoke. The empty chair stays beside the table."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bell-keeper",
+      "title": {
+        "vi": "Người gác nhịp thứ ba",
+        "en": "Keeper of the third beat"
+      },
+      "hook": {
+        "vi": "Ma Chuông không đuổi khách. Nó đang tìm người đáp ca.",
+        "en": "The bell spirit is searching for someone to answer the handover."
+      },
+      "requiredRelic": "bell",
+      "briefing": [
+        {
+          "speaker": "nghi",
+          "text": {
+            "vi": "Hai tiếng là gọi, tiếng thứ ba phải do người nhận đánh. Chuông của ga tự đánh cả ba từ sau sự cố. Đó không phải bàn giao. Đó là tự ký.",
+            "en": "Two beats call; the recipient must strike the third. The station has been ringing all three itself. That isn’t a handover. It’s a forged signature."
+          }
+        },
+        {
+          "speaker": "son",
+          "text": {
+            "vi": "Mang chuông ra để trạm so nhịp. Nếu nó đuổi thì cứ tránh, hiểu nỗi sợ của nó không làm mình miễn thương đâu.",
+            "en": "Bring a bell out so we can compare the rhythm. Keep dodging it. Understanding a spirit won’t protect you from a hit."
+          }
+        }
+      ],
+      "clues": [
+        {
+          "id": "bell-keeper-bell",
+          "relic": "bell",
+          "title": {
+            "vi": "Vết mòn không ở chỗ gõ",
+            "en": "Wear on the wrong side"
+          },
+          "text": {
+            "vi": "Vết mòn nằm ở chỗ tay nắm, không ở thành chuông. Có người liên tục giữ chuông khỏi đánh tiếng thứ ba, cố chờ một tiếng đáp thật.",
+            "en": "The handle is worn, not the bell’s side. Someone kept holding back the third beat, trying to wait for a real answer."
+          }
+        },
+        {
+          "id": "bell-keeper-ticket",
+          "relic": "ticket",
+          "title": {
+            "vi": "Dấu bấm quay ngược",
+            "en": "The backward punch"
+          },
+          "text": {
+            "vi": "Các lỗ bấm tạo thành hướng ngược tuyến tuần tra. Đây là chỉ dẫn tránh Ma Chuông, do người từng bị nó giữ lại để lại cho người sau.",
+            "en": "Punch holes point against the patrol route. Someone once held by the bell left a way around it for the next visitor."
+          }
+        },
+        {
+          "id": "bell-keeper-cup",
+          "relic": "cup",
+          "title": {
+            "vi": "Tên người được nhớ lại",
+            "en": "A remembered name"
+          },
+          "text": {
+            "vi": "Đáy ca khắc “Miên nhận lúc người kia sẵn sàng”. Chữ “sẵn sàng” bị biểu mẫu mới cắt mất. Một điều kiện bảo vệ con người đã biến mất cùng một dòng giấy.",
+            "en": "The base reads “Mien accepts when the other person is ready.” The new form drops “when ready.” A safeguard vanished with one line of paper."
+          }
+        }
+      ],
+      "radio": [
+        {
+          "id": "bell-keeper-radio",
+          "trigger": "time",
+          "at": 25,
+          "speaker": "bach",
+          "text": {
+            "vi": "Nhịp thứ ba đang phát từ máy ở trạm mình. Tôi chưa tắt; phải biết nó nối vào đâu đã.",
+            "en": "The third beat comes from our own station terminal. I haven’t switched it off; we need to trace its connection first."
+          }
+        },
+        {
+          "id": "bell-keeper-warning",
+          "trigger": "alert",
+          "at": 25,
+          "speaker": "son",
+          "text": {
+            "vi": "Để chuông gọi. Mình không cần thắng nó, mình cần về đủ người.",
+            "en": "Let it ring. We don’t need to beat it; we need everyone home."
+          }
+        },
+        {
+          "id": "bell-keeper-late",
+          "trigger": "time",
+          "at": 95,
+          "speaker": "an",
+          "text": {
+            "vi": "Tôi đã mở kho hồ sơ gốc. Nếu lỗi bắt đầu từ trạm, trạm sẽ nhận trách nhiệm.",
+            "en": "I’ve opened the original archive. If this began here, we will take responsibility."
+          }
+        }
+      ],
+      "debrief": {
+        "vi": "Chuông thu hồi lệch đúng một nhịp so với máy Trạm 13. Bách lần ra bản sao tiêu chuẩn thiếu trang cuối; Đỗ Nghi từng dùng chính bản sao ấy để nghiệm thu.",
+        "en": "The recovered bell is one beat out of phase with Station 13’s terminal. Bach traces a standards copy missing its last page. Nghi once used that copy for inspection."
+      },
+      "setback": {
+        "vi": "Thiếu chuông thật, bản ghi âm chưa đủ tách nhịp máy khỏi nhịp linh thể. Đỗ Nghi không ký kết luận từ một phép đo thiếu.",
+        "en": "Without a recovered bell, the recording cannot separate the terminal from the spirit. Nghi refuses to sign an incomplete measurement."
+      },
+      "choices": [
+        {
+          "id": "bell-keeper-disclose",
+          "label": {
+            "vi": "Gửi sai lệch cho cả tổ điều tra",
+            "en": "Share the discrepancy with the team"
+          },
+          "consequence": {
+            "vi": "Bách thôi gọi đây là lỗi của một người dùng. Mọi người giữ một bản đo riêng để kiểm tra chéo.",
+            "en": "Bach stops calling it user error. Each investigator keeps a copy for independent checking."
+          }
+        },
+        {
+          "id": "bell-keeper-verify",
+          "label": {
+            "vi": "Kiểm lại cùng Đỗ Nghi trước",
+            "en": "Verify it with Nghi first"
+          },
+          "consequence": {
+            "vi": "Đỗ Nghi đặt tên mình bên cạnh lần nghiệm thu cũ, rồi cùng Bách lặp lại phép đo. Lần này họ giữ cả trang bị thiếu.",
+            "en": "Nghi signs beside his old inspection, then repeats the measurement with Bach. This time they keep the missing page."
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-page",
+      "title": {
+        "vi": "Trang giấy không được tự ký",
+        "en": "The page that cannot sign itself"
+      },
+      "hook": {
+        "vi": "Sổ trực đủ dấu xác nhận, nhưng không có một người nhận.",
+        "en": "The log has every stamp and no actual recipient."
+      },
+      "requiredRelic": "ticket",
+      "briefing": [
+        {
+          "speaker": "an",
+          "text": {
+            "vi": "Bản gốc ghi người nhận có quyền từ chối. Bản sao chỉ giữ ô “Đã nhận”. Trạm đã gửi xác nhận tự động suốt một năm, giữ Miên ở bên kia.",
+            "en": "The original gives the recipient a right to refuse. The copy keeps only “Accepted.” Our automatic acknowledgements have kept Mien there for a year."
+          }
+        },
+        {
+          "speaker": "vy",
+          "text": {
+            "vi": "Tìm tấm vé mang dấu của người chưa nhận. Chúng ta phải phân biệt một lời đồng ý với một cái máy biết đánh dấu.",
+            "en": "Find the ticket marked by the person who hasn’t accepted. We must tell consent apart from a machine ticking boxes."
+          }
+        }
+      ],
+      "clues": [
+        {
+          "id": "missing-page-ticket",
+          "relic": "ticket",
+          "title": {
+            "vi": "Ô trống có viền tay",
+            "en": "An empty box with a hand-drawn border"
+          },
+          "text": {
+            "vi": "Tấm vé có một ô không bị mực lấp. Bên cạnh ghi “Không trả lời cũng chưa phải đồng ý”. Miên đã cố giữ lại quyền không nhận thay người khác.",
+            "en": "One box on the ticket remains unfilled. Beside it: “Silence is not acceptance.” Mien tried to preserve the right not to answer for someone else."
+          }
+        },
+        {
+          "id": "missing-page-cup",
+          "relic": "cup",
+          "title": {
+            "vi": "Bản sao trên men sứ",
+            "en": "A copy in the glaze"
+          },
+          "text": {
+            "vi": "Hơi nước hiện dòng chữ bị xé: “Kết ca khi người nhận tự xác nhận; không có người nhận thì đưa người trực về trước.” Đây là điều trạm đã bỏ sót.",
+            "en": "Condensation reveals the torn line: “End duty when the recipient confirms personally; if nobody accepts, bring the worker home first.” This is what the station missed."
+          }
+        },
+        {
+          "id": "missing-page-bell",
+          "relic": "bell",
+          "title": {
+            "vi": "Mười ba vết khía",
+            "en": "Thirteen notches"
+          },
+          "text": {
+            "vi": "Mười ba vết khía không đếm nạn nhân. Chúng đếm mười ba lần Miên chặn máy tự nhận. Linh thể giữ ga đã bảo vệ một ô trống lâu hơn bất cứ ai.",
+            "en": "Thirteen notches count Mien’s attempts to block automatic acceptance, not victims. The station’s keeper protected an empty box longer than anyone knew."
+          }
+        }
+      ],
+      "radio": [
+        {
+          "id": "missing-page-radio",
+          "trigger": "time",
+          "at": 25,
+          "speaker": "an",
+          "text": {
+            "vi": "Tôi đã ngắt xác nhận tự động tại trạm. Không ai ở hiện trường phải bù cho sai sót này bằng việc ở lại.",
+            "en": "I’ve disconnected automatic acknowledgement. Nobody in the field has to pay for our mistake by staying behind."
+          }
+        },
+        {
+          "id": "missing-page-hide",
+          "trigger": "hide",
+          "at": 25,
+          "speaker": "vy",
+          "text": {
+            "vi": "Sự im lặng bên kia cũng là một câu trả lời cần được tôn trọng.",
+            "en": "The silence on the other side deserves respect too."
+          }
+        },
+        {
+          "id": "missing-page-late",
+          "trigger": "time",
+          "at": 88,
+          "speaker": "bach",
+          "text": {
+            "vi": "Bản gốc đã được sao đủ trang. Tôi kiểm từng trang, rồi nhờ Nghi kiểm lại. Hai người khó tính hữu ích ghê.",
+            "en": "The original is copied in full. I checked every page and asked Nghi to check again. Two fussy people can be useful."
+          }
+        }
+      ],
+      "debrief": {
+        "vi": "Tấm vé xác nhận rằng Miên chưa hề nhận thay ai. Lâm An công khai bản đối chiếu và ngừng quy trình tự ký. Lần đầu, đường dây cho phép một khoảng lặng thật.",
+        "en": "The ticket confirms Mien never accepted on another’s behalf. Lam An publishes the comparison and stops the forged acknowledgements. For the first time, the line allows a real silence."
+      },
+      "setback": {
+        "vi": "Trạm đã dừng tự ký, nhưng còn cần chiếc vé làm bằng chứng độc lập. Không ai bị yêu cầu quay lại ngay; hồ sơ có thể đợi ca sau.",
+        "en": "The station has stopped automatic signing but still needs the ticket as independent evidence. Nobody is ordered straight back. The file can wait another shift."
+      },
+      "choices": [
+        {
+          "id": "missing-page-publish",
+          "label": {
+            "vi": "Công bố cả phần trạm đã làm sai",
+            "en": "Publish the station’s mistakes too"
+          },
+          "consequence": {
+            "vi": "Lâm An ký bằng tên mình dưới bản tường trình. Hồ sơ không xóa người chịu trách nhiệm để dễ có một đoạn kết đẹp.",
+            "en": "Lam An signs the report with her own name. Responsibility isn’t erased for the sake of a tidy ending."
+          }
+        },
+        {
+          "id": "missing-page-repair",
+          "label": {
+            "vi": "Sửa đường dây và lưu nguyên bản kiểm chứng",
+            "en": "Repair the line and preserve the evidence"
+          },
+          "consequence": {
+            "vi": "Bách sửa đường dây; Vy giữ bản gốc, bản sao sai và kết quả đo cạnh nhau. Trạm còn một việc phải giải thích sau ca cuối.",
+            "en": "Bach repairs the line. Vy keeps the original, faulty copy and measurements together. The station still owes an explanation after the final shift."
+          }
+        }
+      ]
+    },
+    {
+      "id": "last-shift",
+      "title": {
+        "vi": "Ca trực có người trở về",
+        "en": "A shift with a way home"
+      },
+      "hook": {
+        "vi": "Đừng gọi người nhận. Hãy hỏi họ có muốn nhận không.",
+        "en": "Don’t summon a recipient. Ask whether they want to answer."
+      },
+      "requiredRelic": "bell",
+      "briefing": [
+        {
+          "speaker": "mien",
+          "text": {
+            "vi": "Tôi nghe thấy rồi. Tôi vẫn chờ, vì tôi tưởng bước qua cửa là để người khác mắc lại. Có thật tôi được về trước không?",
+            "en": "I can hear you. I stayed because I thought leaving would trap someone else. Am I really allowed to go first?"
+          }
+        },
+        {
+          "speaker": "khue",
+          "text": {
+            "vi": "Cửa hiên vẫn sáng. Em mang một chiếc chuông ra làm mốc, rồi cả hai phía sẽ tự quyết định lúc nào đáp. Không ai nhận thay chị nữa.",
+            "en": "The porch light is on. I’ll recover a bell as a marker. Each side can decide when to answer. Nobody will sign for you again."
+          }
+        }
+      ],
+      "clues": [
+        {
+          "id": "last-shift-bell",
+          "relic": "bell",
+          "title": {
+            "vi": "Tiếng thứ ba ở ngoài ga",
+            "en": "The third beat outside"
+          },
+          "text": {
+            "vi": "Khi hướng về cửa hiên, chuông không tự ngân nữa. Nhịp cuối có thể đến từ một bàn tay ở trạm, nhưng chỉ sau khi người bên kia gật đầu.",
+            "en": "Facing the porch, the bell stops ringing by itself. The last beat may come from a hand at the station, but only after the other side agrees."
+          }
+        },
+        {
+          "id": "last-shift-ticket",
+          "relic": "ticket",
+          "title": {
+            "vi": "Vé đã có chỗ đến",
+            "en": "A destination at last"
+          },
+          "text": {
+            "vi": "Mặt vé chỉ hiện một chữ: “Về”. Không còn giờ bắt buộc, không có hạn người nhận phải trả lời. Miên tự bấm một lỗ mới cạnh dấu cũ.",
+            "en": "The ticket shows one word: “Home.” No compulsory departure, no deadline to answer. Mien punches a new hole beside the old mark."
+          }
+        },
+        {
+          "id": "last-shift-cup",
+          "relic": "cup",
+          "title": {
+            "vi": "Chiếc ca cuối cùng đã nguội",
+            "en": "The last mug cools"
+          },
+          "text": {
+            "vi": "Ca sứ nguội như đồ vật bình thường. Dưới đáy không còn câu lệnh, chỉ có nét chữ nhỏ: “Để ghế đó. Người sau có thể cần nghỉ.”",
+            "en": "The mug cools like an ordinary object. No instruction remains underneath, only a small note: “Leave the chair. The next person may need a rest.”"
+          }
+        }
+      ],
+      "radio": [
+        {
+          "id": "last-shift-radio",
+          "trigger": "time",
+          "at": 25,
+          "speaker": "son",
+          "text": {
+            "vi": "Bàn chờ ở trạm có ghế rồi. Hôm nay không ai phải đứng trực thay một tờ giấy.",
+            "en": "There’s a chair waiting here. Nobody stands duty for a sheet of paper tonight."
+          }
+        },
+        {
+          "id": "last-shift-warning",
+          "trigger": "alert",
+          "at": 25,
+          "speaker": "khue",
+          "text": {
+            "vi": "Em sợ chứ. Nhưng em đã đánh dấu đường về, và em sẽ dùng nó.",
+            "en": "Of course I’m scared. But I marked the way back, and I’m taking it."
+          }
+        },
+        {
+          "id": "last-shift-late",
+          "trigger": "time",
+          "at": 90,
+          "speaker": "mien",
+          "text": {
+            "vi": "Tôi đang đi tới cửa. Cứ để tôi tự mở.",
+            "en": "I’m walking to the door. Let me open it myself."
+          }
+        }
+      ],
+      "debrief": {
+        "vi": "Chiếc chuông dừng ở ngưỡng cửa Trạm 13. Trên đường dây, Miên hỏi có thể bỏ lại cuốn sổ hay không. Lâm An không ra lệnh. Bây giờ, bạn quyết định cách khép hồ sơ.",
+        "en": "The bell rests on Station 13’s threshold. On the line, Mien asks if she can leave the book behind. Lam An gives no order. You can now choose how to close the file."
+      },
+      "setback": {
+        "vi": "Miên còn nghe được trạm và biết mình có quyền rời đi. Chuông làm mốc chưa về tới nơi; hồ sơ chờ bạn trong một ca khác, không lấy thêm một người ở lại.",
+        "en": "Mien can hear the station and knows she may leave. The marker bell hasn’t made it home. The file waits for another shift without claiming another worker."
+      },
+      "choices": [
+        {
+          "id": "last-shift-open",
+          "label": {
+            "vi": "Giữ đường dây, để Miên tự đáp ca",
+            "en": "Keep the line open; let Mien answer"
+          },
+          "consequence": {
+            "vi": "Trạm chờ một tiếng đáp tự nguyện. Những manh mối đã lưu sẽ quyết định còn bao nhiêu khoảng trống trong câu chuyện.",
+            "en": "The station waits for a willing answer. The collected evidence determines how many gaps remain in the story."
+          }
+        },
+        {
+          "id": "last-shift-seal",
+          "label": {
+            "vi": "Niêm phong đường dây sau khi đưa người về",
+            "en": "Seal the line after bringing everyone home"
+          },
+          "consequence": {
+            "vi": "Sơn đếm lại người; Bách ngắt dây sau khi nghe Miên qua cửa. Trạm giữ hồ sơ để một ngày có thể mở lại an toàn.",
+            "en": "Son counts everyone. Bach disconnects the line only after hearing Mien pass the door. The file is preserved for a safer reopening."
+          }
+        }
+      ]
+    }
+  ],
+  "finales": [
+    {
+      "id": "home",
+      "title": {
+        "vi": "Đủ người. Ca đã bàn giao.",
+        "en": "Everyone home. Handover complete."
+      },
+      "text": {
+        "vi": "Mười tám manh mối được đặt cạnh nhau, không dòng nào bị xóa cho vừa biểu mẫu. Miên tự đánh tiếng chuông thứ ba. Ngoài hiên, chiếc ghế trống thôi in bóng một người đang đợi. Khuê cởi dây đánh dấu: lần này đường về đã có người dùng hết. Lâm An đóng hồ sơ Ga tàu số 0, giữ trang cuối để người sau biết mình luôn có quyền trở về.",
+        "en": "All eighteen clues sit together, none erased to fit a form. Mien strikes the third beat herself. The empty porch chair no longer casts a waiting person’s shadow. Khue puts away her route markers: this time someone finished the way home. Lam An closes Station Zero’s file and keeps the last page so the next worker knows they may always return."
+      }
+    },
+    {
+      "id": "waiting",
+      "title": {
+        "vi": "Đèn hiên còn sáng",
+        "en": "The porch light stays on"
+      },
+      "text": {
+        "vi": "Miên bước khỏi quầy, nhưng vài ký ức vẫn chưa nối lại. Trạm giữ đường dây mở theo ý cô, không tự xác nhận một kết luận cho đủ hồ sơ. Những manh mối còn thiếu có thể tìm trong các ca cũ. Đây là một cuộc trở về chưa kể hết, không phải một người lại bị giữ ở ga.",
+        "en": "Mien leaves the desk, though some memories remain disconnected. At her request the line stays open; the station won’t forge a tidy conclusion. Missing clues can be found by replaying earlier files. This is an unfinished account of a return, not another person trapped at the station."
+      }
+    },
+    {
+      "id": "sealed",
+      "title": {
+        "vi": "Hẹn một chuyến bình thường",
+        "en": "Until an ordinary journey"
+      },
+      "text": {
+        "vi": "Sau khi kiểm đủ người, Bách tháo dây nối, Đỗ Nghi ghi rõ lý do niêm phong. Miên để vé trên chiếc ghế đã nguội và tự bước ra hiên. Ga yên lặng vì không ai bị bắt phải trả lời nữa. Hồ sơ được giữ nguyên cả những chỗ chưa rõ; một ngày trạm có thể quay lại, nhưng không ai phải chờ ngày đó mới được tan ca.",
+        "en": "Once everyone is counted, Bach removes the connection and Nghi records the reason for sealing it. Mien leaves her ticket on the cool chair and walks onto the porch. The station is quiet because nobody is forced to answer. The file keeps its uncertainties. They may return one day, but nobody has to wait until then to end their shift."
+      }
+    }
+  ]
+}

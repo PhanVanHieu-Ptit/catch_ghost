@@ -525,3 +525,18 @@ Art dùng nội bộ dự án, không gán giấy phép nguồn mở, không tuy
 không suy đoán model. Câu chuyện mở/đóng ngắn, giao diện VI/EN và gameplay do
 dự án viết riêng; chưa phải phê duyệt canon toàn bộ mùa truyện. Không tạo,
 sao chép hay lấy nhạc/âm thanh ngoài trong lần chuyển 2D này.
+
+## Station Zero story — DH-STORY-MINI2D-001
+
+27/12/2026: theo yêu cầu mở rộng cốt truyện, dự án viết mới tuyến sáu hồ sơ
+Ga tàu số 0, 18 ký ức đồ vật, 18 lời liên lạc, 12 lựa chọn và ba kết cục,
+đầy đủ VI/EN. Nội dung trong `packages/content/src/mini2d-story.default.json`.
+Kế thừa các tên/thế giới nguyên bản nội bộ (Khuê, An, Bách, Vy, Sơn, Nghi,
+Mộc, Miên) từ brief và hồ sơ đề xuất 26/12, không chuyển toàn bộ kế hoạch
+sáu map/đa nhân vật thành tính năng hiện có. Đây là tuyến triển khai 2D riêng.
+
+Văn bản do Codex soạn trực tiếp cho dự án, không trích, dịch, cải biên lời thoại
+hay cốt truyện game tham khảo. Logic ký ức/custody/debrief, UI nhật ký và local
+save được viết trong repository. Không có asset hình mới, bản thu, voice,
+nhạc hoặc font bên ngoài. Asset 2D hiện có giữ nguyên byte/provenance cũ.
+Không gán giấy phép nguồn mở riêng cho văn bản nội bộ.

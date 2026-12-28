@@ -1,5 +1,18 @@
 # Acceptance matrix và kế hoạch kiểm chứng
 
+## Truyện 2D — Ga tàu số 0
+
+Contract: [Truyện 2D](../MINI_GAME_2D_STORY.md), bằng chứng [báo cáo](../testing/2026-12-27/mini2d-story.md).
+
+| ID | Điều kiện đạt | Kiểm chứng |
+| --- | --- | --- |
+| STORY2D-01 | 6 hồ sơ, 18 clue/radio, 12 lựa chọn, 3 kết cục VI/EN; schema/ref hợp lệ | Content/core story tests; drift gate |
+| STORY2D-02 | Nhặt thật mở clue, thả/nhặt lại không lặp; time/alert/hide radio một lần | MiniStoryRun tests; E2E pickup/journal |
+| STORY2D-03 | Loss/early/thiếu bằng chứng/invalid choice/locked chapter không mở tiến độ | Core tests |
+| STORY2D-04 | Sáu ca simulation tới kết quả thật, mở tuần tự và ba ending đúng | Core story integration; final-shift E2E |
+| STORY2D-05 | Nhớ clue kể cả mất đồ; reload/local save riêng, invalid/quota không phá game hoặc save cũ | Store tests; archive E2E |
+| STORY2D-06 | Reader pause, VI/EN, file lock, journal/clue/choice đọc lại | Browser tests, ảnh runtime |
+
 ## Mini-game 2D — 27/12/2026
 
 Contract: [Mini-game 2D](../MINI_GAME_2D.md). Bằng chứng: [báo cáo](../testing/2026-12-27/mini2d.md).

@@ -1,8 +1,8 @@
 # DA HANH – NIGHTSHIFT ANOMALY
 
 **Bản hiện hành 27/12/2026 — mini-game 2D:** điều khiển Mai Khuê trong ga đêm
-vẽ tay, gom ba cổ vật, tránh hai ma và rút lui trong ba phút. Có mở/kết truyện
-ngắn VI/EN; chưa phải campaign/co-op. [Luật và phạm vi](docs/MINI_GAME_2D.md),
+vẽ tay, gom ba cổ vật, tránh hai ma và rút lui trong ba phút. Có sáu hồ sơ VI/EN trên cùng một ga, 18 manh mối, lựa chọn và ba kết cục;
+[nhật ký và luật mở truyện](docs/MINI_GAME_2D_STORY.md). Chưa có campaign nhiều map/co-op. [Luật và phạm vi](docs/MINI_GAME_2D.md),
 [ảnh và kiểm chứng](docs/testing/2026-12-27/mini2d.md). Chạy từ repository đã cài dependency:
 
 ```sh

@@ -1,5 +1,7 @@
 # Hồ sơ thiết kế chuyên sâu
 
+**Truyện 2D — 27/12/2026:** [Contract sáu hồ sơ](../MINI_GAME_2D_STORY.md), catalog/save schema `config/mini2d-story*`, gate chung `content:mini2d:check`. Bộ truyện này dùng progress riêng, không phải campaign sáu map trong GDD.
+
 **Mini-game 2D — 27/12/2026:** [Đặc tả runtime](../MINI_GAME_2D.md), config/schema `config/mini2d.*.json`, gate `content:mini2d:check`. Đây là luật riêng của entry mặc định; không áp dụng balance 3D/Lite cũ cho map 2D.
 
 **Triển khai 26/12/2026:** [Nightshift art slice](../NIGHTSHIFT_ART_SLICE.md)

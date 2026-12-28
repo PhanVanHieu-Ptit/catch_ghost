@@ -1,7 +1,7 @@
 import { createStore } from 'zustand/vanilla';
-import { GameLoop, MiniRun, miniDistance } from '@da-hanh/game-core';
-import { mini2dConfig } from '@da-hanh/content';
-import type { MiniPoint, MiniConfig } from '@da-hanh/shared';
+import { GameLoop, MiniRun, MiniStoryRun, miniDistance } from '@da-hanh/game-core';
+import { mini2dConfig, mini2dStory } from '@da-hanh/content';
+import type { MiniPoint, MiniConfig, MiniStoryChapter } from '@da-hanh/shared';
 import type { MiniSessionController, MiniSessionView } from '../contracts/MiniSession.js';
 import { MiniInput } from '../input/MiniInput.js';
 import type { Bindings } from '../config/controls.js';
@@ -10,6 +10,7 @@ import { preloadPhysics } from '../physics/PhysicsWorld.js';
 import { AudioManager, audioEnabled, setAudioEnabled } from '../audio/AudioManager.js';
 export class MiniSession implements MiniSessionController {
   readonly run: MiniRun;
+  private readonly narrative: MiniStoryRun;
   readonly store;
   readonly input: MiniInput;
   private readonly loop: GameLoop;
@@ -27,12 +28,18 @@ export class MiniSession implements MiniSessionController {
     bindings: Bindings,
     signal: AbortSignal,
     config = mini2dConfig,
+    chapter = mini2dStory.chapters[0]!,
   ): Promise<MiniSession> {
     await preloadPhysics();
     if (signal.aborted) throw new Error('Cancelled');
-    return new MiniSession(seed, bindings, config);
+    return new MiniSession(seed, bindings, config, chapter);
   }
-  private constructor(seed: string, bindings: Bindings, config: MiniConfig) {
+  private constructor(
+    seed: string,
+    bindings: Bindings,
+    config: MiniConfig,
+    chapter: MiniStoryChapter,
+  ) {
     this.world = new MiniCollisionWorld(config);
     try {
       this.run = new MiniRun(config, seed, this.world);
@@ -41,9 +48,11 @@ export class MiniSession implements MiniSessionController {
       this.audio.dispose();
       throw error;
     }
+    this.narrative = new MiniStoryRun(chapter);
     this.input = new MiniInput(bindings);
     this.store = createStore<MiniSessionView>(() => ({
       ...this.run.snapshot(),
+      story: this.narrative.snapshot(),
       ready: false,
       paused: false,
       error: false,
@@ -64,6 +73,7 @@ export class MiniSession implements MiniSessionController {
         intent.y = dy / d;
       }
       this.run.step(dt, intent);
+      this.narrative.observe(this.run);
       if (this.lastEvent !== this.run.event) {
         this.lastEvent = this.run.event;
         if (this.audio.running)
@@ -95,6 +105,7 @@ export class MiniSession implements MiniSessionController {
     if (!this.disposed)
       this.store.setState({
         ...this.run.snapshot(),
+        story: this.narrative.snapshot(),
         ready: this.ready,
         paused: this.paused,
         error: this.error,

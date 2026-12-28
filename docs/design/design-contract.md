@@ -1,5 +1,9 @@
 # Design contract — luật dùng chung
 
+## Cốt truyện Ga tàu số 0 — 27/12/2026
+
+[Luật đầy đủ](../MINI_GAME_2D_STORY.md): một dấu nhớ/loại cổ vật/hồ sơ khi nhặt thật; radio theo simulation time/alert/hide; nhật ký pause có thể bỏ đọc. Thành công với ba món và loại bằng chứng bắt buộc, sau đó chọn debrief mới mở hồ sơ kế; rút sớm/thất bại không mở. Quan sát lưu cuối ca dù thất bại, cargo vẫn theo extraction. Ba kết cục theo 18 manh mối/quyết định cuối. Local save riêng, lỗi storage giữ tiến độ trong phiên và bảo toàn bản không đọc được; không tạo reward online.
+
 ## Mini-game 2D — 27/12/2026
 
 [Contract đầy đủ](../MINI_GAME_2D.md#luật-mini2d-1) là nguồn luật cho entry mặc định: 180 giây, ba HP/ô túi, ba loại cổ vật có hiệu ứng riêng, AI có telegraph/LOS/hearing, trốn hữu hạn, cửa rút 1,4 giây có hủy/xác nhận rút sớm. Deadline/damage trước extraction, kết quả đóng một lần; không ghi economy/save cũ. Config và schema có gate drift, simulation độc lập renderer. Contract Lite 3D cũ chỉ áp dụng `/#lite3d`.

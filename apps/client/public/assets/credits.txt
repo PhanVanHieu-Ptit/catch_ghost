@@ -178,3 +178,9 @@ OpenAI image_gen; prompted and selected by Codex at the project owner’s reques
 Project-internal AI-generated art; no separate open-source license assigned
 docs/ORIGINALITY.md#mini-game-2d--dh-art-mini2d-001
 generated-art-in-use
+
+Station Zero: six original case files, memories, radio dialogue, decisions and endings
+Codex, authored directly for the project at the project owner’s request
+Project-internal original text and code; no separate open-source license assigned
+docs/ORIGINALITY.md#station-zero-story--dh-story-mini2d-001
+in-use

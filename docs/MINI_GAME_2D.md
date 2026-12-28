@@ -1,5 +1,7 @@
 # Dạ Hành — mini-game 2D
 
+**Cốt truyện mở rộng 27/12/2026:** [Ga tàu số 0 — sáu hồ sơ](MINI_GAME_2D_STORY.md) bổ sung 18 manh mối, radio, nhật ký, lựa chọn/debrief và ba kết cục. Sáu ca dùng cùng một ga; Khuê vẫn là nhân vật điều khiển. Progress riêng được lưu trên trình duyệt, không ghi economy/account.
+
 Cập nhật 27/12/2026 theo yêu cầu trực tiếp chuyển sang 2D. `/` và `/#lite`
 trong full build, cùng toàn bộ bản standalone Lite, mở mini-game này.
 3D cũ giữ tại `/#lite3d` trong full build; các lab/trạm vẫn có route riêng.
@@ -8,9 +10,9 @@ trong full build, cùng toàn bộ bản standalone Lite, mở mini-game này.
 ## Trải nghiệm đang có
 
 Một ga đêm vẽ tay nhìn từ trên xuống; Mai Khuê áo xanh là nhân vật điều khiển.
-Lâm An giao một ca thu hồi ba cổ vật trước khi ga lệch pha. Có lời dẫn và
-kết ngắn theo kết quả bằng VI/EN; chưa chuyển sáu chương hoặc bốn nhân vật
-của kế hoạch dài hạn sang map này. Ma Chuông tuần phòng và Đèn Lạc chú ý ánh
+Lâm An và tổ Trạm 13 giao sáu hồ sơ nối tiếp tại cùng một ga; manh mối, radio,
+nhật ký và lựa chọn theo [contract truyện](MINI_GAME_2D_STORY.md). Chưa chuyển
+sáu chương/sáu map hoặc bốn avatar của kế hoạch dài hạn sang đây. Ma Chuông tuần phòng và Đèn Lạc chú ý ánh
 sáng; sprite có trạng thái tuần tra, cảnh báo, truy đuổi. Túi ba ô nằm trên HUD,
 không mở màn hình quản lý giữa lượt. Tường, cửa, đồ nội thất có va chạm thật.
 

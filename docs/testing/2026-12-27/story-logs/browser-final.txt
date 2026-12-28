@@ -1,0 +1,22 @@
+[WebServer] (node:69625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:69638) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:69654) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:69661) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/mini2d/game.spec.ts:35:1 › opens the illustrated 2D player build, starts real movement, and loads no 3D character model (2.5s)
+  ✓  2 [chromium] › tests/mini2d/game.spec.ts:58:1 › walks the actual map, collects three different relics and returns through the real exit (27.9s)
+  ✓  3 [chromium] › tests/mini2d/game.spec.ts:92:1 › pauses time, changes settings without resetting a run, and confirms an early return (4.3s)
+  ✓  4 [chromium] › tests/mini2d/game.spec.ts:116:1 › keeps narrow-screen controls and VI/EN settings usable (1.9s)
+  ✓  5 [chromium] › tests/mini2d/game.spec.ts:138:1 › reports an art load failure and retries into a fresh playable run (1.8s)
+  ✓  6 [chromium] › tests/mini2d/game.spec.ts:150:1 › keeps a loading run paused when its art becomes ready (1.8s)
+  ✓  7 [chromium] › tests/mini2d/story.spec.ts:53:1 › restores sequential files, protects locked stories and reads the localized archive (798ms)
+  ✓  8 [chromium] › tests/mini2d/story.spec.ts:85:1 › completes the final playable shift and chooses the home and sealed endings (29.2s)
+  ✓  9 [chromium] › tests/mini2d/story.spec.ts:132:1 › pauses the live run for the journal and keeps it paused until resumed (2.4s)
+
+  9 passed (1.2m)
