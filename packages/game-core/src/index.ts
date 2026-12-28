@@ -48,3 +48,4 @@ export * from './lite/run.js';
 export * from './lite/fixtures.js';
 export * from './mini2d/geometry.js';
 export * from './mini2d/run.js';
+export * from './mini2d/story.js';

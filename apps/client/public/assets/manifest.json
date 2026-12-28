@@ -664,6 +664,26 @@
         "apps/client/public/assets/mini2d/mai-khue.png": "f1340c07750ccf956817ab4343b02581234884c04131659591cf1dfe658e37aa",
         "apps/client/public/assets/mini2d/spirits-relics.png": "f488ea809d6cbe39a0c490c40f3fa10886525c734ab4a787462902b6ea3676f4"
       }
+    },
+    {
+      "id": "dh-mini2d-story-001",
+      "paths": [
+        "packages/content/src/mini2d-story.default.json",
+        "packages/game-core/src/mini2d/story.ts",
+        "apps/client/src/app/MiniStoryPanels.tsx",
+        "apps/client/src/runtime/MiniStoryStore.ts"
+      ],
+      "kind": "original-bilingual-fiction-and-interface",
+      "title": "Station Zero: six original case files, memories, radio dialogue, decisions and endings",
+      "creator": "Codex, authored directly for the project at the project owner’s request",
+      "source": "docs/ORIGINALITY.md#station-zero-story--dh-story-mini2d-001",
+      "license": "Project-internal original text and code; no separate open-source license assigned",
+      "licenseEvidence": "docs/ORIGINALITY.md#station-zero-story--dh-story-mini2d-001",
+      "attribution": "",
+      "createdOrAcquiredOn": "2026-12-27",
+      "status": "in-use",
+      "modifications": "Original VI/EN writing and narrative progression added to the existing 2D station. Uses existing internal characters and the same map/art. No third-party story, dialogue, recording, music or new artwork imported.",
+      "usageScope": "Six solo case files on one 2D map, one playable hero; other cast appear in text. Local fiction progress only; not six new maps, campaign co-op or online rewards."
     }
   ]
 }

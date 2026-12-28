@@ -9,14 +9,16 @@ import {
 } from 'react';
 import { useStore } from 'zustand';
 import { GameModal } from '@da-hanh/ui';
-import { mini2dConfig } from '@da-hanh/content';
-import type { MiniRelicKind, MiniResult } from '@da-hanh/shared';
+import { mini2dConfig, mini2dStory } from '@da-hanh/content';
+import type { MiniRelicKind, MiniResult, MiniStoryChapter, MiniStoryView } from '@da-hanh/shared';
 import { MiniSession } from '../runtime/MiniSession';
 import type { MiniSessionController } from '../contracts/MiniSession';
 import { miniText, type MiniCopyKey } from '../i18n/mini2d';
 import { useUiStore } from '../ui/store';
 import { miniArt } from '../config/mini2d';
 import { VirtualJoystick } from './VirtualJoystick';
+import { createMiniStoryStore, type MiniStoryStore } from '../runtime/MiniStoryStore';
+import { StoryShelf, StoryBriefing, StoryJournal, StoryHud, StoryDebrief } from './MiniStoryPanels';
 import './mini2d.css';
 
 const MiniScene = lazy(() => import('../rendering/MiniScene'));
@@ -117,12 +119,21 @@ function Results({
   result,
   onReplay,
   onPrepare,
+  storyStore,
+  chapter,
+  storyView,
+  onNext,
 }: {
+  storyStore: MiniStoryStore;
+  chapter: MiniStoryChapter;
+  storyView: MiniStoryView;
+  onNext(id: string): void;
   result: MiniResult;
   onReplay(): void;
   onPrepare(): void;
 }) {
   const t = useCopy();
+  const [journal, setJournal] = useState(false);
   return (
     <main
       className="mini-game mini-result"
@@ -139,15 +150,7 @@ function Results({
           {result.outcome === 'success' ? '✦' : result.outcome === 'withdrawn' ? '✓' : '☾'}
         </div>
         <h1>{t(result.outcome)}</h1>
-        <p>
-          {t(
-            result.outcome === 'success'
-              ? 'successStory'
-              : result.outcome === 'withdrawn'
-                ? 'withdrawnStory'
-                : 'lostStory',
-          )}
-        </p>
+        <StoryDebrief store={storyStore} chapter={chapter} result={result} onNext={onNext} />
         <div className="mini-result-loot">
           {result.items.map((kind, i) => (
             <AtlasIcon key={i} kind={kind} />
@@ -169,7 +172,16 @@ function Results({
         <button className="mini-text-button" onClick={onPrepare}>
           {t('newShift')}
         </button>
+        <button className="mini-text-button" onClick={() => setJournal(true)}>
+          {t('journal')}
+        </button>
       </section>
+      <StoryJournal
+        store={storyStore}
+        view={storyView}
+        open={journal}
+        onClose={() => setJournal(false)}
+      />
     </main>
   );
 }
@@ -177,13 +189,20 @@ function Play({
   session,
   onReplay,
   onPrepare,
+  storyStore,
+  chapter,
+  onNext,
 }: {
   session: MiniSessionController;
+  storyStore: MiniStoryStore;
+  chapter: MiniStoryChapter;
+  onNext(id: string): void;
   onReplay(): void;
   onPrepare(): void;
 }) {
   const view = useStore(session.store),
     t = useCopy();
+  const [journal, setJournal] = useState(false);
   const preferences = useUiStore(),
     { bindings, captions, reducedMotion, reducedFlashes } = preferences;
   const systemMotion =
@@ -218,10 +237,23 @@ function Play({
     return () => cancelAnimationFrame(id);
   }, [session, view.ready, view.paused, view.result]);
   useEffect(() => {
-    if (view.result) session.dispose();
-  }, [session, view.result]);
+    if (view.result) {
+      storyStore.getState().remember(view.story);
+      session.dispose();
+    }
+  }, [session, view.result, view.story, storyStore]);
   if (view.result)
-    return <Results result={view.result} onReplay={onReplay} onPrepare={onPrepare} />;
+    return (
+      <Results
+        result={view.result}
+        onReplay={onReplay}
+        onPrepare={onPrepare}
+        storyStore={storyStore}
+        chapter={chapter}
+        storyView={view.story}
+        onNext={onNext}
+      />
+    );
   if (view.error)
     return (
       <main className="mini-game mini-error" role="alert">
@@ -310,13 +342,27 @@ function Play({
         <span aria-hidden="true">{view.bag.length >= mini2dConfig.slots ? '✓' : '◇'}</span>
         <strong>
           {view.bag.length >= mini2dConfig.slots
-            ? t('readyExit')
+            ? view.bag.some((i) => i.kind === chapter.requiredRelic)
+              ? t('readyExit')
+              : t('needEvidence', { relic: t(chapter.requiredRelic) })
             : t('objective', { count: mini2dConfig.slots })}
         </strong>
         <span data-testid="mini2d-count">
           {view.bag.length}/{mini2dConfig.slots}
         </span>
+        <small className="mini-story-required" data-testid="mini2d-required">
+          {t('evidenceTarget', { relic: t(chapter.requiredRelic) })}{' '}
+          {view.bag.some((i) => i.kind === chapter.requiredRelic) ? '✓' : '◇'}
+        </small>
       </div>
+      <StoryHud
+        chapter={chapter}
+        view={view.story}
+        onJournal={() => {
+          session.pause(true);
+          setJournal(true);
+        }}
+      />
       <p className={`mini-danger ${view.danger ? 'is-alert' : ''}`} role="status">
         {view.danger ? '!' : '◌'} {t(view.danger ? 'danger' : 'calm')}
       </p>
@@ -407,7 +453,7 @@ function Play({
         </button>
       </div>
       <GameModal
-        open={view.paused}
+        open={view.paused && !journal}
         title={t('paused')}
         closeLabel={t('close')}
         onClose={() => session.pause(false)}
@@ -415,6 +461,7 @@ function Play({
         <div className="mini-pause-content">
           <p>{t('miniGuide')}</p>
           <Settings />
+          <button onClick={() => setJournal(true)}>{t('journal')}</button>
           <button className="mini-primary" onClick={() => session.pause(false)}>
             {t('resume')}
           </button>
@@ -424,6 +471,12 @@ function Play({
           </button>
         </div>
       </GameModal>
+      <StoryJournal
+        store={storyStore}
+        view={view.story}
+        open={journal}
+        onClose={() => setJournal(false)}
+      />
     </main>
   );
 }
@@ -431,6 +484,10 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
   const t = useCopy(),
     locale = useUiStore((s) => s.locale),
     setLocale = useUiStore((s) => s.setLocale);
+  const [storyStore] = useState(createMiniStoryStore);
+  const storyState = useStore(storyStore);
+  const chapter = mini2dStory.chapters.find((c) => c.id === storyState.chapterId)!;
+  const [journal, setJournal] = useState(false);
   const [playing, setPlaying] = useState(false),
     [attempt, setAttempt] = useState(0),
     [seed, setSeed] = useState('ca-dau-tien'),
@@ -443,7 +500,13 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
     if (!playing) return;
     const abort = new AbortController();
     let current: MiniSession | undefined;
-    void MiniSession.load(seed.trim(), useUiStore.getState().bindings, abort.signal)
+    void MiniSession.load(
+      seed.trim(),
+      useUiStore.getState().bindings,
+      abort.signal,
+      mini2dConfig,
+      chapter,
+    )
       .then((session) => {
         if (abort.signal.aborted) {
           session.dispose();
@@ -459,7 +522,7 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
       abort.abort();
       current?.dispose();
     };
-  }, [playing, attempt, seed]);
+  }, [playing, attempt, seed, chapter]);
   const replay = useCallback(() => {
     setFailed(false);
     setAttempt((a) => a + 1);
@@ -480,6 +543,13 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
     return loaded?.attempt === attempt ? (
       <Play
         session={loaded.session}
+        storyStore={storyStore}
+        chapter={chapter}
+        onNext={(id) => {
+          storyStore.getState().select(id);
+          setPlaying(false);
+          setSeed(crypto.randomUUID().slice(0, 8));
+        }}
         onReplay={replay}
         onPrepare={() => {
           setPlaying(false);
@@ -501,6 +571,7 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
       <header className="mini-intro-header">
         <span>{t('station')}</span>
         <div>
+          <button onClick={() => setJournal(true)}>{t('journal')}</button>
           <button onClick={() => setSettings(true)}>{t('settings')}</button>
           <select
             aria-label={t('language')}
@@ -513,11 +584,16 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
         </div>
       </header>
       <section className="mini-intro-card">
-        <p className="mini-eyebrow">{t('firstStory')}</p>
+        <p className="mini-eyebrow">
+          {t('caseNumber', {
+            number: String(mini2dStory.chapters.indexOf(chapter) + 1).padStart(2, '0'),
+          })}{' '}
+          · {chapter.title[locale]}
+        </p>
         <h1>{t('title')}</h1>
         <p className="mini-subtitle">{t('subtitle')}</p>
-        <p className="mini-hook">{t('intro')}</p>
-        <blockquote>{t('story')}</blockquote>
+        <p className="mini-hook">{chapter.hook[locale]}</p>
+        <StoryBriefing chapter={chapter} />
         <div className="mini-chips">
           <span>{t('solo')}</span>
           <span>{t('duration')}</span>
@@ -533,6 +609,7 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
         >
           {t('start')} <span aria-hidden="true">↗</span>
         </button>
+        <StoryShelf store={storyStore} />
         <p className="mini-intro-guide">{t('guide')}</p>
         <details className="mini-seed">
           <summary>{t('seed')}</summary>
@@ -559,6 +636,7 @@ export default function MiniGame2D({ onExit }: { onExit?: () => void }) {
           <span>{t('role')}</span>
         </div>
       </aside>
+      <StoryJournal store={storyStore} open={journal} onClose={() => setJournal(false)} />
       <footer className="mini-intro-footer">{t('scope')}</footer>
       <GameModal
         open={settings}

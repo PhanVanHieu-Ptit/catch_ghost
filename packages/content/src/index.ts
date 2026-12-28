@@ -183,3 +183,9 @@ export * from './cooperation.js';
 export * from './story.js';
 export * from './lite.js';
 export * from './mini2d.js';
+export {
+  mini2dStory,
+  mini2dStorySchema,
+  mini2dStorySaveSchema,
+  parseMiniStorySave,
+} from './mini2d-story.js';

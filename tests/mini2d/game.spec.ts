@@ -16,6 +16,7 @@ async function go(page: Page, x: number, y: number) {
   const canvas = page.locator('canvas'),
     box = (await canvas.boundingBox())!,
     scale = Math.min(box.width / 1600, box.height / 1000);
+  await page.keyboard.down('Shift');
   await page.mouse.click(
     box.x + box.width / 2 + (x - 800) * scale,
     box.y + box.height / 2 + (y - 500) * scale,
@@ -29,6 +30,7 @@ async function go(page: Page, x: number, y: number) {
       { timeout: 20000, intervals: [100] },
     )
     .toBeLessThan(15);
+  await page.keyboard.up('Shift');
 }
 test('opens the illustrated 2D player build, starts real movement, and loads no 3D character model', async ({
   page,
@@ -58,6 +60,7 @@ test('walks the actual map, collects three different relics and returns through 
 }, info) => {
   test.setTimeout(100000);
   await start(page);
+  await page.keyboard.press('f');
   for (const [i, [x, y]] of [
     [795, 575],
     [418, 320],
@@ -75,6 +78,13 @@ test('walks the actual map, collects three different relics and returns through 
   });
   await expect(page.getByTestId('mini2d-score')).toHaveText('105');
   await page.screenshot({ path: info.outputPath('mini2d-success.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Ghi lại lời gọi, chưa đáp', exact: true }).click();
+  await expect(page.getByTestId('mini2d-decision')).toContainText('Khuê giữ máy thu mở');
+  await expect(page.getByRole('button', { name: /Hồ sơ tiếp theo/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Nhật ký', exact: true }).click();
+  await expect(page.getByTestId('story-clue')).toHaveCount(3);
+  await expect(page.getByText('Vé đi chưa có nơi đến', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Đóng nhật ký', exact: true }).first().click();
   await page.getByRole('button', { name: 'Chơi lại ca này', exact: true }).click();
   await expect(page.getByTestId('mini2d-run')).toHaveAttribute('data-state', 'playing');
   await expect(page.getByTestId('mini2d-count')).toHaveText('0/3');

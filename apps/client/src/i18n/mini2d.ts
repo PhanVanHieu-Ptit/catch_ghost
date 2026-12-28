@@ -1,5 +1,30 @@
 import type { Locale } from '@da-hanh/shared';
 const vi = {
+  needEvidence: 'Còn thiếu {relic}',
+  evidenceTarget: 'Cần mang về: {relic}',
+  caseFiles: 'Hồ sơ điều tra',
+  caseComplete: 'Đã bàn giao',
+  caseAvailable: 'Có thể nhận',
+  caseLocked: 'Hoàn tất hồ sơ trước',
+  storySessionOnly:
+    'Nhật ký chỉ lưu trong phiên này: bộ nhớ trình duyệt không khả dụng hoặc bản lưu không tương thích. Bản lưu cũ được giữ nguyên.',
+  caseTask:
+    'Mang đủ ba cổ vật về an toàn, trong đó có {relic}, rồi chọn cách xử lý để mở hồ sơ tiếp.',
+  briefing: 'Đọc giao ca',
+  journal: 'Nhật ký',
+  closeJournal: 'Đóng nhật ký',
+  journalHint:
+    'Manh mối đã chứng kiến được giữ sau mỗi ca. Đọc lúc tạm dừng; đồ thu hồi vẫn tuân theo kết quả rút lui.',
+  unknownClue: 'Dấu nhớ trong {relic}',
+  findClue: 'Nhặt loại cổ vật này trong hồ sơ tương ứng để đọc ký ức.',
+  clueFound: 'Dấu nhớ mới',
+  clueInJournal: 'Đã ghi vào nhật ký. Có thể đọc khi tạm dừng.',
+  teamDossier: 'Những người trên đường dây',
+  caseReport: 'Diễn biến hồ sơ',
+  chooseResponse: 'Bạn muốn trạm xử lý phát hiện này thế nào?',
+  nextCase: 'Hồ sơ tiếp theo',
+  completeArchive: 'Tìm đủ 18 dấu nhớ ở các hồ sơ cũ, rồi trở lại ca cuối để ghép trọn câu chuyện.',
+  caseNumber: 'HỒ SƠ {number}',
   title: 'DẠ HÀNH',
   subtitle: 'CA TRỰC BA PHÚT',
   station: 'TRẠM ĐIỀU TRA SỐ 13',
@@ -96,9 +121,35 @@ const vi = {
   seed: 'Mã ca',
   seedHelp: 'Dùng cùng mã để thử lại cùng lượt tuần tra.',
   firstStory: 'HỒ SƠ 01 · TÍN HIỆU ĐẦU TIÊN',
-  scope: 'Mini game solo · thành tích của từng ca độc lập',
+  scope: 'Mini game solo · 6 hồ sơ · nhật ký lưu trên trình duyệt',
 } as const;
 const en: Record<keyof typeof vi, string> = {
+  needEvidence: 'Still need a {relic}',
+  evidenceTarget: 'Recover: {relic}',
+  caseFiles: 'Case files',
+  caseComplete: 'Handed over',
+  caseAvailable: 'Available',
+  caseLocked: 'Complete the previous file',
+  storySessionOnly:
+    'Journal progress lasts for this session only: browser storage is unavailable or the save is incompatible. The previous save is preserved.',
+  caseTask:
+    'Return safely with three relics including a {relic}, then choose a response to open the next file.',
+  briefing: 'Read briefing',
+  journal: 'Journal',
+  closeJournal: 'Close journal',
+  journalHint:
+    'Observed clues are kept after each shift. Read while paused; recovered cargo still depends on your extraction result.',
+  unknownClue: 'A memory in the {relic}',
+  findClue: 'Pick up this kind of relic during its case to read the memory.',
+  clueFound: 'New memory',
+  clueInJournal: 'Recorded in the journal. Read it while paused.',
+  teamDossier: 'People on the line',
+  caseReport: 'Case development',
+  chooseResponse: 'How should the station respond to this discovery?',
+  nextCase: 'Next file',
+  completeArchive:
+    'Find all 18 memories in earlier files, then replay the last shift to complete the account.',
+  caseNumber: 'FILE {number}',
   title: 'DA HANH',
   subtitle: 'THREE-MINUTE NIGHT SHIFT',
   station: 'INVESTIGATION STATION 13',
@@ -196,7 +247,7 @@ const en: Record<keyof typeof vi, string> = {
   seed: 'Shift code',
   seedHelp: 'Use the same code to retry the same patrol.',
   firstStory: 'FILE 01 · THE FIRST SIGNAL',
-  scope: 'Solo mini-game · each shift is independent',
+  scope: 'Solo mini-game · 6 files · journal saved in this browser',
 };
 export type MiniCopyKey = keyof typeof vi;
 export function miniText(

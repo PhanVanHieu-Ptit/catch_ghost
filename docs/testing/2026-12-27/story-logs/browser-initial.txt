@@ -1,0 +1,56 @@
+[WebServer] (node:67890) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67903) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67919) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:67939) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/mini2d/game.spec.ts:33:1 › opens the illustrated 2D player build, starts real movement, and loads no 3D character model (3.7s)
+  ✓  2 [chromium] › tests/mini2d/game.spec.ts:56:1 › walks the actual map, collects three different relics and returns through the real exit (34.5s)
+  ✓  3 [chromium] › tests/mini2d/game.spec.ts:89:1 › pauses time, changes settings without resetting a run, and confirms an early return (4.6s)
+  ✓  4 [chromium] › tests/mini2d/game.spec.ts:113:1 › keeps narrow-screen controls and VI/EN settings usable (1.9s)
+  ✓  5 [chromium] › tests/mini2d/game.spec.ts:135:1 › reports an art load failure and retries into a fresh playable run (2.3s)
+  ✓  6 [chromium] › tests/mini2d/game.spec.ts:147:1 › keeps a loading run paused when its art becomes ready (2.1s)
+  ✘  7 [chromium] › tests/mini2d/story.spec.ts:51:1 › restores sequential files, protects locked stories and reads the localized archive (920ms)
+(node:68141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 [chromium] › tests/mini2d/story.spec.ts:83:1 › completes the final playable shift and chooses the home and sealed endings (33.3s)
+  ✓  9 [chromium] › tests/mini2d/story.spec.ts:126:1 › pauses the live run for the journal and keeps it paused until resumed (2.0s)
+
+
+  1) [chromium] › tests/mini2d/story.spec.ts:51:1 › restores sequential files, protects locked stories and reads the localized archive 
+
+    Error: locator.selectOption: Error: strict mode violation: getByLabel('Ngôn ngữ', { exact: true }) resolved to 2 elements:
+        1) <select aria-label="Ngôn ngữ">…</select> aka getByRole('combobox')
+        2) <select aria-label="Ngôn ngữ">…</select> aka getByLabel('Thiết lập').getByLabel('Ngôn ngữ')
+
+    Call log:
+      - waiting for getByLabel('Ngôn ngữ', { exact: true })
+
+
+      71 |   await page.screenshot({ path: info.outputPath('mini2d-story-journal.png'), fullPage: true });
+      72 |   await page.getByRole('button', { name: 'Đóng nhật ký', exact: true }).first().click();
+    > 73 |   await page.getByLabel('Ngôn ngữ', { exact: true }).selectOption('en');
+         |                                                      ^
+      74 |   await expect(page.locator('.mini-eyebrow').first()).toContainText(
+      75 |     'A return ticket for the absent',
+      76 |   );
+        at /Users/phanvanhieu/Documents/CaNhan/MyProject/catch_ghost/tests/mini2d/story.spec.ts:73:54
+
+    Error Context: test-results/lite/mini2d-story-restores-sequ-fd658-reads-the-localized-archive-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/lite/mini2d-story-restores-sequ-fd658-reads-the-localized-archive-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/lite/mini2d-story-restores-sequ-fd658-reads-the-localized-archive-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/mini2d/story.spec.ts:51:1 › restores sequential files, protects locked stories and reads the localized archive 
+  8 passed (1.5m)
